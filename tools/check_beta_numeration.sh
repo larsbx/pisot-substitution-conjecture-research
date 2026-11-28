@@ -42,7 +42,8 @@ elan run "$PSC_BETA_PIN" lake --no-cache exe cache get
 elan run "$PSC_BETA_PIN" lake --no-cache build \
     PscVerif.WordComplexity PscVerif.BetaNumeration PscVerif.BetaMetallic \
     PscVerif.C4FamilyFixedWord PscVerif.C4FamilyBetaTranscendence \
-    PscVerif.BetaGoldenEndpoint
+    PscVerif.BetaGoldenEndpoint PscVerif.BetaRepresentation \
+    PscVerif.BetaMetallicClassification PscVerif.BetaCarry
 psc_beta_check_pins
 elan run "$PSC_BETA_PIN" lake --no-cache env lean \
     -DautoImplicit=false -Dpp.unicode.fun=true BetaNumerationAudit.lean \

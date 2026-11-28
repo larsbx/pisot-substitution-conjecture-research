@@ -295,3 +295,6 @@ import PscVerif.BetaNumeration
 import PscVerif.BetaMetallic
 import PscVerif.C4FamilyFixedWord
 import PscVerif.C4FamilyBetaTranscendence
+import PscVerif.BetaRepresentation
+import PscVerif.BetaMetallicClassification
+import PscVerif.BetaCarry

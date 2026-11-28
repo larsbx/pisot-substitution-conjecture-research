@@ -12,7 +12,7 @@ and `m/(β-1) - 1 = β⁻¹` (`top_sub_one`), so the uniqueness criterion of
 `PscVerif.BetaNumeration` reads: a digit below `m` needs its tail below `1`, a
 positive digit needs its tail above `β⁻¹`.
 
-Proved here, for `m ≥ 2`:
+Proved here (uniqueness statements for `m ≥ 1`, interior ones for `m ≥ 2`):
 
 * `isUnique_of_low`: a stream with digits in `{0,…,m-1}` in which no positive digit
   is ever followed by a zero is the only `{0,…,m}` stream with its value. This
@@ -125,9 +125,8 @@ theorem inv_lt_value_of_pos {m : ℕ} (hm : 1 ≤ m) {d : ℕ → ℕ} (hd : Bou
   linarith
 
 /-- Digits in `{0,…,m-1}`, no positive digit ever followed by a zero: unique. -/
-theorem isUnique_of_low {m : ℕ} (hm : 2 ≤ m) {d : ℕ → ℕ} (hd : Bounded (m - 1) d)
+theorem isUnique_of_low {m : ℕ} (hm1 : 1 ≤ m) {d : ℕ → ℕ} (hd : Bounded (m - 1) d)
     (hpos : ∀ n, 0 < d n → ∀ k, 1 ≤ d (k + (n + 1))) : IsUnique (beta m) m d := by
-  have hm1 : 1 ≤ m := by omega
   have hβ := one_lt_beta hm1
   have hdm : Bounded m d := fun n => by have := hd n; omega
   refine isUnique_of_tails hβ hdm (fun n _ => value_lt_one_of_low hm1 (hd.shift _))
@@ -138,7 +137,7 @@ theorem isUnique_of_low {m : ℕ} (hm : 2 ≤ m) {d : ℕ → ℕ} (hd : Bounded
 /-- Every interior stream (digits in `{1,…,m-1}`) is uniquely represented. -/
 theorem isUnique_interior {m : ℕ} (hm : 2 ≤ m) {d : ℕ → ℕ}
     (hd : ∀ n, 1 ≤ d n ∧ d n + 1 ≤ m) : IsUnique (beta m) m d :=
-  isUnique_of_low hm (fun n => by have := hd n; omega)
+  isUnique_of_low (by omega) (fun n => by have := hd n; omega)
     (fun _ _ k => (hd _).1)
 
 /-- Interior values lie in `(β⁻¹, 1)`. -/
