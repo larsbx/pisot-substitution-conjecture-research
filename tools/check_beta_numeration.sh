@@ -49,5 +49,5 @@ psc_beta_check_pins
 elan run "$PSC_BETA_PIN" lake --no-cache env lean \
     -DautoImplicit=false -Dpp.unicode.fun=true BetaNumerationAudit.lean \
     | tee "$PSC_BETA_TMP/beta-audit.log"
-test "$(grep -c '^PSC_BETA_ENDPOINT' "$PSC_BETA_TMP/beta-audit.log")" -eq 24
-test "$(grep -Fxc $'PSC_BETA_AUDIT_COMPLETE\t24' "$PSC_BETA_TMP/beta-audit.log")" -eq 1
+test "$(grep -c '^PSC_BETA_ENDPOINT' "$PSC_BETA_TMP/beta-audit.log")" -eq 53
+test "$(grep -Fxc $'PSC_BETA_AUDIT_COMPLETE\t53' "$PSC_BETA_TMP/beta-audit.log")" -eq 1

@@ -3,6 +3,8 @@ beta-numeration modules. This is an endpoint acceptance fixture, not a cached
 library target. The unchanged full proof-bank audit separately inspects every
 imported project constant. -/
 import PscVerif.C4FamilyBetaTranscendence
+import PscVerif.BetaCarry
+import PscVerif.C4FamilyGoldenCoding
 import PscVerif.BetaGoldenEndpoint
 import Lean.Util.CollectAxioms
 
@@ -32,7 +34,36 @@ run_cmd do
     `Psc.FamilyBetaTranscendence.xi_mem,
     `Psc.FamilyBetaTranscendence.renyi_xi,
     `Psc.FamilyBetaTranscendence.xi_transcendental,
-    `Psc.BetaGoldenEndpoint.isUnique_iff]
+    `Psc.BetaGoldenEndpoint.isUnique_iff,
+    `Psc.BetaNumeration.eq_zero_of_expanding,
+    `Psc.BetaNumeration.exists_value_eq,
+    `Psc.BetaNumeration.isUnique_iff_tails,
+    `Psc.BetaNumeration.IsUnique.reflect,
+    `Psc.BetaNumeration.not_countable_nat_bool,
+    `Psc.BetaMetallic.isUnique_iff_classified,
+    `Psc.BetaMetallic.isUnique_golden_iff,
+    `Psc.BetaMetallic.univoque_one,
+    `Psc.BetaMetallic.univoque_two_countable,
+    `Psc.BetaMetallic.univoque_not_countable,
+    `Psc.BetaCarry.value_eq_iff,
+    `Psc.BetaCarry.finite_value_eq_iff,
+    `Psc.BetaCarry.collision_iff,
+    `Psc.BetaCarry.isUnique_iff_carrier,
+    `Psc.BetaCarry.finite_collision,
+    `Psc.BetaCarry.infinite_collision,
+    `Psc.BetaCarry.prefix_acceptance_insufficient,
+    `Psc.BetaGolden.inS7_of_bounds,
+    `Psc.BetaGolden.eventuallyPeriodic_of_val,
+    `Psc.BetaGolden.sdig_injective,
+    `Psc.BetaGolden.countable_iff,
+    `Psc.BetaGolden.infinite_of_mem,
+    `Psc.FamilyGoldenCoding.sparse_value_le,
+    `Psc.FamilyGoldenCoding.renyi_goldenXi,
+    `Psc.FamilyGoldenCoding.goldenDigits_not_eventuallyPeriodic,
+    `Psc.FamilyGoldenCoding.goldenDigits_frequently_linear,
+    `Psc.FamilyGoldenCoding.goldenXi_transcendental,
+    `Psc.FamilyGoldenCoding.goldenXi_not_isUnique,
+    `Psc.FamilyGoldenCoding.goldenXi_expansions_not_countable]
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
   let env ← getEnv
   for name in endpoints do
