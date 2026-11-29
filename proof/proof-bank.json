@@ -5562,6 +5562,214 @@
       "declaration": "theorem xi_complexity_unbounded (k m : ℕ) (hk : 1 ≤ k) (hm : 3 ≤ m) :"
     },
     {
+      "name": "Psc.BetaFamilyBalancedPairs.bal_iff",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 76,
+      "declaration": "theorem bal_iff (u v : W) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.splitAux_bal",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 80,
+      "declaration": "theorem splitAux_bal : ∀ (n : Nat) (u v au av : W), ∀ c ∈ splitAux n u v au av, bal c.1 c.2 = true"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.split_bal",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 95,
+      "declaration": "theorem split_bal (p : W × W) : ∀ c ∈ split p, bal c.1 c.2 = true := splitAux_bal _ _ _ _ _"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.count_append_eq",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 97,
+      "declaration": "theorem count_append_eq {x y x' y' : W} (a : Nat) (h : (x ++ y).count a = (x' ++ y').count a)"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.splitAux_flatten",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 103,
+      "declaration": "theorem splitAux_flatten : ∀ (n : Nat) (u v au av : W), u.length = n → v.length = n →"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.split_flatten",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 143,
+      "declaration": "theorem split_flatten (p : W × W) (hl : p.1.length = p.2.length) (h1 : Letters p.1)"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.closed_of_closedB",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 177,
+      "declaration": "theorem closed_of_closedB {k : Nat} {G : List (W × W)} (h : closedB k G = true) : Closed k G := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.exists_mem_zip",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 182,
+      "declaration": "theorem exists_mem_zip {G : List (W × W)} {R : List Nat} (hl : G.length = R.length) {p : W × W}"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.reach_of_rankB",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 190,
+      "declaration": "theorem reach_of_rankB {k : Nat} {G : List (W × W)} {R : List Nat} (h : rankB k G R = true)"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.gen_of_depthB",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 213,
+      "declaration": "theorem gen_of_depthB {k : Nat} {seed : W × W} {G : List (W × W)} {D : List Nat}"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.s1_val",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 238,
+      "declaration": "theorem s1_val (k : Nat) (a : Fin 3) : (substitution k a).map Fin.val = s1 k a := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.img_val",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 242,
+      "declaration": "theorem img_val (k : Nat) (w : List (Fin 3)) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.pref_val",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 265,
+      "declaration": "theorem pref_val (k L : Nat) (hL : L ≤ ((subst (substitution k))^[2 * 2] [0]).length) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.iter4_val",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 276,
+      "declaration": "theorem iter4_val (k : Nat) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.pref_eq",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 285,
+      "declaration": "theorem pref_eq (k L : Nat) (hL : L ≤ (img k (img k [0])).length) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.lifted_of_liftB",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 298,
+      "declaration": "theorem lifted_of_liftB {k : Nat} {G : List (W × W)} (h : liftB k G = true) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.bal_of_gen",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 305,
+      "declaration": "theorem bal_of_gen {k : Nat} {seed p : W × W} (h : Gen k seed p) : bal p.1 p.2 = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.certificate_of_checks",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 326,
+      "declaration": "theorem certificate_of_checks {k : Nat} {y : W} {G : List (W × W)} {R D : List Nat}"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.Data.certificate2",
+      "module": "PscVerif.BetaFamilyBalancedPairsData",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsData.lean",
+      "line": 166,
+      "declaration": "theorem certificate2 : Certificate 2 ([0] ++ y2, y2 ++ [0]) cert2 :="
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.Data.certificate3",
+      "module": "PscVerif.BetaFamilyBalancedPairsData",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsData.lean",
+      "line": 245,
+      "declaration": "theorem certificate3 : Certificate 3 ([0] ++ y3, y3 ++ [0]) cert3 :="
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.Data.certificate4",
+      "module": "PscVerif.BetaFamilyBalancedPairsData",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsData.lean",
+      "line": 312,
+      "declaration": "theorem certificate4 : Certificate 4 ([0] ++ y4, y4 ++ [0]) cert4 :="
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.Data.certificate5",
+      "module": "PscVerif.BetaFamilyBalancedPairsData",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsData.lean",
+      "line": 379,
+      "declaration": "theorem certificate5 : Certificate 5 ([0] ++ y5, y5 ++ [0]) cert5 :="
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.Data.certificate6",
+      "module": "PscVerif.BetaFamilyBalancedPairsData",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsData.lean",
+      "line": 446,
+      "declaration": "theorem certificate6 : Certificate 6 ([0] ++ y6, y6 ++ [0]) cert6 :="
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.Data.drop_not_closed",
+      "module": "PscVerif.BetaFamilyBalancedPairsData",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsData.lean",
+      "line": 455,
+      "declaration": "theorem drop_not_closed : closedB 4 (cert4.take (cert4.length - 1)) = false := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.Data.zero_ranks_refused",
+      "module": "PscVerif.BetaFamilyBalancedPairsData",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsData.lean",
+      "line": 459,
+      "declaration": "theorem zero_ranks_refused : rankB 4 cert4 (cert4.map fun _ => 0) = false := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.Data.wrong_parameter_refused",
+      "module": "PscVerif.BetaFamilyBalancedPairsData",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsData.lean",
+      "line": 463,
+      "declaration": "theorem wrong_parameter_refused : closedB 5 cert4 = false := by decide +kernel"
+    },
+    {
       "name": "Psc.BetaFamilyComplexity.it_append",
       "module": "PscVerif.BetaFamilyComplexity",
       "private": false,
@@ -63502,7 +63710,7 @@
     "proof/PscVerif/BHNearDiagonalAudit.lean": "f7daf9d0d9998813d39db7335054ad4f4c94dd828723633eea7bb656aa76579e",
     "proof/PscVerif/BHWindowChoiceAudit.lean": "2c28a7a1f0efaf78eea797c6d0ffefbd016d3646e98c53ba05f7ad30adca6f0f",
     "proof/PscVerif/BargeDiamondBridgeAudit.lean": "848f69a4b29250196404182dd0013b324ff0da147657927943c1f10d1641b70d",
-    "proof/PscVerif/BetaNumerationAudit.lean": "66a0bce4c10011220ab849db785d5277549055eb6e5482390e4482568e9afa24",
+    "proof/PscVerif/BetaNumerationAudit.lean": "073e53b4542e856329f1545487765d552d7236cca252907577ff37097f6be0bf",
     "proof/PscVerif/C4CharacterOrbitsAudit.lean": "23c1dae1939fe054375bb8de0fa9add025b21728f38b98a98956cb0d8f50191f",
     "proof/PscVerif/C4FamilyCanonicalMeasureAudit.lean": "ec64b73d643eea4b815ece6a110cbe5637edfe9c377ec921bdf3746c6b55bab4",
     "proof/PscVerif/C4FamilyHaarAudit.lean": "ce2e947f905a7da206827c6c7c6fa97943eae3823dffd4bf3881da385f3f0607",
@@ -63555,6 +63763,8 @@
     "proof/PscVerif/PscVerif/BargeDiamondBridgeControls.lean": "45bd1684ecbdfabdc02658405874358b5bfccd80b57d435f2c108f707b59f059",
     "proof/PscVerif/PscVerif/Basic.lean": "0bc7a2dfef40ef6ab7524a1655099645abf0d0637af03ae70c8111d7df0a1d64",
     "proof/PscVerif/PscVerif/BetaFactorBounded.lean": "cf1f4c14e26fdb793c3a466d2d113cdff8c9ecb7452a67762282d2b8ebb00eec",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean": "619cef366c449ef2b17cc970ddc0c105f35289c3e7fe4479f99daf6a44002d72",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsData.lean": "f0264fbb18ea0da1d3a2df751f9f8b5168d682a199487350d6e3935249588dbc",
     "proof/PscVerif/PscVerif/BetaFamilyComplexity.lean": "0b2a08f40c1b2b9b706ff5ef8b5ac4c3c295d5725f40ae7c5556421266687eaf",
     "proof/PscVerif/PscVerif/BetaFamilyFixedWord.lean": "5682dd074352aefb0a1757927e5de82e84ff1c288cbf854a109c73cbd3b97b79",
     "proof/PscVerif/PscVerif/BetaFamilyXi.lean": "69f2f15e87aa18e94dc7772b6f61e187ec2c4b1c72601a3952da8104de43795a",
@@ -63865,7 +64075,7 @@
     "proof/PscVerif/PscVerif/WeightModulus.lean": "97c282aad3c9e3b9d8f61de0c061bdb7330d07dc83c540063ac43ee56ea21ebf",
     "proof/PscVerif/PscVerif/Wielandt.lean": "9ce9994e540f660f451ee6a364fb665d25c7422d3f0b1c7ffdf66fb8cd71f6d6",
     "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean": "75edcb83b73bb41c2f99d0ee6e2ae13697b4e724ff52eb6f2da1e445d443bc89",
-    "proof/PscVerif/PscVerif.lean": "842304fcf1c3d62603f44eb223f20955778feae002a058424c3c572371dce281",
+    "proof/PscVerif/PscVerif.lean": "ea54549680b4fe085d0ab8bbc96b69bf36cd17eea33cc255adcff748d8d83441",
     "proof/PscVerif/lake-manifest.json": "7089f781dcbac1c268efbdb6af6822c1c46bf6a03230dd47168bcdbb75718fc2",
     "proof/PscVerif/lakefile.toml": "6e29b8d31552dad97a477c6ce60b016c3370d856886a4498a85e78a712e3489a",
     "proof/PscVerif/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88",

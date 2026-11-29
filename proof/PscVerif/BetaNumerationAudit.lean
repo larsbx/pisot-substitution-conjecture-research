@@ -13,6 +13,7 @@ import PscVerif.BetaGoldenCoding
 import PscVerif.BetaGoldenMultiplicity
 import PscVerif.BetaMetallicCarry
 import PscVerif.BetaMetallicSchmidt
+import PscVerif.BetaFamilyBalancedPairsData
 import Lean.Util.CollectAxioms
 
 set_option autoImplicit false
@@ -111,6 +112,23 @@ def GoldenClassSwappedType : Prop :=
       (¬ (∃ a b : ℤ, x = a + b * φ) →
         {d : ℕ → Bool | Psc.BetaGoldenEndpoint.value d = x}.Countable)
 
+open Psc.BetaFamilyBalancedPairs (Certificate) in
+def Certificate2Type : Prop :=
+  Certificate 2 ([0] ++ Psc.BetaFamilyBalancedPairs.Data.y2, Psc.BetaFamilyBalancedPairs.Data.y2 ++ [0])
+    Psc.BetaFamilyBalancedPairs.Data.cert2
+open Psc.BetaFamilyBalancedPairs (Certificate) in
+def Certificate4Type : Prop :=
+  Certificate 4 ([0] ++ Psc.BetaFamilyBalancedPairs.Data.y4, Psc.BetaFamilyBalancedPairs.Data.y4 ++ [0])
+    Psc.BetaFamilyBalancedPairs.Data.cert4
+open Psc.BetaFamilyBalancedPairs (Certificate) in
+def Certificate6Type : Prop :=
+  Certificate 6 ([0] ++ Psc.BetaFamilyBalancedPairs.Data.y6, Psc.BetaFamilyBalancedPairs.Data.y6 ++ [0])
+    Psc.BetaFamilyBalancedPairs.Data.cert6
+open Psc.BetaFamilyBalancedPairs (Certificate) in
+def Certificate4WrongParameterType : Prop :=
+  Certificate 5 ([0] ++ Psc.BetaFamilyBalancedPairs.Data.y4, Psc.BetaFamilyBalancedPairs.Data.y4 ++ [0])
+    Psc.BetaFamilyBalancedPairs.Data.cert4
+
 theorem wrongTypeControl : True := trivial
 
 open Lean Elab Command Meta in
@@ -122,7 +140,8 @@ run_cmd do
       `PscVerif.BetaMetallicNormalForm, `PscVerif.BetaFamilyFixedWord,
       `PscVerif.BetaFamilyComplexity, `PscVerif.BetaFamilyXi, `PscVerif.BetaFactorBounded,
       `PscVerif.BetaGoldenCoding, `PscVerif.BetaGoldenMultiplicity,
-      `PscVerif.BetaMetallicCarry, `PscVerif.BetaMetallicSchmidt]
+      `PscVerif.BetaMetallicCarry, `PscVerif.BetaMetallicSchmidt,
+      `PscVerif.BetaFamilyBalancedPairs, `PscVerif.BetaFamilyBalancedPairsData]
     let endpoints : Array (Name × Name × Name) := #[
       (`Psc.BetaGoldenEndpoint.isUnique_iff, ``GoldenUniqueType, `PscVerif.BetaGoldenEndpoint),
       (`Psc.BetaMetallicUnique.Base.isUnique_iff, ``MetallicUniqueType,
@@ -152,14 +171,21 @@ run_cmd do
       (`Psc.BetaMetallicUnique.xi_not_mem, ``XiNotMemType, `PscVerif.BetaMetallicSchmidt),
       (`Psc.BetaMetallicUnique.xi_irrational, ``XiIrrationalType, `PscVerif.BetaMetallicSchmidt),
       (`Psc.BetaMetallicUnique.golden_code_not_mem, ``CodeNotMemType,
-        `PscVerif.BetaMetallicSchmidt)]
+        `PscVerif.BetaMetallicSchmidt),
+      (`Psc.BetaFamilyBalancedPairs.Data.certificate2, ``Certificate2Type,
+        `PscVerif.BetaFamilyBalancedPairsData),
+      (`Psc.BetaFamilyBalancedPairs.Data.certificate4, ``Certificate4Type,
+        `PscVerif.BetaFamilyBalancedPairsData),
+      (`Psc.BetaFamilyBalancedPairs.Data.certificate6, ``Certificate6Type,
+        `PscVerif.BetaFamilyBalancedPairsData)]
     let semanticRefusals : Array (Name × Name) := #[
       (`Psc.BetaGoldenEndpoint.isUnique_iff, ``GoldenUniqueFalseOnlyType),
       (`Psc.BetaMetallicUnique.unique_not_countable, ``UncountableFromTwoType),
       (`Psc.BetaFamilyFixedWord.word_not_eventuallyPeriodic, ``AperiodicAllKType),
       (`Psc.BetaMetallicUnique.Base.eventuallyPeriodic_of_mem, ``SchmidtNonGreedyType),
       (`Psc.BetaMetallicUnique.Base.value_eq_iff_seven, ``SevenSomeTimeType),
-      (`Psc.BetaGoldenMultiplicity.golden_classification, ``GoldenClassSwappedType)]
+      (`Psc.BetaGoldenMultiplicity.golden_classification, ``GoldenClassSwappedType),
+      (`Psc.BetaFamilyBalancedPairs.Data.certificate4, ``Certificate4WrongParameterType)]
     let matchesType (name expected : Name) : Term.TermElabM Bool := do
       let some info := env.find? name | return false
       if !info.isTheorem then return false

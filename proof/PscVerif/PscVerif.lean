@@ -300,3 +300,5 @@ import PscVerif.BetaGoldenCoding
 import PscVerif.BetaGoldenMultiplicity
 import PscVerif.BetaMetallicCarry
 import PscVerif.BetaMetallicSchmidt
+import PscVerif.BetaFamilyBalancedPairs
+import PscVerif.BetaFamilyBalancedPairsData
