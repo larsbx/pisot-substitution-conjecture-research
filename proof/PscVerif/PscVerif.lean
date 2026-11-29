@@ -290,3 +290,15 @@ import PscVerif.C4FamilyInvariantMeasureUniqueness
 import PscVerif.C4FamilySymbolicMeasureUniqueness
 import PscVerif.C4FamilyCanonicalSpectrum
 import PscVerif.BetaGoldenEndpoint
+import PscVerif.BetaMetallicUnique
+import PscVerif.BetaFamilyFixedWord
+import PscVerif.BetaFamilyComplexity
+import PscVerif.BetaFamilyXi
+import PscVerif.BetaFactorBounded
+import PscVerif.BetaMetallicNormalForm
+import PscVerif.BetaGoldenCoding
+import PscVerif.BetaGoldenMultiplicity
+import PscVerif.BetaMetallicCarry
+import PscVerif.BetaMetallicSchmidt
+import PscVerif.BetaFamilyBalancedPairs
+import PscVerif.BetaFamilyBalancedPairsData
