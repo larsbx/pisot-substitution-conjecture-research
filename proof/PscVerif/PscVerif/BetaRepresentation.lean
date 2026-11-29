@@ -243,7 +243,7 @@ theorem tails_of_isUnique {d : ℕ → ℕ} (hu : IsUnique β m d) (n : ℕ) :
     push_neg at hle
     obtain ⟨t, ht, hv⟩ :=
       exists_value_eq hβ hβm (x := value β (shift d (n + 1)) + 1) (by linarith) (by linarith)
-    have := swap (d n - 1) t (by omega) ht (by rw [Nat.cast_sub (by omega)]; push_cast; linarith)
+    have := swap (d n - 1) t (by have := hd n; omega) ht (by rw [Nat.cast_sub (by omega)]; push_cast; linarith)
     omega
 
 /-- **Uniqueness criterion**, both directions. -/
@@ -294,7 +294,7 @@ theorem IsUnique.reflect {m : ℕ} {d : ℕ → ℕ} (hu : IsUnique β m d) :
     IsUnique β m (reflect m d) := by
   obtain ⟨hd, h⟩ := hu
   refine ⟨bounded_reflect m d, fun e he hv => ?_⟩
-  have hre : reflect m e = d := h _ (bounded_reflect m e) (by
+  have hre : Psc.BetaNumeration.reflect m e = d := h _ (bounded_reflect m e) (by
     rw [value_reflect hβ he, hv, value_reflect hβ hd]
     ring)
   rw [← hre, reflect_reflect he]

@@ -5978,6 +5978,510 @@
       "declaration": "theorem eq_zero_of_isUnique_of_lt_one {d : ℕ → Bool} (h : IsUnique d) (hlt : value d < 1) :"
     },
     {
+      "name": "Psc.BetaGolden.phi_sq",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 44,
+      "declaration": "theorem phi_sq : φ ^ 2 = φ + 1 := by"
+    },
+    {
+      "name": "Psc.BetaGolden.one_lt_phi",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 49,
+      "declaration": "theorem one_lt_phi : 1 < φ := one_lt_beta le_rfl"
+    },
+    {
+      "name": "Psc.BetaGolden.phi_pos",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 51,
+      "declaration": "theorem phi_pos : 0 < φ := beta_pos le_rfl"
+    },
+    {
+      "name": "Psc.BetaGolden.phi_inv",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 53,
+      "declaration": "theorem phi_inv : φ⁻¹ = φ - 1 := by"
+    },
+    {
+      "name": "Psc.BetaGolden.phi_lt",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 58,
+      "declaration": "theorem phi_lt : φ < 13 / 8 := by nlinarith [phi_sq, one_lt_phi]"
+    },
+    {
+      "name": "Psc.BetaGolden.lt_phi",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 60,
+      "declaration": "theorem lt_phi : 8 / 5 < φ := by nlinarith [phi_sq, one_lt_phi]"
+    },
+    {
+      "name": "Psc.BetaGolden.top_eq",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 62,
+      "declaration": "theorem top_eq : ((1 : ℕ) : ℝ) / (φ - 1) = φ := by"
+    },
+    {
+      "name": "Psc.BetaGolden.value_le_phi",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 67,
+      "declaration": "theorem value_le_phi {d : ℕ → ℕ} (hd : Bounded 1 d) : value φ d ≤ φ :="
+    },
+    {
+      "name": "Psc.BetaGolden.inZPhi_zero",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 76,
+      "declaration": "theorem inZPhi_zero : InZPhi 0 := ⟨0, 0, by simp⟩"
+    },
+    {
+      "name": "Psc.BetaGolden.inZPhi_phi",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 78,
+      "declaration": "theorem inZPhi_phi : InZPhi φ := ⟨0, 1, by simp⟩"
+    },
+    {
+      "name": "Psc.BetaGolden.inZPhi_of_step",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 81,
+      "declaration": "theorem inZPhi_of_step {y : ℝ} {c : ℕ} (h : InZPhi (φ * y - c)) : InZPhi y := by"
+    },
+    {
+      "name": "Psc.BetaGolden.bitDigit_true",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 95,
+      "declaration": "theorem bitDigit_true : bitDigit true = 1 := by simp [bitDigit]"
+    },
+    {
+      "name": "Psc.BetaGolden.bitDigit_false",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 97,
+      "declaration": "theorem bitDigit_false : bitDigit false = 0 := by simp [bitDigit]"
+    },
+    {
+      "name": "Psc.BetaGolden.bitDigit_injective",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 99,
+      "declaration": "theorem bitDigit_injective : Function.Injective bitDigit := by"
+    },
+    {
+      "name": "Psc.BetaGolden.digitOf_sw",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 108,
+      "declaration": "theorem digitOf_sw {y : ℝ} (h : Sw y) (b : Bool) : digitOf y b = bitDigit b := by"
+    },
+    {
+      "name": "Psc.BetaGolden.digitOf_low",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 111,
+      "declaration": "theorem digitOf_low {y : ℝ} (h : ¬ Sw y) (hy : y < φ - 1) (b : Bool) : digitOf y b = 0 := by"
+    },
+    {
+      "name": "Psc.BetaGolden.digitOf_high",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 114,
+      "declaration": "theorem digitOf_high {y : ℝ} (h : ¬ Sw y) (hy : ¬ y < φ - 1) (b : Bool) :"
+    },
+    {
+      "name": "Psc.BetaGolden.digitOf_le",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 118,
+      "declaration": "theorem digitOf_le (y : ℝ) (b : Bool) : digitOf y b ≤ 1 := by"
+    },
+    {
+      "name": "Psc.BetaGolden.step_mem",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 128,
+      "declaration": "theorem step_mem {y : ℝ} (h0 : 0 ≤ y) (h1 : y ≤ φ) (b : Bool) :"
+    },
+    {
+      "name": "Psc.BetaGolden.orb_zero",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 168,
+      "declaration": "theorem orb_zero : orb x s 0 = x := rfl"
+    },
+    {
+      "name": "Psc.BetaGolden.ctr_zero",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 170,
+      "declaration": "theorem ctr_zero : ctr x s 0 = 0 := rfl"
+    },
+    {
+      "name": "Psc.BetaGolden.orb_succ",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 172,
+      "declaration": "theorem orb_succ (n : ℕ) : orb x s (n + 1) = φ * orb x s n - sdig x s n := rfl"
+    },
+    {
+      "name": "Psc.BetaGolden.ctr_succ",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 175,
+      "declaration": "theorem ctr_succ (n : ℕ) : ctr x s (n + 1) = ctr x s n + if Sw (orb x s n) then 1 else 0 := rfl"
+    },
+    {
+      "name": "Psc.BetaGolden.ctr_sw",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 177,
+      "declaration": "theorem ctr_sw {n : ℕ} (h : Sw (orb x s n)) : ctr x s (n + 1) = ctr x s n + 1 := by"
+    },
+    {
+      "name": "Psc.BetaGolden.ctr_not",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 180,
+      "declaration": "theorem ctr_not {n : ℕ} (h : ¬ Sw (orb x s n)) : ctr x s (n + 1) = ctr x s n := by"
+    },
+    {
+      "name": "Psc.BetaGolden.ctr_le_succ",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 183,
+      "declaration": "theorem ctr_le_succ (n : ℕ) : ctr x s n ≤ ctr x s (n + 1) := by"
+    },
+    {
+      "name": "Psc.BetaGolden.sdig_bounded",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 188,
+      "declaration": "theorem sdig_bounded : Bounded 1 (sdig x s) := fun _ => digitOf_le _ _"
+    },
+    {
+      "name": "Psc.BetaGolden.orb_mem",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 194,
+      "declaration": "theorem orb_mem (n : ℕ) : 0 ≤ orb x s n ∧ orb x s n ≤ φ ∧ ¬ InZPhi (orb x s n) := by"
+    },
+    {
+      "name": "Psc.BetaGolden.value_sdig",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 204,
+      "declaration": "theorem value_sdig : value φ (sdig x s) = x := by"
+    },
+    {
+      "name": "Psc.BetaGolden.sw_frequently",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 225,
+      "declaration": "theorem sw_frequently (N : ℕ) : ∃ n, N ≤ n ∧ Sw (orb x s n) := by"
+    },
+    {
+      "name": "Psc.BetaGolden.ctr_unbounded",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 286,
+      "declaration": "theorem ctr_unbounded (k : ℕ) : ∃ n, k ≤ ctr x s n := by"
+    },
+    {
+      "name": "Psc.BetaGolden.exists_switch_ctr",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 298,
+      "declaration": "theorem exists_switch_ctr (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaGolden.sdig_injective",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 315,
+      "declaration": "theorem sdig_injective {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ φ) (hxz : ¬ InZPhi x) :"
+    },
+    {
+      "name": "Psc.BetaGolden.not_countable_of_not_inZPhi",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 340,
+      "declaration": "theorem not_countable_of_not_inZPhi {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ φ) (hxz : ¬ InZPhi x) :"
+    },
+    {
+      "name": "Psc.BetaGolden.getD_range_map",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 351,
+      "declaration": "theorem getD_range_map (u : ℕ → ℕ) {N i : ℕ} (h : i < N) :"
+    },
+    {
+      "name": "Psc.BetaGolden.periodic_iter",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 356,
+      "declaration": "theorem periodic_iter {u : ℕ → ℕ} {q p : ℕ} (hu : ∀ n, q ≤ n → u (n + p) = u n) :"
+    },
+    {
+      "name": "Psc.BetaGolden.countable_eventuallyPeriodic",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 366,
+      "declaration": "theorem countable_eventuallyPeriodic : {u : ℕ → ℕ | EventuallyPeriodic u}.Countable := by"
+    },
+    {
+      "name": "Psc.BetaGolden.pairs_fst_succ",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 400,
+      "declaration": "theorem pairs_fst_succ (p : ℤ × ℤ) (d : ℕ → ℕ) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaGolden.pairs_snd_succ",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 403,
+      "declaration": "theorem pairs_snd_succ (p : ℤ × ℤ) (d : ℕ → ℕ) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaGolden.digit_eq",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 406,
+      "declaration": "theorem digit_eq (p : ℤ × ℤ) (d : ℕ → ℕ) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaGolden.tail_pairs",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 410,
+      "declaration": "theorem tail_pairs (hd : Bounded 1 d) (hv : value φ d = pval p) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaGolden.pcnj_succ",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 421,
+      "declaration": "theorem pcnj_succ (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaGolden.abs_pcnj_succ",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 427,
+      "declaration": "theorem abs_pcnj_succ (hd : Bounded 1 d) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaGolden.eventually_pcnj",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 438,
+      "declaration": "theorem eventually_pcnj (hd : Bounded 1 d) :"
+    },
+    {
+      "name": "Psc.BetaGolden.inS7_of_bounds",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 485,
+      "declaration": "theorem inS7_of_bounds {a b : ℤ} (h0 : 0 ≤ (a : ℝ) + b * φ) (h1 : (a : ℝ) + b * φ ≤ φ)"
+    },
+    {
+      "name": "Psc.BetaGolden.zp_step",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 513,
+      "declaration": "theorem zp_step {a b a' b' : ℤ} {c : ℕ} (hc : c ≤ 1) (he1 : a' = b - c) (he2 : b' = a + b)"
+    },
+    {
+      "name": "Psc.BetaGolden.ico_step",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 517,
+      "declaration": "theorem ico_step {a b a' b' : ℤ} {c : ℕ} (hc : c ≤ 1) (he1 : a' = b - c) (he2 : b' = a + b)"
+    },
+    {
+      "name": "Psc.BetaGolden.oi_step",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 521,
+      "declaration": "theorem oi_step {a b a' b' : ℤ} {c : ℕ} (hc : c ≤ 1) (he1 : a' = b - c) (he2 : b' = a + b)"
+    },
+    {
+      "name": "Psc.BetaGolden.oi_two",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 525,
+      "declaration": "theorem oi_two {a b a' b' a'' b'' : ℤ} {c c' : ℕ} (hc : c ≤ 1) (hc' : c' ≤ 1)"
+    },
+    {
+      "name": "Psc.BetaGolden.eventually_inS7",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 535,
+      "declaration": "theorem eventually_inS7 : ∃ N, ∀ n, N ≤ n → InS7 (pairs p d n).1 (pairs p d n).2 := by"
+    },
+    {
+      "name": "Psc.BetaGolden.dichotomy",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 547,
+      "declaration": "theorem dichotomy : ∃ M, (ZP (pairs p d M).1 (pairs p d M).2 ∧"
+    },
+    {
+      "name": "Psc.BetaGolden.eventuallyPeriodic_of_val",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 576,
+      "declaration": "theorem eventuallyPeriodic_of_val : EventuallyPeriodic d := by"
+    },
+    {
+      "name": "Psc.BetaGolden.countable_of_inZPhi",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 601,
+      "declaration": "theorem countable_of_inZPhi {x : ℝ} (hx : InZPhi x) : (Expansions x).Countable := by"
+    },
+    {
+      "name": "Psc.BetaGolden.countable_iff",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 607,
+      "declaration": "theorem countable_iff {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ φ) :"
+    },
+    {
+      "name": "Psc.BetaGolden.exists_special",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 616,
+      "declaration": "theorem exists_special {d : ℕ → ℕ} (hd : Bounded 1 d) (h0 : 0 < value φ d)"
+    },
+    {
+      "name": "Psc.BetaGolden.tk_bounded",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 654,
+      "declaration": "theorem tk_bounded (k : ℕ) : Bounded 1 (tk k) := by"
+    },
+    {
+      "name": "Psc.BetaGolden.value_tk",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 659,
+      "declaration": "theorem value_tk (k : ℕ) : value φ (tk k) = φ - 1 := by"
+    },
+    {
+      "name": "Psc.BetaGolden.value_one_tk",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 672,
+      "declaration": "theorem value_one_tk (k : ℕ) : value φ (cons 1 (tk k)) = 1 := by"
+    },
+    {
+      "name": "Psc.BetaGolden.cons_inj",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 677,
+      "declaration": "theorem cons_inj {c c' : ℕ} {t t' : ℕ → ℕ} (h : cons c t = cons c' t') : c = c' ∧ t = t' :="
+    },
+    {
+      "name": "Psc.BetaGolden.tk_injective",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 680,
+      "declaration": "theorem tk_injective : Function.Injective tk := by"
+    },
+    {
+      "name": "Psc.BetaGolden.infinite_of_tail",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 699,
+      "declaration": "theorem infinite_of_tail {x : ℝ} {d : ℕ → ℕ} (hd : Bounded 1 d) (hv : value φ d = x) {n : ℕ}"
+    },
+    {
+      "name": "Psc.BetaGolden.infinite_of_special",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 706,
+      "declaration": "theorem infinite_of_special {x : ℝ} {d : ℕ → ℕ} (hd : Bounded 1 d) (hv : value φ d = x)"
+    },
+    {
+      "name": "Psc.BetaGolden.infinite_of_mem",
+      "module": "PscVerif.BetaGoldenMultiplicity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean",
+      "line": 716,
+      "declaration": "theorem infinite_of_mem {x : ℝ} (h0 : 0 < x) (h1 : x < φ) : (Expansions x).Infinite := by"
+    },
+    {
       "name": "Psc.BetaMetallic.sqrt_sq",
       "module": "PscVerif.BetaMetallic",
       "private": false,
@@ -63108,10 +63612,11 @@
     "proof/PscVerif/PscVerif/Basic.lean": "0bc7a2dfef40ef6ab7524a1655099645abf0d0637af03ae70c8111d7df0a1d64",
     "proof/PscVerif/PscVerif/BetaCarry.lean": "cfd30aaf2d00f720a9280729e7a52b6af77404c4c2aafcbf161e23c8851c0d85",
     "proof/PscVerif/PscVerif/BetaGoldenEndpoint.lean": "9dd31daca70efc75cc5413ffadef7bee210ac47c2724efead22c1a84497a7270",
+    "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean": "08df9f3ac335081ab6406c30049ab364692737cc304f772b7b00bfe4742c3250",
     "proof/PscVerif/PscVerif/BetaMetallic.lean": "f396fae1d6e8c7d424280b6b557e941bf68b8100c8e41cbf47851f8a94e34ce2",
     "proof/PscVerif/PscVerif/BetaMetallicClassification.lean": "fe8d5d266b7b7f226bb16fe0452eb1d49d79fa5ef3155126c980b7c178f4029d",
     "proof/PscVerif/PscVerif/BetaNumeration.lean": "f591bfbd2554de58c50c44a7c18b93e448bb5bd165c9af3c26af60de5c1bd162",
-    "proof/PscVerif/PscVerif/BetaRepresentation.lean": "1481deccb3f2c1c78107cf215407e99bb7ed9c6add3d0b7bc8004ae1f6f39f13",
+    "proof/PscVerif/PscVerif/BetaRepresentation.lean": "dedb049cf73967196c450955ed3a7deea96bc84ca7ec8d626ab943871d2312d8",
     "proof/PscVerif/PscVerif/Binomial.lean": "9aa1afee2d53a4f89cf47e26940b0a6f661f3469a04b4ce15cfa1100950771a8",
     "proof/PscVerif/PscVerif/BoundaryRounding.lean": "bbdcd56f2803ebdc4a84a2befb0e0c5299a4c072b0e9044f5a6e0857174308ff",
     "proof/PscVerif/PscVerif/BoundarySeedPath.lean": "bea69cb93d5bcd15b1b88c48062b4404a721908092af1b5f5b42e6184f7abae3",
@@ -63415,7 +63920,7 @@
     "proof/PscVerif/PscVerif/Wielandt.lean": "9ce9994e540f660f451ee6a364fb665d25c7422d3f0b1c7ffdf66fb8cd71f6d6",
     "proof/PscVerif/PscVerif/WordComplexity.lean": "f9cdd56ece62dc3b004e42cbbc2a38b28c4522de98a6066d7a77db797704f649",
     "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean": "75edcb83b73bb41c2f99d0ee6e2ae13697b4e724ff52eb6f2da1e445d443bc89",
-    "proof/PscVerif/PscVerif.lean": "642fcb9a8b0823acbb5ee990d6edb824ef5eb56f03ab18da125e8ac89eabe72c",
+    "proof/PscVerif/PscVerif.lean": "e2c1e4ecf8984d666d8a9dce9e043384c112c91e085c02005c673690f0ea5ff5",
     "proof/PscVerif/lake-manifest.json": "7089f781dcbac1c268efbdb6af6822c1c46bf6a03230dd47168bcdbb75718fc2",
     "proof/PscVerif/lakefile.toml": "6e29b8d31552dad97a477c6ce60b016c3370d856886a4498a85e78a712e3489a",
     "proof/PscVerif/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88",

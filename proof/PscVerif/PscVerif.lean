@@ -298,3 +298,4 @@ import PscVerif.C4FamilyBetaTranscendence
 import PscVerif.BetaRepresentation
 import PscVerif.BetaMetallicClassification
 import PscVerif.BetaCarry
+import PscVerif.BetaGoldenMultiplicity
