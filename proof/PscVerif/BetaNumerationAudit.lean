@@ -14,6 +14,7 @@ import PscVerif.BetaGoldenMultiplicity
 import PscVerif.BetaMetallicCarry
 import PscVerif.BetaMetallicSchmidt
 import PscVerif.BetaFamilyBalancedPairsData
+import PscVerif.BetaFamilyUniform
 import Lean.Util.CollectAxioms
 
 set_option autoImplicit false
@@ -129,6 +130,38 @@ def Certificate4WrongParameterType : Prop :=
   Certificate 5 ([0] ++ Psc.BetaFamilyBalancedPairs.Data.y4, Psc.BetaFamilyBalancedPairs.Data.y4 ++ [0])
     Psc.BetaFamilyBalancedPairs.Data.cert4
 
+open Psc.BetaFamilyBalancedPairs (W img split bal) in
+open Psc.BetaFamilySymbolic (Tok instL simgL) in
+def ImgInstType : Prop := ∀ (k : ℕ) (ts : List Tok), img k (instL k ts) = instL k (simgL ts)
+
+open Psc.BetaFamilyBalancedPairs (W split bal) in
+def SplitAppendType : Prop :=
+  ∀ (u v u' v' : W), u.length = v.length → bal u v = true →
+    split (u ++ u', v ++ v') = split (u, v) ++ split (u', v')
+
+open Psc.BetaFamilyBalancedPairs (W split) in
+def SplitAppendUnbalancedType : Prop :=
+  ∀ (u v u' v' : W), u.length = v.length → split (u ++ u', v ++ v') = split (u, v) ++ split (u', v')
+
+open Psc.BetaFamilySymbolic (Tok SSt Item eng instL go expandL) in
+def EngSoundType : Prop :=
+  ∀ (k : ℕ), 5 ≤ k → ∀ (n : ℕ) (A B : List Tok) (s : SSt) (o : List Item) (s' : SSt),
+    eng n A B s = some (o, s') →
+    (instL k A).length = (instL k B).length ∧
+      go (s.inst k) (instL k A) (instL k B) = (expandL k o, s'.inst k)
+
+open Psc.BetaFamilyBalancedPairs (Certificate) in
+open Psc.BetaFamilyUniform (yk fam) in
+def UniformType : Prop := ∀ k : ℕ, 5 ≤ k → Certificate k ([0] ++ yk k, yk k ++ [0]) (fam k)
+
+open Psc.BetaFamilyBalancedPairs (Certificate) in
+open Psc.BetaFamilyUniform (yk fam) in
+def UniformFromFourType : Prop := ∀ k : ℕ, 4 ≤ k → Certificate k ([0] ++ yk k, yk k ++ [0]) (fam k)
+
+open Psc.BetaFamilyBalancedPairs (Certificate) in
+open Psc.BetaFamilyUniform (yk) in
+def AllType : Prop := ∀ k : ℕ, 2 ≤ k → ∃ G, Certificate k ([0] ++ yk k, yk k ++ [0]) G
+
 theorem wrongTypeControl : True := trivial
 
 open Lean Elab Command Meta in
@@ -141,7 +174,8 @@ run_cmd do
       `PscVerif.BetaFamilyComplexity, `PscVerif.BetaFamilyXi, `PscVerif.BetaFactorBounded,
       `PscVerif.BetaGoldenCoding, `PscVerif.BetaGoldenMultiplicity,
       `PscVerif.BetaMetallicCarry, `PscVerif.BetaMetallicSchmidt,
-      `PscVerif.BetaFamilyBalancedPairs, `PscVerif.BetaFamilyBalancedPairsData]
+      `PscVerif.BetaFamilyBalancedPairs, `PscVerif.BetaFamilyBalancedPairsData,
+      `PscVerif.BetaFamilySymbolic, `PscVerif.BetaFamilyUniform]
     let endpoints : Array (Name × Name × Name) := #[
       (`Psc.BetaGoldenEndpoint.isUnique_iff, ``GoldenUniqueType, `PscVerif.BetaGoldenEndpoint),
       (`Psc.BetaMetallicUnique.Base.isUnique_iff, ``MetallicUniqueType,
@@ -177,7 +211,12 @@ run_cmd do
       (`Psc.BetaFamilyBalancedPairs.Data.certificate4, ``Certificate4Type,
         `PscVerif.BetaFamilyBalancedPairsData),
       (`Psc.BetaFamilyBalancedPairs.Data.certificate6, ``Certificate6Type,
-        `PscVerif.BetaFamilyBalancedPairsData)]
+        `PscVerif.BetaFamilyBalancedPairsData),
+      (`Psc.BetaFamilySymbolic.img_instL, ``ImgInstType, `PscVerif.BetaFamilySymbolic),
+      (`Psc.BetaFamilySymbolic.split_append, ``SplitAppendType, `PscVerif.BetaFamilySymbolic),
+      (`Psc.BetaFamilySymbolic.eng_sound, ``EngSoundType, `PscVerif.BetaFamilySymbolic),
+      (`Psc.BetaFamilyUniform.certificate_uniform, ``UniformType, `PscVerif.BetaFamilyUniform),
+      (`Psc.BetaFamilyUniform.certificate_all, ``AllType, `PscVerif.BetaFamilyUniform)]
     let semanticRefusals : Array (Name × Name) := #[
       (`Psc.BetaGoldenEndpoint.isUnique_iff, ``GoldenUniqueFalseOnlyType),
       (`Psc.BetaMetallicUnique.unique_not_countable, ``UncountableFromTwoType),
@@ -185,7 +224,9 @@ run_cmd do
       (`Psc.BetaMetallicUnique.Base.eventuallyPeriodic_of_mem, ``SchmidtNonGreedyType),
       (`Psc.BetaMetallicUnique.Base.value_eq_iff_seven, ``SevenSomeTimeType),
       (`Psc.BetaGoldenMultiplicity.golden_classification, ``GoldenClassSwappedType),
-      (`Psc.BetaFamilyBalancedPairs.Data.certificate4, ``Certificate4WrongParameterType)]
+      (`Psc.BetaFamilyBalancedPairs.Data.certificate4, ``Certificate4WrongParameterType),
+      (`Psc.BetaFamilySymbolic.split_append, ``SplitAppendUnbalancedType),
+      (`Psc.BetaFamilyUniform.certificate_uniform, ``UniformFromFourType)]
     let matchesType (name expected : Name) : Term.TermElabM Bool := do
       let some info := env.find? name | return false
       if !info.isTheorem then return false

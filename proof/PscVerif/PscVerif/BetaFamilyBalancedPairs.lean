@@ -134,10 +134,11 @@ theorem splitGo_eq : ∀ (u v ru rv : W) (d0 d1 d2 : Int),
         refine ⟨?_, ?_, ?_⟩ <;> [have := e 0; have := e 1; have := e 2] <;> omega
     simp only [splitGo, splitAux, List.length_cons]
     by_cases hc : d0 + dlt a b 0 = 0 ∧ d1 + dlt a b 1 = 0 ∧ d2 + dlt a b 2 = 0
-    · rw [if_pos hc, if_pos (key.mp hc)]
+    · rw [ite_eq_left_of_eq_true _ _ (eq_true hc), ite_eq_left_of_eq_true _ _ (eq_true (key.mp hc))]
       rw [splitGo_eq u v [] [] 0 0 0 (by simp) (by simp) (by simp)]
       simp [List.reverse_cons]
-    · rw [if_neg hc, if_neg (fun h => hc (key.mpr h))]
+    · rw [ite_eq_right_of_eq_false _ _ (eq_false hc),
+        ite_eq_right_of_eq_false _ _ (eq_false (fun h => hc (key.mpr h)))]
       rw [splitGo_eq u v (a :: ru) (b :: rv) _ _ _ (by rw [h0]; simp [List.count_cons, dlt]; split_ifs <;> simp_all <;> omega)
         (by rw [h1]; simp [List.count_cons, dlt]; split_ifs <;> simp_all <;> omega)
         (by rw [h2]; simp [List.count_cons, dlt]; split_ifs <;> simp_all <;> omega)]
@@ -259,7 +260,7 @@ theorem reach_of_rankB {k : Nat} {G : List (W × W)} {R : List Nat} (h : rankB k
       intro p hp
       simp only [rankB, List.all_eq_true] at h
       have := h _ hp
-      simp only [Nat.add_one_ne_zero, if_false, List.any_eq_true, List.contains_iff_mem,
+      simp only [Nat.add_one_ne_zero, ↓reduceIte, List.any_eq_true, List.contains_iff_mem,
         Nat.add_sub_cancel] at this
       obtain ⟨c, hc, hcz⟩ := this
       exact Reach.step hc (ih c hcz)
@@ -282,7 +283,7 @@ theorem gen_of_depthB {k : Nat} {seed : W × W} {G : List (W × W)} {D : List Na
       intro p hp
       simp only [depthB, List.all_eq_true] at h
       have := h _ hp
-      simp only [Nat.add_one_ne_zero, if_false, List.any_eq_true, Bool.and_eq_true, beq_iff_eq,
+      simp only [Nat.add_one_ne_zero, ↓reduceIte, List.any_eq_true, Bool.and_eq_true, beq_iff_eq,
         List.contains_iff_mem, Nat.add_right_cancel_iff] at this
       obtain ⟨⟨q, e⟩, hq, rfl, hc⟩ := this
       exact Gen.step (ih q hq) hc

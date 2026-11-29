@@ -197,7 +197,8 @@ def lean_declarations(root: Path) -> list[dict]:
         module = ".".join(path.relative_to(project).with_suffix("").parts)
         stack: list[str | None] = []
         for number, line in enumerate(code.splitlines(), 1):
-            opening = re.match(r"\s*(namespace|section)(?:\s+(\S+))?\s*$", line)
+            # `mutual ... end` is an unnamed scope, like an anonymous section.
+            opening = re.match(r"\s*(namespace|section|mutual)(?:\s+(\S+))?\s*$", line)
             if opening:
                 stack.append(opening[2] if opening[1] == "namespace" else None)
             elif re.match(r"\s*end(?:\s+\S+)?\s*$", line):

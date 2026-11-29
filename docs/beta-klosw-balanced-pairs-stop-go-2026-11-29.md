@@ -1,6 +1,6 @@
 # Echoing input for the σ_k² fixed word: balanced-pair stop/go and certificates (2026-11-29)
 
-Status: research-design decision plus compiled finite certificates for `k = 2, …, 6`. The echoing lemma and the transcendence theorem built on it are external and not formalized. No PSC claim, ledger entry, vendor pin or theorem status change. Independent human review pending.
+Status: research-design decision plus compiled certificates for `k = 2, …, 6` and, uniformly, for every `k ≥ 5` (2026-11-29). The echoing lemma and the transcendence theorem built on it are external and not formalized. No PSC claim, ledger entry, vendor pin or theorem status change. Independent human review pending.
 
 This settles the question left open by the [novelty stop/go](beta-xi-novelty-stop-go-2026-11-28.md): whether the repository's balanced-pair result supplies the hypothesis of Kebis–Luca–Ouaknine–Scoones–Worrell (KLOSW).
 
@@ -48,7 +48,7 @@ The certificate data were produced by `#eval` and carry no weight; the kernel re
 
 ## Consequences (external steps marked)
 
-For `k ∈ {2, …, 6}`: by **KLOSW Lemma 8** (external), `w` is echoing, since it is not eventually periodic by `word_not_eventuallyPeriodic`. By **Theorem 9** (external), `Σ w_n β^{-n}` lies in `ℚ(β)` or is transcendental for every algebraic `β` with `|β| > 1`. With `ξ_{k,m} = Σ w_n β_m^{-n} + 1/(β_m - 1)` and `xi_not_mem` (compiled), `ξ_{k,m}` is transcendental for `m ≥ 4`. This is a second route, independent of Adamczewski–Bugeaud and of the Pisot conjecture.
+For every `k ≥ 2` (`certificate_all`; 2026-11-29, previously `k ∈ {2, …, 6}`): by **KLOSW Lemma 8** (external), `w` is echoing, since it is not eventually periodic by `word_not_eventuallyPeriodic`. By **Theorem 9** (external), `Σ w_n β^{-n}` lies in `ℚ(β)` or is transcendental for every algebraic `β` with `|β| > 1`. With `ξ_{k,m} = Σ w_n β_m^{-n} + 1/(β_m - 1)` and `xi_not_mem` (compiled), `ξ_{k,m}` is transcendental for `m ≥ 4`. This is a second route, independent of Adamczewski–Bugeaud and of the Pisot conjecture.
 
 ## Negative controls / counterexamples
 
@@ -58,8 +58,9 @@ For `k ∈ {2, …, 6}`: by **KLOSW Lemma 8** (external), `w` is echoing, since 
 ## Decision
 
 - **Proceed (done)** for `k = 2, …, 6`.
-- **Defer** uniform `k`. The closure has 51 pairs for `k = 4, 5, 6`, with lengths growing by 3 per step. That is an exploratory pattern, not a theorem; a parametric family of pairs like `C4ParameterFamilyWords` would be needed.
+- **Proceed (done, 2026-11-29)** for every `k ≥ 5`, uniformly; with the fixed-`k` certificates this covers every `k ≥ 2` (below).
 - **Stop** `k = 1` by kernel evaluation (measured 2026-11-29, below).
+- **Defer** the flow↔subshift link; it is not needed.
 
 ## Follow-up (2026-11-29): linear split, `k = 1`, Quint replay, uniform `k`
 
@@ -69,11 +70,17 @@ For `k ∈ {2, …, 6}`: by **KLOSW Lemma 8** (external), `w` is echoing, since 
 
 **Quint replay (done).** Modules `BalancedPairs` and `BalancedPairFamily` of [`proof/quint/BetaNumeration.qnt`](../proof/quint/BetaNumeration.qnt) recompute the seed, the factorisation and the closure from `σ_k` alone, for `k = 2, …, 8`, and check size, closedness, balance and coincidence. Four mutants are rejected. See the [Quint note](beta-numeration-quint-2026-11-28.md).
 
-**Uniform `k`: plan, not done.** A uniform certificate needs:
+**Uniform `k ≥ 5` (done, compiled).** Modules [`PscVerif.BetaFamilySymbolic`](../proof/PscVerif/PscVerif/BetaFamilySymbolic.lean) and [`PscVerif.BetaFamilyUniform`](../proof/PscVerif/PscVerif/BetaFamilyUniform.lean). The three steps of the plan:
 
-1. symbolic words with block powers `1^k`, with `img` computed on them (the images of `(01^k2)^k` have about `9k + c` pieces);
-2. a split-append lemma, `split (u ++ u', v ++ v') = split (u, v) ++ split (u', v')` when `(u, v)` is balanced, so that a symbolic pair splits blockwise;
-3. the 51-pair family as data indexed by `k`, with `closed`, `rankB` and `depthB` proved by induction or by a normal form in `k`, for `k ≥ 4`.
+1. **Symbolic words.** A token is a letter or a block `w^(k+c)`, nested. `simgL` computes `σ_k²` on them, and `img_instL : img k (instL k ts) = instL k (simgL ts)` holds for every `k`.
+2. **Split-append.** `split` is a left-to-right transducer `go` (`split_eq_go`). Concatenation composes runs (`go_append`), so `split_append : split (u ++ u', v ++ v') = split (u, v) ++ split (u', v')` for balanced aligned `(u, v)`. Its periodic form `go_rpt` says that a period that returns the transducer's state is read as a power of its pieces.
+3. **The family.** `famS` holds the 51 symbolic pairs. The engine `eng` runs `go` on symbolic words, and `eng_sound` proves, for every `k ≥ 5`, that a successful run returns exactly the pieces of `go`. Kernel evaluation (`decide +kernel`, about 11 s) runs it on the 51 images and on the seed. It checks that every piece lies in `famS` up to merging runs of `1` (`norm_sound`), that every non-coincident pair has a coincident child, and that a depth/parent list generates `famS` from the seed. `certificate_uniform k : Certificate k (0y, y0) (fam k)` for `k ≥ 5`. `certificate_all k : ∃ G, Certificate k (0y, y0) G` for `k ≥ 2`, the cases `k = 2, 3, 4` taken from the data module. Axioms: the standard three.
 
-The exploratory 51-pair family reproduces the closure for every `k = 4, …, 25` (scratch computation) and for `k = 7, 8` in Quint. None of this is a theorem yet.
-- **Defer** the flow↔subshift link; it is not needed for `k ≤ 6`.
+What the plan got wrong, found by prototyping the engine in Python before the Lean port:
+
+- **Images have periods of length about `k²`, out of phase.** Splitting blockwise was not enough. `σ_k²(1)^k` occurs on both sides with phases differing by `k + 2` letters. The engine therefore needs two instantiation-preserving rewrites: rotation, `a (w a)^n = (a w)^n a`, and a phase cut, `(uv)^(n+1) = u (vu)^n v`. Each is a lemma (`rpt_rot`, `rpt_split`). The engine's choice of rewrite is heuristic and carries no weight.
+- **Cuts fall mid-period.** The periodic rule had to require that the state after one period equals the state before it, not that the period ends at a cut.
+- **The bound is `k ≥ 5`, not `k ≥ 4`.** At `k = 4` the engine runs out of exponent before the outer periods align (36 of 51 pairs fail). The `k = 4` case is covered by `Data.certificate4`.
+- **No induction on `k` is needed.** The engine works once on symbolic data, and `eng_sound` transfers the result to every `k`.
+
+Controls: `fam5_eq_cert5` (the family at `k = 5` equals the independent fixed-`k` certificate as a set), `fam_length`, and two audit refusals: `split_append` without balance, and the uniform certificate claimed from `k ≥ 4`. The proof-bank inventory tool learned that `mutual … end` is a scope (regression test `test_mutual_block_is_an_unnamed_scope`).
