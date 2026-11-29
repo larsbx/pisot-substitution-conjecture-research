@@ -299,3 +299,4 @@ import PscVerif.BetaRepresentation
 import PscVerif.BetaMetallicClassification
 import PscVerif.BetaCarry
 import PscVerif.BetaGoldenMultiplicity
+import PscVerif.C4FamilyGoldenCoding

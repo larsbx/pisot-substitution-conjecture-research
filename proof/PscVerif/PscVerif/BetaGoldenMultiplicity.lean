@@ -329,7 +329,7 @@ theorem sdig_injective {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ φ) (hxz : ¬ InZP
       exact Prod.ext e1 e2
   funext k
   obtain ⟨n0, hn0⟩ := ctr_unbounded hx0 hx1 hxz (s := s) (k + 1)
-  obtain ⟨n, hsw, hk⟩ := exists_switch_ctr n0 k (by omega)
+  obtain ⟨n, hsw, hk⟩ := exists_switch_ctr (x := x) (s := s) n0 k (by omega)
   have ho : orb x t n = orb x s n := (congrArg Prod.fst (hst n)).symm
   have hc : ctr x t n = ctr x s n := (congrArg Prod.snd (hst n)).symm
   have hd : sdig x s n = sdig x t n := congrFun h n
@@ -370,7 +370,8 @@ theorem countable_eventuallyPeriodic : {u : ℕ → ℕ | EventuallyPeriodic u}.
   simp only [periodicDecode]
   split_ifs with h
   · exact getD_range_map u (by omega)
-  · rw [getD_range_map u (by have := Nat.mod_lt (n - q) hp; omega)]
+  · rw [getD_range_map u (N := q + p) (i := q + (n - q) % p)
+      (by have := Nat.mod_lt (n - q) hp; omega)]
     have e : n = q + (n - q) % p + p * ((n - q) / p) := by
       have := Nat.mod_add_div (n - q) p
       generalize p * ((n - q) / p) = M at this ⊢
@@ -725,15 +726,16 @@ theorem infinite_of_mem {x : ℝ} (h0 : 0 < x) (h1 : x < φ) : (Expansions x).In
     · have ht := tail_pairs hd hv' M
       have hs : value φ (shift d M) = 0 ∨ value φ (shift d M) = φ := by
         rcases hM.1 with ⟨ha, hb⟩ | ⟨ha, hb⟩
-        · left; rw [ht]; simp [pval, ha, hb]
-        · right; rw [ht]; simp [pval, ha, hb]
+        · left; rw [ht]; simp only [pval, ha, hb]; push_cast; ring
+        · right; rw [ht]; simp only [pval, ha, hb]; push_cast; ring
       obtain ⟨k, hk⟩ := exists_special hd hx0 hx1 hs
       exact infinite_of_special hd hv hk
-    · have ht := tail_pairs hd hv' (M + 0)
-      refine infinite_of_special hd hv (n := M + 0) ?_
-      rcases (hM 0).1 with ⟨ha, hb⟩ | ⟨ha, hb⟩
-      · right; rw [ht]; simp [pval, ha, hb]
-      · left; rw [ht]; simp [pval, ha, hb]; ring
+    · have ht := tail_pairs hd hv' M
+      have hOI : OI (pairs (a, b) d M).1 (pairs (a, b) d M).2 := (hM 0).1
+      refine infinite_of_special hd hv (n := M) ?_
+      rcases hOI with ⟨ha, hb⟩ | ⟨ha, hb⟩
+      · right; rw [ht]; simp only [pval, ha, hb]; push_cast; ring
+      · left; rw [ht]; simp only [pval, ha, hb]; push_cast; ring
   · exact fun hfin => not_countable_of_not_inZPhi h0.le h1.le hz hfin.countable
 
 end Psc.BetaGolden
