@@ -282,6 +282,8 @@ publication.
 ### Non-claims / remaining gaps
 
 The Lean hull classification currently requires the actual seed equivalence.
+*Update:* [constructed](c4-fixed-point-classification-2026-11-29.md); `classify`
+discharges it at every positive power, and `hull_count`/`hull_parity` no longer take it.
 The natural next formalization is to extract the seed at zero and prove
 uniqueness of its nested legal extension, using the existing growing-seed
 lemma for existence. To obtain Theorem R from the standing geometric

@@ -46998,7 +46998,7 @@
       "module": "PscVerif.PeriodicPartnerFixedPointClassification",
       "private": false,
       "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
-      "line": 43,
+      "line": 45,
       "declaration": "theorem off_length (w : List α) : off L w w.length = (w.map L.ℓ).sum := by"
     },
     {
@@ -47006,7 +47006,7 @@
       "module": "PscVerif.PeriodicPartnerFixedPointClassification",
       "private": false,
       "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
-      "line": 46,
+      "line": 48,
       "declaration": "theorem off_lt {w : List α} {i j : ℕ} (hij : i < j) (hj : j ≤ w.length) :"
     },
     {
@@ -47014,7 +47014,7 @@
       "module": "PscVerif.PeriodicPartnerFixedPointClassification",
       "private": false,
       "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
-      "line": 56,
+      "line": 58,
       "declaration": "theorem off_injective {w : List α} {i j : ℕ} (hi : i ≤ w.length) (hj : j ≤ w.length)"
     },
     {
@@ -47022,7 +47022,7 @@
       "module": "PscVerif.PeriodicPartnerFixedPointClassification",
       "private": false,
       "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
-      "line": 63,
+      "line": 65,
       "declaration": "theorem mem_place_iff {w : List α} {x : ℝ} {q : α × ℝ} :"
     },
     {
@@ -47030,7 +47030,7 @@
       "module": "PscVerif.PeriodicPartnerFixedPointClassification",
       "private": false,
       "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
-      "line": 76,
+      "line": 86,
       "declaration": "theorem exhaust {β x y : ℝ} (hβ : 1 < β) (hx : x < 0) (hy : 0 < y) (z : ℝ) :"
     },
     {
@@ -47038,7 +47038,7 @@
       "module": "PscVerif.PeriodicPartnerFixedPointClassification",
       "private": false,
       "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
-      "line": 89,
+      "line": 99,
       "declaration": "theorem eq_of_seed [Nonempty α] (hβ : 1 < L.β) {T U : Set (α × ℝ)} (hT : L.IsTiling T)"
     },
     {
@@ -47046,7 +47046,7 @@
       "module": "PscVerif.PeriodicPartnerFixedPointClassification",
       "private": false,
       "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
-      "line": 103,
+      "line": 113,
       "declaration": "theorem eq_of_seed' [Nonempty α] (hβ : 1 < L.β) {T U : Set (α × ℝ)} (hT : L.IsTiling T)"
     },
     {
@@ -47054,7 +47054,7 @@
       "module": "PscVerif.PeriodicPartnerFixedPointClassification",
       "private": false,
       "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
-      "line": 112,
+      "line": 122,
       "declaration": "theorem single_tilesOn (a : α) (x : ℝ) :"
     },
     {
@@ -47062,7 +47062,7 @@
       "module": "PscVerif.PeriodicPartnerFixedPointClassification",
       "private": false,
       "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
-      "line": 117,
+      "line": 127,
       "declaration": "theorem pair_tilesOn (b a : α) :"
     },
     {
@@ -47070,7 +47070,7 @@
       "module": "PscVerif.PeriodicPartnerFixedPointClassification",
       "private": false,
       "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
-      "line": 135,
+      "line": 145,
       "declaration": "theorem start_unique {T : Set (α × ℝ)} (hT : L.IsTiling T) {b c : α} {y : ℝ}"
     },
     {
@@ -47078,7 +47078,7 @@
       "module": "PscVerif.PeriodicPartnerFixedPointClassification",
       "private": false,
       "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
-      "line": 140,
+      "line": 150,
       "declaration": "theorem end_unique {T : Set (α × ℝ)} (hT : L.IsTiling T) {b c : α} {y : ℝ}"
     },
     {
@@ -47086,7 +47086,7 @@
       "module": "PscVerif.PeriodicPartnerFixedPointClassification",
       "private": false,
       "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
-      "line": 151,
+      "line": 161,
       "declaration": "theorem first_fixed {T : Set (α × ℝ)} (hT : L.IsTiling T) (hfT : L.inflate T = T) {a : α}"
     },
     {
@@ -47094,7 +47094,7 @@
       "module": "PscVerif.PeriodicPartnerFixedPointClassification",
       "private": false,
       "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
-      "line": 161,
+      "line": 171,
       "declaration": "theorem last_fixed {T : Set (α × ℝ)} (hT : L.IsTiling T) (hfT : L.inflate T = T) {b : α}"
     },
     {
@@ -47102,8 +47102,128 @@
       "module": "PscVerif.PeriodicPartnerFixedPointClassification",
       "private": false,
       "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
-      "line": 175,
+      "line": 185,
       "declaration": "theorem interior_occurrence [Nonempty α] (hβ : 1 < L.β) {T : Set (α × ℝ)} (hT : L.IsTiling T)"
+    },
+    {
+      "name": "Psc.PeriodicPartnerFixedPointClassification.fix_inflate",
+      "module": "PscVerif.PeriodicPartnerFixedPointClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
+      "line": 252,
+      "declaration": "theorem fix_inflate {n : ℕ} (T : Fix S n) : (S.pow n).inflate T.1.1 = T.1.1 := by"
+    },
+    {
+      "name": "Psc.PeriodicPartnerFixedPointClassification.pow_lastLetter",
+      "module": "PscVerif.PeriodicPartnerFixedPointClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
+      "line": 256,
+      "declaration": "theorem pow_lastLetter (n : ℕ) (b : α) : (S.pow n).lastLetter b = S.lastLetter^[n] b := by"
+    },
+    {
+      "name": "Psc.PeriodicPartnerFixedPointClassification.pow_head",
+      "module": "PscVerif.PeriodicPartnerFixedPointClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
+      "line": 262,
+      "declaration": "theorem pow_head (n : ℕ) (a : α) :"
+    },
+    {
+      "name": "Psc.PeriodicPartnerFixedPointClassification.pow_one_lt",
+      "module": "PscVerif.PeriodicPartnerFixedPointClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
+      "line": 272,
+      "declaration": "theorem pow_one_lt : 1 < (S.pow n).β := one_lt_pow₀ hβ hn.ne'"
+    },
+    {
+      "name": "Psc.PeriodicPartnerFixedPointClassification.xOf_eq",
+      "module": "PscVerif.PeriodicPartnerFixedPointClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
+      "line": 275,
+      "declaration": "theorem xOf_eq {a : α} (i : IntPos S n a) :"
+    },
+    {
+      "name": "Psc.PeriodicPartnerFixedPointClassification.xOf_bounds",
+      "module": "PscVerif.PeriodicPartnerFixedPointClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
+      "line": 284,
+      "declaration": "theorem xOf_bounds {a : α} (i : IntPos S n a) :"
+    },
+    {
+      "name": "Psc.PeriodicPartnerFixedPointClassification.rel_exists",
+      "module": "PscVerif.PeriodicPartnerFixedPointClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
+      "line": 314,
+      "declaration": "theorem rel_exists (T : Fix S n) : ∃ s, Rel T s := by"
+    },
+    {
+      "name": "Psc.PeriodicPartnerFixedPointClassification.zero_mem_interior",
+      "module": "PscVerif.PeriodicPartnerFixedPointClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
+      "line": 340,
+      "declaration": "theorem zero_mem_interior {a : α} (i : IntPos S n a) :"
+    },
+    {
+      "name": "Psc.PeriodicPartnerFixedPointClassification.rel_unique",
+      "module": "PscVerif.PeriodicPartnerFixedPointClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
+      "line": 344,
+      "declaration": "theorem rel_unique (T : Fix S n) {s s' : PosSeed S n} (h : Rel T s)"
+    },
+    {
+      "name": "Psc.PeriodicPartnerFixedPointClassification.rel_inj",
+      "module": "PscVerif.PeriodicPartnerFixedPointClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
+      "line": 370,
+      "declaration": "theorem rel_inj {T U : Fix S n} {s : PosSeed S n} (hT : Rel T s) (hU : Rel U s) :"
+    },
+    {
+      "name": "Psc.PeriodicPartnerFixedPointClassification.rel_surj",
+      "module": "PscVerif.PeriodicPartnerFixedPointClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
+      "line": 387,
+      "declaration": "theorem rel_surj (s : PosSeed S n) : ∃ T, Rel T s := by"
+    },
+    {
+      "name": "Psc.PeriodicPartnerFixedPointClassification.toSeed_bijective",
+      "module": "PscVerif.PeriodicPartnerFixedPointClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
+      "line": 441,
+      "declaration": "theorem toSeed_bijective : Bijective (toSeed hβ hn (S := S)) := by"
+    },
+    {
+      "name": "Psc.PeriodicPartnerFixedPointClassification.card_interior",
+      "module": "PscVerif.PeriodicPartnerFixedPointClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
+      "line": 461,
+      "declaration": "theorem card_interior (w : List α) (a : α) :"
+    },
+    {
+      "name": "Psc.PeriodicPartnerFixedPointClassification.hull_count",
+      "module": "PscVerif.PeriodicPartnerFixedPointClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
+      "line": 516,
+      "declaration": "theorem hull_count (hβ : 1 < S.β) {n : ℕ} (hn : 0 < n) :"
+    },
+    {
+      "name": "Psc.PeriodicPartnerFixedPointClassification.hull_parity",
+      "module": "PscVerif.PeriodicPartnerFixedPointClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
+      "line": 528,
+      "declaration": "theorem hull_parity (S : LengthSubst (Fin 3)) (hβ : 1 < S.β)"
     },
     {
       "name": "Psc.PeriodicPartnerFixedPointHull.first_iterWord",
@@ -64220,7 +64340,7 @@
     "proof/PscVerif/ClassAZeroDefectEscapeAudit.lean": "81efe5b8745576f8f15a59a263563b31e08307e9c432e78fa2ef9021a613b2d1",
     "proof/PscVerif/EvenRankTwoAudit.lean": "cfc2c3b6dfae0305e1ab27989607917e4ffe8944a513aa861dc5ca781ba620ca",
     "proof/PscVerif/MarkerReachabilityReplay.lean": "4d21e06344eff182c78196d2f8eb815e1dbb8f517920dedf6849cc1546d831a3",
-    "proof/PscVerif/PeriodicPartnerAudit.lean": "9854de85a7763d755d223f6b4a7e51f892ac1f476f863609aad8bfbb2edaa1f1",
+    "proof/PscVerif/PeriodicPartnerAudit.lean": "0c9817383ab2a11b63e1468cfdd3b7cfdb00f32b0ff9d6a493064133e16b3b66",
     "proof/PscVerif/ProofBankAudit.lean": "7439ac51ecf1f83b356ffdd078a8cea6542a66e26cb5b6ba9c0f7063fd113824",
     "proof/PscVerif/PscVerif/A1PrimeTailCoincidence.lean": "f1c4480b95159800bb52cd42164763d01e6ab6045dc72b07874f164409a0eaf1",
     "proof/PscVerif/PscVerif/A1PrimeTailPisot.lean": "6387c221871d7b70efca50349c815fac07421bb44a28122f9157ff0652cb074f",
@@ -64474,7 +64594,7 @@
     "proof/PscVerif/PscVerif/PeriodicPartnerEventualCoincidence.lean": "d25e97d6a1c338a452fc61c987bfc9addb569cde5a7e2df3eaed5d485f92238a",
     "proof/PscVerif/PscVerif/PeriodicPartnerFibreDistal.lean": "4819d353bd09427da45695d11143746d9ead187f4d90802e915a2c83e1b0deef",
     "proof/PscVerif/PscVerif/PeriodicPartnerFiniteCoincidence.lean": "ae5c8796441d2334e157976498067e4dfd8359e0362b801c312c1cafb93bad0e",
-    "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean": "36a3b2511f79c72d29d7715b4e54d6738c1cf8e61b68c20ed4a7a59c99a7ccb3",
+    "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean": "02cfb704d03f8e5aad644ef017254d9569787e9e993f2d1e50c126266852d554",
     "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointHull.lean": "ea853775c5ef040594228907ccf63082505cb596e39778e6a942f0a4374583fd",
     "proof/PscVerif/PscVerif/PeriodicPartnerFixedPointParity.lean": "5b2e91b27abcdbb06b7acac3eac752a1b52b10b2b1045445b6a496263b44630c",
     "proof/PscVerif/PscVerif/PeriodicPartnerGradedLift.lean": "2a30fa67345bdfc4efc019c9fc92190ec6cbe22efb5faa2de44a2052c63d4837",

@@ -29,6 +29,7 @@ import PscVerif.PeriodicPartnerLiteralDefect
 import PscVerif.PeriodicPartnerEvenTails
 import PscVerif.PeriodicPartnerFixedPointParity
 import PscVerif.PeriodicPartnerFixedPointHull
+import PscVerif.PeriodicPartnerFixedPointClassification
 import PscVerif.PeriodicPartnerTwinEndpoint
 import PscVerif.PeriodicPartnerStackWordRigidity
 import PscVerif.PeriodicPartnerGradedLift
@@ -89,7 +90,7 @@ run_cmd do
     `PscVerif.PeriodicPartnerRealizationContinuityControls,
     `PscVerif.PeriodicPartnerHullNonempty, `PscVerif.PeriodicPartnerLocalHausdorff,
     `PscVerif.PeriodicPartnerHullLeft, `PscVerif.PeriodicPartnerHullNonemptyCensus,
-    `PscVerif.PeriodicPartnerLocalAction]
+    `PscVerif.PeriodicPartnerLocalAction, `PscVerif.PeriodicPartnerFixedPointClassification]
   for mod in required do
     unless (env.getModuleIdx? mod).isSome do
       throwError "Missing compiled periodic-partner module: {mod}"
