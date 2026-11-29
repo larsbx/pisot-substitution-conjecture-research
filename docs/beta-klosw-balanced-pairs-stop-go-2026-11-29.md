@@ -58,5 +58,22 @@ For `k ∈ {2, …, 6}`: by **KLOSW Lemma 8** (external), `w` is echoing, since 
 ## Decision
 
 - **Proceed (done)** for `k = 2, …, 6`.
-- **Defer** uniform `k`. The closure has 51 pairs for `k = 4, 5, 6`, with lengths growing by 3 per step. That is an exploratory pattern, not a theorem; a parametric family of pairs like `C4ParameterFamilyWords` would be needed. `k = 1` has a 515-pair closure with components up to length 4872 and is not certified.
+- **Defer** uniform `k`. The closure has 51 pairs for `k = 4, 5, 6`, with lengths growing by 3 per step. That is an exploratory pattern, not a theorem; a parametric family of pairs like `C4ParameterFamilyWords` would be needed.
+- **Stop** `k = 1` by kernel evaluation (measured 2026-11-29, below).
+
+## Follow-up (2026-11-29): linear split, `k = 1`, Quint replay, uniform `k`
+
+**Linear split.** `split` is now the accumulator recursion `splitGo` on running count differences, linear in the pair length. The quadratic `splitAux` stays as the specification (`split_spec : split p = splitAux p.1.length p.1 p.2 [] []`, by `splitGo_eq`), so `split_bal` and `split_flatten` are unchanged in statement. The certificates re-check in the same time; the kernel cost lies in `img` and the membership tests, not in `split`. Audit: 928 declarations, 729 theorems.
+
+**`k = 1`: stop.** The closure, computed by `#eval` with the compiled checkers, has 515 pairs, 168 486 letters in first components, longest component 4872. One closedness check must evaluate images totalling 867 700 letters, against 16 658 for `k = 2` and 27 982 for `k = 6`, a factor of 30 to 50 over the largest certificate now checked, with membership tests on top. `native_decide` is excluded by repository policy. Redirect for `k = 1`: a different input `x` or a different power of `σ_1` may give a smaller closure; that is untried.
+
+**Quint replay (done).** Modules `BalancedPairs` and `BalancedPairFamily` of [`proof/quint/BetaNumeration.qnt`](../proof/quint/BetaNumeration.qnt) recompute the seed, the factorisation and the closure from `σ_k` alone, for `k = 2, …, 8`, and check size, closedness, balance and coincidence. Four mutants are rejected. See the [Quint note](beta-numeration-quint-2026-11-28.md).
+
+**Uniform `k`: plan, not done.** A uniform certificate needs:
+
+1. symbolic words with block powers `1^k`, with `img` computed on them (the images of `(01^k2)^k` have about `9k + c` pieces);
+2. a split-append lemma, `split (u ++ u', v ++ v') = split (u, v) ++ split (u', v')` when `(u, v)` is balanced, so that a symbolic pair splits blockwise;
+3. the 51-pair family as data indexed by `k`, with `closed`, `rankB` and `depthB` proved by induction or by a normal form in `k`, for `k ≥ 4`.
+
+The exploratory 51-pair family reproduces the closure for every `k = 4, …, 25` (scratch computation) and for `k = 7, 8` in Quint. None of this is a theorem yet.
 - **Defer** the flow↔subshift link; it is not needed for `k ≤ 6`.

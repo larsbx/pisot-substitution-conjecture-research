@@ -5566,7 +5566,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 76,
+      "line": 88,
       "declaration": "theorem bal_iff (u v : W) :"
     },
     {
@@ -5574,23 +5574,47 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 80,
+      "line": 92,
       "declaration": "theorem splitAux_bal : ∀ (n : Nat) (u v au av : W), ∀ c ∈ splitAux n u v au av, bal c.1 c.2 = true"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.count_snoc_int",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 107,
+      "declaration": "theorem count_snoc_int (w : W) (a i : Nat) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.splitGo_eq",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 114,
+      "declaration": "theorem splitGo_eq : ∀ (u v ru rv : W) (d0 d1 d2 : Int),"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.split_spec",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 146,
+      "declaration": "theorem split_spec (p : W × W) : split p = splitAux p.1.length p.1 p.2 [] [] := by"
     },
     {
       "name": "Psc.BetaFamilyBalancedPairs.split_bal",
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 95,
-      "declaration": "theorem split_bal (p : W × W) : ∀ c ∈ split p, bal c.1 c.2 = true := splitAux_bal _ _ _ _ _"
+      "line": 151,
+      "declaration": "theorem split_bal (p : W × W) : ∀ c ∈ split p, bal c.1 c.2 = true := by"
     },
     {
       "name": "Psc.BetaFamilyBalancedPairs.count_append_eq",
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 97,
+      "line": 154,
       "declaration": "theorem count_append_eq {x y x' y' : W} (a : Nat) (h : (x ++ y).count a = (x' ++ y').count a)"
     },
     {
@@ -5598,7 +5622,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 103,
+      "line": 160,
       "declaration": "theorem splitAux_flatten : ∀ (n : Nat) (u v au av : W), u.length = n → v.length = n →"
     },
     {
@@ -5606,7 +5630,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 143,
+      "line": 200,
       "declaration": "theorem split_flatten (p : W × W) (hl : p.1.length = p.2.length) (h1 : Letters p.1)"
     },
     {
@@ -5614,7 +5638,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 177,
+      "line": 234,
       "declaration": "theorem closed_of_closedB {k : Nat} {G : List (W × W)} (h : closedB k G = true) : Closed k G := by"
     },
     {
@@ -5622,7 +5646,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 182,
+      "line": 239,
       "declaration": "theorem exists_mem_zip {G : List (W × W)} {R : List Nat} (hl : G.length = R.length) {p : W × W}"
     },
     {
@@ -5630,7 +5654,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 190,
+      "line": 247,
       "declaration": "theorem reach_of_rankB {k : Nat} {G : List (W × W)} {R : List Nat} (h : rankB k G R = true)"
     },
     {
@@ -5638,7 +5662,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 213,
+      "line": 270,
       "declaration": "theorem gen_of_depthB {k : Nat} {seed : W × W} {G : List (W × W)} {D : List Nat}"
     },
     {
@@ -5646,7 +5670,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 238,
+      "line": 295,
       "declaration": "theorem s1_val (k : Nat) (a : Fin 3) : (substitution k a).map Fin.val = s1 k a := by"
     },
     {
@@ -5654,7 +5678,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 242,
+      "line": 299,
       "declaration": "theorem img_val (k : Nat) (w : List (Fin 3)) :"
     },
     {
@@ -5662,7 +5686,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 265,
+      "line": 322,
       "declaration": "theorem pref_val (k L : Nat) (hL : L ≤ ((subst (substitution k))^[2 * 2] [0]).length) :"
     },
     {
@@ -5670,7 +5694,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 276,
+      "line": 333,
       "declaration": "theorem iter4_val (k : Nat) :"
     },
     {
@@ -5678,7 +5702,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 285,
+      "line": 342,
       "declaration": "theorem pref_eq (k L : Nat) (hL : L ≤ (img k (img k [0])).length) :"
     },
     {
@@ -5686,7 +5710,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 298,
+      "line": 355,
       "declaration": "theorem lifted_of_liftB {k : Nat} {G : List (W × W)} (h : liftB k G = true) :"
     },
     {
@@ -5694,7 +5718,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 305,
+      "line": 362,
       "declaration": "theorem bal_of_gen {k : Nat} {seed p : W × W} (h : Gen k seed p) : bal p.1 p.2 = true := by"
     },
     {
@@ -5702,7 +5726,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 326,
+      "line": 383,
       "declaration": "theorem certificate_of_checks {k : Nat} {y : W} {G : List (W × W)} {R D : List Nat}"
     },
     {
@@ -63763,7 +63787,7 @@
     "proof/PscVerif/PscVerif/BargeDiamondBridgeControls.lean": "45bd1684ecbdfabdc02658405874358b5bfccd80b57d435f2c108f707b59f059",
     "proof/PscVerif/PscVerif/Basic.lean": "0bc7a2dfef40ef6ab7524a1655099645abf0d0637af03ae70c8111d7df0a1d64",
     "proof/PscVerif/PscVerif/BetaFactorBounded.lean": "cf1f4c14e26fdb793c3a466d2d113cdff8c9ecb7452a67762282d2b8ebb00eec",
-    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean": "619cef366c449ef2b17cc970ddc0c105f35289c3e7fe4479f99daf6a44002d72",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean": "e452c17bf413a9d152f5c93c5f312a2bbb0711cc043918cb4297a595ecf64408",
     "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsData.lean": "f0264fbb18ea0da1d3a2df751f9f8b5168d682a199487350d6e3935249588dbc",
     "proof/PscVerif/PscVerif/BetaFamilyComplexity.lean": "0b2a08f40c1b2b9b706ff5ef8b5ac4c3c295d5725f40ae7c5556421266687eaf",
     "proof/PscVerif/PscVerif/BetaFamilyFixedWord.lean": "5682dd074352aefb0a1757927e5de82e84ff1c288cbf854a109c73cbd3b97b79",

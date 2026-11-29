@@ -53,6 +53,6 @@ test "$(grep -c '^PSC_BETA_MODULE' "$PSC_BETA_TMP/beta-audit.log")" -eq 13
 test "$(grep -c '^PSC_BETA_ENDPOINT' "$PSC_BETA_TMP/beta-audit.log")" -eq 20
 test "$(grep -c '^PSC_BETA_CONTRACT_REFUSED' "$PSC_BETA_TMP/beta-audit.log")" -eq 7
 test "$(grep -Fxc $'PSC_BETA_REFUSAL_CONTROLS\t47' "$PSC_BETA_TMP/beta-audit.log")" -eq 1
-test "$(grep -Fxc $'PSC_BETA_AUDIT_COMPLETE\t20\t898\t708' "$PSC_BETA_TMP/beta-audit.log")" -eq 1
+test "$(grep -Fxc $'PSC_BETA_AUDIT_COMPLETE\t20\t928\t729' "$PSC_BETA_TMP/beta-audit.log")" -eq 1
 psc_family_check_pins
 echo "PSC_BETA_NUMERATION_LEAN_ACCEPTED"

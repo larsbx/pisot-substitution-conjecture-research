@@ -23,6 +23,10 @@ Elements `u + v√D` are compared through the integer sign function `sgn`, so no
 | `BetaAdversarial` | `conjugateBoundIsSharpTest` | `2 - φ` meets the conjugate bound with equality | negative control of the multiplicity note |
 | | `unboundedCarryRejectedTest` | `1 0^∞` against `0^∞` leaves the state set | negative control of the carry note |
 | | `forcedDigitTest`, `nonVacuousStatesTest` | the digit at `2 - φ` is forced to `0`; each state set has more than 7 elements | — |
+| `BalancedPairs` (2026-11-29) | `seedCalibrationTest` | `σ_k`, the table of `σ_1²`, the seeds `(0y, y0)` for `k = 2, 6` and one factorisation | `s1`, `sq`, `y_k`, `split` |
+| | `certificateReplayTest` | for `k = 2, …, 6` the closure of the seed factors under the lifted `σ_k²`, recomputed from the substitution alone, has 131, 63, 51, 51, 51 pairs and is closed, balanced and coincident | `Data.certificate_k` |
+| | `refusalNonVacuousTest` | a non-coincident pair, an unbalanced pair and a wrong size are refused | — |
+| `BalancedPairFamily` (2026-11-29) | `familyBeyondLeanTest` | for `k = 7, 8` the closure has 51 pairs and is closed, balanced and coincident | none (beyond the Lean range) |
 
 ## Evidence and replay
 
@@ -30,15 +34,18 @@ Elements `u + v√D` are compared through the integer sign function `sgn`, so no
 python3 tools/check_beta_numeration_quint.py --output "$OUT"
 ```
 
-The runner pins Quint `0.33.1`, the `typescript` backend and seed `20261128`. It checks the declared test inventory against the source, runs every test, and requires each of five mutants to fail its named assertion with `QNT508`. It binds the model and runner digests and the Git revision in `quint-receipt.json`, and refuses a stale or changed source. Local run on this branch: 16 tests passed, 5 mutants rejected.
+The runner pins Quint `0.33.1`, the `typescript` backend and seed `20261128`. It checks the declared test inventory against the source, runs every test, and requires each of nine mutants to fail its named assertion with `QNT508`. It binds the model and runner digests and the Git revision in `quint-receipt.json`, and refuses a stale or changed source. Local run on this branch: 20 tests passed, 9 mutants rejected (2026-11-29; 16 and 5 before the balanced-pair modules).
 
 ## Negative controls
 
-The five mutants: dropping the lower conjugate bound, flipping the digit sign in the remainder step, ignoring the return in the cycle test, transposing the carry transition, and tightening the carry bound to `|z| ≤ r`.
+The nine mutants: dropping the lower conjugate bound, flipping the digit sign in the remainder step, ignoring the return in the cycle test, transposing the carry transition, tightening the carry bound to `|z| ≤ r`; and, for the balanced pairs, changing `σ_k(2)` from `001` to `010`, replacing the seed `(0y, y0)` by `(0y, 0y)`, requiring every child (instead of some child) to reach a coincidence, and truncating the closure to two rounds.
+
+Two balanced-pair mutants were discarded. Cutting when the counts of letters 0 and 1 agree is *equivalent* to the full test: on equal-length prefixes the count of letter 2 then agrees too. Cutting on letter 0 alone fails with an index error (`QNT510`), not with the assertion, so it does not count.
 
 A side finding from the mutation run: loosening the upper carry bound from `1 + r` to `2 + r` does not change the live or reachable states. States above `1 + r` diverge under `z ↦ βz - m`, whose fixed point is `1 + r`, and are pruned as non-live. The mutant that loosened the bound therefore survived and was replaced by the tightening mutant.
 
 ## Non-claims / remaining gaps
 
 - The seven-state count is a Lean theorem for every `m` (`value_eq_iff_seven`, `seven_reachable`); this model is an independent replay for `m ≤ 6`.
+- The balanced-pair replay is finite evidence for `k = 2, …, 8`; the Lean certificates cover `k = 2, …, 6`. Neither covers `k = 1` or every `k`. The replay computes the factorisation by prefix count vectors, as the Lean `splitGo` does, but shares no code or data with Lean.
 - The golden checks are confined to the coordinate box; their universal versions are the Lean theorems in the table.
