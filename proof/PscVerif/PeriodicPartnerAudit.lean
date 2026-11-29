@@ -48,6 +48,13 @@ import PscVerif.PeriodicPartnerHullContinuity
 import PscVerif.PeriodicPartnerLocalTopology
 import PscVerif.PeriodicPartnerLocalTopologyControls
 import PscVerif.PeriodicPartnerLocalRealization
+import PscVerif.PeriodicPartnerHullComplete
+import PscVerif.PeriodicPartnerOriginContinuity
+import PscVerif.PeriodicPartnerHullCompact
+import PscVerif.PeriodicPartnerDesubContinuity
+import PscVerif.PeriodicPartnerLocalInflation
+import PscVerif.PeriodicPartnerRealizationContinuity
+import PscVerif.PeriodicPartnerRealizationContinuityControls
 import Lean.Util.CollectAxioms
 
 open Lean Elab Command in
@@ -76,6 +83,10 @@ run_cmd do
     `PscVerif.PeriodicPartnerSpectralCertificate, `PscVerif.PeriodicPartnerSpectralCensus,
     `PscVerif.PeriodicPartnerHullContinuity, `PscVerif.PeriodicPartnerLocalTopology,
     `PscVerif.PeriodicPartnerLocalTopologyControls, `PscVerif.PeriodicPartnerLocalRealization,
+    `PscVerif.PeriodicPartnerHullComplete, `PscVerif.PeriodicPartnerOriginContinuity,
+    `PscVerif.PeriodicPartnerHullCompact, `PscVerif.PeriodicPartnerDesubContinuity,
+    `PscVerif.PeriodicPartnerLocalInflation, `PscVerif.PeriodicPartnerRealizationContinuity,
+    `PscVerif.PeriodicPartnerRealizationContinuityControls,
     `PscVerif.PeriodicPartnerHullNonempty, `PscVerif.PeriodicPartnerLocalHausdorff,
     `PscVerif.PeriodicPartnerHullLeft, `PscVerif.PeriodicPartnerHullNonemptyCensus,
     `PscVerif.PeriodicPartnerLocalAction]
