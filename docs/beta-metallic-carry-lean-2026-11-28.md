@@ -53,5 +53,25 @@ The module is in the root import closure. Accepted axioms: `propext`, `Classical
 
 ## Non-claims / remaining gaps
 
-- No Mojo implementation; Mojo is not available in this environment, and the canonical kernel belongs upstream.
+- The canonical Mojo implementation was added on 2026-11-29 (`kernel/psc/metallic_carry.mojo`, see below). It is not formally refined to the Lean statement; the two agree by construction of the same integer transition and state set, and by the pinned counts.
 - None on the automaton itself: containment and reachability of the seven states are both compiled for every `m ≥ 1`. Quint replays them independently for `m ≤ 6`.
+
+## Mojo implementation and oracle (2026-11-29)
+
+[`kernel/psc/metallic_carry.mojo`](../kernel/psc/metallic_carry.mojo) is the canonical executable form. It implements `carry_step`, the explicit `seven_states` and the integer test `in_seven`, together with `lasso_equal`, an exact decision of equal values for ultimately periodic streams `p q^ω`. The decision runs the prefix, then simulates periods until a period-boundary carry repeats, which happens within eight periods while the carries stay in the seven states, and rejects at the first carry outside them. Malformed input raises.
+
+[`kernel/tests/test_metallic_carry.mojo`](../kernel/tests/test_metallic_carry.mojo) pins:
+
+- exactly seven reachable states for `m = 1, …, 12`;
+- the collisions `100/011`, `1 0^ω = (01)^ω` and `a0c = (a−1) m (c+1)`, with their near misses refused;
+- the equal-pair counts 270, 690 and 1420 over all lassos with prefix length at most 2 and period length 1 or 2, for `m = 1, 2, 3`;
+- refusal of malformed input.
+
+The independent oracle [`oracles/python/metallic_carry.py`](../oracles/python/metallic_carry.py) shares no code. It computes each value exactly in `ℚ(√(m²+4))` and compares coordinates. It reproduces the same three counts (`tests/test_metallic_carry_oracle.py`). The counts were calibrated from the oracle first: an earlier draft of the Mojo test carried placeholder counts, which the Mojo run refused.
+
+Replay:
+
+```sh
+cd kernel && pixi run --locked mojo run -I . -I tests tests/test_metallic_carry.mojo
+python3 -m pytest tests/test_metallic_carry_oracle.py
+```
