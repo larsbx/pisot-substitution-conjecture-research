@@ -47,5 +47,5 @@ A side finding from the mutation run: loosening the upper carry bound from `1 + 
 ## Non-claims / remaining gaps
 
 - The seven-state count is a Lean theorem for every `m` (`value_eq_iff_seven`, `seven_reachable`); this model is an independent replay for `m ≤ 6`.
-- The balanced-pair replay is finite evidence for `k = 2, …, 8`. The Lean certificates cover every `k ≥ 2` (`certificate_all`, 2026-11-29); neither covers `k = 1`. The replay computes the factorisation by prefix count vectors, as the Lean `splitGo` does, but shares no code or data with Lean.
+- The balanced-pair replay is finite evidence for `k = 2, …, 8`. The Lean certificates cover every `k ≥ 1` (`certificate_pos`, 2026-11-30); the replay does not cover `k = 1`. The replay computes the factorisation by prefix count vectors, as the Lean `splitGo` does, but shares no code or data with Lean.
 - The golden checks are confined to the coordinate box; their universal versions are the Lean theorems in the table.

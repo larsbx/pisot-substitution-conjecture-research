@@ -5562,6 +5562,14 @@
       "declaration": "theorem xi_complexity_unbounded (k m : ℕ) (hk : 1 ≤ k) (hm : 3 ≤ m) :"
     },
     {
+      "name": "Psc.BetaFamilyUniform.certificate_pos",
+      "module": "PscVerif.BetaFamilyAllK",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyAllK.lean",
+      "line": 21,
+      "declaration": "theorem certificate_pos (k : Nat) (hk : 1 ≤ k) :"
+    },
+    {
       "name": "Psc.BetaFamilyBalancedPairs.bal_iff",
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
@@ -5792,6 +5800,342 @@
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsData.lean",
       "line": 463,
       "declaration": "theorem wrong_parameter_refused : closedB 5 cert4 = false := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.range_chunks",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1.lean",
+      "line": 32,
+      "declaration": "theorem range_chunks : List.range 515 ="
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.length_cert1",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1.lean",
+      "line": 67,
+      "declaration": "theorem length_cert1 : cert1.length = 515 := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closedIdx_cert1",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1.lean",
+      "line": 69,
+      "declaration": "theorem closedIdx_cert1 : closedIdxB 1 cert1 cS = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.rank_cert1",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1.lean",
+      "line": 81,
+      "declaration": "theorem rank_cert1 : rankIdxB cert1 cS rS wS = true := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.seed_cert1",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1.lean",
+      "line": 83,
+      "declaration": "theorem seed_cert1 : seedIdxB ([0] ++ y1, y1 ++ [0]) cert1 sS = true := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.depth_cert1",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1.lean",
+      "line": 85,
+      "declaration": "theorem depth_cert1 : depthIdxB cert1 cS sS dS pS = true := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.certificate1",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1.lean",
+      "line": 88,
+      "declaration": "theorem certificate1 : Certificate 1 ([0] ++ y1, y1 ++ [0]) cert1 :="
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_0",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed0",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed0.lean",
+      "line": 19,
+      "declaration": "theorem closed_0 : (List.range' 0 157).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_3",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed0",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed0.lean",
+      "line": 22,
+      "declaration": "theorem closed_3 : (List.range' 244 24).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_11",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed0",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed0.lean",
+      "line": 25,
+      "declaration": "theorem closed_11 : (List.range' 410 2).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_14",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed0",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed0.lean",
+      "line": 28,
+      "declaration": "theorem closed_14 : (List.range' 438 8).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_31",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed0",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed0.lean",
+      "line": 31,
+      "declaration": "theorem closed_31 : (List.range' 511 3).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_1",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed1.lean",
+      "line": 19,
+      "declaration": "theorem closed_1 : (List.range' 157 48).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_9",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed1.lean",
+      "line": 22,
+      "declaration": "theorem closed_9 : (List.range' 389 14).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_17",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed1.lean",
+      "line": 25,
+      "declaration": "theorem closed_17 : (List.range' 452 6).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_21",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed1.lean",
+      "line": 28,
+      "declaration": "theorem closed_21 : (List.range' 481 5).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_32",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed1.lean",
+      "line": 31,
+      "declaration": "theorem closed_32 : (List.range' 514 1).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_2",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed2",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed2.lean",
+      "line": 19,
+      "declaration": "theorem closed_2 : (List.range' 205 39).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_6",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed2",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed2.lean",
+      "line": 22,
+      "declaration": "theorem closed_6 : (List.range' 326 21).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_25",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed2",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed2.lean",
+      "line": 25,
+      "declaration": "theorem closed_25 : (List.range' 493 5).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_26",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed2",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed2.lean",
+      "line": 28,
+      "declaration": "theorem closed_26 : (List.range' 498 4).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_4",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed3",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed3.lean",
+      "line": 19,
+      "declaration": "theorem closed_4 : (List.range' 268 38).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_5",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed3",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed3.lean",
+      "line": 22,
+      "declaration": "theorem closed_5 : (List.range' 306 20).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_7",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed3",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed3.lean",
+      "line": 25,
+      "declaration": "theorem closed_7 : (List.range' 347 22).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_20",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed3",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed3.lean",
+      "line": 28,
+      "declaration": "theorem closed_20 : (List.range' 473 8).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_23",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed3",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed3.lean",
+      "line": 31,
+      "declaration": "theorem closed_23 : (List.range' 491 1).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_8",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed4",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed4.lean",
+      "line": 19,
+      "declaration": "theorem closed_8 : (List.range' 369 20).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_12",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed4",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed4.lean",
+      "line": 22,
+      "declaration": "theorem closed_12 : (List.range' 412 14).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_13",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed4",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed4.lean",
+      "line": 25,
+      "declaration": "theorem closed_13 : (List.range' 426 12).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_15",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed4",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed4.lean",
+      "line": 28,
+      "declaration": "theorem closed_15 : (List.range' 446 4).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_24",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed4",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed4.lean",
+      "line": 31,
+      "declaration": "theorem closed_24 : (List.range' 492 1).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_10",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed5",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed5.lean",
+      "line": 19,
+      "declaration": "theorem closed_10 : (List.range' 403 7).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_19",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed5",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed5.lean",
+      "line": 22,
+      "declaration": "theorem closed_19 : (List.range' 466 7).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_28",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed5",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed5.lean",
+      "line": 25,
+      "declaration": "theorem closed_28 : (List.range' 504 3).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_29",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed5",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed5.lean",
+      "line": 28,
+      "declaration": "theorem closed_29 : (List.range' 507 2).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_30",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed5",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed5.lean",
+      "line": 31,
+      "declaration": "theorem closed_30 : (List.range' 509 2).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_16",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed6",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed6.lean",
+      "line": 19,
+      "declaration": "theorem closed_16 : (List.range' 450 2).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_22",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed6",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed6.lean",
+      "line": 22,
+      "declaration": "theorem closed_22 : (List.range' 486 5).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_18",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed7",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed7.lean",
+      "line": 19,
+      "declaration": "theorem closed_18 : (List.range' 458 8).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_27",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed7",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed7.lean",
+      "line": 22,
+      "declaration": "theorem closed_27 : (List.range' 502 2).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.decB_four_lt",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Data",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Data.lean",
+      "line": 1093,
+      "declaration": "theorem decB_four_lt : ∀ (f n a : Nat), a ∈ decB 4 f n → a < 3"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.letters_cert1",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Data",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Data.lean",
+      "line": 1104,
+      "declaration": "theorem letters_cert1 : lettersB cert1 = true := by"
     },
     {
       "name": "Psc.BetaFamilyComplexity.it_append",
@@ -6192,6 +6536,126 @@
       "source": "proof/PscVerif/PscVerif/BetaFamilyFixedWord.lean",
       "line": 350,
       "declaration": "theorem xi_unique (k m : ℕ) (hk : 1 ≤ k) (hm : 4 ≤ m) (B : Psc.BetaMetallicUnique.Base m) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.sum_map_letters",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 30,
+      "declaration": "theorem sum_map_letters (f : Nat → Nat) : ∀ w : W, Letters w →"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.count_img",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 39,
+      "declaration": "theorem count_img (k a : Nat) (w : W) (h : Letters w) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.img_bal",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 45,
+      "declaration": "theorem img_bal (k : Nat) {u v : W} (hu : Letters u) (hv : Letters v) (h : bal u v = true) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.length_eq_counts",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 51,
+      "declaration": "theorem length_eq_counts (w : W) (h : Letters w) : w.length = w.count 0 + w.count 1 + w.count 2 := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.length_eq_of_bal",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 56,
+      "declaration": "theorem length_eq_of_bal {u v : W} (hu : Letters u) (hv : Letters v) (h : bal u v = true) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.letters_sq",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 61,
+      "declaration": "theorem letters_sq (k b : Nat) : Letters (sq k b) := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.letters_img",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 70,
+      "declaration": "theorem letters_img (k : Nat) (w : W) : Letters (img k w) := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.at'_mem",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 81,
+      "declaration": "theorem at'_mem {G : List (W × W)} {i : Nat} (h : i < G.length) : at' G i ∈ G := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.exists_at'",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 84,
+      "declaration": "theorem exists_at' {G : List (W × W)} {p : W × W} (h : p ∈ G) : ∃ i < G.length, at' G i = p := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.children_idx",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 119,
+      "declaration": "theorem children_idx (h : closedIdxB k G C = true) {i : Nat} (hi : i < G.length) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.closed_of_idx",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 124,
+      "declaration": "theorem closed_of_idx (h : closedIdxB k G C = true) : Closed k G := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.reach_of_idx",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 132,
+      "declaration": "theorem reach_of_idx (h : closedIdxB k G C = true) {R Wt : List Nat}"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.gen_of_idx",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 159,
+      "declaration": "theorem gen_of_idx (h : closedIdxB k G C = true) {seed : W × W} {S D P : List Nat}"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.lifted_of_idx",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 190,
+      "declaration": "theorem lifted_of_idx (hl : lettersB G = true) (hgen : ∀ p ∈ G, bal p.1 p.2 = true) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.certificate_of_idx",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 204,
+      "declaration": "theorem certificate_of_idx {k : Nat} {y : W} {G : List (W × W)} {C : List (List Nat)}"
     },
     {
       "name": "Psc.BetaFamilySymbolic.rpt_zero",
@@ -64478,7 +64942,7 @@
     "proof/PscVerif/BHNearDiagonalAudit.lean": "f7daf9d0d9998813d39db7335054ad4f4c94dd828723633eea7bb656aa76579e",
     "proof/PscVerif/BHWindowChoiceAudit.lean": "2c28a7a1f0efaf78eea797c6d0ffefbd016d3646e98c53ba05f7ad30adca6f0f",
     "proof/PscVerif/BargeDiamondBridgeAudit.lean": "848f69a4b29250196404182dd0013b324ff0da147657927943c1f10d1641b70d",
-    "proof/PscVerif/BetaNumerationAudit.lean": "1aa22bb8583c22a693f636dd508014abdb2ad351ec636133f9409330afce4dae",
+    "proof/PscVerif/BetaNumerationAudit.lean": "92e531a672f53b2a85d14a19bc1fa00af147c4b348d13d4bf4062c644b436efc",
     "proof/PscVerif/C4CharacterOrbitsAudit.lean": "23c1dae1939fe054375bb8de0fa9add025b21728f38b98a98956cb0d8f50191f",
     "proof/PscVerif/C4FamilyCanonicalMeasureAudit.lean": "ec64b73d643eea4b815ece6a110cbe5637edfe9c377ec921bdf3746c6b55bab4",
     "proof/PscVerif/C4FamilyHaarAudit.lean": "ce2e947f905a7da206827c6c7c6fa97943eae3823dffd4bf3881da385f3f0607",
@@ -64531,10 +64995,22 @@
     "proof/PscVerif/PscVerif/BargeDiamondBridgeControls.lean": "45bd1684ecbdfabdc02658405874358b5bfccd80b57d435f2c108f707b59f059",
     "proof/PscVerif/PscVerif/Basic.lean": "0bc7a2dfef40ef6ab7524a1655099645abf0d0637af03ae70c8111d7df0a1d64",
     "proof/PscVerif/PscVerif/BetaFactorBounded.lean": "cf1f4c14e26fdb793c3a466d2d113cdff8c9ecb7452a67762282d2b8ebb00eec",
+    "proof/PscVerif/PscVerif/BetaFamilyAllK.lean": "60f2392aa30002f0c1ef721b6215ce4c18c777442f5016a14e5e78594923f0c2",
     "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean": "e9ae165cf283d9792935cca40e7538b009391a78705b3d39e9a5c2675d31c0b8",
     "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsData.lean": "f0264fbb18ea0da1d3a2df751f9f8b5168d682a199487350d6e3935249588dbc",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1.lean": "21a4ff8840b8df312417e6032b949d8bafd12c35c29a723ab6d970528abb7de2",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed0.lean": "59a081f8cfaacc62935055c1fd24b315539f03f5efd331d2f9affc150fa69bc1",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed1.lean": "15bf078a45e57756c8f5cfdb1846cad509ccb626ea1bad00d8b75552a400e255",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed2.lean": "97847ee2a58553b2dc3bb0e3eff58e2fcb943cddec0dc60e7850bf1b50d69796",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed3.lean": "d4b250069153932d5cc0575ff6396c393643fac2fa467fd67476a649f3fa5219",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed4.lean": "5b51d60aa6ed4cbd38e2128ef376f9359327d3f221047e22735f5459f974548b",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed5.lean": "cb3f618d1fb3e3c9a95692b697460187de800b3e23191da23dbc3bb5b58a5c1c",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed6.lean": "7599caa856391da3dfaa16664340d1d5caa99d6946a4ddb2dc253b293a284d38",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed7.lean": "9d9e44e1cdbd7fd31fd99b2e2f69a0b5943dc2c1680236df942e9e40e2ee68ef",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Data.lean": "7cc2f00c6dd47e7ca964ca2bdd7c89ac9225abfb3860a3b3bdb00476d54c158b",
     "proof/PscVerif/PscVerif/BetaFamilyComplexity.lean": "0b2a08f40c1b2b9b706ff5ef8b5ac4c3c295d5725f40ae7c5556421266687eaf",
     "proof/PscVerif/PscVerif/BetaFamilyFixedWord.lean": "5682dd074352aefb0a1757927e5de82e84ff1c288cbf854a109c73cbd3b97b79",
+    "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean": "35cc244d153ee7ead93919e8c0ec03f9f0981dc04cea8020f80dcce516f5c773",
     "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean": "57126335d60134df4e98b1f40ddcbb2e1aba0627a86c209be2afda2a0df37653",
     "proof/PscVerif/PscVerif/BetaFamilyUniform.lean": "32d7b3233e5459fdcbe785220b28f400a8a3837240912e7fe127a9e515f91eb3",
     "proof/PscVerif/PscVerif/BetaFamilyXi.lean": "69f2f15e87aa18e94dc7772b6f61e187ec2c4b1c72601a3952da8104de43795a",
@@ -64845,7 +65321,7 @@
     "proof/PscVerif/PscVerif/WeightModulus.lean": "97c282aad3c9e3b9d8f61de0c061bdb7330d07dc83c540063ac43ee56ea21ebf",
     "proof/PscVerif/PscVerif/Wielandt.lean": "9ce9994e540f660f451ee6a364fb665d25c7422d3f0b1c7ffdf66fb8cd71f6d6",
     "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean": "75edcb83b73bb41c2f99d0ee6e2ae13697b4e724ff52eb6f2da1e445d443bc89",
-    "proof/PscVerif/PscVerif.lean": "f53928438c18028193ab1d20e252ba7c03566b7dcc7ba4789eb94ab673cbbf55",
+    "proof/PscVerif/PscVerif.lean": "794e5037e2782222d86bfce023480d7d426ec9e4b1810c53b860bfecc7e3a504",
     "proof/PscVerif/lake-manifest.json": "7089f781dcbac1c268efbdb6af6822c1c46bf6a03230dd47168bcdbb75718fc2",
     "proof/PscVerif/lakefile.toml": "6e29b8d31552dad97a477c6ce60b016c3370d856886a4498a85e78a712e3489a",
     "proof/PscVerif/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88",

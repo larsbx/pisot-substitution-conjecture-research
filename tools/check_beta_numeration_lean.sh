@@ -45,15 +45,21 @@ elan run "$PSC_BETA_PIN" lake --no-cache build \
     PscVerif.BetaFactorBounded PscVerif.BetaGoldenCoding PscVerif.BetaGoldenMultiplicity \
     PscVerif.BetaMetallicCarry PscVerif.BetaMetallicSchmidt \
     PscVerif.BetaFamilyBalancedPairs PscVerif.BetaFamilyBalancedPairsData \
-    PscVerif.BetaFamilySymbolic PscVerif.BetaFamilyUniform
+    PscVerif.BetaFamilySymbolic PscVerif.BetaFamilyUniform PscVerif.BetaFamilyIndexed \
+    PscVerif.BetaFamilyBalancedPairsK1Data \
+    PscVerif.BetaFamilyBalancedPairsK1Closed0 PscVerif.BetaFamilyBalancedPairsK1Closed1 \
+    PscVerif.BetaFamilyBalancedPairsK1Closed2 PscVerif.BetaFamilyBalancedPairsK1Closed3 \
+    PscVerif.BetaFamilyBalancedPairsK1Closed4 PscVerif.BetaFamilyBalancedPairsK1Closed5 \
+    PscVerif.BetaFamilyBalancedPairsK1Closed6 PscVerif.BetaFamilyBalancedPairsK1Closed7 \
+    PscVerif.BetaFamilyBalancedPairsK1 PscVerif.BetaFamilyAllK
 psc_family_check_pins
 elan run "$PSC_BETA_PIN" lake --no-cache env lean \
     -DautoImplicit=false -Dpp.unicode.fun=true BetaNumerationAudit.lean \
     | tee "$PSC_BETA_TMP/beta-audit.log"
-test "$(grep -c '^PSC_BETA_MODULE' "$PSC_BETA_TMP/beta-audit.log")" -eq 15
-test "$(grep -c '^PSC_BETA_ENDPOINT' "$PSC_BETA_TMP/beta-audit.log")" -eq 25
-test "$(grep -c '^PSC_BETA_CONTRACT_REFUSED' "$PSC_BETA_TMP/beta-audit.log")" -eq 9
-test "$(grep -Fxc $'PSC_BETA_REFUSAL_CONTROLS\t59' "$PSC_BETA_TMP/beta-audit.log")" -eq 1
-test "$(grep -Fxc $'PSC_BETA_AUDIT_COMPLETE\t25\t1633\t1081' "$PSC_BETA_TMP/beta-audit.log")" -eq 1
+test "$(grep -c '^PSC_BETA_MODULE' "$PSC_BETA_TMP/beta-audit.log")" -eq 27
+test "$(grep -c '^PSC_BETA_ENDPOINT' "$PSC_BETA_TMP/beta-audit.log")" -eq 27
+test "$(grep -c '^PSC_BETA_CONTRACT_REFUSED' "$PSC_BETA_TMP/beta-audit.log")" -eq 11
+test "$(grep -Fxc $'PSC_BETA_REFUSAL_CONTROLS\t65' "$PSC_BETA_TMP/beta-audit.log")" -eq 1
+test "$(grep -Fxc $'PSC_BETA_AUDIT_COMPLETE\t27\t1801\t1219' "$PSC_BETA_TMP/beta-audit.log")" -eq 1
 psc_family_check_pins
 echo "PSC_BETA_NUMERATION_LEAN_ACCEPTED"

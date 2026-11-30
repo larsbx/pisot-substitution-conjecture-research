@@ -48,7 +48,7 @@ The certificate data were produced by `#eval` and carry no weight; the kernel re
 
 ## Consequences (external steps marked)
 
-For every `k ≥ 2` (`certificate_all`; 2026-11-29, previously `k ∈ {2, …, 6}`): by **KLOSW Lemma 8** (external), `w` is echoing, since it is not eventually periodic by `word_not_eventuallyPeriodic`. By **Theorem 9** (external), `Σ w_n β^{-n}` lies in `ℚ(β)` or is transcendental for every algebraic `β` with `|β| > 1`. With `ξ_{k,m} = Σ w_n β_m^{-n} + 1/(β_m - 1)` and `xi_not_mem` (compiled), `ξ_{k,m}` is transcendental for `m ≥ 4`. This is a second route, independent of Adamczewski–Bugeaud and of the Pisot conjecture.
+For every `k ≥ 1` (`certificate_pos`, 2026-11-30; `certificate_all` covers `k ≥ 2`, previously `k ∈ {2, …, 6}`): by **KLOSW Lemma 8** (external), `w` is echoing, since it is not eventually periodic by `word_not_eventuallyPeriodic`. By **Theorem 9** (external), `Σ w_n β^{-n}` lies in `ℚ(β)` or is transcendental for every algebraic `β` with `|β| > 1`. With `ξ_{k,m} = Σ w_n β_m^{-n} + 1/(β_m - 1)` and `xi_not_mem` (compiled), `ξ_{k,m}` is transcendental for `m ≥ 4`. This is a second route, independent of Adamczewski–Bugeaud and of the Pisot conjecture.
 
 ## Negative controls / counterexamples
 
@@ -59,7 +59,7 @@ For every `k ≥ 2` (`certificate_all`; 2026-11-29, previously `k ∈ {2, …, 6
 
 - **Proceed (done)** for `k = 2, …, 6`.
 - **Proceed (done, 2026-11-29)** for every `k ≥ 5`, uniformly; with the fixed-`k` certificates this covers every `k ≥ 2` (below).
-- **Stop** `k = 1` by kernel evaluation (measured 2026-11-29, below).
+- **Stop** `k = 1` by kernel evaluation (measured 2026-11-29, below); **reversed, done 2026-11-30** by an indexed certificate (last section). The certificate now covers every `k ≥ 1`.
 - **Defer** the flow↔subshift link; it is not needed.
 
 ## Follow-up (2026-11-29): linear split, `k = 1`, Quint replay, uniform `k`
@@ -84,3 +84,23 @@ What the plan got wrong, found by prototyping the engine in Python before the Le
 - **No induction on `k` is needed.** The engine works once on symbolic data, and `eng_sound` transfers the result to every `k`.
 
 Controls: `fam5_eq_cert5` (the family at `k = 5` equals the independent fixed-`k` certificate as a set), `fam_length`, and two audit refusals: `split_append` without balance, and the uniform certificate claimed from `k ≥ 4`. The proof-bank inventory tool learned that `mutual … end` is a scope (regression test `test_mutual_block_is_an_unnamed_scope`).
+
+## Follow-up (2026-11-30): `k = 1` closed
+
+**Done (compiled).** `Psc.BetaFamilyUniform.certificate_pos k : 1 ≤ k → ∃ G, Certificate k (0y, y0) G` ([`PscVerif.BetaFamilyAllK`](../proof/PscVerif/PscVerif/BetaFamilyAllK.lean)). The `k = 1` case is `K1.certificate1 : Certificate 1 (0121, 1210) cert1`, with `cert1` the 515-pair closure. The proof uses no new mathematics: the same `Certificate` structure, discharged by kernel evaluation (`decide +kernel`). Axioms: the standard three.
+
+The reversal needed three changes of representation, not a smaller closure. Other inputs `x` and the powers `σ_1^2`, `σ_1^4` and `σ_1^6` were tried first and do not shrink the closure. The long pairs also have no shift or period structure to compress symbolically: 2597 of 4872 positions mismatch.
+
+1. **Indexed checkers** ([`PscVerif.BetaFamilyIndexed`](../proof/PscVerif/PscVerif/BetaFamilyIndexed.lean)). Membership tests are replaced by index lists. `closedIdxB` compares each pair's children with the listed pairs, `rankIdxB` names a lower-rank child, `depthIdxB` names a parent at the previous depth, and `seedIdxB` names the seed's factors. `certificate_of_idx` turns them into a `Certificate`. `lifted` now follows from closedness through `img_bal` (`σ_k²` preserves balance on words over `{0, 1, 2}`), instead of being re-evaluated.
+2. **Numeral data** ([`…K1Data`](../proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Data.lean)). Words are base-4 numerals and child lists are base-1024 numerals, both little-endian, with each digit one more than its entry, decoded by `decB` with fuel. List literals of this size exhaust the elaborator's `maxRecDepth` (the 16 577 child indices) or take more than 13 GB (string data plus lookups: one pair of length 4872 was killed at 13.7 GB). As numerals the module elaborates in about 4 s. `letters_cert1` is proved from the decoder (`decB_four_lt`) instead of being evaluated: evaluating it took more than 4 minutes.
+3. **Parallel chunks** ([`…K1Closed0`](../proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed0.lean) to `…Closed7`, assembled in [`…K1`](../proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1.lean)). The closedness check is split into 33 chunks of at most 6000 first-component letters each, distributed over 8 modules of about 280 s each. The modules form two import chains, so at most two run at once. Comparing a child of length 4872 needs `maxRecDepth 1000000`; without it the kernel reports deep recursion.
+
+**Pitfalls (measured).**
+
+- With all 33 chunks in one module, a run took more than an hour, memory grew to 9.7 GB, and the run was stopped. The same chunks as separate processes total about 38 min.
+- Lake builds independent modules at once. Eight parallel parts reached 14.8 GB within 10 s. Two import chains keep the peak at about two processes.
+- `lean` writes no output to a redirected stdout until it exits. A silent log therefore does not show where time goes; time each chunk as its own process.
+
+**Cost.** A rebuild of `k = 1` takes about 20 min of wall time on 4 cores. The beta-numeration workflow timeout was raised from 60 to 120 minutes.
+
+**Controls.** The audit refuses `certificate1` claimed at `k = 2`, and `certificate_pos` claimed without `1 ≤ k`. The data were produced by an external Python computation (not committed, like the fixed-`k` data) and carry no weight: the kernel re-checks every claim.

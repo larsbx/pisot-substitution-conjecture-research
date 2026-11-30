@@ -8,9 +8,9 @@ This closes the recurring non-claim "no dedicated typed-endpoint audit file acco
 
 Replay script [`proof/PscVerif/BetaNumerationAudit.lean`](../proof/PscVerif/BetaNumerationAudit.lean), run in an isolated workspace by [`tools/check_beta_numeration_lean.sh`](../tools/check_beta_numeration_lean.sh) and by the [`beta-numeration-lean.yml`](../.github/workflows/beta-numeration-lean.yml) workflow.
 
-1. **Every local constant** of the modules `BetaGoldenEndpoint`, `BetaMetallicUnique`, `BetaMetallicNormalForm`, `BetaFamilyFixedWord`, `BetaFamilyComplexity`, `BetaFamilyXi`, `BetaFactorBounded`, `BetaGoldenCoding`, `BetaGoldenMultiplicity`, `BetaMetallicCarry` `BetaMetallicSchmidt`, `BetaFamilyBalancedPairs`, `BetaFamilyBalancedPairsData`, `BetaFamilySymbolic` and `BetaFamilyUniform` is checked for local axioms and for axioms outside `propext`, `Classical.choice` and `Quot.sound`. That is 1633 declarations, 1081 of them theorems (15 modules, after the 2026-11-29 uniform certificate).
-2. **Twenty-five endpoints** must be theorems owned by their stated module, with a type definitionally equal to an independently written acceptance type. The types are the uniqueness classifications (golden, metallic, normal form, cardinalities), non-periodicity and linear complexity of `w`, bounded-complexity periodicity, greedy golden coding, golden multiplicity, the seven-state criterion and its reachability, and Schmidt periodicity with `ξ_{k,m} ∉ ℚ(β_m)`, irrationality and `golden_code_not_mem`, plus the balanced-pair certificates for `k = 2, 4, 6`, and (2026-11-29) symbolic `img` (`img_instL`), `split_append`, engine soundness (`eng_sound`), the certificate for every `k ≥ 5` (`certificate_uniform`) and for every `k ≥ 2` (`certificate_all`).
-3. **Fifty-nine refusal controls.** For every endpoint, a wrong-typed theorem and a missing declaration must be refused. In addition, nine altered contracts must be refused:
+1. **Every local constant** of the modules `BetaGoldenEndpoint`, `BetaMetallicUnique`, `BetaMetallicNormalForm`, `BetaFamilyFixedWord`, `BetaFamilyComplexity`, `BetaFamilyXi`, `BetaFactorBounded`, `BetaGoldenCoding`, `BetaGoldenMultiplicity`, `BetaMetallicCarry` `BetaMetallicSchmidt`, `BetaFamilyBalancedPairs`, `BetaFamilyBalancedPairsData`, `BetaFamilySymbolic`, `BetaFamilyUniform`, and (2026-11-30) `BetaFamilyIndexed`, `BetaFamilyBalancedPairsK1Data`, `BetaFamilyBalancedPairsK1Closed0` to `…Closed7`, `BetaFamilyBalancedPairsK1` and `BetaFamilyAllK` is checked for local axioms and for axioms outside `propext`, `Classical.choice` and `Quot.sound`. That is 1801 declarations, 1219 of them theorems (27 modules, after the 2026-11-30 `k = 1` certificate).
+2. **Twenty-seven endpoints** must be theorems owned by their stated module, with a type definitionally equal to an independently written acceptance type. The types are the uniqueness classifications (golden, metallic, normal form, cardinalities), non-periodicity and linear complexity of `w`, bounded-complexity periodicity, greedy golden coding, golden multiplicity, the seven-state criterion and its reachability, and Schmidt periodicity with `ξ_{k,m} ∉ ℚ(β_m)`, irrationality and `golden_code_not_mem`, plus the balanced-pair certificates for `k = 2, 4, 6`, and (2026-11-29) symbolic `img` (`img_instL`), `split_append`, engine soundness (`eng_sound`), the certificate for every `k ≥ 5` (`certificate_uniform`) for every `k ≥ 2` (`certificate_all`), and (2026-11-30) the `k = 1` certificate (`K1.certificate1`) and the certificate for every `k ≥ 1` (`certificate_pos`).
+3. **Sixty-five refusal controls.** For every endpoint, a wrong-typed theorem and a missing declaration must be refused. In addition, eleven altered contracts must be refused:
    - the golden classification with only `0^∞`;
    - metallic uncountability from `m ≥ 2`;
    - non-periodicity without `k ≥ 1`;
@@ -19,7 +19,9 @@ Replay script [`proof/PscVerif/BetaNumerationAudit.lean`](../proof/PscVerif/Beta
    - golden multiplicity with countable and uncountable swapped;
    - the `k = 4` certificate claimed for `k = 5`;
    - `split_append` without the balance hypothesis;
-   - the uniform certificate claimed from `k ≥ 4`.
+   - the uniform certificate claimed from `k ≥ 4`;
+   - the `k = 1` certificate claimed for `k = 2`;
+   - the all-`k` certificate claimed without `1 ≤ k`.
 
 ## Replay
 
@@ -28,11 +30,11 @@ Replay script [`proof/PscVerif/BetaNumerationAudit.lean`](../proof/PscVerif/Beta
 ./tools/check_beta_numeration_lean.sh
 ```
 
-The runner copies sources only (`make_proof_bank.py --prepare-audit-workspace`) and never local `.olean` caches. It verifies the Lean and Lake pins before and after the build, and requires exactly `PSC_BETA_MODULE ×15`, `PSC_BETA_ENDPOINT ×25`, `PSC_BETA_CONTRACT_REFUSED ×9`, `PSC_BETA_REFUSAL_CONTROLS 59` and `PSC_BETA_AUDIT_COMPLETE 25 1633 1081`.
+The runner copies sources only (`make_proof_bank.py --prepare-audit-workspace`) and never local `.olean` caches. It verifies the Lean and Lake pins before and after the build, and requires exactly `PSC_BETA_MODULE ×27`, `PSC_BETA_ENDPOINT ×27`, `PSC_BETA_CONTRACT_REFUSED ×11`, `PSC_BETA_REFUSAL_CONTROLS 65` and `PSC_BETA_AUDIT_COMPLETE 27 1801 1219`.
 
 ## Negative controls
 
-The seven altered contracts above. They are the overstrong or weakened variants each note names as its negative control, now enforced mechanically rather than only stated.
+The altered contracts above. They are the overstrong or weakened variants each note names as its negative control, now enforced mechanically rather than only stated.
 
 ## Non-claims / remaining gaps
 

@@ -15,6 +15,7 @@ import PscVerif.BetaMetallicCarry
 import PscVerif.BetaMetallicSchmidt
 import PscVerif.BetaFamilyBalancedPairsData
 import PscVerif.BetaFamilyUniform
+import PscVerif.BetaFamilyAllK
 import Lean.Util.CollectAxioms
 
 set_option autoImplicit false
@@ -162,6 +163,23 @@ open Psc.BetaFamilyBalancedPairs (Certificate) in
 open Psc.BetaFamilyUniform (yk) in
 def AllType : Prop := ∀ k : ℕ, 2 ≤ k → ∃ G, Certificate k ([0] ++ yk k, yk k ++ [0]) G
 
+open Psc.BetaFamilyBalancedPairs (Certificate) in
+def Certificate1Type : Prop :=
+  Certificate 1 ([0] ++ Psc.BetaFamilyBalancedPairs.K1.y1, Psc.BetaFamilyBalancedPairs.K1.y1 ++ [0])
+    Psc.BetaFamilyBalancedPairs.K1.cert1
+open Psc.BetaFamilyBalancedPairs (Certificate) in
+def Certificate1WrongParameterType : Prop :=
+  Certificate 2 ([0] ++ Psc.BetaFamilyBalancedPairs.K1.y1, Psc.BetaFamilyBalancedPairs.K1.y1 ++ [0])
+    Psc.BetaFamilyBalancedPairs.K1.cert1
+
+open Psc.BetaFamilyBalancedPairs (Certificate) in
+open Psc.BetaFamilyUniform (yk) in
+def PosType : Prop := ∀ k : ℕ, 1 ≤ k → ∃ G, Certificate k ([0] ++ yk k, yk k ++ [0]) G
+
+open Psc.BetaFamilyBalancedPairs (Certificate) in
+open Psc.BetaFamilyUniform (yk) in
+def PosFromZeroType : Prop := ∀ k : ℕ, ∃ G, Certificate k ([0] ++ yk k, yk k ++ [0]) G
+
 theorem wrongTypeControl : True := trivial
 
 open Lean Elab Command Meta in
@@ -175,7 +193,14 @@ run_cmd do
       `PscVerif.BetaGoldenCoding, `PscVerif.BetaGoldenMultiplicity,
       `PscVerif.BetaMetallicCarry, `PscVerif.BetaMetallicSchmidt,
       `PscVerif.BetaFamilyBalancedPairs, `PscVerif.BetaFamilyBalancedPairsData,
-      `PscVerif.BetaFamilySymbolic, `PscVerif.BetaFamilyUniform]
+      `PscVerif.BetaFamilySymbolic, `PscVerif.BetaFamilyUniform, `PscVerif.BetaFamilyIndexed,
+      `PscVerif.BetaFamilyBalancedPairsK1Data,
+      `PscVerif.BetaFamilyBalancedPairsK1Closed0, `PscVerif.BetaFamilyBalancedPairsK1Closed1,
+      `PscVerif.BetaFamilyBalancedPairsK1Closed2, `PscVerif.BetaFamilyBalancedPairsK1Closed3,
+      `PscVerif.BetaFamilyBalancedPairsK1Closed4, `PscVerif.BetaFamilyBalancedPairsK1Closed5,
+      `PscVerif.BetaFamilyBalancedPairsK1Closed6, `PscVerif.BetaFamilyBalancedPairsK1Closed7,
+      `PscVerif.BetaFamilyBalancedPairsK1,
+      `PscVerif.BetaFamilyAllK]
     let endpoints : Array (Name × Name × Name) := #[
       (`Psc.BetaGoldenEndpoint.isUnique_iff, ``GoldenUniqueType, `PscVerif.BetaGoldenEndpoint),
       (`Psc.BetaMetallicUnique.Base.isUnique_iff, ``MetallicUniqueType,
@@ -216,7 +241,10 @@ run_cmd do
       (`Psc.BetaFamilySymbolic.split_append, ``SplitAppendType, `PscVerif.BetaFamilySymbolic),
       (`Psc.BetaFamilySymbolic.eng_sound, ``EngSoundType, `PscVerif.BetaFamilySymbolic),
       (`Psc.BetaFamilyUniform.certificate_uniform, ``UniformType, `PscVerif.BetaFamilyUniform),
-      (`Psc.BetaFamilyUniform.certificate_all, ``AllType, `PscVerif.BetaFamilyUniform)]
+      (`Psc.BetaFamilyUniform.certificate_all, ``AllType, `PscVerif.BetaFamilyUniform),
+      (`Psc.BetaFamilyBalancedPairs.K1.certificate1, ``Certificate1Type,
+        `PscVerif.BetaFamilyBalancedPairsK1),
+      (`Psc.BetaFamilyUniform.certificate_pos, ``PosType, `PscVerif.BetaFamilyAllK)]
     let semanticRefusals : Array (Name × Name) := #[
       (`Psc.BetaGoldenEndpoint.isUnique_iff, ``GoldenUniqueFalseOnlyType),
       (`Psc.BetaMetallicUnique.unique_not_countable, ``UncountableFromTwoType),
@@ -226,7 +254,9 @@ run_cmd do
       (`Psc.BetaGoldenMultiplicity.golden_classification, ``GoldenClassSwappedType),
       (`Psc.BetaFamilyBalancedPairs.Data.certificate4, ``Certificate4WrongParameterType),
       (`Psc.BetaFamilySymbolic.split_append, ``SplitAppendUnbalancedType),
-      (`Psc.BetaFamilyUniform.certificate_uniform, ``UniformFromFourType)]
+      (`Psc.BetaFamilyUniform.certificate_uniform, ``UniformFromFourType),
+      (`Psc.BetaFamilyBalancedPairs.K1.certificate1, ``Certificate1WrongParameterType),
+      (`Psc.BetaFamilyUniform.certificate_pos, ``PosFromZeroType)]
     let matchesType (name expected : Name) : Term.TermElabM Bool := do
       let some info := env.find? name | return false
       if !info.isTheorem then return false
