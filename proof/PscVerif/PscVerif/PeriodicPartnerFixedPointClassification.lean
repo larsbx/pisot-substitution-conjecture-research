@@ -315,7 +315,7 @@ theorem rel_exists (T : Fix S n) : ∃ s, Rel T s := by
   have hfix := fix_inflate T
   by_cases hv : ∃ a, (a, (0 : ℝ)) ∈ T.1.1
   · obtain ⟨a, ha⟩ := hv
-    obtain ⟨c, hc⟩ := endsAt_of_startsAt (T := T.1) (y := 0) (b := a) ha
+    obtain ⟨c, hc⟩ := endsAt_of_startsAt_finite (T := T.1) (y := 0) (b := a) ha
     have hc' : (c, -S.ℓ c) ∈ T.1.1 := by simpa [EndsAt] using hc
     refine ⟨.inr ⟨(c, a), Finset.mem_filter.mpr ⟨mem_legalSeams_of_origin S hc' ha, ?_, ?_⟩⟩,
       hc', ha⟩

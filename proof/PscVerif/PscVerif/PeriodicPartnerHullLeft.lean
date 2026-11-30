@@ -141,7 +141,7 @@ theorem left_bds_ray_iff_metric [Nonempty α] :
 /-! ## Origin starts and origin ends -/
 
 /-- On a finite alphabet, a tile starting at `y` is preceded by a tile ending at `y`. -/
-theorem endsAt_of_startsAt [Fintype α] [DecidableEq α] [Nonempty α] {T : S.Hull} {y : ℝ}
+theorem endsAt_of_startsAt_finite [Fintype α] [DecidableEq α] [Nonempty α] {T : S.Hull} {y : ℝ}
     {b : α} (hb : StartsAt T y b) : ∃ c, EndsAt T y c := by
   set m := Psc.PeriodicPartnerRealization.minLen S
   have hm : 0 < m := Psc.PeriodicPartnerRealization.minLen_pos
@@ -176,7 +176,7 @@ theorem r4_startsAt_iff_endsAt [Fintype α] [DecidableEq α] [Nonempty α] {Y : 
     obtain ⟨b, hb⟩ := startsAt_of_endsAt hc
     exact hR hp hb
   · intro hR T b hp hb
-    obtain ⟨c, hc⟩ := endsAt_of_startsAt hb
+    obtain ⟨c, hc⟩ := endsAt_of_startsAt_finite hb
     exact hR hp hc
 
 end LengthSubst

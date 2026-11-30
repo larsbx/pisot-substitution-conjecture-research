@@ -313,3 +313,5 @@ import PscVerif.BetaMetallicCarry
 import PscVerif.BetaMetallicSchmidt
 import PscVerif.BetaFamilyBalancedPairs
 import PscVerif.BetaFamilyBalancedPairsData
+import PscVerif.BHCompanionPeriodicExit
+import PscVerif.BHCompanionNetThree

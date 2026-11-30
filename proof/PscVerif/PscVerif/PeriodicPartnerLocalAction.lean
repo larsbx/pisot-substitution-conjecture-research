@@ -81,7 +81,7 @@ theorem doubling_translate_one (V : doubling.Hull) : LengthSubst.translate 1 V =
   change (a, x + 1) ∈ V.1 ↔ (a, x) ∈ V.1
   constructor
   · intro h
-    obtain ⟨c, hc⟩ := endsAt_of_startsAt (T := V) (y := x + 1) (b := a) h
+    obtain ⟨c, hc⟩ := endsAt_of_startsAt_finite (T := V) (y := x + 1) (b := a) h
     have : (c, x + 1 - doubling.ℓ c) = (a, x) := by
       refine Prod.ext (Subsingleton.elim _ _) ?_
       show x + 1 - 1 = x

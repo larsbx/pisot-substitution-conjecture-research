@@ -271,7 +271,7 @@ theorem theoremE_left (hβ : 1 < S.β) (tw : Twin S) (hER : EventualRange S)
     constructor
     · rintro ⟨c, hc⟩
       have hc : StartsAt V 0 c := by simpa [reflectedEndpoint] using hc
-      exact endsAt_of_startsAt hc
+      exact endsAt_of_startsAt_finite hc
     · rintro ⟨c, hc⟩
       obtain ⟨d, hd⟩ := startsAt_of_endsAt hc
       exact ⟨d, by simpa [reflectedEndpoint] using hd⟩

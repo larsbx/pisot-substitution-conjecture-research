@@ -23,7 +23,7 @@ and so discharge the `classify` premise of `hull_count_of_classification` and
 | Existence of a fixed tiling containing a growing legal seed | `LengthSubst.periodic_hull_of_seed`, on main. |
 | `σⁿ` as a length substitution, and `inflate_pow` | `PeriodicPartnerEvenTails`, on main. |
 | Endpoint maps of `σⁿ` | `first_iterWord`, `last_iterWord`, on main. |
-| A tile ending at the origin precedes one starting there | `endsAt_of_startsAt`, this branch. |
+| A tile ending at the origin precedes one starting there | `endsAt_of_startsAt_finite`, this branch. |
 | `card {i | v.get i = a} = count a` | Mathlib `Fin.card_filter_univ_eq_vector_get_eq_count`. |
 
 No external mathematics is imported. The classification is elementary tiling combinatorics:
