@@ -3886,15 +3886,15 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 39,
-      "declaration": "theorem no_two_window_walk (S : ℕ → ℤ) (K G : ℕ) (hG : 2 ≤ G)"
+      "line": 41,
+      "declaration": "theorem no_two_window_walk (S : ℕ → ℤ) (K G L : ℕ) (c d : ℤ) (hG : 2 ≤ G) (hK : 1 ≤ K)"
     },
     {
       "name": "Psc.BHNineDeficitSelection.pre_succ",
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 108,
+      "line": 131,
       "declaration": "lemma pre_succ (f : Rank → ℕ) (R : List Rank) (k : ℕ) :"
     },
     {
@@ -3902,7 +3902,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 114,
+      "line": 137,
       "declaration": "lemma pre_zero (f : Rank → ℕ) (R : List Rank) : pre f R 0 = 0 := by simp [pre]"
     },
     {
@@ -3910,7 +3910,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 116,
+      "line": 139,
       "declaration": "lemma pre_mono (f : Rank → ℕ) (R : List Rank) : Monotone (pre f R) :="
     },
     {
@@ -3918,7 +3918,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 119,
+      "line": 142,
       "declaration": "lemma pre_le_total (f : Rank → ℕ) (R : List Rank) (k : ℕ) :"
     },
     {
@@ -3926,7 +3926,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 125,
+      "line": 148,
       "declaration": "lemma net_step (R : List Rank) (k : ℕ) :"
     },
     {
@@ -3934,7 +3934,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 139,
+      "line": 162,
       "declaration": "lemma net_add_deficit_mono (R : List Rank) :"
     },
     {
@@ -3942,7 +3942,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 143,
+      "line": 166,
       "declaration": "lemma net_zero (R : List Rank) : net R 0 = 0 := by simp [net, pre_zero]"
     },
     {
@@ -3950,7 +3950,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 145,
+      "line": 168,
       "declaration": "lemma net_eq (R : List Rank) {k : ℕ} (hk : k ≤ R.length) : net R k = pre Rank.bees R k - k := by"
     },
     {
@@ -3958,7 +3958,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 149,
+      "line": 172,
       "declaration": "lemma window_lower (R : List Rank) {a b : ℕ} (hab : a ≤ b) :"
     },
     {
@@ -3966,7 +3966,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 192,
+      "line": 216,
       "declaration": "theorem exists_admissible_exit {R : List Rank} {s : ℕ} (hR : Standing R s)"
     },
     {
@@ -3974,7 +3974,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": true,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 232,
+      "line": 288,
       "declaration": "private lemma marks_bounds {R : List Rank} {s : ℕ} (hR : Standing R s) {a b : ℕ} (hab : a ≤ b) :"
     },
     {
@@ -3982,7 +3982,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": true,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 239,
+      "line": 295,
       "declaration": "private lemma deficit_bounds {R : List Rank} {s : ℕ} (hR : Standing R s) {a b : ℕ} (hab : a ≤ b) :"
     },
     {
@@ -3990,7 +3990,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": true,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 246,
+      "line": 302,
       "declaration": "private lemma omission_bounds {R : List Rank} {s : ℕ} (hR : Standing R s) {p : ℕ}"
     },
     {
@@ -3998,7 +3998,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 263,
+      "line": 319,
       "declaration": "theorem Exit.bounds {R : List Rank} {s : ℕ} (hR : Standing R s) {e : Exit}"
     },
     {
@@ -4006,7 +4006,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": true,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 304,
+      "line": 360,
       "declaration": "private lemma pvec_chunks (l : List Rank) :"
     },
     {
@@ -4014,7 +4014,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": true,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 317,
+      "line": 373,
       "declaration": "private lemma pvec_markPrefix (R : List Rank) {k : ℕ} (hk : k ≤ R.length) :"
     },
     {
@@ -4022,7 +4022,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": true,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 323,
+      "line": 379,
       "declaration": "private lemma longImage_split (R : List Rank) (k : ℕ) :"
     },
     {
@@ -4030,7 +4030,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": true,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 337,
+      "line": 393,
       "declaration": "private lemma incidence_vec {R : List Rank} {s : ℕ} (hR : Standing R s) (x y z : ℤ) :"
     },
     {
@@ -4038,7 +4038,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": true,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 365,
+      "line": 421,
       "declaration": "private lemma literal_cut {R : List Rank} {s : ℕ} (hR : Standing R s) {i k : ℕ}"
     },
     {
@@ -4046,7 +4046,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": true,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 398,
+      "line": 454,
       "declaration": "private lemma omission_cut {R : List Rank} {s : ℕ} (hR : Standing R s) {p : ℕ}"
     },
     {
@@ -4054,15 +4054,15 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": true,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 414,
-      "declaration": "private lemma gap_cut {R : List Rank} {s : ℕ} (hR : Standing R s) {v : ℕ} {a : ℤ}"
+      "line": 470,
+      "declaration": "private lemma gap_cut {R : List Rank} {s : ℕ} (hR : Standing R s) {v len : ℕ} {a : ℤ}"
     },
     {
       "name": "Psc.BHNineDeficitSelection.Exit.literal_path",
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 423,
+      "line": 479,
       "declaration": "theorem Exit.literal_path {R : List Rank} {s : ℕ} (hR : Standing R s) {e : Exit}"
     },
     {
@@ -4070,7 +4070,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 438,
+      "line": 495,
       "declaration": "theorem exists_lengths {R : List Rank} {s : ℕ} (hR : Standing R s) :"
     },
     {
@@ -4078,7 +4078,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": true,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 447,
+      "line": 504,
       "declaration": "private lemma length_packet (β : ℝ) (x y z : ℤ) :"
     },
     {
@@ -4086,7 +4086,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": true,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 451,
+      "line": 508,
       "declaration": "private lemma length_C (β : ℝ) : companionLength β (pvec [(2 : Letter)]) = β ^ 2 := by"
     },
     {
@@ -4094,7 +4094,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": true,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 455,
+      "line": 512,
       "declaration": "private lemma tPacket_interior {R : List Rank} {β : ℝ} (hβ : (R.length + 2 : ℝ) < β)"
     },
     {
@@ -4102,7 +4102,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": true,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 470,
+      "line": 527,
       "declaration": "private lemma qPacket_interior {R : List Rank} {β : ℝ} (hβ : (R.length + 2 : ℝ) < β)"
     },
     {
@@ -4110,7 +4110,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 492,
+      "line": 549,
       "declaration": "theorem exists_strict_rank_lowering_exit {R : List Rank} {s : ℕ} (hR : Standing R s)"
     },
     {
@@ -4118,7 +4118,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 526,
+      "line": 583,
       "declaration": "theorem calibration_standing : Standing calibration 12 :="
     },
     {
@@ -4126,7 +4126,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 529,
+      "line": 586,
       "declaration": "theorem calibration_cell :"
     },
     {
@@ -4134,7 +4134,7 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 533,
+      "line": 590,
       "declaration": "theorem calibration_no_direct (p : ℕ) : ¬ (Exit.direct p).Admissible calibration 12 := by"
     },
     {
@@ -4142,8 +4142,32 @@
       "module": "PscVerif.BHNineDeficitSelection",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
-      "line": 538,
-      "declaration": "theorem calibration_return : (Exit.viaNetThree 11 3).Admissible calibration 12 :="
+      "line": 595,
+      "declaration": "theorem calibration_return : (Exit.viaReturn 3 11 3).Admissible calibration 12 :="
+    },
+    {
+      "name": "Psc.BHNineDeficitSelection.sharpness_standing",
+      "module": "PscVerif.BHNineDeficitSelection",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
+      "line": 607,
+      "declaration": "theorem sharpness_standing : Standing sharpness 12 :="
+    },
+    {
+      "name": "Psc.BHNineDeficitSelection.sharpness_cell",
+      "module": "PscVerif.BHNineDeficitSelection",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
+      "line": 610,
+      "declaration": "theorem sharpness_cell :"
+    },
+    {
+      "name": "Psc.BHNineDeficitSelection.sharpness_no_exit",
+      "module": "PscVerif.BHNineDeficitSelection",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean",
+      "line": 615,
+      "declaration": "theorem sharpness_no_exit (e : Exit) : ¬ e.Admissible sharpness 12 := by"
     },
     {
       "name": "Psc.BHWindowChoice.exists_clean_slot",
@@ -68910,7 +68934,7 @@
     "proof/PscVerif/PscVerif/BHFiniteReachability.lean": "5b9f2fd96957c25211ebadb767ba7747dd2966b474bce2922c56e87d4f623e94",
     "proof/PscVerif/PscVerif/BHNearDiagonalDescent.lean": "853edcc974582ca697e1ead30cdb38604e5e9e420720f699ec7a4931ba5012a7",
     "proof/PscVerif/PscVerif/BHNearDiagonalLiteral.lean": "e8ac40b14bcd6f5afcc94a0c890f617911c13f44b087e745626b70e59df6801d",
-    "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean": "09a037d37e808c01be62b014fd8a2677eb27d64eb0a1e6d344cf4f1538624493",
+    "proof/PscVerif/PscVerif/BHNineDeficitSelection.lean": "7e34f4c08472d32e8e7f2a27afa8d45d436a644a3dbf0bcfd9daecad94f8cd24",
     "proof/PscVerif/PscVerif/BHWindowChoice.lean": "54d92d8910380661a90ca4433be0a5f952f49bc3871766d5e5aad075eb3f4b1c",
     "proof/PscVerif/PscVerif/BPrime.lean": "77ec2e5e0cab8e7ff1221b698f315ef0bcd2ea61ec88e2f88efd2053cc0c9138",
     "proof/PscVerif/PscVerif/BPrimeBinding.lean": "f9c9723bc6bd59b95ec83c632aa81b5d47dcef1e3c805a692279c4dec2448048",
