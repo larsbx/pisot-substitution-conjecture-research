@@ -51,15 +51,15 @@ elan run "$PSC_BETA_PIN" lake --no-cache build \
     PscVerif.BetaFamilyBalancedPairsK1Closed2 PscVerif.BetaFamilyBalancedPairsK1Closed3 \
     PscVerif.BetaFamilyBalancedPairsK1Closed4 PscVerif.BetaFamilyBalancedPairsK1Closed5 \
     PscVerif.BetaFamilyBalancedPairsK1Closed6 PscVerif.BetaFamilyBalancedPairsK1Closed7 \
-    PscVerif.BetaFamilyBalancedPairsK1 PscVerif.BetaFamilyAllK
+    PscVerif.BetaFamilyBalancedPairsK1 PscVerif.BetaFamilyAllK PscVerif.BetaFamilyConditional
 psc_family_check_pins
 elan run "$PSC_BETA_PIN" lake --no-cache env lean \
     -DautoImplicit=false -Dpp.unicode.fun=true BetaNumerationAudit.lean \
     | tee "$PSC_BETA_TMP/beta-audit.log"
-test "$(grep -c '^PSC_BETA_MODULE' "$PSC_BETA_TMP/beta-audit.log")" -eq 27
-test "$(grep -c '^PSC_BETA_ENDPOINT' "$PSC_BETA_TMP/beta-audit.log")" -eq 27
-test "$(grep -c '^PSC_BETA_CONTRACT_REFUSED' "$PSC_BETA_TMP/beta-audit.log")" -eq 11
-test "$(grep -Fxc $'PSC_BETA_REFUSAL_CONTROLS\t65' "$PSC_BETA_TMP/beta-audit.log")" -eq 1
-test "$(grep -Fxc $'PSC_BETA_AUDIT_COMPLETE\t27\t1801\t1219' "$PSC_BETA_TMP/beta-audit.log")" -eq 1
+test "$(grep -c '^PSC_BETA_MODULE' "$PSC_BETA_TMP/beta-audit.log")" -eq 28
+test "$(grep -c '^PSC_BETA_ENDPOINT' "$PSC_BETA_TMP/beta-audit.log")" -eq 29
+test "$(grep -c '^PSC_BETA_CONTRACT_REFUSED' "$PSC_BETA_TMP/beta-audit.log")" -eq 13
+test "$(grep -Fxc $'PSC_BETA_REFUSAL_CONTROLS\t71' "$PSC_BETA_TMP/beta-audit.log")" -eq 1
+test "$(grep -Fxc $'PSC_BETA_AUDIT_COMPLETE\t29\t1834\t1241' "$PSC_BETA_TMP/beta-audit.log")" -eq 1
 psc_family_check_pins
 echo "PSC_BETA_NUMERATION_LEAN_ACCEPTED"

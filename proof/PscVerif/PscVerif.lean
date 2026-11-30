@@ -316,3 +316,4 @@ import PscVerif.BetaFamilyBalancedPairsK1Closed6
 import PscVerif.BetaFamilyBalancedPairsK1Closed7
 import PscVerif.BetaFamilyBalancedPairsK1
 import PscVerif.BetaFamilyAllK
+import PscVerif.BetaFamilyConditional

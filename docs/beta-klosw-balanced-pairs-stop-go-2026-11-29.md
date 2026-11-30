@@ -48,7 +48,7 @@ The certificate data were produced by `#eval` and carry no weight; the kernel re
 
 ## Consequences (external steps marked)
 
-For every `k ≥ 1` (`certificate_pos`, 2026-11-30; `certificate_all` covers `k ≥ 2`, previously `k ∈ {2, …, 6}`): by **KLOSW Lemma 8** (external), `w` is echoing, since it is not eventually periodic by `word_not_eventuallyPeriodic`. By **Theorem 9** (external), `Σ w_n β^{-n}` lies in `ℚ(β)` or is transcendental for every algebraic `β` with `|β| > 1`. With `ξ_{k,m} = Σ w_n β_m^{-n} + 1/(β_m - 1)` and `xi_not_mem` (compiled), `ξ_{k,m}` is transcendental for `m ≥ 4`. This is a second route, independent of Adamczewski–Bugeaud and of the Pisot conjecture.
+For every `k ≥ 1` (`certificate_pos`, 2026-11-30; `certificate_all` covers `k ≥ 2`, previously `k ∈ {2, …, 6}`): by **KLOSW Lemma 8** (external), `w` is echoing, since it is not eventually periodic by `word_not_eventuallyPeriodic`. By **Theorem 9** (external), `Σ w_n β^{-n}` lies in `ℚ(β)` or is transcendental for every algebraic `β` with `|β| > 1`. With `ξ_{k,m} = Σ w_n β_m^{-n} + 1/(β_m - 1)` and `xi_not_mem` (compiled), `ξ_{k,m}` is transcendental for `m ≥ 4`. This is a second route, independent of Adamczewski–Bugeaud and of the Pisot conjecture. **Compiled form and a correction (2026-11-30):** see the [conditional note](beta-klosw-conditional-2026-11-30.md). Lemma 8's proof also needs every return word of `0`, not just the first, and the certificates here cover the first only; `xi_transcendental` carries this as the hypothesis `ReturnCertificate`.
 
 ## Negative controls / counterexamples
 

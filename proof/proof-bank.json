@@ -6322,6 +6322,70 @@
       "declaration": "theorem shifted_factors_linear (k m : ℕ) (hk : 1 ≤ k) (hm : 3 ≤ m) (n : ℕ) (hn : 1 ≤ n) :"
     },
     {
+      "name": "Psc.BetaFamilyConditional.echoing_of_periodic",
+      "module": "PscVerif.BetaFamilyConditional",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyConditional.lean",
+      "line": 72,
+      "declaration": "theorem echoing_of_periodic {b : ℕ} (u : ℕ → Fin b) {p : ℕ} (hp : 0 < p)"
+    },
+    {
+      "name": "Psc.BetaFamilyConditional.isAlgebraic_r",
+      "module": "PscVerif.BetaFamilyConditional",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyConditional.lean",
+      "line": 131,
+      "declaration": "theorem isAlgebraic_r (B : Base m) : IsAlgebraic ℚ B.r := by"
+    },
+    {
+      "name": "Psc.BetaFamilyConditional.isAlgebraic_beta",
+      "module": "PscVerif.BetaFamilyConditional",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyConditional.lean",
+      "line": 139,
+      "declaration": "theorem isAlgebraic_beta (B : Base m) : IsAlgebraic ℚ B.beta := (isAlgebraic_r B).inv"
+    },
+    {
+      "name": "Psc.BetaFamilyConditional.exists_of_mem_adjoin",
+      "module": "PscVerif.BetaFamilyConditional",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyConditional.lean",
+      "line": 142,
+      "declaration": "theorem exists_of_mem_adjoin (B : Base m) {x : ℝ} (hx : x ∈ IntermediateField.adjoin ℚ {B.beta}) :"
+    },
+    {
+      "name": "Psc.BetaFamilyConditional.summable_word",
+      "module": "PscVerif.BetaFamilyConditional",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyConditional.lean",
+      "line": 176,
+      "declaration": "theorem summable_word (k : ℕ) (B : Base m) :"
+    },
+    {
+      "name": "Psc.BetaFamilyConditional.xi_eq",
+      "module": "PscVerif.BetaFamilyConditional",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyConditional.lean",
+      "line": 185,
+      "declaration": "theorem xi_eq (k : ℕ) (hm : 4 ≤ m) (B : Base m) :"
+    },
+    {
+      "name": "Psc.BetaFamilyConditional.xi_transcendental_of",
+      "module": "PscVerif.BetaFamilyConditional",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyConditional.lean",
+      "line": 204,
+      "declaration": "theorem xi_transcendental_of (E : (b : ℕ) → (ℕ → Fin b) → Prop) (h8 : Lemma8 E)"
+    },
+    {
+      "name": "Psc.BetaFamilyConditional.xi_transcendental",
+      "module": "PscVerif.BetaFamilyConditional",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyConditional.lean",
+      "line": 253,
+      "declaration": "theorem xi_transcendental (h8 : Lemma8 fun _ u => Echoing u)"
+    },
+    {
       "name": "Psc.BetaFamilyFixedWord.substitution_ne_nil",
       "module": "PscVerif.BetaFamilyFixedWord",
       "private": false,
@@ -64942,7 +65006,7 @@
     "proof/PscVerif/BHNearDiagonalAudit.lean": "f7daf9d0d9998813d39db7335054ad4f4c94dd828723633eea7bb656aa76579e",
     "proof/PscVerif/BHWindowChoiceAudit.lean": "2c28a7a1f0efaf78eea797c6d0ffefbd016d3646e98c53ba05f7ad30adca6f0f",
     "proof/PscVerif/BargeDiamondBridgeAudit.lean": "848f69a4b29250196404182dd0013b324ff0da147657927943c1f10d1641b70d",
-    "proof/PscVerif/BetaNumerationAudit.lean": "92e531a672f53b2a85d14a19bc1fa00af147c4b348d13d4bf4062c644b436efc",
+    "proof/PscVerif/BetaNumerationAudit.lean": "e6dbd11288cc2fa1141cfbc2719912819c06ab87052525342e074080610c53fb",
     "proof/PscVerif/C4CharacterOrbitsAudit.lean": "23c1dae1939fe054375bb8de0fa9add025b21728f38b98a98956cb0d8f50191f",
     "proof/PscVerif/C4FamilyCanonicalMeasureAudit.lean": "ec64b73d643eea4b815ece6a110cbe5637edfe9c377ec921bdf3746c6b55bab4",
     "proof/PscVerif/C4FamilyHaarAudit.lean": "ce2e947f905a7da206827c6c7c6fa97943eae3823dffd4bf3881da385f3f0607",
@@ -65009,6 +65073,7 @@
     "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed7.lean": "6a0fd19f928f8603b7e77140ee299a951d3519874aa487193876550b6505d85c",
     "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Data.lean": "7cc2f00c6dd47e7ca964ca2bdd7c89ac9225abfb3860a3b3bdb00476d54c158b",
     "proof/PscVerif/PscVerif/BetaFamilyComplexity.lean": "0b2a08f40c1b2b9b706ff5ef8b5ac4c3c295d5725f40ae7c5556421266687eaf",
+    "proof/PscVerif/PscVerif/BetaFamilyConditional.lean": "5e753475c527c242acf89cfb8701ab9e3f125bc585b9fd3b705b3e49907e39eb",
     "proof/PscVerif/PscVerif/BetaFamilyFixedWord.lean": "5682dd074352aefb0a1757927e5de82e84ff1c288cbf854a109c73cbd3b97b79",
     "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean": "35cc244d153ee7ead93919e8c0ec03f9f0981dc04cea8020f80dcce516f5c773",
     "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean": "57126335d60134df4e98b1f40ddcbb2e1aba0627a86c209be2afda2a0df37653",
@@ -65321,7 +65386,7 @@
     "proof/PscVerif/PscVerif/WeightModulus.lean": "97c282aad3c9e3b9d8f61de0c061bdb7330d07dc83c540063ac43ee56ea21ebf",
     "proof/PscVerif/PscVerif/Wielandt.lean": "9ce9994e540f660f451ee6a364fb665d25c7422d3f0b1c7ffdf66fb8cd71f6d6",
     "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean": "75edcb83b73bb41c2f99d0ee6e2ae13697b4e724ff52eb6f2da1e445d443bc89",
-    "proof/PscVerif/PscVerif.lean": "794e5037e2782222d86bfce023480d7d426ec9e4b1810c53b860bfecc7e3a504",
+    "proof/PscVerif/PscVerif.lean": "498618ad61a403695767e6b5d8001566cb8fce64d302ef813c5864a14f1b3649",
     "proof/PscVerif/lake-manifest.json": "7089f781dcbac1c268efbdb6af6822c1c46bf6a03230dd47168bcdbb75718fc2",
     "proof/PscVerif/lakefile.toml": "6e29b8d31552dad97a477c6ce60b016c3370d856886a4498a85e78a712e3489a",
     "proof/PscVerif/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88",
