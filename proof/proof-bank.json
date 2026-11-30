@@ -6098,11 +6098,19 @@
       "declaration": "theorem xi_complexity_unbounded (k m : ℕ) (hk : 1 ≤ k) (hm : 3 ≤ m) :"
     },
     {
+      "name": "Psc.BetaFamilyUniform.certificate_pos",
+      "module": "PscVerif.BetaFamilyAllK",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyAllK.lean",
+      "line": 21,
+      "declaration": "theorem certificate_pos (k : Nat) (hk : 1 ≤ k) :"
+    },
+    {
       "name": "Psc.BetaFamilyBalancedPairs.bal_iff",
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 76,
+      "line": 88,
       "declaration": "theorem bal_iff (u v : W) :"
     },
     {
@@ -6110,23 +6118,47 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 80,
+      "line": 92,
       "declaration": "theorem splitAux_bal : ∀ (n : Nat) (u v au av : W), ∀ c ∈ splitAux n u v au av, bal c.1 c.2 = true"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.count_snoc_int",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 107,
+      "declaration": "theorem count_snoc_int (w : W) (a i : Nat) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.splitGo_eq",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 114,
+      "declaration": "theorem splitGo_eq : ∀ (u v ru rv : W) (d0 d1 d2 : Int),"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.split_spec",
+      "module": "PscVerif.BetaFamilyBalancedPairs",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
+      "line": 147,
+      "declaration": "theorem split_spec (p : W × W) : split p = splitAux p.1.length p.1 p.2 [] [] := by"
     },
     {
       "name": "Psc.BetaFamilyBalancedPairs.split_bal",
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 95,
-      "declaration": "theorem split_bal (p : W × W) : ∀ c ∈ split p, bal c.1 c.2 = true := splitAux_bal _ _ _ _ _"
+      "line": 152,
+      "declaration": "theorem split_bal (p : W × W) : ∀ c ∈ split p, bal c.1 c.2 = true := by"
     },
     {
       "name": "Psc.BetaFamilyBalancedPairs.count_append_eq",
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 97,
+      "line": 155,
       "declaration": "theorem count_append_eq {x y x' y' : W} (a : Nat) (h : (x ++ y).count a = (x' ++ y').count a)"
     },
     {
@@ -6134,7 +6166,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 103,
+      "line": 161,
       "declaration": "theorem splitAux_flatten : ∀ (n : Nat) (u v au av : W), u.length = n → v.length = n →"
     },
     {
@@ -6142,7 +6174,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 143,
+      "line": 201,
       "declaration": "theorem split_flatten (p : W × W) (hl : p.1.length = p.2.length) (h1 : Letters p.1)"
     },
     {
@@ -6150,7 +6182,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 177,
+      "line": 235,
       "declaration": "theorem closed_of_closedB {k : Nat} {G : List (W × W)} (h : closedB k G = true) : Closed k G := by"
     },
     {
@@ -6158,7 +6190,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 182,
+      "line": 240,
       "declaration": "theorem exists_mem_zip {G : List (W × W)} {R : List Nat} (hl : G.length = R.length) {p : W × W}"
     },
     {
@@ -6166,7 +6198,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 190,
+      "line": 248,
       "declaration": "theorem reach_of_rankB {k : Nat} {G : List (W × W)} {R : List Nat} (h : rankB k G R = true)"
     },
     {
@@ -6174,7 +6206,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 213,
+      "line": 271,
       "declaration": "theorem gen_of_depthB {k : Nat} {seed : W × W} {G : List (W × W)} {D : List Nat}"
     },
     {
@@ -6182,7 +6214,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 238,
+      "line": 296,
       "declaration": "theorem s1_val (k : Nat) (a : Fin 3) : (substitution k a).map Fin.val = s1 k a := by"
     },
     {
@@ -6190,7 +6222,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 242,
+      "line": 300,
       "declaration": "theorem img_val (k : Nat) (w : List (Fin 3)) :"
     },
     {
@@ -6198,7 +6230,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 265,
+      "line": 323,
       "declaration": "theorem pref_val (k L : Nat) (hL : L ≤ ((subst (substitution k))^[2 * 2] [0]).length) :"
     },
     {
@@ -6206,7 +6238,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 276,
+      "line": 334,
       "declaration": "theorem iter4_val (k : Nat) :"
     },
     {
@@ -6214,7 +6246,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 285,
+      "line": 343,
       "declaration": "theorem pref_eq (k L : Nat) (hL : L ≤ (img k (img k [0])).length) :"
     },
     {
@@ -6222,7 +6254,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 298,
+      "line": 356,
       "declaration": "theorem lifted_of_liftB {k : Nat} {G : List (W × W)} (h : liftB k G = true) :"
     },
     {
@@ -6230,7 +6262,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 305,
+      "line": 363,
       "declaration": "theorem bal_of_gen {k : Nat} {seed p : W × W} (h : Gen k seed p) : bal p.1 p.2 = true := by"
     },
     {
@@ -6238,7 +6270,7 @@
       "module": "PscVerif.BetaFamilyBalancedPairs",
       "private": false,
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean",
-      "line": 326,
+      "line": 384,
       "declaration": "theorem certificate_of_checks {k : Nat} {y : W} {G : List (W × W)} {R D : List Nat}"
     },
     {
@@ -6304,6 +6336,342 @@
       "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsData.lean",
       "line": 463,
       "declaration": "theorem wrong_parameter_refused : closedB 5 cert4 = false := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.range_chunks",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1.lean",
+      "line": 32,
+      "declaration": "theorem range_chunks : List.range 515 ="
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.length_cert1",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1.lean",
+      "line": 67,
+      "declaration": "theorem length_cert1 : cert1.length = 515 := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closedIdx_cert1",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1.lean",
+      "line": 69,
+      "declaration": "theorem closedIdx_cert1 : closedIdxB 1 cert1 cS = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.rank_cert1",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1.lean",
+      "line": 81,
+      "declaration": "theorem rank_cert1 : rankIdxB cert1 cS rS wS = true := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.seed_cert1",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1.lean",
+      "line": 83,
+      "declaration": "theorem seed_cert1 : seedIdxB ([0] ++ y1, y1 ++ [0]) cert1 sS = true := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.depth_cert1",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1.lean",
+      "line": 85,
+      "declaration": "theorem depth_cert1 : depthIdxB cert1 cS sS dS pS = true := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.certificate1",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1.lean",
+      "line": 88,
+      "declaration": "theorem certificate1 : Certificate 1 ([0] ++ y1, y1 ++ [0]) cert1 :="
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_0",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed0",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed0.lean",
+      "line": 19,
+      "declaration": "theorem closed_0 : (List.range' 0 157).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_3",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed0",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed0.lean",
+      "line": 22,
+      "declaration": "theorem closed_3 : (List.range' 244 24).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_11",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed0",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed0.lean",
+      "line": 25,
+      "declaration": "theorem closed_11 : (List.range' 410 2).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_14",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed0",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed0.lean",
+      "line": 28,
+      "declaration": "theorem closed_14 : (List.range' 438 8).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_31",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed0",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed0.lean",
+      "line": 31,
+      "declaration": "theorem closed_31 : (List.range' 511 3).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_1",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed1.lean",
+      "line": 19,
+      "declaration": "theorem closed_1 : (List.range' 157 48).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_9",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed1.lean",
+      "line": 22,
+      "declaration": "theorem closed_9 : (List.range' 389 14).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_17",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed1.lean",
+      "line": 25,
+      "declaration": "theorem closed_17 : (List.range' 452 6).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_21",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed1.lean",
+      "line": 28,
+      "declaration": "theorem closed_21 : (List.range' 481 5).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_32",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed1",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed1.lean",
+      "line": 31,
+      "declaration": "theorem closed_32 : (List.range' 514 1).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_2",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed2",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed2.lean",
+      "line": 19,
+      "declaration": "theorem closed_2 : (List.range' 205 39).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_6",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed2",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed2.lean",
+      "line": 22,
+      "declaration": "theorem closed_6 : (List.range' 326 21).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_25",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed2",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed2.lean",
+      "line": 25,
+      "declaration": "theorem closed_25 : (List.range' 493 5).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_26",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed2",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed2.lean",
+      "line": 28,
+      "declaration": "theorem closed_26 : (List.range' 498 4).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_4",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed3",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed3.lean",
+      "line": 19,
+      "declaration": "theorem closed_4 : (List.range' 268 38).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_5",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed3",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed3.lean",
+      "line": 22,
+      "declaration": "theorem closed_5 : (List.range' 306 20).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_7",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed3",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed3.lean",
+      "line": 25,
+      "declaration": "theorem closed_7 : (List.range' 347 22).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_20",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed3",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed3.lean",
+      "line": 28,
+      "declaration": "theorem closed_20 : (List.range' 473 8).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_23",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed3",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed3.lean",
+      "line": 31,
+      "declaration": "theorem closed_23 : (List.range' 491 1).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_8",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed4",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed4.lean",
+      "line": 19,
+      "declaration": "theorem closed_8 : (List.range' 369 20).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_12",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed4",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed4.lean",
+      "line": 22,
+      "declaration": "theorem closed_12 : (List.range' 412 14).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_13",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed4",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed4.lean",
+      "line": 25,
+      "declaration": "theorem closed_13 : (List.range' 426 12).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_15",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed4",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed4.lean",
+      "line": 28,
+      "declaration": "theorem closed_15 : (List.range' 446 4).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_24",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed4",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed4.lean",
+      "line": 31,
+      "declaration": "theorem closed_24 : (List.range' 492 1).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_10",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed5",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed5.lean",
+      "line": 19,
+      "declaration": "theorem closed_10 : (List.range' 403 7).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_19",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed5",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed5.lean",
+      "line": 22,
+      "declaration": "theorem closed_19 : (List.range' 466 7).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_28",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed5",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed5.lean",
+      "line": 25,
+      "declaration": "theorem closed_28 : (List.range' 504 3).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_29",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed5",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed5.lean",
+      "line": 28,
+      "declaration": "theorem closed_29 : (List.range' 507 2).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_30",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed5",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed5.lean",
+      "line": 31,
+      "declaration": "theorem closed_30 : (List.range' 509 2).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_16",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed6",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed6.lean",
+      "line": 19,
+      "declaration": "theorem closed_16 : (List.range' 450 2).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_22",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed6",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed6.lean",
+      "line": 22,
+      "declaration": "theorem closed_22 : (List.range' 486 5).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_18",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed7",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed7.lean",
+      "line": 19,
+      "declaration": "theorem closed_18 : (List.range' 458 8).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.closed_27",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Closed7",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed7.lean",
+      "line": 22,
+      "declaration": "theorem closed_27 : (List.range' 502 2).all closedAt = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.decB_four_lt",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Data",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Data.lean",
+      "line": 1093,
+      "declaration": "theorem decB_four_lt : ∀ (f n a : Nat), a ∈ decB 4 f n → a < 3"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.K1.letters_cert1",
+      "module": "PscVerif.BetaFamilyBalancedPairsK1Data",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Data.lean",
+      "line": 1104,
+      "declaration": "theorem letters_cert1 : lettersB cert1 = true := by"
     },
     {
       "name": "Psc.BetaFamilyComplexity.it_append",
@@ -6488,6 +6856,70 @@
       "source": "proof/PscVerif/PscVerif/BetaFamilyComplexity.lean",
       "line": 245,
       "declaration": "theorem shifted_factors_linear (k m : ℕ) (hk : 1 ≤ k) (hm : 3 ≤ m) (n : ℕ) (hn : 1 ≤ n) :"
+    },
+    {
+      "name": "Psc.BetaFamilyConditional.echoing_of_periodic",
+      "module": "PscVerif.BetaFamilyConditional",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyConditional.lean",
+      "line": 74,
+      "declaration": "theorem echoing_of_periodic {b : ℕ} (u : ℕ → Fin b) {p : ℕ} (hp : 0 < p)"
+    },
+    {
+      "name": "Psc.BetaFamilyConditional.isAlgebraic_r",
+      "module": "PscVerif.BetaFamilyConditional",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyConditional.lean",
+      "line": 138,
+      "declaration": "theorem isAlgebraic_r (B : Base m) : IsAlgebraic ℚ B.r := by"
+    },
+    {
+      "name": "Psc.BetaFamilyConditional.isAlgebraic_beta",
+      "module": "PscVerif.BetaFamilyConditional",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyConditional.lean",
+      "line": 146,
+      "declaration": "theorem isAlgebraic_beta (B : Base m) : IsAlgebraic ℚ B.beta := (isAlgebraic_r B).inv"
+    },
+    {
+      "name": "Psc.BetaFamilyConditional.exists_of_mem_adjoin",
+      "module": "PscVerif.BetaFamilyConditional",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyConditional.lean",
+      "line": 149,
+      "declaration": "theorem exists_of_mem_adjoin (B : Base m) {x : ℝ} (hx : x ∈ IntermediateField.adjoin ℚ {B.beta}) :"
+    },
+    {
+      "name": "Psc.BetaFamilyConditional.summable_word",
+      "module": "PscVerif.BetaFamilyConditional",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyConditional.lean",
+      "line": 183,
+      "declaration": "theorem summable_word (k : ℕ) (B : Base m) :"
+    },
+    {
+      "name": "Psc.BetaFamilyConditional.xi_eq",
+      "module": "PscVerif.BetaFamilyConditional",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyConditional.lean",
+      "line": 192,
+      "declaration": "theorem xi_eq (k : ℕ) (hm : 4 ≤ m) (B : Base m) :"
+    },
+    {
+      "name": "Psc.BetaFamilyConditional.xi_transcendental_of",
+      "module": "PscVerif.BetaFamilyConditional",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyConditional.lean",
+      "line": 211,
+      "declaration": "theorem xi_transcendental_of (E : (b : ℕ) → (ℕ → Fin b) → Prop) (h8 : Lemma8 E)"
+    },
+    {
+      "name": "Psc.BetaFamilyConditional.xi_transcendental",
+      "module": "PscVerif.BetaFamilyConditional",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyConditional.lean",
+      "line": 260,
+      "declaration": "theorem xi_transcendental (h8 : Lemma8 fun _ u => Echoing u)"
     },
     {
       "name": "Psc.BetaFamilyFixedWord.substitution_ne_nil",
@@ -6704,6 +7136,1214 @@
       "source": "proof/PscVerif/PscVerif/BetaFamilyFixedWord.lean",
       "line": 350,
       "declaration": "theorem xi_unique (k m : ℕ) (hk : 1 ≤ k) (hm : 4 ≤ m) (B : Psc.BetaMetallicUnique.Base m) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.sum_map_letters",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 30,
+      "declaration": "theorem sum_map_letters (f : Nat → Nat) : ∀ w : W, Letters w →"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.count_img",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 39,
+      "declaration": "theorem count_img (k a : Nat) (w : W) (h : Letters w) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.img_bal",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 45,
+      "declaration": "theorem img_bal (k : Nat) {u v : W} (hu : Letters u) (hv : Letters v) (h : bal u v = true) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.length_eq_counts",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 51,
+      "declaration": "theorem length_eq_counts (w : W) (h : Letters w) : w.length = w.count 0 + w.count 1 + w.count 2 := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.length_eq_of_bal",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 56,
+      "declaration": "theorem length_eq_of_bal {u v : W} (hu : Letters u) (hv : Letters v) (h : bal u v = true) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.letters_sq",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 61,
+      "declaration": "theorem letters_sq (k b : Nat) : Letters (sq k b) := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.letters_img",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 70,
+      "declaration": "theorem letters_img (k : Nat) (w : W) : Letters (img k w) := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.at'_mem",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 81,
+      "declaration": "theorem at'_mem {G : List (W × W)} {i : Nat} (h : i < G.length) : at' G i ∈ G := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.exists_at'",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 84,
+      "declaration": "theorem exists_at' {G : List (W × W)} {p : W × W} (h : p ∈ G) : ∃ i < G.length, at' G i = p := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.children_idx",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 119,
+      "declaration": "theorem children_idx (h : closedIdxB k G C = true) {i : Nat} (hi : i < G.length) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.closed_of_idx",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 124,
+      "declaration": "theorem closed_of_idx (h : closedIdxB k G C = true) : Closed k G := by"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.reach_of_idx",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 132,
+      "declaration": "theorem reach_of_idx (h : closedIdxB k G C = true) {R Wt : List Nat}"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.gen_of_idx",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 159,
+      "declaration": "theorem gen_of_idx (h : closedIdxB k G C = true) {seed : W × W} {S D P : List Nat}"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.lifted_of_idx",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 190,
+      "declaration": "theorem lifted_of_idx (hl : lettersB G = true) (hgen : ∀ p ∈ G, bal p.1 p.2 = true) :"
+    },
+    {
+      "name": "Psc.BetaFamilyBalancedPairs.certificate_of_idx",
+      "module": "PscVerif.BetaFamilyIndexed",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+      "line": 204,
+      "declaration": "theorem certificate_of_idx {k : Nat} {y : W} {G : List (W × W)} {C : List (List Nat)}"
+    },
+    {
+      "name": "Psc.BetaFamilyReturnCertificate.letters_cand",
+      "module": "PscVerif.BetaFamilyReturnCertificate",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturnCertificate.lean",
+      "line": 35,
+      "declaration": "theorem letters_cand (k : Nat) : ∀ y ∈ cand k, Letters y := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturnCertificate.extend",
+      "module": "PscVerif.BetaFamilyReturnCertificate",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturnCertificate.lean",
+      "line": 44,
+      "declaration": "theorem extend {k : Nat} {seed : W × W} {G : List (W × W)} (hG : Certificate k seed G)"
+    },
+    {
+      "name": "Psc.BetaFamilyReturnCertificate.extend_of_retB",
+      "module": "PscVerif.BetaFamilyReturnCertificate",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturnCertificate.lean",
+      "line": 93,
+      "declaration": "theorem extend_of_retB {k : Nat} {seed : W × W} {G : List (W × W)} (hG : Certificate k seed G)"
+    },
+    {
+      "name": "Psc.BetaFamilyReturnCertificate.ret2",
+      "module": "PscVerif.BetaFamilyReturnCertificate",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturnCertificate.lean",
+      "line": 101,
+      "declaration": "theorem ret2 : retB 2 Data.cert2 = true := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyReturnCertificate.ret3",
+      "module": "PscVerif.BetaFamilyReturnCertificate",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturnCertificate.lean",
+      "line": 102,
+      "declaration": "theorem ret3 : retB 3 Data.cert3 = true := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyReturnCertificate.ret4",
+      "module": "PscVerif.BetaFamilyReturnCertificate",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturnCertificate.lean",
+      "line": 103,
+      "declaration": "theorem ret4 : retB 4 Data.cert4 = true := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyReturnCertificate.ret1",
+      "module": "PscVerif.BetaFamilyReturnCertificate",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturnCertificate.lean",
+      "line": 106,
+      "declaration": "theorem ret1 : retB 1 K1.cert1 = true := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyReturnCertificate.retS_check",
+      "module": "PscVerif.BetaFamilyReturnCertificate",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturnCertificate.lean",
+      "line": 121,
+      "declaration": "theorem retS_check : retS.all checkPair = true := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyReturnCertificate.retPairs_eq",
+      "module": "PscVerif.BetaFamilyReturnCertificate",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturnCertificate.lean",
+      "line": 123,
+      "declaration": "theorem retPairs_eq (k : Nat) : retPairs k = retS.map (instP k) := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturnCertificate.extend_uniform",
+      "module": "PscVerif.BetaFamilyReturnCertificate",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturnCertificate.lean",
+      "line": 127,
+      "declaration": "theorem extend_uniform (k : Nat) (hk : 5 ≤ k) :"
+    },
+    {
+      "name": "Psc.BetaFamilyReturnCertificate.isReturn_111",
+      "module": "PscVerif.BetaFamilyReturnCertificate",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturnCertificate.lean",
+      "line": 150,
+      "declaration": "theorem isReturn_111 : IsReturn 2 [1, 1, 1] := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturnCertificate.seedOnly_not_returnClosed",
+      "module": "PscVerif.BetaFamilyReturnCertificate",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturnCertificate.lean",
+      "line": 161,
+      "declaration": "theorem seedOnly_not_returnClosed : ¬ ReturnCertificate 2 Data.cert2 := fun h =>"
+    },
+    {
+      "name": "Psc.BetaFamilyReturnCertificate.returnCertificate_pos",
+      "module": "PscVerif.BetaFamilyReturnCertificate",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturnCertificate.lean",
+      "line": 168,
+      "declaration": "theorem returnCertificate_pos (k : Nat) (hk : 1 ≤ k) : ∃ G, ReturnCertificate k G := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturnCertificate.xi_transcendental_klosw",
+      "module": "PscVerif.BetaFamilyReturnCertificate",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturnCertificate.lean",
+      "line": 179,
+      "declaration": "theorem xi_transcendental_klosw (h8 : Lemma8 fun _ u => Echoing u)"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.takeWhile_zero",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 37,
+      "declaration": "theorem takeWhile_zero (a r : W) (ha : 0 ∉ a) : (a ++ 0 :: r).takeWhile (· ≠ 0) = a := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.firstGap_eq",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 46,
+      "declaration": "theorem firstGap_eq (a r : W) (ha : 0 ∉ a) : firstGap (a ++ 0 :: r) = a := takeWhile_zero a r ha"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.lastGap_eq",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 48,
+      "declaration": "theorem lastGap_eq (s a : W) (ha : 0 ∉ a) : lastGap (s ++ 0 :: a) = a := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.exists_first_zero",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 53,
+      "declaration": "theorem exists_first_zero : ∀ l : W, 0 ∈ l → ∃ a r, l = a ++ 0 :: r ∧ 0 ∉ a"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.exists_last_zero",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 61,
+      "declaration": "theorem exists_last_zero (l : W) (h : 0 ∈ l) : ∃ s a, l = s ++ 0 :: a ∧ 0 ∉ a := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.firstGap_append",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 67,
+      "declaration": "theorem firstGap_append (l₁ l₂ : W) (h : 0 ∈ l₁) : firstGap (l₁ ++ l₂) = firstGap l₁ := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.lastGap_append",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 71,
+      "declaration": "theorem lastGap_append (l₁ l₂ : W) (h : 0 ∈ l₂) : lastGap (l₁ ++ l₂) = lastGap l₂ := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.two_le_count",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 76,
+      "declaration": "theorem two_le_count (l y : W) (h : Ret l y) : 2 ≤ l.count 0 := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.ret_append",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 82,
+      "declaration": "theorem ret_append (l₁ l₂ y : W) (h : Ret (l₁ ++ l₂) y) :"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.not_ret_of_count",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 117,
+      "declaration": "theorem not_ret_of_count (l y : W) (h : l.count 0 < 2) : ¬ Ret l y :="
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.suf_pre_mem",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 131,
+      "declaration": "theorem suf_pre_mem (k : Nat) {a b : W} (ha : a ∈ sufs k) (hb : b ∈ pres) : a ++ b ∈ cand k := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.zero_free_rep",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 138,
+      "declaration": "theorem zero_free_rep (k : Nat) : 0 ∉ List.replicate k 1 ++ [2] := by simp"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.sq_zero",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 140,
+      "declaration": "theorem sq_zero (k : Nat) : Psc.BetaFamilyBalancedPairs.sq k 0 = blk k := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.sq_one",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 143,
+      "declaration": "theorem sq_one (k : Nat) :"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.sq_two",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 147,
+      "declaration": "theorem sq_two (k a : Nat) (ha : 2 ≤ a) : Psc.BetaFamilyBalancedPairs.sq k a = [1, 1] ++ blk k := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.count_blk",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 151,
+      "declaration": "theorem count_blk (k : Nat) (s : W) (hs : 0 ∉ s) : (s ++ blk k).count 0 = 1 := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.lastGap_blk",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 154,
+      "declaration": "theorem lastGap_blk (k : Nat) (s : W) : lastGap (s ++ blk k) = List.replicate k 1 ++ [2] :="
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.firstGap_blk",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 157,
+      "declaration": "theorem firstGap_blk (k : Nat) (r : W) : firstGap (blk k ++ r) = [] := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.zero_mem_flat",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 160,
+      "declaration": "theorem zero_mem_flat (k n : Nat) (hn : 0 < n) : 0 ∈ (List.replicate n (blk k)).flatten := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.lastGap_flat",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 164,
+      "declaration": "theorem lastGap_flat (k n : Nat) (hn : 0 < n) (s : W) :"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.firstGap_flat",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 170,
+      "declaration": "theorem firstGap_flat (k n : Nat) (r : W) (h : firstGap r = []) :"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.block_flat",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 183,
+      "declaration": "theorem block_flat (k : Nat) :"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.block",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 198,
+      "declaration": "theorem block (k a : Nat) : Block k (Psc.BetaFamilyBalancedPairs.sq k a) := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.img_ret",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 238,
+      "declaration": "theorem img_ret (k : Nat) : ∀ (u : W) (y : W), Ret (img k u) y → y ∈ cand k"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.bal_rotate",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 263,
+      "declaration": "theorem bal_rotate (y : W) : bal ([0] ++ y) (y ++ [0]) = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.splitAux_return",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 268,
+      "declaration": "theorem splitAux_return : ∀ (u z accu accv : W), u.length = z.length + 1 → 0 ∉ u → 0 ∉ z →"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.splitAux_cons",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 294,
+      "declaration": "theorem splitAux_cons (n a b : Nat) (u v accu accv : W) :"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.split_return",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 300,
+      "declaration": "theorem split_return (y : W) (hy : 0 ∉ y) : split ([0] ++ y, y ++ [0]) = [([0] ++ y, y ++ [0])] := by"
+    },
+    {
+      "name": "Psc.BetaFamilyReturns.occurs_mem_cand",
+      "module": "PscVerif.BetaFamilyReturns",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyReturns.lean",
+      "line": 323,
+      "declaration": "theorem occurs_mem_cand (k : Nat) (y : W) (hy : 0 ∉ y)"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.rpt_zero",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 36,
+      "declaration": "@[simp] theorem rpt_zero {α : Type} (w : List α) : rpt w 0 = [] := rfl"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.rpt_succ",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 38,
+      "declaration": "theorem rpt_succ {α : Type} (w : List α) (n : Nat) : rpt w (n + 1) = w ++ rpt w n := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.rpt_add",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 41,
+      "declaration": "theorem rpt_add {α : Type} (w : List α) (a b : Nat) : rpt w (a + b) = rpt w a ++ rpt w b := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.rpt_succ'",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 46,
+      "declaration": "theorem rpt_succ' {α : Type} (w : List α) (n : Nat) : rpt w (n + 1) = rpt w n ++ w := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.length_rpt",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 49,
+      "declaration": "theorem length_rpt {α : Type} (w : List α) (n : Nat) : (rpt w n).length = n * w.length := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.rpt_single",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 54,
+      "declaration": "theorem rpt_single {α : Type} (a : α) (n : Nat) : rpt [a] n = List.replicate n a := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.rpt_rot",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 60,
+      "declaration": "theorem rpt_rot {α : Type} (u v : List α) (n : Nat) : u ++ rpt (v ++ u) n = rpt (u ++ v) n ++ u := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.rpt_split",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 68,
+      "declaration": "theorem rpt_split {α : Type} (u v : List α) (n : Nat) :"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.mem_rpt",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 73,
+      "declaration": "theorem mem_rpt {α : Type} {w : List α} {n : Nat} {x : α} (h : x ∈ rpt w n) : x ∈ w := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.mem_rpt_of_pos",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 78,
+      "declaration": "theorem mem_rpt_of_pos {α : Type} {w : List α} {n : Nat} {x : α} (hn : 1 ≤ n) (h : x ∈ w) :"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.instL_nil",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 102,
+      "declaration": "@[simp] theorem instL_nil (k : Nat) : instL k [] = [] := by simp [instL]"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.instL_cons",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 104,
+      "declaration": "@[simp] theorem instL_cons (k : Nat) (t : Tok) (ts : List Tok) :"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.inst_l",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 107,
+      "declaration": "@[simp] theorem inst_l (k a : Nat) : inst k (.l a) = [a] := by simp [inst]"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.inst_r",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 109,
+      "declaration": "theorem inst_r (k : Nat) (w : List Tok) (c : Int) :"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.instL_append",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 112,
+      "declaration": "@[simp] theorem instL_append (k : Nat) (u v : List Tok) :"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.instL_rpt",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 118,
+      "declaration": "theorem instL_rpt (k : Nat) (w : List Tok) (n : Nat) : instL k (rpt w n) = rpt (instL k w) n := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.simgL_nil",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 146,
+      "declaration": "@[simp] theorem simgL_nil : simgL [] = [] := by simp [simgL]"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.simgL_cons",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 148,
+      "declaration": "@[simp] theorem simgL_cons (t : Tok) (ts : List Tok) : simgL (t :: ts) = simg t ++ simgL ts := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.simgL_append",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 151,
+      "declaration": "theorem simgL_append (u v : List Tok) : simgL (u ++ v) = simgL u ++ simgL v := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.img_append",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 156,
+      "declaration": "theorem img_append (k : Nat) (u v : W) : img k (u ++ v) = img k u ++ img k v := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.img_rpt",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 159,
+      "declaration": "theorem img_rpt (k : Nat) (w : W) (n : Nat) : img k (rpt w n) = rpt (img k w) n := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.instL_per",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 164,
+      "declaration": "theorem instL_per (k : Nat) : instL k per = [0] ++ List.replicate k 1 ++ [2] := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.sqT_val",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 167,
+      "declaration": "theorem sqT_val (k a : Nat) : instL k (sqT a) = BetaFamilyBalancedPairs.sq k a := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.img_inst",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 175,
+      "declaration": "theorem img_inst (k : Nat) : ∀ t : Tok, img k (inst k t) = instL k (simg t)"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.img_instL",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 181,
+      "declaration": "theorem img_instL (k : Nat) : ∀ ts : List Tok, img k (instL k ts) = instL k (simgL ts)"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.go_nil_left",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 213,
+      "declaration": "@[simp] theorem go_nil_left (s : St) (v : W) : go s [] v = ([], s) := by cases v <;> rfl"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.go_nil_right",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 215,
+      "declaration": "@[simp] theorem go_nil_right (s : St) (u : W) : go s u [] = ([], s) := by cases u <;> rfl"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.go_cons",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 217,
+      "declaration": "theorem go_cons (s : St) (a b : Nat) (u v : W) :"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.splitGo_go",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 221,
+      "declaration": "theorem splitGo_go : ∀ (u v ru rv : W) (d0 d1 d2 : Int),"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.split_eq_go",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 240,
+      "declaration": "theorem split_eq_go (p : W × W) : split p = (go reset p.1 p.2).1 := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.go_append",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 244,
+      "declaration": "theorem go_append : ∀ (s : St) (x y u v : W), x.length = y.length →"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.go_rpt",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 256,
+      "declaration": "theorem go_rpt (s : St) (x y : W) (o : List (W × W)) (hl : x.length = y.length)"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.addv_zero_right",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 264,
+      "declaration": "theorem addv_zero_right (x : Int × Int × Int) : addv x (dvec 0 0) = x ∧ addv x (dvec 1 1) = x ∧"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.addv_same",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 268,
+      "declaration": "theorem addv_same (x : Int × Int × Int) (a : Nat) : addv x (dvec a a) = x := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.go_same_open",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 272,
+      "declaration": "theorem go_same_open (d : Int × Int × Int) (hd : d ≠ (0, 0, 0)) :"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.go_same_reset",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 283,
+      "declaration": "theorem go_same_reset : ∀ w : W, go reset w w = (w.map fun a => ([a], [a]), reset)"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.go_flatten",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 292,
+      "declaration": "theorem go_flatten : ∀ (s : St) (u v : W), u.length = v.length →"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.go_state",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 316,
+      "declaration": "theorem go_state : ∀ (s : St) (u v : W), u.length = v.length →"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.go_reset_bal",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 339,
+      "declaration": "theorem go_reset_bal (u v : W) (hl : u.length = v.length) (hb : bal u v = true) :"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.split_append",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 351,
+      "declaration": "theorem split_append (u v u' v' : W) (hl : u.length = v.length) (hb : bal u v = true) :"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.split_rpt",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 357,
+      "declaration": "theorem split_rpt (u v : W) (hl : u.length = v.length) (hb : bal u v = true) (n : Nat) :"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.tokBeq_eq",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 380,
+      "declaration": "theorem tokBeq_eq : ∀ t t' : Tok, tokBeq t t' = true → t = t'"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.tokBeqL_eq",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 387,
+      "declaration": "theorem tokBeqL_eq : ∀ ts ts' : List Tok, tokBeqL ts ts' = true → ts = ts'"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.orl_eq_some",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 534,
+      "declaration": "theorem orl_eq_some {α : Type} {x : Option α} {f : Unit → Option α} {a : α} (h : orl x f = some a) :"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.inst_unfold",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 631,
+      "declaration": "theorem inst_unfold (w : List Tok) (c : Int) (hc : -4 ≤ c) :"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.inst_block",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 636,
+      "declaration": "theorem inst_block (w : List Tok) (c m : Int) (hm : -5 ≤ m) (hmc : m ≤ c) (A : List Tok) :"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.expandL_append",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 642,
+      "declaration": "theorem expandL_append (x y : List Item) : expandL k (x ++ y) = expandL k x ++ expandL k y := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.sstep_inst",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 648,
+      "declaration": "theorem sstep_inst (s : SSt) (a b : Nat) :"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.sstBeq_eq",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 655,
+      "declaration": "theorem sstBeq_eq {s t : SSt} (h : sstBeq s t = true) : s = t := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.unfold1_sound",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 663,
+      "declaration": "theorem unfold1_sound (X X' : List Tok) (h : unfold1 X = some X') : instL k X' = instL k X := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.peelEnd_sound",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 673,
+      "declaration": "theorem peelEnd_sound (S S1 : List Tok) (a : Nat) (h : peelEnd S = some (S1, a)) :"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.rotLoop_sound",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 692,
+      "declaration": "theorem rotLoop_sound : ∀ (xs S S' : List Tok), rotLoop xs S = some S' → ∀ n : Nat,"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.tryRotate_sound",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 713,
+      "declaration": "theorem tryRotate_sound (Y : List Tok) (t : List Int) (Y' : List Tok) (h : tryRotate Y t = some Y') :"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.splitAt_sound",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 729,
+      "declaration": "theorem splitAt_sound : ∀ (f : Nat) (u S : List Tok) (z : List Int) (u' v' : List Tok),"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.tryPhase_sound",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 749,
+      "declaration": "theorem tryPhase_sound (X Y X' : List Tok) (h : tryPhase X Y = some X') : instL k X' = instL k X := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.rotA_sound",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 770,
+      "declaration": "theorem rotA_sound : Sound k rotA := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.rotB_sound",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 782,
+      "declaration": "theorem rotB_sound : Sound k rotB := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.phaseA_sound",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 794,
+      "declaration": "theorem phaseA_sound : Sound k phaseA := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.phaseB_sound",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 808,
+      "declaration": "theorem phaseB_sound : Sound k phaseB := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.unfoldAB_sound",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 822,
+      "declaration": "theorem unfoldAB_sound : Sound k unfoldAB := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.rewrite_sound",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 839,
+      "declaration": "theorem rewrite_sound : Sound k rewrite := by"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.eng_sound",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 854,
+      "declaration": "theorem eng_sound : ∀ (n : Nat) (A B : List Tok) (s : SSt) (o : List Item) (s' : SSt),"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.popOnes_spec",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 1012,
+      "declaration": "theorem popOnes_spec : ∀ (xs : List Tok) (n : Nat), ∃ j,"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.normStep_sound",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 1029,
+      "declaration": "theorem normStep_sound (acc : List Tok) (t : Tok) :"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.foldl_normStep_sound",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 1055,
+      "declaration": "theorem foldl_normStep_sound : ∀ (S acc : List Tok),"
+    },
+    {
+      "name": "Psc.BetaFamilySymbolic.norm_sound",
+      "module": "PscVerif.BetaFamilySymbolic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean",
+      "line": 1062,
+      "declaration": "theorem norm_sound (S : List Tok) : instL k (norm S) = instL k S := by"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.pairBeq_eq",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 150,
+      "declaration": "theorem pairBeq_eq {p q : List Tok × List Tok} (h : pairBeq p q = true) : p = q := by"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.mem_fam_of_inFam",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 156,
+      "declaration": "theorem mem_fam_of_inFam (k : Nat) {p : List Tok × List Tok} (h : inFam p = true) :"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.mem_lettersT",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 183,
+      "declaration": "theorem mem_lettersT (k : Nat) : ∀ (t : Tok) (a : Nat), a ∈ inst k t → a ∈ lettersT t"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.mem_lettersL",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 188,
+      "declaration": "theorem mem_lettersL (k : Nat) : ∀ (ts : List Tok) (a : Nat), a ∈ instL k ts → a ∈ lettersL ts"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.mem_sureT",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 198,
+      "declaration": "theorem mem_sureT (k : Nat) (hk : 5 ≤ k) : ∀ (t : Tok) (a : Nat), a ∈ sureT t → a ∈ inst k t"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.mem_sureL",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 206,
+      "declaration": "theorem mem_sureL (k : Nat) (hk : 5 ≤ k) : ∀ (ts : List Tok) (a : Nat), a ∈ sureL ts → a ∈ instL k ts"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.allIn_sound",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 250,
+      "declaration": "theorem allIn_sound (k : Nat) (hk : 5 ≤ k) : ∀ i : Item, allIn i = true → ∀ c ∈ expand k i, c ∈ fam k"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.allInL_sound",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 265,
+      "declaration": "theorem allInL_sound (k : Nat) (hk : 5 ≤ k) : ∀ o : List Item, allInL o = true → ∀ c ∈ expandL k o, c ∈ fam k"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.hasCoin_sound",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 276,
+      "declaration": "theorem hasCoin_sound (k : Nat) (hk : 5 ≤ k) : ∀ i : Item, hasCoin i = true → ∃ c ∈ expand k i, c.1 = c.2"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.hasCoinL_sound",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 286,
+      "declaration": "theorem hasCoinL_sound (k : Nat) (hk : 5 ≤ k) : ∀ o : List Item, hasCoinL o = true → ∃ c ∈ expandL k o, c.1 = c.2"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.sureIn_sound",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 298,
+      "declaration": "theorem sureIn_sound (k : Nat) (hk : 5 ≤ k) (x : List Tok × List Tok) : ∀ i : Item, sureIn x i = true → instP k x ∈ expand k i"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.sureInL_sound",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 311,
+      "declaration": "theorem sureInL_sound (k : Nat) (hk : 5 ≤ k) (x : List Tok × List Tok) : ∀ o : List Item, sureInL x o = true →"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.checkPair_all",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 353,
+      "declaration": "theorem checkPair_all : famS.all checkPair = true := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.checkSeed_ok",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 355,
+      "declaration": "theorem checkSeed_ok : checkSeed = true := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.checkGen_ok",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 357,
+      "declaration": "theorem checkGen_ok : checkGen = true := by decide +kernel"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.sreset_inst",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 361,
+      "declaration": "theorem sreset_inst (k : Nat) : sreset.inst k = reset := by simp [SSt.inst, sreset, reset]"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.instP_seed",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 363,
+      "declaration": "theorem instP_seed (k : Nat) : instP k seedS = ([0] ++ yk k, yk k ++ [0]) := by"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.children_run",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 367,
+      "declaration": "theorem children_run (k : Nat) (hk : 5 ≤ k) {p : List Tok × List Tok} {o : List Item} {s' : SSt}"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.seed_split",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 378,
+      "declaration": "theorem seed_split (k : Nat) (hk : 5 ≤ k) {o : List Item} {s' : SSt}"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.checkPair_spec",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 386,
+      "declaration": "theorem checkPair_spec {p : List Tok × List Tok} (h : checkPair p = true) :"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.pair_check",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 397,
+      "declaration": "theorem pair_check {p : List Tok × List Tok} (hp : p ∈ famS) : checkPair p = true := by"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.fixed_take",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 402,
+      "declaration": "theorem fixed_take (k : Nat) (hk : 1 ≤ k) :"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.seed_prefix",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 417,
+      "declaration": "theorem seed_prefix (k : Nat) (hk : 1 ≤ k) :"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.certificate_uniform",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 430,
+      "declaration": "theorem certificate_uniform (k : Nat) (hk : 5 ≤ k) :"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.certificate_all",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 539,
+      "declaration": "theorem certificate_all (k : Nat) (hk : 2 ≤ k) :"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.fam_length",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 549,
+      "declaration": "theorem fam_length (k : Nat) : (fam k).length = 51 := by simp [fam, famS]"
+    },
+    {
+      "name": "Psc.BetaFamilyUniform.fam5_eq_cert5",
+      "module": "PscVerif.BetaFamilyUniform",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaFamilyUniform.lean",
+      "line": 551,
+      "declaration": "theorem fam5_eq_cert5 : (fam 5).all Data.cert5.contains && Data.cert5.all (fam 5).contains := by"
     },
     {
       "name": "Psc.BetaFamilyXi.pisot_facts",
@@ -66950,7 +68590,7 @@
     "proof/PscVerif/BHNearDiagonalAudit.lean": "f7daf9d0d9998813d39db7335054ad4f4c94dd828723633eea7bb656aa76579e",
     "proof/PscVerif/BHWindowChoiceAudit.lean": "2c28a7a1f0efaf78eea797c6d0ffefbd016d3646e98c53ba05f7ad30adca6f0f",
     "proof/PscVerif/BargeDiamondBridgeAudit.lean": "848f69a4b29250196404182dd0013b324ff0da147657927943c1f10d1641b70d",
-    "proof/PscVerif/BetaNumerationAudit.lean": "073e53b4542e856329f1545487765d552d7236cca252907577ff37097f6be0bf",
+    "proof/PscVerif/BetaNumerationAudit.lean": "cdc11decd69225e381a8271f2b4be639f998654dce13b01bb17e953869bb3f66",
     "proof/PscVerif/BetaNumerationObligationsAudit.lean": "196cf4beef96780498e358d133dfec38d43af9312491cf65243239aab72872c1",
     "proof/PscVerif/C4CharacterOrbitsAudit.lean": "23c1dae1939fe054375bb8de0fa9add025b21728f38b98a98956cb0d8f50191f",
     "proof/PscVerif/C4FamilyCanonicalMeasureAudit.lean": "ec64b73d643eea4b815ece6a110cbe5637edfe9c377ec921bdf3746c6b55bab4",
@@ -67007,10 +68647,27 @@
     "proof/PscVerif/PscVerif/Basic.lean": "0bc7a2dfef40ef6ab7524a1655099645abf0d0637af03ae70c8111d7df0a1d64",
     "proof/PscVerif/PscVerif/BetaCarry.lean": "cfd30aaf2d00f720a9280729e7a52b6af77404c4c2aafcbf161e23c8851c0d85",
     "proof/PscVerif/PscVerif/BetaFactorBounded.lean": "cf1f4c14e26fdb793c3a466d2d113cdff8c9ecb7452a67762282d2b8ebb00eec",
-    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean": "619cef366c449ef2b17cc970ddc0c105f35289c3e7fe4479f99daf6a44002d72",
+    "proof/PscVerif/PscVerif/BetaFamilyAllK.lean": "60f2392aa30002f0c1ef721b6215ce4c18c777442f5016a14e5e78594923f0c2",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean": "e9ae165cf283d9792935cca40e7538b009391a78705b3d39e9a5c2675d31c0b8",
     "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsData.lean": "f0264fbb18ea0da1d3a2df751f9f8b5168d682a199487350d6e3935249588dbc",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1.lean": "21a4ff8840b8df312417e6032b949d8bafd12c35c29a723ab6d970528abb7de2",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed0.lean": "91d26ee016895cbfbb181811239798a1c0f9b47613accf2b6f460b472a62e4b6",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed1.lean": "edcd539f3a497064b1d8fecf727f51b91e5a75f8490105ace459400bc66df93b",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed2.lean": "11a6db391ee020b7db9ddd4ac037a8e891f67279bf7ee0e4c29c634b58507a20",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed3.lean": "eeeb0f9fa66381a6b2b0af4088a38a4f3489e45262bc41dee2eb7c5b5070dc1b",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed4.lean": "f95b56ebe7676bfe4d71ae6062dc368ad41b88984b456e10825008bada73cff1",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed5.lean": "7bbaeb99cf7363f456b3b7406e4c392ab61642657be08dcb2a3cfaea2f3286b3",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed6.lean": "39af5b364d8803ecdb579ef327bd1e47cd80282af4852f06086f20e1047cf970",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Closed7.lean": "6a0fd19f928f8603b7e77140ee299a951d3519874aa487193876550b6505d85c",
+    "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1Data.lean": "7cc2f00c6dd47e7ca964ca2bdd7c89ac9225abfb3860a3b3bdb00476d54c158b",
     "proof/PscVerif/PscVerif/BetaFamilyComplexity.lean": "0b2a08f40c1b2b9b706ff5ef8b5ac4c3c295d5725f40ae7c5556421266687eaf",
+    "proof/PscVerif/PscVerif/BetaFamilyConditional.lean": "9159053642efede9ccbc4ca8053e12ccb59fafb2257c060ebd9411a1b2a22c09",
     "proof/PscVerif/PscVerif/BetaFamilyFixedWord.lean": "5682dd074352aefb0a1757927e5de82e84ff1c288cbf854a109c73cbd3b97b79",
+    "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean": "35cc244d153ee7ead93919e8c0ec03f9f0981dc04cea8020f80dcce516f5c773",
+    "proof/PscVerif/PscVerif/BetaFamilyReturnCertificate.lean": "5f5e5d91ffefe818a2d8ed5fd5ecfca4e6a6f974c64b20fff031ac386ef33b6f",
+    "proof/PscVerif/PscVerif/BetaFamilyReturns.lean": "ae3dcc70132834716887b5d2a5c6c23b690cce333e799d9b75a3c789d06d5294",
+    "proof/PscVerif/PscVerif/BetaFamilySymbolic.lean": "57126335d60134df4e98b1f40ddcbb2e1aba0627a86c209be2afda2a0df37653",
+    "proof/PscVerif/PscVerif/BetaFamilyUniform.lean": "32d7b3233e5459fdcbe785220b28f400a8a3837240912e7fe127a9e515f91eb3",
     "proof/PscVerif/PscVerif/BetaFamilyXi.lean": "69f2f15e87aa18e94dc7772b6f61e187ec2c4b1c72601a3952da8104de43795a",
     "proof/PscVerif/PscVerif/BetaGolden.lean": "20a268a7409023bb1321dd309f0b50fcd5c7af09bc675927342b7a6bb0a61cfb",
     "proof/PscVerif/PscVerif/BetaGoldenCoding.lean": "8c8892585c36cb94f2cb18ca80e862fd04f94eea52c4606360fc9e0197c75ab7",
@@ -67339,7 +68996,7 @@
     "proof/PscVerif/PscVerif/Wielandt.lean": "9ce9994e540f660f451ee6a364fb665d25c7422d3f0b1c7ffdf66fb8cd71f6d6",
     "proof/PscVerif/PscVerif/WordComplexity.lean": "f9cdd56ece62dc3b004e42cbbc2a38b28c4522de98a6066d7a77db797704f649",
     "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean": "16b97726f11014e8f3086e1471858c8ea23d77a703c7680173b4dfd817af35f8",
-    "proof/PscVerif/PscVerif.lean": "f9a51d32949805494f43d6655b2e0f2211758b7f5009831bb653b265f8f7566a",
+    "proof/PscVerif/PscVerif.lean": "77d44703dbd0cdc64d0041b5122b8b012595012b85f150557f968db17c7aad79",
     "proof/PscVerif/lake-manifest.json": "7089f781dcbac1c268efbdb6af6822c1c46bf6a03230dd47168bcdbb75718fc2",
     "proof/PscVerif/lakefile.toml": "6e29b8d31552dad97a477c6ce60b016c3370d856886a4498a85e78a712e3489a",
     "proof/PscVerif/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88",
@@ -67347,7 +69004,7 @@
     "tools/check_c4_parameter_family.sh": "ec1821b92dadecb79d8e5171bad4851bfe118c55f399a03b488d42d6eb0f39c7",
     "tools/check_lean.sh": "eb63ce6fb0b837eee1208b3d47e759bcf8b3617b1374685a8850e48f283cba8d",
     "tools/make_ledger.py": "7639499e905ca898e650cd40d9dd5ae405d7f0dfac15ef3547ce40044c795ed5",
-    "tools/make_proof_bank.py": "570a6779013609e8f7f9d88a8082a76cebe087191561ae8ad1016c79f7b90782",
+    "tools/make_proof_bank.py": "41a6c38cc97404cc8ee9451f0b8b9953275cabc5a022dbf484accba7d59ac09a",
     "tools/setup_lean.sh": "8c4e5f4a35c6daf437c612bb868410ac2ecad68984154d50493fd7f42d86a824"
   }
 }

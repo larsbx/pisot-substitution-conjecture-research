@@ -97,6 +97,11 @@ jobs:
       - name: Canonical Mojo regression tests
         working-directory: kernel
         run: pixi run test
+      - name: The committed KLOSW k = 1 certificate packet is the Mojo driver's output
+        working-directory: kernel
+        run: |
+          set -o pipefail
+          pixi run mojo run -I . klosw_certificate.mojo 1 | cmp - ../tools/data/klosw-certificate-k1.txt
       - name: Every claim the policy requires guarded has a passing test (run receipts)
         run: PYTHONPATH=tools python3 -m claim_governance.cli --root . --check coverage
       - name: Certificate checks

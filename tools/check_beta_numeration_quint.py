@@ -2,7 +2,7 @@
 """Replay the independent beta-numeration Quint models and audit execution.
 
 This is a verification/provenance runner, not a numerical implementation.
-All finite orbit, carry and sign predicates are evaluated in Quint with exact
+All finite orbit, carry, sign and balanced-pair predicates are evaluated in Quint with exact
 integer arithmetic. The finite domains are not described as random coverage
 and do not stand in for the universal Lean theorems.
 """
@@ -49,6 +49,17 @@ EXPECTED = {
         "forcedDigitTest",
         "nonVacuousStatesTest",
     ],
+    "BalancedPairs": [
+        "seedCalibrationTest",
+        "certificateReplayTest",
+        "refusalNonVacuousTest",
+    ],
+    "BalancedPairFamily": [
+        "familyBeyondLeanTest",
+    ],
+    "BalancedPairK1": [
+        "k1ReplayTest",
+    ],
 }
 
 # Each deliberately weakened model must reach, and fail, its named assertion.
@@ -90,6 +101,48 @@ MUTATIONS = [
         "sgn((0 - m) - (2 * p._1 + p._2 * m), 1 - p._2, m * m + 4) >= 0,",
         "MetallicCarry",
         "sevenReachableStatesTest",
+    ),
+    (
+        "substitution-letter-two-image-changed",
+        "    else [0, 0, 1]\n",
+        "    else [0, 1, 0]\n",
+        "BalancedPairs",
+        "certificateReplayTest",
+    ),
+    (
+        "seed-second-word-not-rotated",
+        "([0].concat(y), y.append(0))",
+        "([0].concat(y), [0].concat(y))",
+        "BalancedPairs",
+        "certificateReplayTest",
+    ),
+    (
+        "coincidence-requires-every-child",
+        "r.union(g.filter(p => kids(t, p).exists(c => r.contains(c)))))",
+        "r.union(g.filter(p => kids(t, p).forall(c => r.contains(c)))))",
+        "BalancedPairs",
+        "certificateReplayTest",
+    ),
+    (
+        "closure-truncated-to-two-rounds",
+        "    val g = gamma(k, 8)\n",
+        "    val g = gamma(k, 2)\n",
+        "BalancedPairs",
+        "certificateReplayTest",
+    ),
+    (
+        "k1-frontier-truncated-to-eight-rounds",
+        "certifiedDeep(1, 515, 16, 3)",
+        "certifiedDeep(1, 515, 8, 3)",
+        "BalancedPairK1",
+        "k1ReplayTest",
+    ),
+    (
+        "k1-coincidence-one-round",
+        "certifiedDeep(1, 515, 16, 3)",
+        "certifiedDeep(1, 515, 16, 1)",
+        "BalancedPairK1",
+        "k1ReplayTest",
     ),
 ]
 
@@ -163,11 +216,14 @@ def main() -> int:
             "golden_coordinate_box_points": 81,
             "metallic_parameters": 6,
             "metallic_carry_box_points_m1_to_m6": [289, 441, 625, 841, 1089, 1369],
+            "balanced_pair_closure_sizes_k2_to_k8": [131, 63, 51, 51, 51, 51, 51],
         },
         "domain_note": (
             "These are fully enumerated finite domains, not sampled execution counts. "
             "The golden box is a,b in [-4,4]; the carry box for m is [-(2m+6), 2m+6]^2. "
-            "No universal statement beyond these boxes and m <= 6 is claimed here."
+            "No universal statement beyond these boxes and m <= 6 is claimed here. "
+            "The balanced-pair closures are recomputed for k = 2..8 from the substitution "
+            "alone; k = 1 and the uniform-in-k statement are not claimed."
         ),
         "executed_tests": [],
         "rejected_mutations": [],
