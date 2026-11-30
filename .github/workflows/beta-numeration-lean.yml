@@ -24,7 +24,7 @@ jobs:
   lean-beta:
     name: Isolated beta-numeration sources and typed endpoint audit
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
