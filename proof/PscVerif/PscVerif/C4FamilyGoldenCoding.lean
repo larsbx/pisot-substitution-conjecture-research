@@ -1,4 +1,4 @@
-import PscVerif.BetaGoldenMultiplicity
+import PscVerif.BetaGolden
 import PscVerif.C4FamilyFixedWord
 
 /-!

@@ -197,6 +197,53 @@ theorem overlap_reach_of_edgeDescendants (hL : LengthData s L β) {n : ℕ}
     have hcd := overlapOf_descendant_source hL hca hdb hab
     exact (ih hc hd hcd).tail (literalOverlapChild_iff.mpr ⟨a, b, hca, hdb, rfl⟩)
 
+/-- A literal child in strict overlap also has strictly overlapping parents. -/
+theorem literalOverlapChild_source_interior (hL : LengthData s L β)
+    {u v : OverlapCoordinates α} (h : LiteralOverlapChild s u v) (hv : v.Interior L) :
+    u.Interior L := by
+  have hu : overlapOf (u.top, 0) (u.bottom, u.shift) = u := by
+    cases u
+    simp [overlapOf]
+  obtain ⟨a, b, ha, hb, rfl⟩ := literalOverlapChild_iff.mp (hu.symm ▸ h)
+  rw [← hu]
+  exact overlapOf_descendant_source hL ha hb hv
+
+/-- A path given by actual prefix occurrences is strict throughout if its last pair is strict. -/
+theorem overlap_reach_of_literal_path (hL : LengthData s L β) {u v : OverlapCoordinates α}
+    (h : Relation.ReflTransGen (LiteralOverlapChild s) u v) (hv : v.Interior L) :
+    ∃ hu : u.Interior L, OverlapReach s L ⟨u, hu⟩ ⟨v, hv⟩ := by
+  revert hv
+  induction h with
+  | refl => exact fun hu => ⟨hu, .refl⟩
+  | tail _ hstep ih =>
+    intro hv
+    obtain ⟨hu, hp⟩ := ih (literalOverlapChild_source_interior hL hstep hv)
+    exact ⟨hu, hp.tail hstep⟩
+
+/-- A shared descendant start supplies a strict overlap with zero shift for any two labels. -/
+theorem overlapOf_zero_shift_interior (hL : LengthData s L β) {x y : IntegralEdge α}
+    (h : (overlapOf x y).shift = 0) : (overlapOf x y).Interior L := by
+  unfold OverlapCoordinates.Interior
+  rw [h, map_zero]
+  exact ⟨neg_lt_zero.mpr (hL.pos _), hL.pos _⟩
+
+/-- Boundary hitting is equivalent to a common start of two actual same-level descendants. -/
+theorem overlap_reaches_zero_iff_common_descendant_start (hL : LengthData s L β)
+    {x y : IntegralEdge α} :
+    (∃ hu : (overlapOf x y).Interior L, ∃ v : StrictOverlap L,
+      OverlapReach s L ⟨overlapOf x y, hu⟩ v ∧ v.val.shift = 0) ↔
+    ∃ n a b, EdgeDescendant s n x a ∧ EdgeDescendant s n y b ∧ a.2 = b.2 := by
+  constructor
+  · rintro ⟨_, v, hv, hz⟩
+    obtain ⟨n, a, b, ha, hb, he⟩ := edgeDescendants_of_overlap_reach hv rfl
+    have hab : (overlapOf a b).shift = 0 := by rw [he, hz]
+    exact ⟨n, a, b, ha, hb, (sub_eq_zero.mp hab).symm⟩
+  · rintro ⟨n, a, b, ha, hb, hab⟩
+    have hz : (overlapOf a b).shift = 0 := by simp [overlapOf, hab]
+    have hi := overlapOf_zero_shift_interior hL hz
+    exact ⟨overlapOf_descendant_source hL ha hb hi,
+      ⟨overlapOf a b, hi⟩, overlap_reach_of_edgeDescendants hL ha hb hi, hz⟩
+
 theorem edgeCoincident_iff_overlap_productive (hL : LengthData s L β) {x y : IntegralEdge α} :
     EdgeCoincident s x y ↔
       ∃ h : (overlapOf x y).Interior L, OverlapProductive s L ⟨overlapOf x y, h⟩ := by

@@ -44,10 +44,10 @@ elan run "$PSC_BETA_PIN" lake --no-cache build \
     PscVerif.C4FamilyFixedWord PscVerif.C4FamilyBetaTranscendence \
     PscVerif.BetaGoldenEndpoint PscVerif.BetaRepresentation \
     PscVerif.BetaMetallicClassification PscVerif.BetaCarry \
-    PscVerif.BetaGoldenMultiplicity PscVerif.C4FamilyGoldenCoding
+    PscVerif.BetaGolden PscVerif.C4FamilyGoldenCoding
 psc_beta_check_pins
 elan run "$PSC_BETA_PIN" lake --no-cache env lean \
-    -DautoImplicit=false -Dpp.unicode.fun=true BetaNumerationAudit.lean \
+    -DautoImplicit=false -Dpp.unicode.fun=true BetaNumerationObligationsAudit.lean \
     | tee "$PSC_BETA_TMP/beta-audit.log"
 test "$(grep -c '^PSC_BETA_ENDPOINT' "$PSC_BETA_TMP/beta-audit.log")" -eq 53
 test "$(grep -Fxc $'PSC_BETA_AUDIT_COMPLETE\t53' "$PSC_BETA_TMP/beta-audit.log")" -eq 1

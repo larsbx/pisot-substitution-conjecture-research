@@ -1,741 +1,865 @@
-import PscVerif.BetaMetallicClassification
-import PscVerif.WordComplexity
-import Mathlib.Data.List.GetD
-import Mathlib.Tactic.IntervalCases
+import PscVerif.BetaGoldenCoding
+import PscVerif.BetaMetallicNormalForm
 
 /-!
-# How many golden-ratio expansions a number has (Sidorov–Vershik)
+# Multiplicity of golden-base expansions
 
-With `φ = beta 1` and digits `{0,1}`, `Expansions x` is the set of streams of value `x`;
-it is nonempty exactly on `[0, φ]` (`exists_value_eq`). Proved here:
+For `x ∈ (0, φ)` and digits `{0, 1}`, let `E(x)` be the set of all streams `d`
+with `Σ_{n ≥ 1} d_n φ^{-n} = x`. Proved here:
 
-* `countable_iff`: for `x ∈ [0, φ]`, `Expansions x` is countable iff `x ∈ ℤ[φ]`;
-* `not_countable_of_not_inZPhi`, `sdig_injective`: off `ℤ[φ]` an explicit injection
-  `(ℕ → Bool) ↪ Expansions x` (continuum many expansions);
-* `eventuallyPeriodic_of_val`: on `ℤ[φ]` every expansion is eventually periodic,
-  with eventual period at most 2;
-* `infinite_of_mem`: every `x ∈ (0, φ)` has infinitely many expansions.
+* `expansions_countable`, `expansions_infinite`: if `x ∈ ℤ[φ]`, then `E(x)` is
+  countably infinite;
+* `expansions_not_countable`: if `x ∉ ℤ[φ]`, then `E(x)` is uncountable.
 
-Continuum: steer the orbit `y ↦ φ y - d` through `(0, φ)`. The choice of `d` is free
-exactly on the switch region `[φ⁻¹, 1]`, and the `k`-th visit reads bit `k` of `s`.
-Off `ℤ[φ]` the orbit never meets `0, φ⁻¹, 1, φ`, so it returns to the switch region
-infinitely often (otherwise `y` or `φ - y` grows by `φ` while staying bounded:
-`eq_zero_of_expanding`).
+With `isUnique_iff` of the golden endpoint module (`E(0)`, `E(φ)` singletons)
+this is the classical Sidorov–Vershik classification, extended from `(0, 1)` to
+`(0, φ)`. It is formalized here as a specialization; no novelty is claimed.
 
-`ℤ[φ]`: write the tail values `a + b φ`, so `(a, b) ↦ (b - d, a + b)`. The conjugate
-`a + b (1 - φ)` contracts by `φ - 1` and is eventually at most `4` in absolute value.
-That leaves the seven states `0, 1, φ⁻¹, φ, 2-φ, 3-φ, 2φ-2` (`inS7_of_bounds`), whose
-transitions end in `0^∞`, `1^∞` or `(10)^∞`.
+Countable case. Along an expansion the remainders `y_n` satisfy
+`y_{n+1} = φ y_n - d_n` and stay in `[0, φ]`. For `x = a + bφ` they stay in
+`ℤ[φ]`, with integer coordinates following `(a, b) ↦ (b - d, a + b)`; the
+conjugates contract by `|1 - φ| = φ⁻¹`. So the coordinates stay in a finite box
+and some state repeats. A repeated state has conjugate at most `φ²`, and the
+only such states in `[0, φ]` are `0, φ⁻¹, 1, φ, 2 - φ`; the last never returns.
+The set `{0, φ⁻¹, 1, φ}` is closed, and on it the remainders, hence the digits,
+are eventually `2`-periodic. Eventually periodic streams form a countable set.
 
-Classical (Sidorov–Vershik 1998; Sidorov 2003). Formalized without a novelty claim.
+Infinite case. Some expansion reaches `φ⁻¹` or `1`, because `0` and `φ` are
+entered only from `{0, φ⁻¹}` and `{1, φ}`. From there `(01)^j 1 0^∞` gives
+infinitely many continuations.
+
+Uncountable case. A run chooses a digit by a bit stream whenever its remainder
+lies in `[φ⁻¹, 1]` and is otherwise forced. For `x ∉ ℤ[φ]` remainders never lie
+in `ℤ[φ]`, the run enters `(φ⁻¹, 1)` infinitely often, and distinct bit streams
+give distinct expansions.
+
 Source decision: `docs/beta-numeration-research-route-2026-11-27.md`.
 -/
 
 set_option autoImplicit false
 
-namespace Psc.BetaGolden
+namespace Psc.BetaGoldenMultiplicity
 
-open Psc.BetaNumeration Psc.BetaMetallic Psc.WordComplexity
+open scoped goldenRatio
+open Psc.BetaGoldenEndpoint
+open Psc.BetaGoldenCoding (gshift psum value_split)
 
-local notation "φ" => beta 1
 
-/-! ## The golden ratio -/
+/-- All `{0,1}` expansions of `x` in base `φ`. -/
+def expansions (x : ℝ) : Set (ℕ → Bool) := {d | value d = x}
 
-theorem phi_sq : φ ^ 2 = φ + 1 := by
-  have h := beta_sq 1
-  rw [Nat.cast_one, one_mul] at h
-  exact h
 
-theorem one_lt_phi : 1 < φ := one_lt_beta le_rfl
+/-! ## Constants -/
 
-theorem phi_pos : 0 < φ := beta_pos le_rfl
+/-- `φ` as an opaque constant, so that `ring`, `linarith` and `interval_cases`
+treat it as an atom; Mathlib's `φ` is an abbreviation for `(1 + √5)/2`. -/
+noncomputable def ph : ℝ := φ
 
-theorem phi_inv : φ⁻¹ = φ - 1 := by
-  have h := beta_sub 1 le_rfl
-  rw [Nat.cast_one] at h
-  exact h.symm
+theorem ph_pos : 0 < ph := Real.goldenRatio_pos
 
-theorem phi_lt : φ < 13 / 8 := by nlinarith [phi_sq, one_lt_phi]
+theorem one_lt_ph : 1 < ph := Real.one_lt_goldenRatio
 
-theorem lt_phi : 8 / 5 < φ := by nlinarith [phi_sq, one_lt_phi]
+theorem phi_sq : ph ^ 2 = ph + 1 := Real.goldenRatio_sq
 
-theorem top_eq : ((1 : ℕ) : ℝ) / (φ - 1) = φ := by
-  have h := top_sub_one (m := 1) le_rfl
-  rw [phi_inv] at h
-  linarith
+theorem phi_r : ph * r = 1 := mul_inv_cancel₀ Real.goldenRatio_pos.ne'
 
-theorem value_le_phi {d : ℕ → ℕ} (hd : Bounded 1 d) : value φ d ≤ φ :=
-  (value_le_of_le one_lt_phi hd).trans_eq top_eq
+/-- Membership in `ℤ[φ]`. -/
+def InZ (x : ℝ) : Prop := ∃ a b : ℤ, x = a + b * ph
 
-/-- The `{0,1}` streams of golden value `x`. -/
-def Expansions (x : ℝ) : Set (ℕ → ℕ) := {d | Bounded 1 d ∧ value φ d = x}
+theorem r_eq : r = ph - 1 := by
+  have h1 := phi_r
+  have h := phi_sq
+  have : ph * (ph - 1) = 1 := by nlinarith
+  exact mul_left_cancel₀ ph_pos.ne' (h1.trans this.symm)
 
-/-- `x ∈ ℤ[φ]`. -/
-def InZPhi (x : ℝ) : Prop := ∃ a b : ℤ, x = a + b * φ
+theorem phi_bounds : 1.6 < ph ∧ ph < 1.62 := by
+  have h := phi_sq
+  have hp := ph_pos
+  constructor <;> nlinarith
 
-theorem inZPhi_zero : InZPhi 0 := ⟨0, 0, by simp⟩
+theorem digit_eq (b : Bool) : digit b = (b.toNat : ℝ) := by cases b <;> simp
 
-theorem inZPhi_phi : InZPhi φ := ⟨0, 1, by simp⟩
+/-! ## Remainders of an expansion -/
 
-/-- `ℤ[φ]` is closed under the inverse step `φ y - c ↦ y`. -/
-theorem inZPhi_of_step {y : ℝ} {c : ℕ} (h : InZPhi (φ * y - c)) : InZPhi y := by
-  obtain ⟨a, b, h⟩ := h
-  refine ⟨b - a - c, a + c, ?_⟩
-  push_cast
-  linear_combination (φ - 1) * h - (y - b) * phi_sq
+/-- The remainder after `n` digits. -/
+noncomputable def st (d : ℕ → Bool) (n : ℕ) : ℝ := value (gshift d n)
 
-/-! ## Steering through the switch region -/
+theorem tail_gshift (d : ℕ → Bool) (n : ℕ) : tail (gshift d n) = gshift d (n + 1) := by
+  funext i; simp only [tail_apply, gshift]; congr 1; omega
 
-/-- Both digits are admissible at `y` exactly when `φ⁻¹ ≤ y ≤ 1`. -/
-def Sw (y : ℝ) : Prop := φ - 1 ≤ y ∧ y ≤ 1
+theorem st_zero (d : ℕ → Bool) : st d 0 = value d := by
+  unfold st; congr 1; funext i; simp [gshift]
 
-/-- A bit as a digit. -/
-def bitDigit (b : Bool) : ℕ := if b then 1 else 0
+theorem st_succ (d : ℕ → Bool) (n : ℕ) : st d (n + 1) = ph * st d n - digit (d n) := by
+  have step := value_eq_step (gshift d n)
+  have h0 : gshift d n 0 = d n := by simp [gshift]
+  rw [h0, tail_gshift] at step
+  unfold st
+  rw [step]
+  linear_combination (-(digit (d n)) - value (gshift d (n + 1))) * phi_r
 
-theorem bitDigit_true : bitDigit true = 1 := by simp [bitDigit]
+theorem st_mem (d : ℕ → Bool) (n : ℕ) : 0 ≤ st d n ∧ st d n ≤ ph :=
+  ⟨value_nonneg _, value_le _⟩
 
-theorem bitDigit_false : bitDigit false = 0 := by simp [bitDigit]
+/-! ## The closed set `{0, φ⁻¹, 1, φ}` -/
 
-theorem bitDigit_injective : Function.Injective bitDigit := by
-  intro a b h
-  cases a <;> cases b <;> simp_all [bitDigit]
+/-- The four states lying on cycles. -/
+def IsT (y : ℝ) : Prop := y = 0 ∨ y = r ∨ y = 1 ∨ y = ph
 
-open Classical in
-/-- The digit at `y`: the bit on the switch region, the forced digit elsewhere. -/
-noncomputable def digitOf (y : ℝ) (b : Bool) : ℕ :=
-  if Sw y then bitDigit b else if y < φ - 1 then 0 else 1
+/-- From `0` the next remainder is `0`, with digit `0`. -/
+theorem next_of_zero (d : ℕ → Bool) {n : ℕ} (h : st d n = 0) :
+    d n = false ∧ st d (n + 1) = 0 := by
+  have hs := st_succ d n
+  have hm := (st_mem d (n + 1)).1
+  rw [h, mul_zero, zero_sub] at hs
+  cases hd : d n
+  · simp [hd] at hs; exact ⟨rfl, hs⟩
+  · rw [hd, digit_true] at hs; linarith
 
-theorem digitOf_sw {y : ℝ} (h : Sw y) (b : Bool) : digitOf y b = bitDigit b := by
-  unfold digitOf; rw [if_pos h]
-
-theorem digitOf_low {y : ℝ} (h : ¬ Sw y) (hy : y < φ - 1) (b : Bool) : digitOf y b = 0 := by
-  unfold digitOf; rw [if_neg h, if_pos hy]
-
-theorem digitOf_high {y : ℝ} (h : ¬ Sw y) (hy : ¬ y < φ - 1) (b : Bool) :
-    digitOf y b = 1 := by
-  unfold digitOf; rw [if_neg h, if_neg hy]
-
-theorem digitOf_le (y : ℝ) (b : Bool) : digitOf y b ≤ 1 := by
-  unfold digitOf
-  split_ifs
-  · cases b
-    · rw [bitDigit_false]; omega
-    · rw [bitDigit_true]
-  · omega
-  · omega
-
-/-- One step keeps the orbit in `[0, φ]`. -/
-theorem step_mem {y : ℝ} (h0 : 0 ≤ y) (h1 : y ≤ φ) (b : Bool) :
-    0 ≤ φ * y - digitOf y b ∧ φ * y - digitOf y b ≤ φ := by
+/-- From `φ` the next remainder is `φ`, with digit `1`. -/
+theorem next_of_phi (d : ℕ → Bool) {n : ℕ} (h : st d n = ph) :
+    d n = true ∧ st d (n + 1) = ph := by
+  have hs := st_succ d n
+  have hm := (st_mem d (n + 1)).2
+  rw [h] at hs
   have hsq := phi_sq
-  have hp := one_lt_phi
-  have k0 := mul_le_mul_of_nonneg_left h0 phi_pos.le
-  have k1 := mul_le_mul_of_nonneg_left h1 phi_pos.le
-  unfold digitOf
-  split_ifs with hs hl
-  · have k2 := mul_le_mul_of_nonneg_left hs.1 phi_pos.le
-    have k3 := mul_le_mul_of_nonneg_left hs.2 phi_pos.le
-    cases b
-    · rw [bitDigit_false, Nat.cast_zero]; constructor <;> linarith
-    · rw [bitDigit_true, Nat.cast_one]; constructor <;> linarith
-  · have k2 := mul_le_mul_of_nonneg_left hl.le phi_pos.le
-    rw [Nat.cast_zero]; constructor <;> linarith
-  · have hy : 1 ≤ y := by
-      unfold Sw at hs; push_neg at hs; exact (hs (not_lt.mp hl)).le
-    have k2 := mul_le_mul_of_nonneg_left hy phi_pos.le
-    rw [Nat.cast_one]; constructor <;> linarith
+  cases hd : d n
+  · rw [hd, digit_false] at hs; nlinarith [ph_pos]
+  · rw [hd, digit_true] at hs; exact ⟨rfl, by nlinarith⟩
 
-open Classical in
-/-- Orbit and switch counter: the `k`-th switch visit reads `s k`. -/
-noncomputable def steer (x : ℝ) (s : ℕ → Bool) : ℕ → ℝ × ℕ
-  | 0 => (x, 0)
-  | n + 1 => (φ * (steer x s n).1 - digitOf (steer x s n).1 (s (steer x s n).2),
-      (steer x s n).2 + if Sw (steer x s n).1 then 1 else 0)
+theorem next_of_r (d : ℕ → Bool) {n : ℕ} (h : st d n = r) :
+    (d n = false ∧ st d (n + 1) = 1) ∨ (d n = true ∧ st d (n + 1) = 0) := by
+  have hs := st_succ d n
+  rw [h, phi_r] at hs
+  cases hd : d n
+  · left; rw [hd, digit_false] at hs; exact ⟨rfl, by linarith⟩
+  · right; rw [hd, digit_true] at hs; exact ⟨rfl, by linarith⟩
 
-/-- The steered orbit. -/
-noncomputable def orb (x : ℝ) (s : ℕ → Bool) (n : ℕ) : ℝ := (steer x s n).1
+theorem next_of_one (d : ℕ → Bool) {n : ℕ} (h : st d n = 1) :
+    (d n = false ∧ st d (n + 1) = ph) ∨ (d n = true ∧ st d (n + 1) = r) := by
+  have hs := st_succ d n
+  rw [h, mul_one] at hs
+  cases hd : d n
+  · left; rw [hd, digit_false] at hs; exact ⟨rfl, by linarith⟩
+  · right; rw [hd, digit_true] at hs; exact ⟨rfl, by rw [r_eq]; linarith⟩
 
-/-- Switch visits before time `n`. -/
-noncomputable def ctr (x : ℝ) (s : ℕ → Bool) (n : ℕ) : ℕ := (steer x s n).2
+theorem isT_succ (d : ℕ → Bool) {n : ℕ} (h : IsT (st d n)) : IsT (st d (n + 1)) := by
+  rcases h with h | h | h | h
+  · exact Or.inl (next_of_zero d h).2
+  · rcases next_of_r d h with ⟨-, h'⟩ | ⟨-, h'⟩
+    · exact Or.inr (Or.inr (Or.inl h'))
+    · exact Or.inl h'
+  · rcases next_of_one d h with ⟨-, h'⟩ | ⟨-, h'⟩
+    · exact Or.inr (Or.inr (Or.inr h'))
+    · exact Or.inr (Or.inl h')
+  · exact Or.inr (Or.inr (Or.inr (next_of_phi d h).2))
 
-/-- The steered digits. -/
-noncomputable def sdig (x : ℝ) (s : ℕ → Bool) (n : ℕ) : ℕ := digitOf (orb x s n) (s (ctr x s n))
+theorem isT_add (d : ℕ → Bool) {n : ℕ} (h : IsT (st d n)) : ∀ j, IsT (st d (n + j)) := by
+  intro j
+  induction j with
+  | zero => simpa using h
+  | succ j ih => exact isT_succ d ih
 
-section Steer
+/-- On the closed set the digits are eventually `2`-periodic. -/
+theorem eventually_two_periodic (d : ℕ → Bool) {n : ℕ} (h : IsT (st d n)) :
+    ∃ N, ∀ j, N ≤ j → d (j + 2) = d j := by
+  have hT := isT_add d h
+  by_cases h0 : ∃ j, n ≤ j ∧ st d j = 0
+  · obtain ⟨j, -, hj⟩ := h0
+    have hz : ∀ i, st d (j + i) = 0 := by
+      intro i
+      induction i with
+      | zero => simpa using hj
+      | succ i ih => exact (next_of_zero d ih).2
+    refine ⟨j, fun i hi => ?_⟩
+    obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hi
+    rw [(next_of_zero d (hz t)).1, show j + t + 2 = j + (t + 2) by ring,
+      (next_of_zero d (hz (t + 2))).1]
+  by_cases hph : ∃ j, n ≤ j ∧ st d j = ph
+  · obtain ⟨j, -, hj⟩ := hph
+    have hz : ∀ i, st d (j + i) = ph := by
+      intro i
+      induction i with
+      | zero => simpa using hj
+      | succ i ih => exact (next_of_phi d ih).2
+    refine ⟨j, fun i hi => ?_⟩
+    obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hi
+    rw [(next_of_phi d (hz t)).1, show j + t + 2 = j + (t + 2) by ring,
+      (next_of_phi d (hz (t + 2))).1]
+  simp only [not_exists, not_and] at h0 hph
+  -- Every later remainder is `φ⁻¹` or `1`, and they alternate.
+  have hmid : ∀ j, n ≤ j → st d j = r ∨ st d j = 1 := by
+    intro j hj
+    obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hj
+    rcases hT t with h | h | h | h
+    · exact absurd h (h0 _ (by omega))
+    · exact Or.inl h
+    · exact Or.inr h
+    · exact absurd h (hph _ (by omega))
+  have hstep : ∀ j, n ≤ j → (st d j = r → d j = false ∧ st d (j + 1) = 1) ∧
+      (st d j = 1 → d j = true ∧ st d (j + 1) = r) := by
+    intro j hj
+    constructor
+    · intro h
+      rcases next_of_r d h with h' | ⟨-, h'⟩
+      · exact h'
+      · exact absurd h' (h0 _ (by omega))
+    · intro h
+      rcases next_of_one d h with ⟨-, h'⟩ | h'
+      · exact absurd h' (hph _ (by omega))
+      · exact h'
+  refine ⟨n, fun j hj => ?_⟩
+  rcases hmid j hj with h | h
+  · have a := (hstep j hj).1 h
+    have b := (hstep (j + 1) (by omega)).2 a.2
+    rw [a.1, ((hstep (j + 2) (by omega)).1 b.2).1]
+  · have a := (hstep j hj).2 h
+    have b := (hstep (j + 1) (by omega)).1 a.2
+    rw [a.1, ((hstep (j + 2) (by omega)).2 b.2).1]
 
-variable {x : ℝ} {s : ℕ → Bool}
+/-- Eventually `2`-periodic streams form a countable set. -/
+theorem countable_eventually_two_periodic :
+    {d : ℕ → Bool | ∃ N, ∀ j, N ≤ j → d (j + 2) = d j}.Countable := by
+  let F : ℕ × List Bool → (ℕ → Bool) := fun p i =>
+    p.2.getD (if i < p.1 + 2 then i else p.1 + (i - p.1) % 2) false
+  refine (Set.countable_range F).mono ?_
+  rintro d ⟨N, hN⟩
+  refine ⟨(N, List.ofFn fun i : Fin (N + 2) => d i), funext fun i => ?_⟩
+  have key : ∀ i, N ≤ i → d i = d (N + (i - N) % 2) := by
+    intro i
+    induction i using Nat.strong_induction_on with
+    | _ i ih =>
+      intro hi
+      by_cases h2 : i < N + 2
+      · have : (i - N) % 2 = i - N := Nat.mod_eq_of_lt (by omega)
+        rw [this]; congr 1; omega
+      · have e := hN (i - 2) (by omega)
+        rw [show i - 2 + 2 = i by omega] at e
+        rw [e, ih (i - 2) (by omega) (by omega)]
+        congr 2
+        omega
+  simp only [F]
+  split
+  · rename_i h
+    rw [List.getD_eq_getElem?_getD, List.getElem?_ofFn, dite_cond_eq_true (eq_true h)]
+    rfl
+  · rename_i h
+    have hlt : N + (i - N) % 2 < N + 2 := by omega
+    simp only [List.getD_eq_getElem?_getD, List.getElem?_ofFn, hlt, dite_true,
+      Option.getD_some]
+    exact (key i (by omega)).symm
 
-theorem orb_zero : orb x s 0 = x := rfl
+/-! ## Coordinates in `ℤ[φ]` and the conjugate -/
 
-theorem ctr_zero : ctr x s 0 = 0 := rfl
+/-- Integer coordinates of the remainders, from `x = a₀ + b₀ φ`. -/
+def pr (d : ℕ → Bool) (a₀ b₀ : ℤ) : ℕ → ℤ × ℤ
+  | 0 => (a₀, b₀)
+  | n + 1 => ((pr d a₀ b₀ n).2 - (d n).toNat, (pr d a₀ b₀ n).1 + (pr d a₀ b₀ n).2)
 
-theorem orb_succ (n : ℕ) : orb x s (n + 1) = φ * orb x s n - sdig x s n := rfl
+/-- The real number with coordinates `p`. -/
+noncomputable def ev (p : ℤ × ℤ) : ℝ := p.1 + p.2 * ph
 
-open Classical in
-theorem ctr_succ (n : ℕ) : ctr x s (n + 1) = ctr x s n + if Sw (orb x s n) then 1 else 0 := rfl
+/-- Its conjugate, under `φ ↦ 1 - φ`. -/
+noncomputable def cj (p : ℤ × ℤ) : ℝ := p.1 + p.2 * (1 - ph)
 
-theorem ctr_sw {n : ℕ} (h : Sw (orb x s n)) : ctr x s (n + 1) = ctr x s n + 1 := by
-  rw [ctr_succ, if_pos h]
-
-theorem ctr_not {n : ℕ} (h : ¬ Sw (orb x s n)) : ctr x s (n + 1) = ctr x s n := by
-  rw [ctr_succ, if_neg h, add_zero]
-
-theorem ctr_le_succ (n : ℕ) : ctr x s n ≤ ctr x s (n + 1) := by
-  by_cases h : Sw (orb x s n)
-  · rw [ctr_sw h]; omega
-  · rw [ctr_not h]
-
-theorem sdig_bounded : Bounded 1 (sdig x s) := fun _ => digitOf_le _ _
-
-variable (hx0 : 0 ≤ x) (hx1 : x ≤ φ) (hxz : ¬ InZPhi x)
-include hx0 hx1 hxz
-
-/-- The orbit stays in `[0, φ] \ ℤ[φ]`. -/
-theorem orb_mem (n : ℕ) : 0 ≤ orb x s n ∧ orb x s n ≤ φ ∧ ¬ InZPhi (orb x s n) := by
+theorem st_eq_ev (d : ℕ → Bool) {a₀ b₀ : ℤ} (hx : value d = a₀ + b₀ * ph) (n : ℕ) :
+    st d n = ev (pr d a₀ b₀ n) := by
   induction n with
-  | zero => exact ⟨hx0, hx1, hxz⟩
+  | zero => rw [st_zero, hx]; rfl
   | succ n ih =>
-    obtain ⟨a0, a1, a2⟩ := ih
-    obtain ⟨b0, b1⟩ := step_mem a0 a1 (s (ctr x s n))
-    rw [orb_succ]
-    exact ⟨b0, b1, fun h => a2 (inZPhi_of_step h)⟩
+    rw [st_succ, ih, digit_eq]
+    simp only [ev, pr]
+    push_cast
+    linear_combination ((pr d a₀ b₀ n).2 : ℝ) * phi_sq
 
-/-- The steered digits expand `x`. -/
-theorem value_sdig : value φ (sdig x s) = x := by
-  have hb : Bounded 1 (sdig x s) := sdig_bounded
-  have hG : ∀ n, orb x s (n + 1) - value φ (shift (sdig x s) (n + 1)) =
-      φ * (orb x s n - value φ (shift (sdig x s) n)) := by
-    intro n
-    have h := mul_value_shift one_lt_phi hb n
-    rw [orb_succ]
-    linear_combination h
-  have hC : ∀ n, |orb x s n - value φ (shift (sdig x s) n)| ≤ φ := by
-    intro n
-    have v0 := value_nonneg one_lt_phi (shift (sdig x s) n)
-    have v1 := value_le_phi (hb.shift n)
-    have o := orb_mem hx0 hx1 hxz (s := s) n
-    rw [abs_le]; constructor <;> linarith [o.1, o.2.1]
-  have h0 : orb x s 0 - value φ (shift (sdig x s) 0) = 0 :=
-    eq_zero_of_expanding one_lt_phi
-      (G := fun n => orb x s n - value φ (shift (sdig x s) n)) hG hC
-  rw [shift_zero, orb_zero] at h0
-  linarith
+theorem cj_succ (d : ℕ → Bool) (a₀ b₀ : ℤ) (n : ℕ) :
+    cj (pr d a₀ b₀ (n + 1)) = (1 - ph) * cj (pr d a₀ b₀ n) - digit (d n) := by
+  rw [digit_eq]
+  simp only [cj, pr]
+  push_cast
+  linear_combination (-((pr d a₀ b₀ n).2 : ℝ)) * phi_sq
 
-/-- The orbit returns to the switch region infinitely often. -/
-theorem sw_frequently (N : ℕ) : ∃ n, N ≤ n ∧ Sw (orb x s n) := by
-  by_contra hno
-  push_neg at hno
-  have hmem := orb_mem hx0 hx1 hxz (s := s)
-  have hsq := phi_sq
-  have hp := one_lt_phi
-  have hpl := phi_lt
-  have hns : ∀ k, ¬ Sw (orb x s (N + k)) := fun k => hno _ (Nat.le_add_right _ _)
-  have hout : ∀ k, orb x s (N + k) < φ - 1 ∨ 1 < orb x s (N + k) := by
-    intro k
-    have := hns k
-    unfold Sw at this
-    by_contra h
-    push_neg at h
-    exact this ⟨h.1, h.2⟩
-  rcases hout 0 with hl | hu
-  · have hlow : ∀ k, orb x s (N + k) < φ - 1 := by
-      intro k
-      induction k with
-      | zero => exact hl
-      | succ k ih =>
-        have hd : sdig x s (N + k) = 0 := digitOf_low (hns k) ih _
-        have e : orb x s (N + k + 1) = φ * orb x s (N + k) := by
-          rw [orb_succ, hd, Nat.cast_zero, sub_zero]
-        have h1 : orb x s (N + k + 1) < 1 := by
-          rw [e]; nlinarith [mul_lt_mul_of_pos_left ih phi_pos]
-        rcases hout (k + 1) with h | h
-        · exact h
-        · exact absurd h (not_lt.mpr h1.le)
-    have hG : ∀ k, orb x s (N + k + 1) = φ * orb x s (N + k) := fun k => by
-      have hd : sdig x s (N + k) = 0 := digitOf_low (hns k) (hlow k) _
-      rw [orb_succ, hd, Nat.cast_zero, sub_zero]
-    have hC : ∀ k, |orb x s (N + k)| ≤ φ := fun k =>
-      abs_le.mpr ⟨by linarith [(hmem (N + k)).1], (hmem (N + k)).2.1⟩
-    have h0 : orb x s (N + 0) = 0 :=
-      eq_zero_of_expanding hp (G := fun k => orb x s (N + k)) hG hC
-    exact (hmem (N + 0)).2.2 (by rw [h0]; exact inZPhi_zero)
-  · have hup : ∀ k, 1 < orb x s (N + k) := by
-      intro k
-      induction k with
-      | zero => exact hu
-      | succ k ih =>
-        have hd : sdig x s (N + k) = 1 := digitOf_high (hns k) (not_lt.mpr (by linarith)) _
-        have e : orb x s (N + k + 1) = φ * orb x s (N + k) - 1 := by
-          rw [orb_succ, hd, Nat.cast_one]
-        have h1 : φ - 1 < orb x s (N + k + 1) := by
-          rw [e]; nlinarith [mul_lt_mul_of_pos_left ih phi_pos]
-        rcases hout (k + 1) with h | h
-        · exact absurd h (not_lt.mpr h1.le)
-        · exact h
-    have hG : ∀ k, φ - orb x s (N + k + 1) = φ * (φ - orb x s (N + k)) := fun k => by
-      have hd : sdig x s (N + k) = 1 :=
-        digitOf_high (hns k) (not_lt.mpr (by linarith [hup k])) _
-      rw [orb_succ, hd, Nat.cast_one]
-      linear_combination (-1 : ℝ) * phi_sq
-    have hC : ∀ k, |φ - orb x s (N + k)| ≤ φ := fun k =>
-      abs_le.mpr ⟨by linarith [(hmem (N + k)).2.1], by linarith [(hmem (N + k)).1]⟩
-    have h0 : φ - orb x s (N + 0) = 0 :=
-      eq_zero_of_expanding hp (G := fun k => φ - orb x s (N + k)) hG hC
-    exact (hmem (N + 0)).2.2 (by rw [show orb x s (N + 0) = φ by linarith]; exact inZPhi_phi)
+theorem abs_conj : |1 - ph| = r := by
+  rw [r_eq, abs_sub_comm, abs_of_pos (by linarith [one_lt_ph])]
 
-theorem ctr_unbounded (k : ℕ) : ∃ n, k ≤ ctr x s n := by
+theorem cj_step (d : ℕ → Bool) (a₀ b₀ : ℤ) (n : ℕ) :
+    |cj (pr d a₀ b₀ (n + 1))| ≤ r * |cj (pr d a₀ b₀ n)| + 1 := by
+  rw [cj_succ]
+  calc |(1 - ph) * cj (pr d a₀ b₀ n) - digit (d n)|
+      ≤ |(1 - ph) * cj (pr d a₀ b₀ n)| + |digit (d n)| := abs_sub _ _
+    _ = r * |cj (pr d a₀ b₀ n)| + |digit (d n)| := by rw [abs_mul, abs_conj]
+    _ ≤ r * |cj (pr d a₀ b₀ n)| + 1 := by
+        gcongr; cases d n <;> simp
+
+theorem cj_iter (d : ℕ → Bool) (a₀ b₀ : ℤ) (m k : ℕ) :
+    |cj (pr d a₀ b₀ (m + k))| ≤ r ^ k * |cj (pr d a₀ b₀ m)| + ph ^ 2 * (1 - r ^ k) := by
   induction k with
-  | zero => exact ⟨0, Nat.zero_le _⟩
+  | zero => simp
   | succ k ih =>
-    obtain ⟨n, hn⟩ := ih
-    obtain ⟨m, hm, hsw⟩ := sw_frequently hx0 hx1 hxz (s := s) n
-    refine ⟨m + 1, ?_⟩
-    rw [ctr_sw hsw]
-    have := (monotone_nat_of_le_succ (ctr_le_succ (x := x) (s := s))) hm
+    have hs := cj_step d a₀ b₀ (m + k)
+    have hr := r_pos
+    have key : ph ^ 2 * r + 1 = ph ^ 2 := by
+      have := phi_r; nlinarith [phi_sq]
+    calc |cj (pr d a₀ b₀ (m + (k + 1)))|
+        ≤ r * |cj (pr d a₀ b₀ (m + k))| + 1 := by rw [← add_assoc]; exact hs
+      _ ≤ r * (r ^ k * |cj (pr d a₀ b₀ m)| + ph ^ 2 * (1 - r ^ k)) + 1 := by gcongr
+      _ = r ^ (k + 1) * |cj (pr d a₀ b₀ m)| + ph ^ 2 * (1 - r ^ (k + 1)) := by
+        rw [pow_succ]; linear_combination key
+
+/-! ## The five candidate cycle states -/
+
+theorem five (a b : ℤ) (hy0 : 0 ≤ (a : ℝ) + b * ph) (hy1 : (a : ℝ) + b * ph ≤ ph)
+    (hz : |(a : ℝ) + b * (1 - ph)| ≤ ph ^ 2) :
+    (a : ℝ) + b * ph = 0 ∨ (a : ℝ) + b * ph = r ∨ (a : ℝ) + b * ph = 1 ∨
+      (a : ℝ) + b * ph = ph ∨ (a : ℝ) + b * ph = 2 - ph := by
+  obtain ⟨hz1, hz2⟩ := abs_le.mp hz
+  obtain ⟨p1, p2⟩ := phi_bounds
+  have hsq := phi_sq
+  have hb2 : (b : ℝ) < 2 := by
+    by_contra h; push Not at h; nlinarith
+  have hb2' : -2 < (b : ℝ) := by
+    by_contra h; push Not at h; nlinarith
+  have hb : -1 ≤ b ∧ b ≤ 1 := by
+    have e1 : (-2 : ℤ) < b := by exact_mod_cast hb2'
+    have e2 : b < (2 : ℤ) := by exact_mod_cast hb2
     omega
-
-omit hx0 hx1 hxz in
-theorem exists_switch_ctr (n : ℕ) :
-    ∀ k, k < ctr x s n → ∃ j, Sw (orb x s j) ∧ ctr x s j = k := by
-  induction n with
-  | zero => intro k hk; rw [ctr_zero] at hk; omega
-  | succ n ih =>
-    intro k hk
-    by_cases h : Sw (orb x s n)
-    · rw [ctr_sw h] at hk
-      by_cases hk' : k < ctr x s n
-      · exact ih k hk'
-      · exact ⟨n, h, by omega⟩
-    · rw [ctr_not h] at hk
-      exact ih k hk
-
-end Steer
-
-/-- Distinct bit streams steer to distinct expansions. -/
-theorem sdig_injective {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ φ) (hxz : ¬ InZPhi x) :
-    Function.Injective (sdig x) := by
-  intro s t h
-  have hst : ∀ n, steer x s n = steer x t n := by
-    intro n
-    induction n with
-    | zero => rfl
-    | succ n ih =>
-      have ho : orb x s n = orb x t n := congrArg Prod.fst ih
-      have hc : ctr x s n = ctr x t n := congrArg Prod.snd ih
-      have e1 : orb x s (n + 1) = orb x t (n + 1) := by
-        rw [orb_succ, orb_succ, congrFun h n, ho]
-      have e2 : ctr x s (n + 1) = ctr x t (n + 1) := by
-        rw [ctr_succ, ctr_succ, ho, hc]
-      exact Prod.ext e1 e2
-  funext k
-  obtain ⟨n0, hn0⟩ := ctr_unbounded hx0 hx1 hxz (s := s) (k + 1)
-  obtain ⟨n, hsw, hk⟩ := exists_switch_ctr (x := x) (s := s) n0 k (by omega)
-  have ho : orb x t n = orb x s n := (congrArg Prod.fst (hst n)).symm
-  have hc : ctr x t n = ctr x s n := (congrArg Prod.snd (hst n)).symm
-  have hd : sdig x s n = sdig x t n := congrFun h n
-  simp only [sdig, ho, hc, hk, digitOf_sw hsw] at hd
-  exact bitDigit_injective hd
-
-/-- Off `ℤ[φ]`: continuum many expansions. -/
-theorem not_countable_of_not_inZPhi {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ φ) (hxz : ¬ InZPhi x) :
-    ¬ (Expansions x).Countable :=
-  not_countable_of_nat_bool (sdig x) (sdig_injective hx0 hx1 hxz)
-    fun _ => ⟨sdig_bounded, value_sdig hx0 hx1 hxz⟩
-
-/-! ## Eventually periodic words are countable -/
-
-/-- Read a word from a preperiod, a period and the first `q + p` letters. -/
-def periodicDecode (c : ℕ × ℕ × List ℕ) (n : ℕ) : ℕ :=
-  c.2.2.getD (if n < c.1 then n else c.1 + (n - c.1) % c.2.1) 0
-
-theorem getD_range_map (u : ℕ → ℕ) {N i : ℕ} (h : i < N) :
-    ((List.range N).map u).getD i 0 = u i := by
-  rw [List.getD_eq_getElem _ _ (by simpa using h)]
-  simp
-
-theorem periodic_iter {u : ℕ → ℕ} {q p : ℕ} (hu : ∀ n, q ≤ n → u (n + p) = u n) :
-    ∀ t k, q ≤ k → u (k + p * t) = u k := by
-  intro t
-  induction t with
-  | zero => intro k _; simp
-  | succ t ih =>
-    intro k hk
-    rw [show k + p * (t + 1) = (k + p * t) + p by ring,
-      hu _ (hk.trans (Nat.le_add_right k (p * t))), ih k hk]
-
-theorem countable_eventuallyPeriodic : {u : ℕ → ℕ | EventuallyPeriodic u}.Countable := by
-  refine (Set.countable_range periodicDecode).mono ?_
-  rintro u ⟨q, p, hp, hu⟩
-  refine ⟨(q, p, (List.range (q + p)).map u), funext fun n => ?_⟩
-  simp only [periodicDecode]
-  split_ifs with h
-  · exact getD_range_map u (by omega)
-  · rw [getD_range_map u (N := q + p) (i := q + (n - q) % p)
-      (by have := Nat.mod_lt (n - q) hp; omega)]
-    have e : n = q + (n - q) % p + p * ((n - q) / p) := by
-      have := Nat.mod_add_div (n - q) p
-      generalize p * ((n - q) / p) = M at this ⊢
-      generalize (n - q) % p = R at this ⊢
-      omega
-    calc u (q + (n - q) % p) = u (q + (n - q) % p + p * ((n - q) / p)) :=
-          (periodic_iter hu _ _ (Nat.le_add_right _ _)).symm
-      _ = u n := by rw [← e]
-
-/-! ## Tails in `ℤ[φ]` -/
-
-/-- Tail coordinates: `a + b φ ↦ φ (a + b φ) - d = (b - d) + (a + b) φ`. -/
-def pairs (p : ℤ × ℤ) (d : ℕ → ℕ) : ℕ → ℤ × ℤ
-  | 0 => p
-  | n + 1 => ((pairs p d n).2 - d n, (pairs p d n).1 + (pairs p d n).2)
-
-/-- The real embedding `a + b φ`. -/
-noncomputable def pval (p : ℤ × ℤ) : ℝ := p.1 + p.2 * φ
-
-/-- The conjugate embedding `a + b (1 - φ)`. -/
-noncomputable def pcnj (p : ℤ × ℤ) : ℝ := p.1 + p.2 - p.2 * φ
-
-section Pairs
-
-variable {p : ℤ × ℤ} {d : ℕ → ℕ}
-
-theorem pairs_fst_succ (p : ℤ × ℤ) (d : ℕ → ℕ) (n : ℕ) :
-    (pairs p d (n + 1)).1 = (pairs p d n).2 - d n := rfl
-
-theorem pairs_snd_succ (p : ℤ × ℤ) (d : ℕ → ℕ) (n : ℕ) :
-    (pairs p d (n + 1)).2 = (pairs p d n).1 + (pairs p d n).2 := rfl
-
-theorem digit_eq (p : ℤ × ℤ) (d : ℕ → ℕ) (n : ℕ) :
-    (d n : ℤ) = (pairs p d n).2 - (pairs p d (n + 1)).1 := by
-  rw [pairs_fst_succ]; ring
-
-theorem tail_pairs (hd : Bounded 1 d) (hv : value φ d = pval p) (n : ℕ) :
-    value φ (shift d n) = pval (pairs p d n) := by
-  induction n with
-  | zero => rw [shift_zero]; exact hv
-  | succ n ih =>
-    have h := mul_value_shift one_lt_phi hd n
-    rw [ih] at h
-    simp only [pval, pairs_fst_succ, pairs_snd_succ] at h ⊢
-    push_cast
-    linear_combination (-1 : ℝ) * h + ((pairs p d n).2 : ℝ) * phi_sq
-
-theorem pcnj_succ (n : ℕ) :
-    pcnj (pairs p d (n + 1)) = (1 - φ) * pcnj (pairs p d n) - d n := by
-  simp only [pcnj, pairs_fst_succ, pairs_snd_succ]
-  push_cast
-  linear_combination (-((pairs p d n).2 : ℝ)) * phi_sq
-
-theorem abs_pcnj_succ (hd : Bounded 1 d) (n : ℕ) :
-    |pcnj (pairs p d (n + 1))| ≤ (φ - 1) * |pcnj (pairs p d n)| + 1 := by
-  rw [pcnj_succ]
-  have hr : 0 ≤ φ - 1 := by linarith [one_lt_phi]
-  have h1 := mul_le_mul_of_nonneg_left (le_abs_self (pcnj (pairs p d n))) hr
-  have h2 := mul_le_mul_of_nonneg_left (neg_abs_le (pcnj (pairs p d n))) hr
-  have hd1 : ((d n : ℕ) : ℝ) ≤ 1 := by exact_mod_cast hd n
-  have hd0 : (0 : ℝ) ≤ d n := Nat.cast_nonneg _
-  rw [abs_le]; constructor <;> linarith
-
-/-- The conjugate is eventually at most `4` in absolute value. -/
-theorem eventually_pcnj (hd : Bounded 1 d) :
-    ∃ N, ∀ n, N ≤ n → |pcnj (pairs p d n)| ≤ 4 := by
-  have hr0 : 0 ≤ φ - 1 := by linarith [one_lt_phi]
-  have hr1 : φ - 1 < 1 := by linarith [phi_lt]
-  have hpl := phi_lt
-  have hb : ∀ n, |pcnj (pairs p d n)| ≤ (φ - 1) ^ n * |pcnj p| + 3 := by
-    intro n
-    induction n with
-    | zero =>
-      show |pcnj p| ≤ (φ - 1) ^ 0 * |pcnj p| + 3
-      rw [pow_zero, one_mul]; linarith
-    | succ n ih =>
-      have h := abs_pcnj_succ (p := p) hd n
-      have h3 := mul_le_mul_of_nonneg_left ih hr0
-      rw [pow_succ]
-      linarith
-  obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one
-    (show (0 : ℝ) < 1 / (|pcnj p| + 1) by positivity) hr1
-  rw [lt_div_iff₀ (by positivity)] at hN
-  refine ⟨N, fun n hn => ?_⟩
-  induction n, hn using Nat.le_induction with
-  | base =>
-    have h := hb N
-    have := pow_nonneg hr0 N
-    linarith
-  | succ n _ ih =>
-    have h := abs_pcnj_succ (p := p) hd n
-    have h3 := mul_le_mul_of_nonneg_left ih hr0
-    linarith
-
-end Pairs
-
-/-- The seven tail states `0, 1, φ⁻¹, φ, 2-φ, 3-φ, 2φ-2`. -/
-def InS7 (a b : ℤ) : Prop :=
-  (a = 0 ∧ b = 0) ∨ (a = 1 ∧ b = 0) ∨ (a = -1 ∧ b = 1) ∨ (a = 0 ∧ b = 1) ∨
-    (a = 2 ∧ b = -1) ∨ (a = 3 ∧ b = -1) ∨ (a = -2 ∧ b = 2)
-
-/-- The absorbing states `0` and `φ`. -/
-def ZP (a b : ℤ) : Prop := (a = 0 ∧ b = 0) ∨ (a = 0 ∧ b = 1)
-
-/-- The two-cycle `1 ↔ φ⁻¹`. -/
-def OI (a b : ℤ) : Prop := (a = 1 ∧ b = 0) ∨ (a = -1 ∧ b = 1)
-
-/-- The targets of non-absorbing transitions: `1, φ⁻¹, 2φ-2`. -/
-def ICO (a b : ℤ) : Prop := OI a b ∨ (a = -2 ∧ b = 2)
-
-/-- Value in `[0, φ]` and conjugate in `[-4, 4]` leave exactly seven states. -/
-theorem inS7_of_bounds {a b : ℤ} (h0 : 0 ≤ (a : ℝ) + b * φ) (h1 : (a : ℝ) + b * φ ≤ φ)
-    (h2 : -4 ≤ (a : ℝ) + b - b * φ) (h3 : (a : ℝ) + b - b * φ ≤ 4) : InS7 a b := by
-  have hl := lt_phi
-  have hu := phi_lt
-  have hk1 : -4 ≤ 2 * a + b := by
-    have : ((-4 : ℤ) : ℝ) ≤ ((2 * a + b : ℤ) : ℝ) := by push_cast; linarith
-    exact_mod_cast this
-  have hk2 : 2 * a + b < 6 := by
-    have : ((2 * a + b : ℤ) : ℝ) < ((6 : ℤ) : ℝ) := by push_cast; linarith
-    exact_mod_cast this
-  have hb1 : -1 ≤ b := by
-    by_contra h
-    have h' : (b : ℝ) ≤ -2 := by exact_mod_cast (show b ≤ -2 by omega)
-    have := mul_le_mul_of_nonneg_right h' (show (0 : ℝ) ≤ 2 * φ - 1 by linarith)
-    linarith
-  have hb2 : b ≤ 2 := by
-    by_contra h
-    have h' : (3 : ℝ) ≤ b := by exact_mod_cast (show 3 ≤ b by omega)
-    have := mul_le_mul_of_nonneg_right h' (show (0 : ℝ) ≤ 2 * φ - 1 by linarith)
-    linarith
-  have ha1 : -3 ≤ a := by omega
-  have ha2 : a ≤ 3 := by omega
-  unfold InS7
-  interval_cases a <;> interval_cases b <;>
+  have ha3 : (a : ℝ) < 3 := by nlinarith
+  have ha2 : -2 < (a : ℝ) := by nlinarith
+  have ha : -1 ≤ a ∧ a ≤ 2 := by
+    have e1 : (-2 : ℤ) < a := by exact_mod_cast ha2
+    have e2 : a < (3 : ℤ) := by exact_mod_cast ha3
+    omega
+  obtain ⟨ha1, ha2'⟩ := ha
+  obtain ⟨hb1, hb1'⟩ := hb
+  rw [r_eq]
+  interval_cases a <;> interval_cases b <;> push_cast at hy0 hy1 hz1 hz2 ⊢ <;>
     first
-    | omega
-    | (exfalso; push_cast at h0 h1 h2 h3; linarith)
+    | (left; ring1)
+    | (right; left; ring1)
+    | (right; right; left; ring1)
+    | (right; right; right; left; ring1)
+    | (right; right; right; right; ring1)
+    | (exfalso; linarith)
 
-theorem zp_step {a b a' b' : ℤ} {c : ℕ} (hc : c ≤ 1) (he1 : a' = b - c) (he2 : b' = a + b)
-    (h' : InS7 a' b') (hz : ZP a b) : a' = a ∧ b' = b := by
-  unfold InS7 at h'; unfold ZP at hz; omega
+/-! ## Countability for `x ∈ ℤ[φ]` -/
 
-theorem ico_step {a b a' b' : ℤ} {c : ℕ} (hc : c ≤ 1) (he1 : a' = b - c) (he2 : b' = a + b)
-    (h : InS7 a b) (h' : InS7 a' b') (hz : ¬ ZP a' b') : ICO a' b' := by
-  unfold InS7 at h h'; unfold ZP at hz; unfold ICO OI; omega
+section Countable
 
-theorem oi_step {a b a' b' : ℤ} {c : ℕ} (hc : c ≤ 1) (he1 : a' = b - c) (he2 : b' = a + b)
-    (h : ICO a b) (h' : InS7 a' b') (hz : ¬ ZP a' b') : OI a' b' := by
-  unfold ICO OI at h; unfold InS7 at h'; unfold ZP at hz; unfold OI; omega
+variable {d : ℕ → Bool} {a₀ b₀ : ℤ}
 
-theorem oi_two {a b a' b' a'' b'' : ℤ} {c c' : ℕ} (hc : c ≤ 1) (hc' : c' ≤ 1)
-    (he1 : a' = b - c) (he2 : b' = a + b) (he3 : a'' = b' - c') (he4 : b'' = a' + b')
-    (h : OI a b) (hz : ¬ ZP a' b') (hz' : ¬ ZP a'' b'') : a'' = a ∧ b'' = b := by
-  unfold OI at h; unfold ZP at hz hz'; omega
+/-- A repeated coordinate pair lies on the closed set. -/
+theorem isT_of_cycle (hx : value d = a₀ + b₀ * ph) {n p : ℕ} (hp : 1 ≤ p)
+    (h : pr d a₀ b₀ (n + p) = pr d a₀ b₀ n) : IsT (st d n) := by
+  set z := cj (pr d a₀ b₀ n)
+  have hit := cj_iter d a₀ b₀ n p
+  rw [h] at hit
+  have hrp : r ^ p < 1 := pow_lt_one₀ r_pos.le r_lt_one (by omega)
+  have hz : |z| ≤ ph ^ 2 := by nlinarith [abs_nonneg z]
+  have hev := st_eq_ev d hx n
+  obtain ⟨h0, h1⟩ := st_mem d n
+  rw [hev] at h0 h1
+  rcases five _ _ h0 h1 hz with e | e | e | e | e
+  · exact Or.inl (hev.trans e)
+  · exact Or.inr (Or.inl (hev.trans e))
+  · exact Or.inr (Or.inr (Or.inl (hev.trans e)))
+  · exact Or.inr (Or.inr (Or.inr (hev.trans e)))
+  · -- `2 - φ` moves to `φ⁻¹`, from which it is never reached again.
+    exfalso
+    have hev' : st d n = 2 - ph := hev.trans e
+    have hs := st_succ d n
+    have hm := (st_mem d (n + 1)).1
+    rw [hev'] at hs
+    have hsq := phi_sq
+    obtain ⟨q1, q2⟩ := phi_bounds
+    have hnext : st d (n + 1) = r := by
+      cases hd : d n
+      · rw [hd, digit_false] at hs; rw [hs, r_eq]; linear_combination (-1 : ℝ) * hsq
+      · rw [hd, digit_true] at hs; nlinarith
+    have hT := isT_add d (n := n + 1) (Or.inr (Or.inl hnext)) (p - 1)
+    have hsame : st d (n + p) = st d n := by rw [st_eq_ev d hx, st_eq_ev d hx n, h]
+    rw [show n + 1 + (p - 1) = n + p by omega, hsame, hev'] at hT
+    unfold IsT at hT
+    rw [r_eq] at hT
+    rcases hT with h | h | h | h <;> linarith
 
-section Analysis
+theorem exists_isT (hx : value d = a₀ + b₀ * ph) : ∃ n, IsT (st d n) := by
+  set B := |cj (pr d a₀ b₀ 0)| + ph ^ 2
+  have hB : ∀ n, |cj (pr d a₀ b₀ n)| ≤ B := fun n => by
+    have := cj_iter d a₀ b₀ 0 n
+    rw [zero_add] at this
+    have h1 : r ^ n ≤ 1 := pow_le_one₀ r_pos.le r_lt_one.le
+    have h2 : 0 ≤ r ^ n := pow_nonneg r_pos.le n
+    have h3 : 0 ≤ ph ^ 2 := sq_nonneg _
+    nlinarith [abs_nonneg (cj (pr d a₀ b₀ 0))]
+  set K : ℕ := ⌈ph + B⌉₊
+  have hbox : ∀ n, pr d a₀ b₀ n ∈ (Finset.Icc (-(K : ℤ)) K ×ˢ Finset.Icc (-(K : ℤ)) K) := by
+    intro n
+    obtain ⟨y0, y1⟩ := st_mem d n
+    rw [st_eq_ev d hx] at y0 y1
+    obtain ⟨z1, z2⟩ := abs_le.mp (hB n)
+    have hK : ph + B ≤ (K : ℝ) := Nat.le_ceil _
+    obtain ⟨p1, p2⟩ := phi_bounds
+    simp only [ev, cj] at y0 y1 z1 z2
+    set a := (pr d a₀ b₀ n).1
+    set b := (pr d a₀ b₀ n).2
+    have hb1 : (b : ℝ) ≤ K := by nlinarith
+    have hb2 : -(K : ℝ) ≤ b := by nlinarith
+    have ha1 : (a : ℝ) ≤ K := by nlinarith
+    have ha2 : -(K : ℝ) ≤ a := by nlinarith
+    simp only [Finset.mem_product, Finset.mem_Icc]
+    exact ⟨⟨by exact_mod_cast ha2, by exact_mod_cast ha1⟩,
+      ⟨by exact_mod_cast hb2, by exact_mod_cast hb1⟩⟩
+  let S := (Finset.Icc (-(K : ℤ)) K ×ˢ Finset.Icc (-(K : ℤ)) K)
+  obtain ⟨n₁, n₂, hne, heq⟩ := Finite.exists_ne_map_eq_of_infinite
+    (fun n => (⟨pr d a₀ b₀ n, hbox n⟩ : S))
+  have heq' : pr d a₀ b₀ n₁ = pr d a₀ b₀ n₂ := congrArg Subtype.val heq
+  rcases lt_or_gt_of_ne hne with h | h
+  · exact ⟨n₁, isT_of_cycle hx (p := n₂ - n₁) (by omega)
+      (by rw [show n₁ + (n₂ - n₁) = n₂ by omega]; exact heq'.symm)⟩
+  · exact ⟨n₂, isT_of_cycle hx (p := n₁ - n₂) (by omega)
+      (by rw [show n₂ + (n₁ - n₂) = n₁ by omega]; exact heq')⟩
 
-variable {p : ℤ × ℤ} {d : ℕ → ℕ} (hd : Bounded 1 d) (hv : value φ d = pval p)
-include hd hv
+end Countable
 
-theorem eventually_inS7 : ∃ N, ∀ n, N ≤ n → InS7 (pairs p d n).1 (pairs p d n).2 := by
-  obtain ⟨N, hN⟩ := eventually_pcnj (p := p) hd
-  refine ⟨N, fun n hn => ?_⟩
-  have ht := tail_pairs hd hv n
-  have h0 : 0 ≤ pval (pairs p d n) := by rw [← ht]; exact value_nonneg one_lt_phi _
-  have h1 : pval (pairs p d n) ≤ φ := by rw [← ht]; exact value_le_phi (hd.shift n)
-  obtain ⟨h2, h3⟩ := abs_le.mp (hN n hn)
-  simp only [pval] at h0 h1
-  simp only [pcnj] at h2 h3
-  exact inS7_of_bounds h0 h1 h2 h3
+/-- **Countable case.** Every value in `ℤ[φ]` has countably many expansions. -/
+theorem expansions_countable {x : ℝ} (hx : InZ x) : (expansions x).Countable := by
+  obtain ⟨a₀, b₀, rfl⟩ := hx
+  refine countable_eventually_two_periodic.mono fun d hd => ?_
+  obtain ⟨n, hn⟩ := exists_isT (d := d) hd
+  exact eventually_two_periodic d hn
 
-/-- Eventually absorbed in `0` or `φ`, or eventually on the two-cycle `1 ↔ φ⁻¹`. -/
-theorem dichotomy : ∃ M, (ZP (pairs p d M).1 (pairs p d M).2 ∧
-    ∀ k, pairs p d (M + k) = pairs p d M) ∨
-    ∀ k, OI (pairs p d (M + k)).1 (pairs p d (M + k)).2 ∧
-      pairs p d (M + k + 2) = pairs p d (M + k) := by
-  obtain ⟨N, hN⟩ := eventually_inS7 hd hv
-  by_cases hz : ∃ n, N ≤ n ∧ ZP (pairs p d n).1 (pairs p d n).2
-  · obtain ⟨n, hn, hzn⟩ := hz
-    refine ⟨n, Or.inl ⟨hzn, fun k => ?_⟩⟩
-    induction k with
-    | zero => rfl
-    | succ k ih =>
-      have hzk : ZP (pairs p d (n + k)).1 (pairs p d (n + k)).2 := by rw [ih]; exact hzn
-      obtain ⟨e1, e2⟩ := zp_step (hd (n + k)) (pairs_fst_succ p d (n + k))
-        (pairs_snd_succ p d (n + k)) (hN (n + k + 1) (by omega)) hzk
-      rw [← ih]
-      exact Prod.ext e1 e2
-  · push_neg at hz
-    refine ⟨N + 2, Or.inr fun k => ?_⟩
-    rw [show N + 2 + k = N + k + 2 by omega]
-    have h1 := ico_step (hd (N + k)) (pairs_fst_succ p d (N + k)) (pairs_snd_succ p d (N + k))
-      (hN (N + k) (by omega)) (hN (N + k + 1) (by omega)) (hz (N + k + 1) (by omega))
-    have h2 := oi_step (hd (N + k + 1)) (pairs_fst_succ p d (N + k + 1))
-      (pairs_snd_succ p d (N + k + 1)) h1 (hN (N + k + 2) (by omega)) (hz (N + k + 2) (by omega))
-    have h3 := oi_two (hd (N + k + 2)) (hd (N + k + 3)) (pairs_fst_succ p d (N + k + 2))
-      (pairs_snd_succ p d (N + k + 2)) (pairs_fst_succ p d (N + k + 3))
-      (pairs_snd_succ p d (N + k + 3)) h2 (hz (N + k + 3) (by omega)) (hz (N + k + 4) (by omega))
-    exact ⟨h2, Prod.ext h3.1 h3.2⟩
+/-! ## A run with chosen digits -/
 
-/-- On `ℤ[φ]` every expansion is eventually periodic. -/
-theorem eventuallyPeriodic_of_val : EventuallyPeriodic d := by
-  obtain ⟨M, h | h⟩ := dichotomy hd hv
-  · refine ⟨M, 1, one_pos, fun n hn => ?_⟩
-    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hn
-    have e1 := digit_eq p d (M + k)
-    have e2 := digit_eq p d (M + k + 1)
-    have h0 : pairs p d (M + k) = pairs p d M := h.2 k
-    have h1 : pairs p d (M + k + 1) = pairs p d M := h.2 (k + 1)
-    have h2 : pairs p d (M + k + 1 + 1) = pairs p d M := h.2 (k + 2)
-    rw [h0, h1] at e1
-    rw [h1, h2] at e2
-    exact_mod_cast e2.trans e1.symm
-  · refine ⟨M, 2, two_pos, fun n hn => ?_⟩
-    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hn
-    have e1 := digit_eq p d (M + k)
-    have e2 := digit_eq p d (M + k + 2)
-    have ha : pairs p d (M + k + 2) = pairs p d (M + k) := (h k).2
-    have hb : pairs p d (M + k + 1 + 2) = pairs p d (M + k + 1) := (h (k + 1)).2
-    rw [ha] at e2
-    rw [show M + k + 2 + 1 = M + k + 1 + 2 by omega, hb] at e2
-    exact_mod_cast e2.trans e1.symm
+/-- The digit chosen at a remainder `y`: forced off `[φ⁻¹, 1]`, `bit` on it. -/
+noncomputable def rule (y : ℝ) (bit : Bool) : Bool := if y < r then false else if 1 < y then true
+  else bit
 
-end Analysis
+/-- Remainder and number of choices made so far. -/
+noncomputable def run (x : ℝ) (b : ℕ → Bool) : ℕ → ℝ × ℕ
+  | 0 => (x, 0)
+  | n + 1 =>
+    ((ph * (run x b n).1 - digit (rule (run x b n).1 (b (run x b n).2))),
+      if r ≤ (run x b n).1 ∧ (run x b n).1 ≤ 1 then (run x b n).2 + 1 else (run x b n).2)
 
-/-- On `ℤ[φ]`: countably many expansions. -/
-theorem countable_of_inZPhi {x : ℝ} (hx : InZPhi x) : (Expansions x).Countable := by
-  obtain ⟨a, b, rfl⟩ := hx
-  exact countable_eventuallyPeriodic.mono fun d hd =>
-    eventuallyPeriodic_of_val (p := (a, b)) hd.1 hd.2
+/-- The digit stream of a run. -/
+noncomputable def runD (x : ℝ) (b : ℕ → Bool) (n : ℕ) : Bool :=
+  rule (run x b n).1 (b (run x b n).2)
 
-/-- **Sidorov–Vershik.** On `[0, φ]`, countably many expansions iff `x ∈ ℤ[φ]`. -/
-theorem countable_iff {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ φ) :
-    (Expansions x).Countable ↔ InZPhi x :=
-  ⟨fun hc => by
-    by_contra hz
-    exact not_countable_of_not_inZPhi hx0 hx1 hz hc, countable_of_inZPhi⟩
+theorem run_snd_succ (x : ℝ) (b : ℕ → Bool) (n : ℕ) :
+    (run x b (n + 1)).2 = if r ≤ (run x b n).1 ∧ (run x b n).1 ≤ 1 then (run x b n).2 + 1
+      else (run x b n).2 := rfl
 
-/-! ## Infinitely many expansions on `(0, φ)` -/
+theorem run_succ_fst (x : ℝ) (b : ℕ → Bool) (n : ℕ) :
+    (run x b (n + 1)).1 = ph * (run x b n).1 - digit (runD x b n) := rfl
 
-/-- A tail `0` or `φ` reached from inside `(0, φ)` passes through `φ⁻¹` or `1`. -/
-theorem exists_special {d : ℕ → ℕ} (hd : Bounded 1 d) (h0 : 0 < value φ d)
-    (h1 : value φ d < φ) {n : ℕ} (hn : value φ (shift d n) = 0 ∨ value φ (shift d n) = φ) :
-    ∃ k, value φ (shift d k) = φ - 1 ∨ value φ (shift d k) = 1 := by
+theorem run_mem {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ ph) (b : ℕ → Bool) :
+    ∀ n, 0 ≤ (run x b n).1 ∧ (run x b n).1 ≤ ph := by
+  intro n
   induction n with
-  | zero =>
-    rw [shift_zero] at hn
-    rcases hn with h | h <;> linarith
+  | zero => exact ⟨h0, h1⟩
   | succ n ih =>
-    by_cases hprev : value φ (shift d n) = 0 ∨ value φ (shift d n) = φ
-    · exact ih hprev
-    · push_neg at hprev
-      refine ⟨n, ?_⟩
-      have hm := mul_value_shift one_lt_phi hd n
-      have hne := phi_pos.ne'
-      rcases Nat.le_one_iff_eq_zero_or_eq_one.mp (hd n) with hdn | hdn
-      · rw [hdn, Nat.cast_zero, zero_add] at hm
-        rcases hn with h | h
-        · rw [h] at hm
-          exact absurd ((mul_eq_zero.mp hm).resolve_left hne) hprev.1
-        · rw [h] at hm
-          right
-          have : φ * (value φ (shift d n) - 1) = 0 := by linear_combination hm
-          exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left hne)
-      · rw [hdn, Nat.cast_one] at hm
-        rcases hn with h | h
-        · rw [h, add_zero] at hm
-          left
-          have : φ * (value φ (shift d n) - (φ - 1)) = 0 := by linear_combination hm - phi_sq
-          exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left hne)
-        · rw [h] at hm
-          have : φ * (value φ (shift d n) - φ) = 0 := by linear_combination hm - phi_sq
-          exact absurd (sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left hne)) hprev.2
+    rw [run_succ_fst]
+    obtain ⟨y0, y1⟩ := ih
+    set y := (run x b n).1
+    have hsq := phi_sq
+    have hre := r_eq
+    have hp := ph_pos
+    unfold runD rule
+    split
+    · rename_i h; simp only [digit_false, sub_zero]
+      constructor
+      · positivity
+      · nlinarith [r_lt_one]
+    · split
+      · rename_i h h'; simp only [digit_true]
+        constructor <;> nlinarith
+      · rename_i h h'
+        push Not at h h'
+        cases b (run x b n).2
+        · simp only [digit_false, sub_zero]; constructor <;> nlinarith
+        · simp only [digit_true]; constructor <;> nlinarith
 
-/-- `(01)^k 1 0^∞`, all of value `φ⁻¹`. -/
-def tk : ℕ → ℕ → ℕ
-  | 0 => cons 1 fun _ => 0
-  | k + 1 => cons 0 (cons 1 (tk k))
+theorem run_value {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ ph) (b : ℕ → Bool) :
+    value (runD x b) = x := by
+  have hsplit : ∀ n, x = psum (runD x b) n + r ^ n * (run x b n).1 := by
+    intro n
+    induction n with
+    | zero => simp [psum, run]
+    | succ n ih =>
+      have hps : psum (runD x b) (n + 1) =
+          psum (runD x b) n + digit (runD x b n) * r ^ (n + 1) := Finset.sum_range_succ _ _
+      rw [hps, run_succ_fst, pow_succ]
+      linear_combination ih - (r ^ n * (run x b n).1) * phi_r
+  have hlim : Filter.Tendsto (fun n => psum (runD x b) n) Filter.atTop (nhds x) := by
+    have hpow := tendsto_pow_atTop_nhds_zero_of_lt_one r_pos.le r_lt_one
+    have : Filter.Tendsto (fun n => x - r ^ n * (run x b n).1) Filter.atTop (nhds x) := by
+      have hb : Filter.Tendsto (fun n => r ^ n * (run x b n).1) Filter.atTop (nhds 0) := by
+        refine squeeze_zero (fun n => mul_nonneg (pow_nonneg r_pos.le n)
+          (run_mem h0 h1 b n).1) (fun n => mul_le_mul_of_nonneg_left
+          (run_mem h0 h1 b n).2 (pow_nonneg r_pos.le n) |>.trans (le_of_eq (mul_comm _ _)))
+          (by simpa using hpow.const_mul ph)
+      simpa using tendsto_const_nhds.sub hb
+    refine this.congr fun n => ?_
+    have := hsplit n
+    linarith
+  exact tendsto_nhds_unique (summable_value (runD x b)).hasSum.tendsto_sum_nat hlim
 
-theorem tk_bounded (k : ℕ) : Bounded 1 (tk k) := by
-  induction k with
-  | zero => exact Bounded.cons (fun _ => Nat.zero_le 1) le_rfl
-  | succ k ih => exact (ih.cons le_rfl).cons (Nat.zero_le _)
+/-! ## Uncountability for `x ∉ ℤ[φ]` -/
 
-theorem value_tk (k : ℕ) : value φ (tk k) = φ - 1 := by
-  induction k with
-  | zero =>
-    show value φ (cons 1 fun _ => 0) = _
-    rw [value_cons one_lt_phi (m := 1) (fun _ => Nat.zero_le 1) le_rfl, value_zero, phi_inv]
-    push_cast; ring
-  | succ k ih =>
-    show value φ (cons 0 (cons 1 (tk k))) = _
-    rw [value_cons one_lt_phi ((tk_bounded k).cons le_rfl) (Nat.zero_le 1),
-      value_cons one_lt_phi (tk_bounded k) le_rfl, ih, phi_inv]
-    push_cast
-    linear_combination (φ - 1) * phi_sq
-
-theorem value_one_tk (k : ℕ) : value φ (cons 1 (tk k)) = 1 := by
-  rw [value_cons one_lt_phi (tk_bounded k) le_rfl, value_tk, phi_inv]
+theorem inZ_of_succ {y y' : ℝ} (b : Bool) (h : y' = ph * y - digit b) (hz : InZ y') : InZ y := by
+  obtain ⟨a, c, rfl⟩ := hz
+  have hy : y = r * (a + c * ph + digit b) := by
+    linear_combination (-r) * h - y * phi_r
+  rw [hy, r_eq, digit_eq]
+  refine ⟨c - (a + (b.toNat : ℤ)), a + (b.toNat : ℤ), ?_⟩
   push_cast
-  linear_combination phi_sq
+  linear_combination (c : ℝ) * phi_sq
 
-theorem cons_inj {c c' : ℕ} {t t' : ℕ → ℕ} (h : cons c t = cons c' t') : c = c' ∧ t = t' :=
-  ⟨by simpa using congrFun h 0, funext fun i => by simpa using congrFun h (i + 1)⟩
+theorem isT_inZ {y : ℝ} (h : IsT y) : InZ y := by
+  rcases h with rfl | rfl | rfl | rfl
+  · exact ⟨0, 0, by simp⟩
+  · exact ⟨-1, 1, by rw [r_eq]; push_cast; ring⟩
+  · exact ⟨1, 0, by simp⟩
+  · exact ⟨0, 1, by simp⟩
 
-theorem tk_injective : Function.Injective tk := by
-  intro j k h
-  induction j generalizing k with
+section Uncountable
+
+variable {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ ph) (hx : ¬ InZ x)
+include h0 h1 hx
+
+omit h0 h1 in
+theorem run_not_inZ (b : ℕ → Bool) : ∀ n, ¬ InZ (run x b n).1 := by
+  intro n
+  induction n with
+  | zero => exact hx
+  | succ n ih => exact fun hz => ih (inZ_of_succ _ (run_succ_fst x b n) hz)
+
+/-- The run enters `(φ⁻¹, 1)` after every time. -/
+theorem run_branches (b : ℕ → Bool) (n : ℕ) :
+    ∃ m, n ≤ m ∧ r < (run x b m).1 ∧ (run x b m).1 < 1 := by
+  by_contra hno
+  push Not at hno
+  have hnz := run_not_inZ hx b
+  have hmem := run_mem h0 h1 b
+  have hne : ∀ m, (run x b m).1 ≠ r ∧ (run x b m).1 ≠ 1 ∧ (run x b m).1 ≠ 0 ∧
+      (run x b m).1 ≠ ph := fun m => by
+    refine ⟨fun e => hnz m ?_, fun e => hnz m ?_, fun e => hnz m ?_, fun e => hnz m ?_⟩ <;>
+      rw [e]
+    · exact isT_inZ (Or.inr (Or.inl rfl))
+    · exact isT_inZ (Or.inr (Or.inr (Or.inl rfl)))
+    · exact isT_inZ (Or.inl rfl)
+    · exact isT_inZ (Or.inr (Or.inr (Or.inr rfl)))
+  have hsq := phi_sq
+  have hre := r_eq
+  have hp1 := one_lt_ph
+  set y := (run x b n).1
+  by_cases hlow : y < r
+  · -- Below `φ⁻¹` the digit is `0` and the remainder grows by `φ`.
+    have key : ∀ j, (run x b (n + j)).1 = ph ^ j * y ∧ (run x b (n + j)).1 < r := by
+      intro j
+      induction j with
+      | zero => simp [y, hlow]
+      | succ j ih =>
+        have hs := run_succ_fst x b (n + j)
+        have hd : runD x b (n + j) = false := by
+          unfold runD rule; rw [if_pos ih.2]
+        rw [hd, digit_false, sub_zero, ih.1] at hs
+        rw [← add_assoc, hs]
+        refine ⟨by ring, ?_⟩
+        have hlt1 : ph * (ph ^ j * y) < 1 := by
+          rw [← ih.1]; nlinarith [phi_r, r_pos]
+        have hnb := hno (n + (j + 1)) (by omega)
+        rw [← add_assoc, hs] at hnb
+        have hneq := (hne (n + j + 1)).1
+        rw [hs] at hneq
+        rcases lt_or_gt_of_ne hneq with h | h
+        · exact h
+        · exact absurd (hnb h) (not_le.mpr hlt1)
+    have hy0 : 0 < y := lt_of_le_of_ne (hmem n).1 (hne n).2.2.1.symm
+    obtain ⟨j, hj⟩ := pow_unbounded_of_one_lt (r / y) hp1
+    have := (key j).2
+    rw [(key j).1] at this
+    rw [div_lt_iff₀ hy0] at hj
+    linarith
+  · by_cases hhigh : 1 < y
+    · -- Above `1` the digit is `1` and the distance to `φ` grows by `φ`.
+      have key : ∀ j, ph - (run x b (n + j)).1 = ph ^ j * (ph - y) ∧ 1 < (run x b (n + j)).1 := by
+        intro j
+        induction j with
+        | zero => simp [y, hhigh]
+        | succ j ih =>
+          have hs := run_succ_fst x b (n + j)
+          have hd : runD x b (n + j) = true := by
+            unfold runD rule
+            rw [if_neg (by linarith [ih.2, r_lt_one]), if_pos ih.2]
+          rw [hd, digit_true] at hs
+          rw [← add_assoc, hs]
+          refine ⟨by rw [pow_succ]; nlinarith [ih.1], ?_⟩
+          have hgt : r < ph * (run x b (n + j)).1 - 1 := by rw [hre]; nlinarith [ih.2]
+          have hnb := hno (n + (j + 1)) (by omega)
+          rw [← add_assoc, hs] at hnb
+          have hneq := (hne (n + j + 1)).2.1
+          rw [hs] at hneq
+          rcases lt_or_gt_of_ne hneq with h | h
+          · exact absurd h (not_lt.mpr (hnb hgt))
+          · exact h
+      have hd0 : 0 < ph - y := sub_pos.mpr (lt_of_le_of_ne (hmem n).2 (hne n).2.2.2)
+      obtain ⟨j, hj⟩ := pow_unbounded_of_one_lt (ph / (ph - y)) hp1
+      have hk := (key j).1
+      have hm := (hmem (n + j)).1
+      rw [div_lt_iff₀ hd0] at hj
+      linarith
+    · push Not at hlow hhigh
+      exact absurd (hno n le_rfl (lt_of_le_of_ne hlow (hne n).1.symm))
+        (not_le.mpr (lt_of_le_of_ne hhigh (hne n).2.1))
+
+omit h0 h1 hx in
+theorem count_mono (b : ℕ → Bool) (n : ℕ) : (run x b n).2 ≤ (run x b (n + 1)).2 := by
+  rw [run_snd_succ]
+  split_ifs <;> omega
+
+theorem count_unbounded (b : ℕ → Bool) : ∀ K, ∃ n, K < (run x b n).2 := by
+  have mono : ∀ n m, n ≤ m → (run x b n).2 ≤ (run x b m).2 := by
+    intro n m hnm
+    induction m, hnm using Nat.le_induction with
+    | base => exact le_rfl
+    | succ m _ ih => exact ih.trans (count_mono b m)
+  have jump : ∀ n, ∃ m, n ≤ m ∧ (run x b n).2 < (run x b (m + 1)).2 := by
+    intro n
+    obtain ⟨m, hm, hl, hu⟩ := run_branches h0 h1 hx b n
+    refine ⟨m, hm, ?_⟩
+    rw [run_snd_succ, if_pos ⟨hl.le, hu.le⟩]
+    exact Nat.lt_succ_of_le (mono n m hm)
+  intro K
+  induction K with
   | zero =>
-    cases k with
-    | zero => rfl
-    | succ k =>
-      have h' : cons 1 (fun _ => 0) = cons 0 (cons 1 (tk k)) := h
-      exact absurd (cons_inj h').1 (by norm_num)
+    obtain ⟨m, -, hm⟩ := jump 0
+    exact ⟨m + 1, by simp [run] at hm ⊢; omega⟩
+  | succ K ih =>
+    obtain ⟨n, hn⟩ := ih
+    obtain ⟨m, -, hm⟩ := jump n
+    exact ⟨m + 1, by omega⟩
+
+omit h0 h1 hx in
+theorem run_agree {b b' : ℕ → Bool} {K : ℕ} (hb : ∀ i < K, b i = b' i) :
+    ∀ n, (run x b n).2 ≤ K → run x b n = run x b' n := by
+  intro n
+  induction n with
+  | zero => intro _; rfl
+  | succ n ih =>
+    intro hK
+    have hle : (run x b n).2 ≤ K := by
+      have : (run x b n).2 ≤ (run x b (n + 1)).2 := by
+        rw [run_snd_succ]; split_ifs <;> omega
+      omega
+    have e := ih hle
+    have hrule : rule (run x b n).1 (b (run x b n).2) = rule (run x b n).1 (b' (run x b n).2) := by
+      by_cases hbr : r ≤ (run x b n).1 ∧ (run x b n).1 ≤ 1
+      · have : (run x b n).2 < K := by
+          have h2 : (run x b (n + 1)).2 = (run x b n).2 + 1 := by
+            rw [run_snd_succ, if_pos hbr]
+          omega
+        rw [hb _ this]
+      · unfold rule
+        rcases not_and_or.mp hbr with h | h
+        · push Not at h; simp [h]
+        · push Not at h
+          have : ¬ (run x b n).1 < r := by linarith [r_lt_one]
+          simp [this, h]
+    show ((ph * (run x b n).1 - digit (rule (run x b n).1 (b (run x b n).2))),
+        if r ≤ (run x b n).1 ∧ (run x b n).1 ≤ 1 then (run x b n).2 + 1 else (run x b n).2) =
+      ((ph * (run x b' n).1 - digit (rule (run x b' n).1 (b' (run x b' n).2))),
+        if r ≤ (run x b' n).1 ∧ (run x b' n).1 ≤ 1 then (run x b' n).2 + 1 else (run x b' n).2)
+    rw [hrule, e]
+
+theorem runD_injective : Function.Injective (runD x) := by
+  intro b b' hbb
+  by_contra hne
+  have hex : ∃ i, b i ≠ b' i := by
+    by_contra h; push Not at h; exact hne (funext h)
+  classical
+  set K := Nat.find hex
+  have hK : b K ≠ b' K := Nat.find_spec hex
+  have hlt : ∀ i < K, b i = b' i := fun i hi => not_not.mp (Nat.find_min hex hi)
+  have hcount := count_unbounded h0 h1 hx b K
+  set n₀ := Nat.find hcount
+  have hn₀ : K < (run x b n₀).2 := Nat.find_spec hcount
+  have hpos : 0 < n₀ := by
+    rcases Nat.eq_zero_or_pos n₀ with h | h
+    · rw [h] at hn₀; simp [run] at hn₀
+    · exact h
+  set m := n₀ - 1
+  have hm : (run x b m).2 ≤ K := not_lt.mp (Nat.find_min hcount (by omega))
+  have hsucc : (run x b (m + 1)).2 = (run x b n₀).2 := by rw [show m + 1 = n₀ by omega]
+  have hbr : r ≤ (run x b m).1 ∧ (run x b m).1 ≤ 1 := by
+    by_contra hbr
+    have : (run x b (m + 1)).2 = (run x b m).2 := by
+      rw [run_snd_succ, if_neg hbr]
+    omega
+  have hcK : (run x b m).2 = K := by
+    have : (run x b (m + 1)).2 = (run x b m).2 + 1 := by
+      rw [run_snd_succ, if_pos hbr]
+    omega
+  have e := run_agree hlt m hm
+  have hnz := run_not_inZ hx b m
+  have hlo : ¬ (run x b m).1 < r := not_lt.mpr hbr.1
+  have hhi : ¬ 1 < (run x b m).1 := not_lt.mpr hbr.2
+  have hd := congrFun hbb m
+  unfold runD rule at hd
+  rw [← e] at hd
+  simp only [hlo, hhi, if_false, hcK] at hd
+  exact hK hd
+
+end Uncountable
+
+/-- **Uncountable case.** A value in `[0, φ]` outside `ℤ[φ]` has uncountably many
+expansions. -/
+theorem expansions_not_countable {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ ph) (hx : ¬ InZ x) :
+    ¬ (expansions x).Countable := by
+  intro hc
+  have hmem : ∀ b, runD x b ∈ expansions x := fun b => run_value h0 h1 b
+  have hinj : Function.Injective fun b => (⟨runD x b, hmem b⟩ : expansions x) := fun b b' h =>
+    runD_injective h0 h1 hx (congrArg Subtype.val h)
+  have : Countable (expansions x) := hc.to_subtype
+  exact Psc.BetaMetallicUnique.not_countable_bool_seq hinj.countable
+
+/-! ## Infinitely many expansions for `x ∈ ℤ[φ] ∩ (0, φ)` -/
+
+/-- `(01)^j 1 0^∞`, an expansion of `φ⁻¹`. -/
+def altR : ℕ → (ℕ → Bool)
+  | 0 => cons true fun _ => false
+  | j + 1 => cons false (cons true (altR j))
+
+theorem value_altR (j : ℕ) : value (altR j) = r := by
+  induction j with
+  | zero => exact value_one_zeros
   | succ j ih =>
-    cases k with
-    | zero =>
-      have h' : cons 0 (cons 1 (tk j)) = cons 1 (fun _ => 0) := h
-      exact absurd (cons_inj h').1 (by norm_num)
-    | succ k =>
-      have h' : cons 0 (cons 1 (tk j)) = cons 0 (cons 1 (tk k)) := h
-      exact congrArg (· + 1) (ih (cons_inj (cons_inj h').2).2)
+    simp only [altR, value_cons, ih, digit_false, digit_true]
+    linear_combination r * r_sq_add
 
-/-- Splicing an injective family of tails of the right value gives infinitely many. -/
-theorem infinite_of_tail {x : ℝ} {d : ℕ → ℕ} (hd : Bounded 1 d) (hv : value φ d = x) {n : ℕ}
-    {F : ℕ → ℕ → ℕ} (hF : Function.Injective F) (hFb : ∀ k, Bounded 1 (F k))
-    (hFv : ∀ k, value φ (F k) = value φ (shift d n)) : (Expansions x).Infinite :=
-  Set.infinite_of_injective_forall_mem (f := fun k => splice d n (F k))
-    (fun j k h => hF (by simpa [shift_splice] using congrArg (fun e => shift e n) h))
-    fun k => ⟨hd.splice (hFb k), (value_splice one_lt_phi hd (hFb k) (hFv k)).trans hv⟩
+theorem altR_even (j : ℕ) : altR j (2 * j) = true ∧ ∀ i < j, altR j (2 * i) = false := by
+  induction j with
+  | zero => exact ⟨rfl, fun i hi => absurd hi (Nat.not_lt_zero _)⟩
+  | succ j ih =>
+    refine ⟨by rw [show 2 * (j + 1) = 2 * j + 1 + 1 by ring]; exact ih.1, fun i hi => ?_⟩
+    rcases i with _ | i
+    · rfl
+    · rw [show 2 * (i + 1) = 2 * i + 1 + 1 by ring]; exact ih.2 i (by omega)
 
-theorem infinite_of_special {x : ℝ} {d : ℕ → ℕ} (hd : Bounded 1 d) (hv : value φ d = x)
-    {n : ℕ} (h : value φ (shift d n) = φ - 1 ∨ value φ (shift d n) = 1) :
-    (Expansions x).Infinite := by
-  rcases h with h | h
-  · exact infinite_of_tail hd hv tk_injective tk_bounded fun k => (value_tk k).trans h.symm
-  · exact infinite_of_tail hd hv (F := fun k => cons 1 (tk k))
-      (fun j k hjk => tk_injective (cons_inj hjk).2) (fun k => (tk_bounded k).cons le_rfl)
-      fun k => (value_one_tk k).trans h.symm
+theorem altR_injective : Function.Injective altR := by
+  intro j j' h
+  by_contra hne
+  rcases lt_or_gt_of_ne hne with hlt | hlt
+  · have a := (altR_even j).1
+    rw [h, (altR_even j').2 j hlt] at a
+    exact Bool.noConfusion a
+  · have a := (altR_even j').1
+    rw [← h, (altR_even j).2 j' hlt] at a
+    exact Bool.noConfusion a
 
-/-- Every `x ∈ (0, φ)` has infinitely many golden expansions. -/
-theorem infinite_of_mem {x : ℝ} (h0 : 0 < x) (h1 : x < φ) : (Expansions x).Infinite := by
-  by_cases hz : InZPhi x
-  · obtain ⟨d, hd, hv⟩ := exists_value_eq one_lt_phi (beta_le_succ le_rfl) h0.le
-      (by rw [top_eq]; exact h1.le)
-    obtain ⟨a, b, hab⟩ := hz
-    have hv' : value φ d = pval (a, b) := hv.trans hab
-    have hx0 : 0 < value φ d := hv ▸ h0
-    have hx1 : value φ d < φ := hv ▸ h1
-    obtain ⟨M, hM | hM⟩ := dichotomy hd hv'
-    · have ht := tail_pairs hd hv' M
-      have hs : value φ (shift d M) = 0 ∨ value φ (shift d M) = φ := by
-        rcases hM.1 with ⟨ha, hb⟩ | ⟨ha, hb⟩
-        · left; rw [ht]; simp only [pval, ha, hb]; push_cast; ring
-        · right; rw [ht]; simp only [pval, ha, hb]; push_cast; ring
-      obtain ⟨k, hk⟩ := exists_special hd hx0 hx1 hs
-      exact infinite_of_special hd hv hk
-    · have ht := tail_pairs hd hv' M
-      have hOI : OI (pairs (a, b) d M).1 (pairs (a, b) d M).2 := (hM 0).1
-      refine infinite_of_special hd hv (n := M) ?_
-      rcases hOI with ⟨ha, hb⟩ | ⟨ha, hb⟩
-      · right; rw [ht]; simp only [pval, ha, hb]; push_cast; ring
-      · left; rw [ht]; simp only [pval, ha, hb]; push_cast; ring
-  · exact fun hfin => not_countable_of_not_inZPhi h0.le h1.le hz hfin.countable
+/-- Prefix `d` up to `n`, then continue with `e`. -/
+def splice (d : ℕ → Bool) (n : ℕ) (e : ℕ → Bool) : ℕ → Bool := fun i =>
+  if i < n then d i else e (i - n)
 
-end Psc.BetaGolden
+theorem value_splice (d : ℕ → Bool) (n : ℕ) (e : ℕ → Bool) :
+    value (splice d n e) = psum d n + r ^ n * value e := by
+  rw [value_split (splice d n e) n]
+  have hs : gshift (splice d n e) n = e := by
+    funext i; simp [gshift, splice]
+  have hp : psum (splice d n e) n = psum d n := by
+    unfold psum
+    exact Finset.sum_congr rfl fun i hi => by
+      simp [splice, Finset.mem_range.mp hi]
+  rw [hs, hp]
+
+theorem splice_injective (d : ℕ → Bool) (n : ℕ) : Function.Injective (splice d n) := by
+  intro e e' h
+  funext i
+  have := congrFun h (n + i)
+  simpa [splice] using this
+
+/-- **Infinite case.** Every value in `ℤ[φ] ∩ (0, φ)` has infinitely many expansions. -/
+theorem expansions_infinite {x : ℝ} (hx : InZ x) (h0 : 0 < x) (h1 : x < ph) :
+    (expansions x).Infinite := by
+  set d := runD x fun _ => false
+  have hd : value d = x := run_value h0.le h1.le _
+  obtain ⟨a₀, b₀, hab⟩ := hx
+  have hex : ∃ n, IsT (st d n) := exists_isT (d := d) (hd.trans hab)
+  classical
+  set n₁ := Nat.find hex
+  have hT : IsT (st d n₁) := Nat.find_spec hex
+  -- The first visit to the closed set is at `φ⁻¹` or `1`.
+  have hmid : st d n₁ = r ∨ st d n₁ = 1 := by
+    rcases Nat.eq_zero_or_pos n₁ with hz | hpos
+    · rw [hz, st_zero, hd] at hT
+      rw [hz, st_zero, hd]
+      rcases hT with h | h | h | h
+      · linarith
+      · exact Or.inl h
+      · exact Or.inr h
+      · linarith
+    · have hprev : ¬ IsT (st d (n₁ - 1)) := Nat.find_min hex (by omega)
+      have hs := st_succ d (n₁ - 1)
+      rw [show n₁ - 1 + 1 = n₁ by omega] at hs
+      rcases hT with h | h | h | h
+      · exfalso; apply hprev
+        rw [h] at hs
+        set s0 := st d (n₁ - 1)
+        cases hdn : d (n₁ - 1)
+        · rw [hdn, digit_false, sub_zero] at hs
+          have : ph * s0 = 0 := hs.symm
+          exact Or.inl ((mul_eq_zero.mp this).resolve_left ph_pos.ne')
+        · rw [hdn, digit_true] at hs
+          have : ph * (s0 - r) = 0 := by linear_combination (-1 : ℝ) * hs - phi_r
+          exact Or.inr (Or.inl (sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left ph_pos.ne')))
+      · exact Or.inl h
+      · exact Or.inr h
+      · exfalso; apply hprev
+        rw [h] at hs
+        set s0 := st d (n₁ - 1)
+        cases hdn : d (n₁ - 1)
+        · rw [hdn, digit_false, sub_zero] at hs
+          have : ph * (s0 - 1) = 0 := by linear_combination (-1 : ℝ) * hs
+          exact Or.inr (Or.inr (Or.inl
+            (sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left ph_pos.ne'))))
+        · rw [hdn, digit_true] at hs
+          have : ph * (s0 - ph) = 0 := by linear_combination (-1 : ℝ) * hs - phi_sq
+          exact Or.inr (Or.inr (Or.inr
+            (sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left ph_pos.ne'))))
+  -- Continue from that state with infinitely many tails.
+  let tails : ℕ → (ℕ → Bool) := fun j =>
+    if st d n₁ = r then altR j else cons true (altR j)
+  have htails : ∀ j, value (tails j) = st d n₁ := by
+    intro j
+    simp only [tails]
+    split
+    · rename_i h; rw [value_altR, h]
+    · rename_i h
+      rw [value_cons, value_altR, digit_true, one_mul]
+      rcases hmid with h' | h'
+      · exact absurd h' h
+      · rw [h']; linear_combination r_sq_add
+  have htinj : Function.Injective tails := by
+    intro j j' h
+    simp only [tails] at h
+    split at h
+    · exact altR_injective h
+    · exact altR_injective (by
+        funext i; have := congrFun h (i + 1); simpa [cons] using this)
+  refine Set.infinite_of_injective_forall_mem (f := fun j => splice d n₁ (tails j))
+    ((splice_injective d n₁).comp htinj) fun j => ?_
+  show value (splice d n₁ (tails j)) = x
+  rw [value_splice, htails, ← hd, value_split d n₁]
+  rfl
+
+/-- **Golden-base multiplicity**, stated with Mathlib's `φ`. For `0 < x < φ`,
+the set of `{0,1}` expansions of `x` is countably infinite if `x ∈ ℤ[φ]` and
+uncountable otherwise. -/
+theorem golden_classification {x : ℝ} (h0 : 0 < x) (h1 : x < φ) :
+    ((∃ a b : ℤ, x = a + b * φ) →
+        {d : ℕ → Bool | value d = x}.Countable ∧ {d : ℕ → Bool | value d = x}.Infinite) ∧
+      (¬ (∃ a b : ℤ, x = a + b * φ) → ¬ {d : ℕ → Bool | value d = x}.Countable) :=
+  ⟨fun hz => ⟨expansions_countable hz, expansions_infinite hz h0 h1⟩,
+    fun hz => expansions_not_countable h0.le h1.le hz⟩
+
+end Psc.BetaGoldenMultiplicity

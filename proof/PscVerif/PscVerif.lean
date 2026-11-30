@@ -290,6 +290,20 @@ import PscVerif.C4FamilyInvariantMeasureUniqueness
 import PscVerif.C4FamilySymbolicMeasureUniqueness
 import PscVerif.C4FamilyCanonicalSpectrum
 import PscVerif.BetaGoldenEndpoint
+import PscVerif.BetaMetallicUnique
+import PscVerif.BetaFamilyFixedWord
+import PscVerif.BetaFamilyComplexity
+import PscVerif.BetaFamilyXi
+import PscVerif.BetaFactorBounded
+import PscVerif.BetaMetallicNormalForm
+import PscVerif.BetaGoldenCoding
+import PscVerif.BetaGoldenMultiplicity
+import PscVerif.BetaMetallicCarry
+import PscVerif.BetaMetallicSchmidt
+import PscVerif.BetaFamilyBalancedPairs
+import PscVerif.BetaFamilyBalancedPairsData
+import PscVerif.BHCompanionPeriodicExit
+import PscVerif.BHCompanionNetThree
 import PscVerif.WordComplexity
 import PscVerif.BetaNumeration
 import PscVerif.BetaMetallic
@@ -298,5 +312,5 @@ import PscVerif.C4FamilyBetaTranscendence
 import PscVerif.BetaRepresentation
 import PscVerif.BetaMetallicClassification
 import PscVerif.BetaCarry
-import PscVerif.BetaGoldenMultiplicity
+import PscVerif.BetaGolden
 import PscVerif.C4FamilyGoldenCoding

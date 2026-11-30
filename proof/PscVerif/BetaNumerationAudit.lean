@@ -1,78 +1,244 @@
-/- Replay with `lake env lean BetaNumerationAudit.lean` after compiling the
-beta-numeration modules. This is an endpoint acceptance fixture, not a cached
-library target. The unchanged full proof-bank audit separately inspects every
-imported project constant. -/
-import PscVerif.C4FamilyBetaTranscendence
-import PscVerif.BetaCarry
-import PscVerif.C4FamilyGoldenCoding
+/- Independent acceptance types for the beta-numeration route.
+Each endpoint must have exactly the stated type, be owned by its compiled
+module, and depend only on the standard axioms. Every local constant of every
+beta module is audited. Weakened or altered contracts must be refused. -/
 import PscVerif.BetaGoldenEndpoint
+import PscVerif.BetaMetallicUnique
+import PscVerif.BetaMetallicNormalForm
+import PscVerif.BetaFamilyFixedWord
+import PscVerif.BetaFamilyComplexity
+import PscVerif.BetaFamilyXi
+import PscVerif.BetaFactorBounded
+import PscVerif.BetaGoldenCoding
+import PscVerif.BetaGoldenMultiplicity
+import PscVerif.BetaMetallicCarry
+import PscVerif.BetaMetallicSchmidt
+import PscVerif.BetaFamilyBalancedPairsData
 import Lean.Util.CollectAxioms
 
-open Lean Elab Command in
+set_option autoImplicit false
+
+namespace Psc.BetaNumerationAudit
+
+open scoped goldenRatio
+open Psc.BetaMetallicUnique (Base EndpointsInitial NormalForm carryPair)
+open Psc.BetaFamilyFixedWord (word EventuallyPeriodic)
+open Psc.BetaFamilyComplexity (factors E)
+
+def GoldenUniqueType : Prop :=
+  ∀ d : ℕ → Bool, Psc.BetaGoldenEndpoint.IsUnique d ↔ d = (fun _ => false) ∨ d = (fun _ => true)
+
+def MetallicUniqueType : Prop :=
+  ∀ {m : ℕ} {B : Base m} (d : ℕ → Fin (m + 1)), B.IsUnique d ↔ EndpointsInitial d
+
+def NormalFormType : Prop :=
+  ∀ {m : ℕ}, 1 ≤ m → ∀ d : ℕ → Fin (m + 1), EndpointsInitial d ↔ NormalForm d
+
+def UncountableType : Prop := ∀ {m : ℕ}, 3 ≤ m → ∀ B : Base m, ¬ B.uniqueSet.Countable
+
+def CountableTwoType : Prop := ∀ B : Base 2, B.uniqueSet.Countable
+
+def InfiniteTwoType : Prop := ∀ B : Base 2, B.uniqueSet.Infinite
+
+def AperiodicType : Prop := ∀ k : ℕ, 1 ≤ k → ¬ EventuallyPeriodic (word k)
+
+def LinearType : Prop :=
+  ∀ k : ℕ, 1 ≤ k → ∀ n : ℕ, 1 ≤ n →
+    (factors (word k) n).Finite ∧ (factors (word k) n).ncard ≤ 27 * E k ^ 2 * n
+
+universe u in
+def BoundedType : Prop :=
+  ∀ {β : Type u} (x : ℕ → β) {C : ℕ},
+    (∀ n, (factors x n).Finite ∧ (factors x n).ncard ≤ C) → EventuallyPeriodic x
+
+def CodeGreedyType : Prop :=
+  ∀ k n : ℕ,
+    0 ≤ Psc.BetaGoldenEndpoint.value (Psc.BetaGoldenCoding.gshift (Psc.BetaGoldenCoding.code k) n) ∧
+      Psc.BetaGoldenEndpoint.value (Psc.BetaGoldenCoding.gshift (Psc.BetaGoldenCoding.code k) n) < 1 ∧
+      ((Psc.BetaGoldenCoding.code k n).toNat : ℤ) =
+        ⌊φ * Psc.BetaGoldenEndpoint.value (Psc.BetaGoldenCoding.gshift (Psc.BetaGoldenCoding.code k) n)⌋
+
+def GoldenClassType : Prop :=
+  ∀ {x : ℝ}, 0 < x → x < φ →
+    ((∃ a b : ℤ, x = a + b * φ) →
+        {d : ℕ → Bool | Psc.BetaGoldenEndpoint.value d = x}.Countable ∧
+          {d : ℕ → Bool | Psc.BetaGoldenEndpoint.value d = x}.Infinite) ∧
+      (¬ (∃ a b : ℤ, x = a + b * φ) →
+        ¬ {d : ℕ → Bool | Psc.BetaGoldenEndpoint.value d = x}.Countable)
+
+def SevenType : Prop :=
+  ∀ {m : ℕ} (B : Base m) (d e : ℕ → Fin (m + 1)),
+    B.value d = B.value e ↔ ∀ n, carryPair d e n ∈ Base.seven m
+
+def ReachType : Prop :=
+  ∀ {m : ℕ} (B : Base m), 1 ≤ m → ∀ {q : ℤ × ℤ}, q ∈ Base.seven m →
+    ∃ d e : ℕ → Fin (m + 1), B.value d = B.value e ∧ ∃ n, carryPair d e n = q
+
+def SchmidtType : Prop :=
+  ∀ {m : ℕ} (B : Base m) (d : ℕ → Fin (m + 1)), (∀ n, B.rem d n < 1) →
+    ∀ {a₀ b₀ q : ℤ}, 0 < q → (q : ℝ) * B.value d = a₀ + b₀ * B.beta → EventuallyPeriodic d
+
+def XiNotMemType : Prop :=
+  ∀ k m : ℕ, 1 ≤ k → ∀ (hm : 4 ≤ m) (B : Base m),
+    ¬ ∃ a b q : ℤ, 0 < q ∧ (q : ℝ) * Psc.BetaFamilyXi.xi k hm B = a + b * B.beta
+
+def XiIrrationalType : Prop :=
+  ∀ k m : ℕ, 1 ≤ k → ∀ (hm : 4 ≤ m) (B : Base m), Irrational (Psc.BetaFamilyXi.xi k hm B)
+
+def CodeNotMemType : Prop :=
+  ∀ k : ℕ, 1 ≤ k → ¬ ∃ a b q : ℤ, 0 < q ∧
+    (q : ℝ) * Psc.BetaGoldenEndpoint.value (Psc.BetaGoldenCoding.code k) = a + b * φ
+
+/-! Altered contracts that the matcher must refuse. -/
+
+def GoldenUniqueFalseOnlyType : Prop :=
+  ∀ d : ℕ → Bool, Psc.BetaGoldenEndpoint.IsUnique d ↔ d = (fun _ => false)
+
+def UncountableFromTwoType : Prop := ∀ {m : ℕ}, 2 ≤ m → ∀ B : Base m, ¬ B.uniqueSet.Countable
+
+def AperiodicAllKType : Prop := ∀ k : ℕ, ¬ EventuallyPeriodic (word k)
+
+def SchmidtNonGreedyType : Prop :=
+  ∀ {m : ℕ} (B : Base m) (d : ℕ → Fin (m + 1)),
+    ∀ {a₀ b₀ q : ℤ}, 0 < q → (q : ℝ) * B.value d = a₀ + b₀ * B.beta → EventuallyPeriodic d
+
+def SevenSomeTimeType : Prop :=
+  ∀ {m : ℕ} (B : Base m) (d e : ℕ → Fin (m + 1)),
+    B.value d = B.value e ↔ ∃ n, carryPair d e n ∈ Base.seven m
+
+def GoldenClassSwappedType : Prop :=
+  ∀ {x : ℝ}, 0 < x → x < φ →
+    ((∃ a b : ℤ, x = a + b * φ) → ¬ {d : ℕ → Bool | Psc.BetaGoldenEndpoint.value d = x}.Countable) ∧
+      (¬ (∃ a b : ℤ, x = a + b * φ) →
+        {d : ℕ → Bool | Psc.BetaGoldenEndpoint.value d = x}.Countable)
+
+open Psc.BetaFamilyBalancedPairs (Certificate) in
+def Certificate2Type : Prop :=
+  Certificate 2 ([0] ++ Psc.BetaFamilyBalancedPairs.Data.y2, Psc.BetaFamilyBalancedPairs.Data.y2 ++ [0])
+    Psc.BetaFamilyBalancedPairs.Data.cert2
+open Psc.BetaFamilyBalancedPairs (Certificate) in
+def Certificate4Type : Prop :=
+  Certificate 4 ([0] ++ Psc.BetaFamilyBalancedPairs.Data.y4, Psc.BetaFamilyBalancedPairs.Data.y4 ++ [0])
+    Psc.BetaFamilyBalancedPairs.Data.cert4
+open Psc.BetaFamilyBalancedPairs (Certificate) in
+def Certificate6Type : Prop :=
+  Certificate 6 ([0] ++ Psc.BetaFamilyBalancedPairs.Data.y6, Psc.BetaFamilyBalancedPairs.Data.y6 ++ [0])
+    Psc.BetaFamilyBalancedPairs.Data.cert6
+open Psc.BetaFamilyBalancedPairs (Certificate) in
+def Certificate4WrongParameterType : Prop :=
+  Certificate 5 ([0] ++ Psc.BetaFamilyBalancedPairs.Data.y4, Psc.BetaFamilyBalancedPairs.Data.y4 ++ [0])
+    Psc.BetaFamilyBalancedPairs.Data.cert4
+
+theorem wrongTypeControl : True := trivial
+
+open Lean Elab Command Meta in
 run_cmd do
-  let endpoints := #[
-    `Psc.WordComplexity.eventuallyPeriodic_of_complexity_succ_le,
-    `Psc.WordComplexity.succ_le_complexity,
-    `Psc.WordComplexity.complexity_comp,
-    `Psc.WordComplexity.window_flatten,
-    `Psc.BetaNumeration.renyiExpansion_value,
-    `Psc.BetaNumeration.isUnique_of_tails,
-    `Psc.BetaNumeration.transcendental_of_greedy,
-    `Psc.BetaMetallic.beta_sq,
-    `Psc.BetaMetallic.top_sub_one,
-    `Psc.BetaMetallic.beta_one,
-    `Psc.BetaMetallic.isPisot,
-    `Psc.BetaMetallic.isUnique_of_low,
-    `Psc.BetaMetallic.isUnique_interior,
-    `Psc.BetaMetallic.interior_renyi,
-    `Psc.ParameterFamilyFixedWord.fixedWord_eq,
-    `Psc.ParameterFamilyFixedWord.charpoly_identity,
-    `Psc.ParameterFamilyFixedWord.no_rational_root,
-    `Psc.ParameterFamilyFixedWord.not_eventuallyPeriodic,
-    `Psc.ParameterFamilyFixedWord.frequently_linear,
-    `Psc.FamilyBetaTranscendence.xi_isUnique,
-    `Psc.FamilyBetaTranscendence.xi_mem,
-    `Psc.FamilyBetaTranscendence.renyi_xi,
-    `Psc.FamilyBetaTranscendence.xi_transcendental,
-    `Psc.BetaGoldenEndpoint.isUnique_iff,
-    `Psc.BetaNumeration.eq_zero_of_expanding,
-    `Psc.BetaNumeration.exists_value_eq,
-    `Psc.BetaNumeration.isUnique_iff_tails,
-    `Psc.BetaNumeration.IsUnique.reflect,
-    `Psc.BetaNumeration.not_countable_nat_bool,
-    `Psc.BetaMetallic.isUnique_iff_classified,
-    `Psc.BetaMetallic.isUnique_golden_iff,
-    `Psc.BetaMetallic.univoque_one,
-    `Psc.BetaMetallic.univoque_two_countable,
-    `Psc.BetaMetallic.univoque_not_countable,
-    `Psc.BetaCarry.value_eq_iff,
-    `Psc.BetaCarry.finite_value_eq_iff,
-    `Psc.BetaCarry.collision_iff,
-    `Psc.BetaCarry.isUnique_iff_carrier,
-    `Psc.BetaCarry.finite_collision,
-    `Psc.BetaCarry.infinite_collision,
-    `Psc.BetaCarry.prefix_acceptance_insufficient,
-    `Psc.BetaGolden.inS7_of_bounds,
-    `Psc.BetaGolden.eventuallyPeriodic_of_val,
-    `Psc.BetaGolden.sdig_injective,
-    `Psc.BetaGolden.countable_iff,
-    `Psc.BetaGolden.infinite_of_mem,
-    `Psc.FamilyGoldenCoding.sparse_value_le,
-    `Psc.FamilyGoldenCoding.renyi_goldenXi,
-    `Psc.FamilyGoldenCoding.goldenDigits_not_eventuallyPeriodic,
-    `Psc.FamilyGoldenCoding.goldenDigits_frequently_linear,
-    `Psc.FamilyGoldenCoding.goldenXi_transcendental,
-    `Psc.FamilyGoldenCoding.goldenXi_not_isUnique,
-    `Psc.FamilyGoldenCoding.goldenXi_expansions_not_countable]
-  let allowed := #[`propext, `Classical.choice, `Quot.sound]
-  let env ← getEnv
-  for name in endpoints do
-    let some info := env.find? name | throwError "Missing endpoint {name}"
-    if !info.isTheorem then throwError "Endpoint is not a theorem: {name}"
-    let axioms ← collectAxioms name
-    for ax in axioms do
-      if !allowed.contains ax then
-        throwError "Nonstandard axiom in {name}: {ax}"
-    let names := String.intercalate "," (axioms.toList.map toString)
-    liftIO <| IO.println s!"PSC_BETA_ENDPOINT\t{name}\t{names}"
-  liftIO <| IO.println s!"PSC_BETA_AUDIT_COMPLETE\t{endpoints.size}"
+  liftTermElabM do
+    let env ← getEnv
+    let modules : Array Name := #[
+      `PscVerif.BetaGoldenEndpoint, `PscVerif.BetaMetallicUnique,
+      `PscVerif.BetaMetallicNormalForm, `PscVerif.BetaFamilyFixedWord,
+      `PscVerif.BetaFamilyComplexity, `PscVerif.BetaFamilyXi, `PscVerif.BetaFactorBounded,
+      `PscVerif.BetaGoldenCoding, `PscVerif.BetaGoldenMultiplicity,
+      `PscVerif.BetaMetallicCarry, `PscVerif.BetaMetallicSchmidt,
+      `PscVerif.BetaFamilyBalancedPairs, `PscVerif.BetaFamilyBalancedPairsData]
+    let endpoints : Array (Name × Name × Name) := #[
+      (`Psc.BetaGoldenEndpoint.isUnique_iff, ``GoldenUniqueType, `PscVerif.BetaGoldenEndpoint),
+      (`Psc.BetaMetallicUnique.Base.isUnique_iff, ``MetallicUniqueType,
+        `PscVerif.BetaMetallicUnique),
+      (`Psc.BetaMetallicUnique.endpointsInitial_iff, ``NormalFormType,
+        `PscVerif.BetaMetallicNormalForm),
+      (`Psc.BetaMetallicUnique.unique_not_countable, ``UncountableType,
+        `PscVerif.BetaMetallicNormalForm),
+      (`Psc.BetaMetallicUnique.unique_two_countable, ``CountableTwoType,
+        `PscVerif.BetaMetallicNormalForm),
+      (`Psc.BetaMetallicUnique.unique_two_infinite, ``InfiniteTwoType,
+        `PscVerif.BetaMetallicNormalForm),
+      (`Psc.BetaFamilyFixedWord.word_not_eventuallyPeriodic, ``AperiodicType,
+        `PscVerif.BetaFamilyFixedWord),
+      (`Psc.BetaFamilyComplexity.factors_finite_and_linear, ``LinearType,
+        `PscVerif.BetaFamilyComplexity),
+      (`Psc.BetaFactorBounded.eventuallyPeriodic_of_bounded, ``BoundedType,
+        `PscVerif.BetaFactorBounded),
+      (`Psc.BetaGoldenCoding.code_greedy, ``CodeGreedyType, `PscVerif.BetaGoldenCoding),
+      (`Psc.BetaGoldenMultiplicity.golden_classification, ``GoldenClassType,
+        `PscVerif.BetaGoldenMultiplicity),
+      (`Psc.BetaMetallicUnique.Base.value_eq_iff_seven, ``SevenType,
+        `PscVerif.BetaMetallicCarry),
+      (`Psc.BetaMetallicUnique.Base.seven_reachable, ``ReachType, `PscVerif.BetaMetallicCarry),
+      (`Psc.BetaMetallicUnique.Base.eventuallyPeriodic_of_mem, ``SchmidtType,
+        `PscVerif.BetaMetallicSchmidt),
+      (`Psc.BetaMetallicUnique.xi_not_mem, ``XiNotMemType, `PscVerif.BetaMetallicSchmidt),
+      (`Psc.BetaMetallicUnique.xi_irrational, ``XiIrrationalType, `PscVerif.BetaMetallicSchmidt),
+      (`Psc.BetaMetallicUnique.golden_code_not_mem, ``CodeNotMemType,
+        `PscVerif.BetaMetallicSchmidt),
+      (`Psc.BetaFamilyBalancedPairs.Data.certificate2, ``Certificate2Type,
+        `PscVerif.BetaFamilyBalancedPairsData),
+      (`Psc.BetaFamilyBalancedPairs.Data.certificate4, ``Certificate4Type,
+        `PscVerif.BetaFamilyBalancedPairsData),
+      (`Psc.BetaFamilyBalancedPairs.Data.certificate6, ``Certificate6Type,
+        `PscVerif.BetaFamilyBalancedPairsData)]
+    let semanticRefusals : Array (Name × Name) := #[
+      (`Psc.BetaGoldenEndpoint.isUnique_iff, ``GoldenUniqueFalseOnlyType),
+      (`Psc.BetaMetallicUnique.unique_not_countable, ``UncountableFromTwoType),
+      (`Psc.BetaFamilyFixedWord.word_not_eventuallyPeriodic, ``AperiodicAllKType),
+      (`Psc.BetaMetallicUnique.Base.eventuallyPeriodic_of_mem, ``SchmidtNonGreedyType),
+      (`Psc.BetaMetallicUnique.Base.value_eq_iff_seven, ``SevenSomeTimeType),
+      (`Psc.BetaGoldenMultiplicity.golden_classification, ``GoldenClassSwappedType),
+      (`Psc.BetaFamilyBalancedPairs.Data.certificate4, ``Certificate4WrongParameterType)]
+    let matchesType (name expected : Name) : Term.TermElabM Bool := do
+      let some info := env.find? name | return false
+      if !info.isTheorem then return false
+      let some expectedInfo := env.find? expected | return false
+      if info.levelParams.length != expectedInfo.levelParams.length then return false
+      withNewMCtxDepth do
+        let declaration ← mkConstWithFreshMVarLevels name
+        let declarationType ← inferType declaration
+        let expectedType := mkConst expected (expectedInfo.levelParams.map Level.param)
+        withTransparency .all <| isDefEq declarationType expectedType
+    let allowed := #[`propext, `Classical.choice, `Quot.sound]
+    let mut totalDeclarations := 0
+    let mut totalProofs := 0
+    for mod in modules do
+      let some index := env.getModuleIdx? mod | throwError "Missing compiled beta module {mod}"
+      let data := env.header.moduleData[index.toNat]!
+      let mut declarations := 0
+      let mut proofs := 0
+      for info in data.constants do
+        let some owner := env.getModuleIdxFor? info.name | continue
+        if owner != index then continue
+        if info.isAxiom then throwError "Local beta axiom: {info.name}"
+        for ax in ← collectAxioms info.name do
+          unless allowed.contains ax do
+            throwError "Nonstandard beta axiom in {info.name}: {ax}"
+        declarations := declarations + 1
+        if info.isTheorem then proofs := proofs + 1
+      if declarations == 0 || proofs == 0 then throwError "Empty beta module {mod}"
+      Lean.Core.liftIOCore <| IO.println s!"PSC_BETA_MODULE\t{mod}\t{declarations}\t{proofs}"
+      totalDeclarations := totalDeclarations + declarations
+      totalProofs := totalProofs + proofs
+    for (name, expected, mod) in endpoints do
+      unless ← matchesType name expected do
+        throwError "Missing or wrong-typed beta endpoint: {name}"
+      let some owner := env.getModuleIdxFor? name
+        | throwError "Beta endpoint has no compiled owner: {name}"
+      let some index := env.getModuleIdx? mod | throwError "Missing owner module {mod}"
+      unless owner == index do throwError "Wrong beta endpoint owner: {name}"
+      Lean.Core.liftIOCore <| IO.println s!"PSC_BETA_ENDPOINT\t{name}"
+    let missing := `Psc.BetaNumerationAudit.absentEndpoint
+    if (env.find? missing).isSome then throwError "Missing-declaration control collision"
+    for (_, expected, _) in endpoints do
+      if ← matchesType ``wrongTypeControl expected then
+        throwError "Beta matcher accepted a wrong-typed theorem"
+      if ← matchesType missing expected then
+        throwError "Beta matcher accepted a missing declaration"
+    for (name, wrong) in semanticRefusals do
+      if ← matchesType name wrong then
+        throwError "Beta matcher accepted altered contract {wrong} for {name}"
+      Lean.Core.liftIOCore <| IO.println s!"PSC_BETA_CONTRACT_REFUSED\t{name}\t{wrong}"
+    Lean.Core.liftIOCore <| IO.println
+      s!"PSC_BETA_REFUSAL_CONTROLS\t{2 * endpoints.size + semanticRefusals.size}"
+    Lean.Core.liftIOCore <| IO.println
+      s!"PSC_BETA_AUDIT_COMPLETE\t{endpoints.size}\t{totalDeclarations}\t{totalProofs}"
+
+end Psc.BetaNumerationAudit
