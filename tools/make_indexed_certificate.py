@@ -316,8 +316,8 @@ def render_part(c: Certificate, b: int, js: list[int], chs: list[list[int]], cha
 
 Chunks {", ".join(map(str, js))} of the closedness check of
 `{nm.module()}`, by kernel evaluation (`decide +kernel`). Comparing
-children of length up to {longest} needs a raised `maxRecDepth`. The parts are separate modules in
-{chain_words(chains)}, so that {num_word(chains)} build in parallel, each in its own process.
+children of length up to {longest} needs a raised `maxRecDepth`. The parts are separate modules
+{chain_words(chains)}.
 
 {SOURCE_NOTE}
 -/
@@ -337,9 +337,11 @@ def num_word(n: int) -> str:
 
 
 def chain_words(chains: int) -> str:
-    if chains == 2:
-        return "two import chains (even and odd parts)"
-    return f"{num_word(chains)} import chains (parts congruent mod {chains})"
+    if chains == 1:
+        return "in a single import chain, so that they build one at a time, each in its own process"
+    split = "even and odd parts" if chains == 2 else f"parts congruent mod {chains}"
+    return (f"in {num_word(chains)} import chains ({split}), so that {num_word(chains)} build in "
+            "parallel, each in its own process")
 
 
 def render_assembly(c: Certificate, n_parts: int, chs: list[list[int]]) -> str:
@@ -450,7 +452,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--k", type=int, default=1)
     ap.add_argument("--budget", type=int, default=6000, help="first-component letters per chunk")
     ap.add_argument("--parts", type=int, default=8)
-    ap.add_argument("--chains", type=int, default=2, help="parallel import chains")
+    ap.add_argument("--chains", type=int, default=1, help="parallel import chains")
     ap.add_argument("--timings", type=Path, help="measured seconds per chunk (JSON)")
     ap.add_argument("--out-dir", type=Path, default=OUT_DIR)
     mode = ap.add_mutually_exclusive_group()

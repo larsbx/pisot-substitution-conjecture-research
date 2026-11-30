@@ -10,9 +10,9 @@ The generator is [`tools/make_indexed_certificate.py`](../tools/make_indexed_cer
 # 1. The committed modules are exactly what the generator emits (closure, witnesses, layout).
 python3 tools/make_indexed_certificate.py --k 1 \
     --timings tools/data/indexed-certificate-k1-seconds.json --check
-# 2. The kernel re-checks them (about 20 min wall time on 4 cores, peak about 11.8 GB).
+# 2. The kernel re-checks them (one chain: about 38 min locally, peak about 6 GB per part).
 cd proof/PscVerif && lake build PscVerif.BetaFamilyAllK
-# 3. The typed audit, in an isolated source-only workspace (about 22 min in total).
+# 3. The typed audit, in an isolated source-only workspace.
 ./tools/check_beta_numeration_lean.sh
 ```
 
@@ -45,7 +45,7 @@ Each move replaced something that did not scale. Each applies wherever a finite 
    - **Chunk:** the closedness check is cut into runs of consecutive pairs of at most `budget` first-component letters (6000 for `k = 1`, 33 chunks).
    - **Measure:** each chunk is timed as its own process (`--measure`).
    - **Pack:** chunks are packed into `parts` modules by longest processing time first (8 parts of 276–287 s for `k = 1`).
-   - **Chain:** the parts are arranged in `chains` import chains (2 here), so Lake runs at most `chains` kernel checks at once. The assembly module rejoins the chunks with `List.range n = ⋯ ++ ⋯` (`by decide`) and `List.all_append`.
+   - **Chain:** the parts are arranged in `chains` import chains, so Lake runs at most `chains` kernel checks at once. The committed layout uses one chain (see the CI pitfall below). The assembly module rejoins the chunks with `List.range n = ⋯ ++ ⋯` (`by decide`) and `List.all_append`.
 5. **Raise `maxRecDepth` where values are long.** Comparing a 4872-letter child makes the kernel report "deep recursion". `set_option maxRecDepth 1000000` fixes this: the kernel honours it, and a larger thread stack (`--tstack`) is not needed.
 
 ## Measured numbers (`k = 1`)
@@ -56,14 +56,15 @@ Each move replaced something that did not scale. Each applies wherever a finite 
 | child indices (coincidences among them) | 16 577 (2198) |
 | max rank, max depth, seed factors | 2, 15, 1 |
 | chunks, sequential seconds per chunk | 33, 15–255 (total about 2300 s) |
-| parts × wall seconds, chains | 8 × about 275 s, 2 |
+| parts × wall seconds (local; CI runner) | 8 × about 275 s; about 410 s |
 | assembly module (`rank`, `depth`, `seed`, `range`) | 47 s |
-| full build wall time, peak resident memory | about 19 min, 11.8 GB |
+| full build, 2 chains (local) | about 19 min, peak 11.8 GB |
 
 ## Pitfalls
 
 - **One module does not scale.** All 33 chunks in one file ran for more than an hour with memory still growing (9.7 GB when stopped). Separate processes reset memory.
 - **Lake parallelism is unbounded.** Lake builds every independent module at once. Eight parts reached 14.8 GB within 10 s. Bound the parallelism with the import graph (`--chains`); Lake has no job-count flag.
+- **Shared builds need headroom (CI, 2026-11-30).** Two chains passed locally, where only the `k = 1` modules were building. In CI the `lean-proofs` job builds the whole library at once, and the runner was shut down while both chains were running alongside other modules. On that runner each part also took about 410 s, against 275 s locally. The committed layout is therefore a single chain (`--chains 1`, the default). Budget memory for the whole build, not for the certificate alone.
 - **Silent logs are uninformative.** `lean` writes no output to a redirected stdout until it exits. To locate cost, time chunks as separate processes; do not read a log.
 - **`ulimit -v` aborts Lean** (exit 134). Use an RSS watchdog: poll `ps -eo rss,comm`, summed over `lean` processes, and kill above a threshold.
 - **Packing is tie-sensitive.** Timings rounded to 0.1 s packed two chunks differently. The committed timings keep 0.01 s, as `--measure` writes them, and `--check` fails if the layout drifts.
@@ -95,7 +96,7 @@ Rules of thumb from this instance:
 - Use witnesses as soon as a membership test meets more than a few hundred elements.
 - Use numerals once a literal reaches about 10⁴ entries.
 - Size chunks to about a minute each, then pack them into parts of a few minutes.
-- Set the number of chains to roughly the machine's memory divided by the peak memory of one part.
+- Set the number of chains to roughly the memory left over by the rest of the build, divided by the peak memory of one part. On a shared CI runner, use one chain.
 
 ## Negative controls
 

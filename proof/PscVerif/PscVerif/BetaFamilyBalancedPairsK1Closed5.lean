@@ -1,12 +1,12 @@
-import PscVerif.BetaFamilyBalancedPairsK1Closed3
+import PscVerif.BetaFamilyBalancedPairsK1Closed4
 
 /-!
 # Closedness of the `σ_1²` certificate, part 5
 
 Chunks 10, 19, 28, 29, 30 of the closedness check of
 `PscVerif.BetaFamilyBalancedPairsK1`, by kernel evaluation (`decide +kernel`). Comparing
-children of length up to 4872 needs a raised `maxRecDepth`. The parts are separate modules in
-two import chains (even and odd parts), so that two build in parallel, each in its own process.
+children of length up to 4872 needs a raised `maxRecDepth`. The parts are separate modules
+in a single import chain, so that they build one at a time, each in its own process.
 
 Source decision: `docs/beta-klosw-balanced-pairs-stop-go-2026-11-29.md`.
 -/
