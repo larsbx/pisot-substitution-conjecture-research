@@ -3186,6 +3186,374 @@
       "declaration": "theorem expanding_zero_cover_without_coincidence :"
     },
     {
+      "name": "Psc.BHCompanionNetThree.direct_omission_descent",
+      "module": "PscVerif.BHCompanionNetThree",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionNetThree.lean",
+      "line": 17,
+      "declaration": "theorem direct_omission_descent (s net marks : ℤ)"
+    },
+    {
+      "name": "Psc.BHCompanionNetThree.direct_T_descent",
+      "module": "PscVerif.BHCompanionNetThree",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionNetThree.lean",
+      "line": 25,
+      "declaration": "theorem direct_T_descent (s net marks : ℤ)"
+    },
+    {
+      "name": "Psc.BHCompanionNetThree.net_two_return_descent",
+      "module": "PscVerif.BHCompanionNetThree",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionNetThree.lean",
+      "line": 31,
+      "declaration": "theorem net_two_return_descent (s entryMarks gapNet gapMarks : ℤ)"
+    },
+    {
+      "name": "Psc.BHCompanionNetThree.net_three_return_descent",
+      "module": "PscVerif.BHCompanionNetThree",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionNetThree.lean",
+      "line": 40,
+      "declaration": "theorem net_three_return_descent (s entryMarks gapNet gapMarks : ℤ)"
+    },
+    {
+      "name": "Psc.BHCompanionNetThree.net_two_shortened_marked_omissions",
+      "module": "PscVerif.BHCompanionNetThree",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionNetThree.lean",
+      "line": 49,
+      "declaration": "theorem net_two_shortened_marked_omissions (left right : ℤ)"
+    },
+    {
+      "name": "Psc.BHCompanionNetThree.net_three_short_centre_limit",
+      "module": "PscVerif.BHCompanionNetThree",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionNetThree.lean",
+      "line": 53,
+      "declaration": "theorem net_three_short_centre_limit (centre inwardLeft inwardRight : ℤ)"
+    },
+    {
+      "name": "Psc.BHCompanionNetThree.net_three_minus_three_outside_only",
+      "module": "PscVerif.BHCompanionNetThree",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionNetThree.lean",
+      "line": 57,
+      "declaration": "theorem net_three_minus_three_outside_only (leftNet rightNet leftMass rightMass : ℤ)"
+    },
+    {
+      "name": "Psc.BHCompanionNetThree.net_three_minus_three_outer_split",
+      "module": "PscVerif.BHCompanionNetThree",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionNetThree.lean",
+      "line": 63,
+      "declaration": "theorem net_three_minus_three_outer_split (outer left right centreMass : ℤ)"
+    },
+    {
+      "name": "Psc.BHCompanionNetThree.net_three_minus_three_two_tails",
+      "module": "PscVerif.BHCompanionNetThree",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionNetThree.lean",
+      "line": 69,
+      "declaration": "theorem net_three_minus_three_two_tails (leftTail rightTail added : ℤ)"
+    },
+    {
+      "name": "Psc.BHCompanionNetThree.net_three_zero_gap_marked_entry",
+      "module": "PscVerif.BHCompanionNetThree",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionNetThree.lean",
+      "line": 75,
+      "declaration": "theorem net_three_zero_gap_marked_entry"
+    },
+    {
+      "name": "Psc.BHCompanionNetThree.long_three_two_overlaps_impossible",
+      "module": "PscVerif.BHCompanionNetThree",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionNetThree.lean",
+      "line": 87,
+      "declaration": "theorem long_three_two_overlaps_impossible (centreNet leftNet rightNet endpointMass : ℤ)"
+    },
+    {
+      "name": "Psc.BHCompanionNetThree.long_three_minus_two_marked_tails",
+      "module": "PscVerif.BHCompanionNetThree",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionNetThree.lean",
+      "line": 96,
+      "declaration": "theorem long_three_minus_two_marked_tails (leftTail rightTail leftMass rightMass : ℤ)"
+    },
+    {
+      "name": "Psc.BHCompanionNetThree.long_three_minus_three_outer_omission",
+      "module": "PscVerif.BHCompanionNetThree",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionNetThree.lean",
+      "line": 103,
+      "declaration": "theorem long_three_minus_three_outer_omission (outer leftInward rightInward : ℤ)"
+    },
+    {
+      "name": "Psc.BHCompanionNetThree.unmarked_zero_gap_preserves_rank",
+      "module": "PscVerif.BHCompanionNetThree",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionNetThree.lean",
+      "line": 108,
+      "declaration": "theorem unmarked_zero_gap_preserves_rank (s : ℤ) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.alternating_add",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 35,
+      "declaration": "private lemma alternating_add (j k : ℕ) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.alternating_succ",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 39,
+      "declaration": "private lemma alternating_succ (j : ℕ) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.parikh_alternating",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 43,
+      "declaration": "private lemma parikh_alternating (j : ℕ) : pvec (alternating j) = vec 0 j j := by"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.parikh_beforeRun",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 53,
+      "declaration": "private lemma parikh_beforeRun (d : ℕ) : pvec (beforeRun d) = vec 2 (d + 5) 3 := by"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.parikh_longImage",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 58,
+      "declaration": "private lemma parikh_longImage (d n : ℕ) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.incidence_vec",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 66,
+      "declaration": "private lemma incidence_vec (d n : ℕ) (x y z : ℤ) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.mark_short",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 82,
+      "declaration": "private lemma mark_short (d n : ℕ) : Mark d n 1 2 (vec 0 0 0) := by"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.mark_firstB",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 87,
+      "declaration": "private lemma mark_firstB (d n : ℕ) : Mark d n 2 1 (vec 0 0 0) := by"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.mark_firstC",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 94,
+      "declaration": "private lemma mark_firstC (d n : ℕ) : Mark d n 2 2 (vec 0 1 0) := by"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.mark_initialB",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 101,
+      "declaration": "private lemma mark_initialB (d n : ℕ) {j : ℕ} (hj : j < d + 3) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.mark_afterFirstA",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 114,
+      "declaration": "private lemma mark_afterFirstA (d n : ℕ) : Mark d n 2 2 (vec 1 (d + 4) 1) := by"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.mark_afterSecondA",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 122,
+      "declaration": "private lemma mark_afterSecondA (d n : ℕ) : Mark d n 2 2 (vec 2 (d + 5) 2) := by"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.mark_runB",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 130,
+      "declaration": "private lemma mark_runB (d n : ℕ) {j : ℕ} (hj : j < n) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.mark_runC",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 143,
+      "declaration": "private lemma mark_runC (d n : ℕ) {j : ℕ} (hj : j < n) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.mark_tailC",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 157,
+      "declaration": "private lemma mark_tailC (d n : ℕ) {j : ℕ} (hj : j < d) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.mark_lastC",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 170,
+      "declaration": "private lemma mark_lastC (d n : ℕ) (hd : 1 ≤ d) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.mark_penultimateC",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 175,
+      "declaration": "private lemma mark_penultimateC (d n : ℕ) (hd : 2 ≤ d) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.mark_directC",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 180,
+      "declaration": "private lemma mark_directC (d n : ℕ) (hn : 2 ≤ n) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.marked_child",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 209,
+      "declaration": "private lemma marked_child {d n : ℕ} {a b c e : Letter}"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.anchor_cycle_edges",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 225,
+      "declaration": "theorem anchor_cycle_edges (d n : ℕ) (hd : 2 ≤ d) (secondPhase : Bool) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.swapped_packet",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 240,
+      "declaration": "private lemma swapped_packet (a b : Letter) (x y z : ℤ) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.path_swapped",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 247,
+      "declaration": "private lemma path_swapped {d n : ℕ} {u v : Packet} (h : Path d n u v) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.counter_choice",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 258,
+      "declaration": "private lemma counter_choice (w N : ℕ) (hw : 0 < w) (hN : w ≤ N) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.alternating_counter_exit",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 263,
+      "declaration": "private lemma alternating_counter_exit (d n q : ℕ) (hq : 1 ≤ q)"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.finish_short_pair",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 300,
+      "declaration": "private lemma finish_short_pair (d n : ℕ) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.first_phase",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 306,
+      "declaration": "private lemma first_phase (d n : ℕ) (hd : 2 ≤ d) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.second_phase",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 342,
+      "declaration": "private lemma second_phase (d n : ℕ) (hd : 2 ≤ d) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.both_phases_literal_exit",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 391,
+      "declaration": "theorem both_phases_literal_exit (d n : ℕ) (hd : 2 ≤ d) (secondPhase : Bool) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.both_phases_strict_exit",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 399,
+      "declaration": "theorem both_phases_strict_exit (d n : ℕ) (hd : 2 ≤ d) (secondPhase : Bool)"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.short_anchor_strict_exit",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 418,
+      "declaration": "theorem short_anchor_strict_exit (d n : ℕ) (hd : 2 ≤ d) (secondPhase : Bool)"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.exists_companion_lengths",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 437,
+      "declaration": "theorem exists_companion_lengths (d n : ℕ) :"
+    },
+    {
+      "name": "Psc.BHCompanionPeriodicExit.exists_both_phases_strict_exit",
+      "module": "PscVerif.BHCompanionPeriodicExit",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean",
+      "line": 467,
+      "declaration": "theorem exists_both_phases_strict_exit (d n : ℕ) (hd : 2 ≤ d) :"
+    },
+    {
       "name": "Psc.BHFiniteCarrier.covers_seed_iterates_of_closed",
       "module": "PscVerif.BHFiniteCarrier",
       "private": false,
@@ -62186,11 +62554,43 @@
       "declaration": "theorem overlap_reach_of_edgeDescendants (hL : LengthData s L β) {n : ℕ}"
     },
     {
+      "name": "Psc.GeometricF.literalOverlapChild_source_interior",
+      "module": "PscVerif.ZeroFibreOverlap",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean",
+      "line": 201,
+      "declaration": "theorem literalOverlapChild_source_interior (hL : LengthData s L β)"
+    },
+    {
+      "name": "Psc.GeometricF.overlap_reach_of_literal_path",
+      "module": "PscVerif.ZeroFibreOverlap",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean",
+      "line": 212,
+      "declaration": "theorem overlap_reach_of_literal_path (hL : LengthData s L β) {u v : OverlapCoordinates α}"
+    },
+    {
+      "name": "Psc.GeometricF.overlapOf_zero_shift_interior",
+      "module": "PscVerif.ZeroFibreOverlap",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean",
+      "line": 224,
+      "declaration": "theorem overlapOf_zero_shift_interior (hL : LengthData s L β) {x y : IntegralEdge α}"
+    },
+    {
+      "name": "Psc.GeometricF.overlap_reaches_zero_iff_common_descendant_start",
+      "module": "PscVerif.ZeroFibreOverlap",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean",
+      "line": 231,
+      "declaration": "theorem overlap_reaches_zero_iff_common_descendant_start (hL : LengthData s L β)"
+    },
+    {
       "name": "Psc.GeometricF.edgeCoincident_iff_overlap_productive",
       "module": "PscVerif.ZeroFibreOverlap",
       "private": false,
       "source": "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean",
-      "line": 200,
+      "line": 247,
       "declaration": "theorem edgeCoincident_iff_overlap_productive (hL : LengthData s L β) {x y : IntegralEdge α} :"
     },
     {
@@ -62198,7 +62598,7 @@
       "module": "PscVerif.ZeroFibreOverlap",
       "private": false,
       "source": "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean",
-      "line": 215,
+      "line": 262,
       "declaration": "theorem overlap_productive_iff_terminal_reach (u : StrictOverlap L) :"
     },
     {
@@ -62206,7 +62606,7 @@
       "module": "PscVerif.ZeroFibreOverlap",
       "private": false,
       "source": "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean",
-      "line": 234,
+      "line": 281,
       "declaration": "theorem patchCoincident_iff_overlap_reach (hL : LengthData s L β)"
     },
     {
@@ -62214,7 +62614,7 @@
       "module": "PscVerif.ZeroFibreOverlap",
       "private": false,
       "source": "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean",
-      "line": 244,
+      "line": 291,
       "declaration": "theorem touching_edges_not_coincident (hL : LengthData s L β) {x y : IntegralEdge α}"
     },
     {
@@ -62222,7 +62622,7 @@
       "module": "PscVerif.ZeroFibreOverlap",
       "private": false,
       "source": "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean",
-      "line": 251,
+      "line": 298,
       "declaration": "theorem strictOverlap_exists_child (hL : LengthData s L β) (u : StrictOverlap L) :"
     },
     {
@@ -62230,7 +62630,7 @@
       "module": "PscVerif.ZeroFibreOverlap",
       "private": false,
       "source": "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean",
-      "line": 282,
+      "line": 329,
       "declaration": "theorem literalOverlapChild_stable_bound (hc : ContractionData s L ν ρ)"
     },
     {
@@ -62238,7 +62638,7 @@
       "module": "PscVerif.ZeroFibreOverlap",
       "private": false,
       "source": "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean",
-      "line": 293,
+      "line": 340,
       "declaration": "theorem overlap_reach_stable_bound (hc : ContractionData s L ν ρ)"
     },
     {
@@ -62246,7 +62646,7 @@
       "module": "PscVerif.ZeroFibreOverlap",
       "private": false,
       "source": "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean",
-      "line": 304,
+      "line": 351,
       "declaration": "theorem overlap_reach_finite (hc : ContractionData s L ν ρ) (u : StrictOverlap L) :"
     },
     {
@@ -62254,7 +62654,7 @@
       "module": "PscVerif.ZeroFibreOverlap",
       "private": false,
       "source": "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean",
-      "line": 331,
+      "line": 378,
       "declaration": "theorem overlap_not_productive_iff_closed (hc : ContractionData s L ν ρ) (u : StrictOverlap L) :"
     },
     {
@@ -62262,7 +62662,7 @@
       "module": "PscVerif.ZeroFibreOverlap",
       "private": false,
       "source": "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean",
-      "line": 354,
+      "line": 401,
       "declaration": "theorem all_overlaps_productive_iff_no_bounded_closed (hL : LengthData s L β)"
     }
   ],
@@ -65047,6 +65447,8 @@
     "proof/PscVerif/PscVerif/ArchivedPayloadControls.lean": "c1687369bb8feec4b5c784c3ac6f4cc6dccb9ece05af539a13f11d1cffb83371",
     "proof/PscVerif/PscVerif/ArchivedPayloadEmit.lean": "3d56413774e33215a1fb507ca418f08b4d048b3986c2c309a9cc9d626a15a6e3",
     "proof/PscVerif/PscVerif/BHBoundedFactors.lean": "cce5578ad9f622d6d365a70e8e7d340fa80dcf697c84e87dcfb079befc2ccf01",
+    "proof/PscVerif/PscVerif/BHCompanionNetThree.lean": "8fe79ae6dcb6e36b65a2614a4700c7e6b162f1ae575b68262161bbf58160c509",
+    "proof/PscVerif/PscVerif/BHCompanionPeriodicExit.lean": "5598b2f5b2a583e43c5331c7c4a6a9735d18b9233ecb06bdb66aef4a9b4d6f73",
     "proof/PscVerif/PscVerif/BHFiniteCarrier.lean": "58ca13926d84d3107cf69408c457a4e7da3ca96761818e5cc0086d2c017537fe",
     "proof/PscVerif/PscVerif/BHFiniteReachability.lean": "5b9f2fd96957c25211ebadb767ba7747dd2966b474bce2922c56e87d4f623e94",
     "proof/PscVerif/PscVerif/BHNearDiagonalDescent.lean": "853edcc974582ca697e1ead30cdb38604e5e9e420720f699ec7a4931ba5012a7",
@@ -65385,8 +65787,8 @@
     "proof/PscVerif/PscVerif/VertexAsymptoteRange.lean": "c8328ddb30c748ed93c4399880b473b954c000f7f81b1035a70e1fbee0ba3191",
     "proof/PscVerif/PscVerif/WeightModulus.lean": "97c282aad3c9e3b9d8f61de0c061bdb7330d07dc83c540063ac43ee56ea21ebf",
     "proof/PscVerif/PscVerif/Wielandt.lean": "9ce9994e540f660f451ee6a364fb665d25c7422d3f0b1c7ffdf66fb8cd71f6d6",
-    "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean": "75edcb83b73bb41c2f99d0ee6e2ae13697b4e724ff52eb6f2da1e445d443bc89",
-    "proof/PscVerif/PscVerif.lean": "498618ad61a403695767e6b5d8001566cb8fce64d302ef813c5864a14f1b3649",
+    "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean": "16b97726f11014e8f3086e1471858c8ea23d77a703c7680173b4dfd817af35f8",
+    "proof/PscVerif/PscVerif.lean": "200163a06b7911f49ce8b9fc05ded870969500cdb9706182eb4c3c56f275ccb9",
     "proof/PscVerif/lake-manifest.json": "7089f781dcbac1c268efbdb6af6822c1c46bf6a03230dd47168bcdbb75718fc2",
     "proof/PscVerif/lakefile.toml": "6e29b8d31552dad97a477c6ce60b016c3370d856886a4498a85e78a712e3489a",
     "proof/PscVerif/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88",
