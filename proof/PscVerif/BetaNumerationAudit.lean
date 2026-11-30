@@ -17,6 +17,7 @@ import PscVerif.BetaFamilyBalancedPairsData
 import PscVerif.BetaFamilyUniform
 import PscVerif.BetaFamilyAllK
 import PscVerif.BetaFamilyConditional
+import PscVerif.BetaFamilyReturnCertificate
 import Lean.Util.CollectAxioms
 
 set_option autoImplicit false
@@ -201,6 +202,25 @@ def EchoingPeriodicType : Prop :=
 open Psc.BetaFamilyConditional (Echoing) in
 def EchoingAllType : Prop := ∀ {b : ℕ} (u : ℕ → Fin b), Echoing u
 
+open Psc.BetaFamilyConditional (ReturnCertificate) in
+def ReturnPosType : Prop := ∀ k : ℕ, 1 ≤ k → ∃ G, ReturnCertificate k G
+
+open Psc.BetaFamilyConditional (ReturnCertificate) in
+def ReturnFromZeroType : Prop := ∀ k : ℕ, ∃ G, ReturnCertificate k G
+
+open Psc.BetaFamilyConditional (ReturnCertificate) in
+def SeedOnlyNotReturnType : Prop := ¬ ReturnCertificate 2 Psc.BetaFamilyBalancedPairs.Data.cert2
+
+open Psc.BetaFamilyConditional (Echoing Lemma8 Theorem9) in
+def KloswType : Prop :=
+  Lemma8 (fun _ u => Echoing u) → Theorem9 (fun _ u => Echoing u) →
+    ∀ k m : ℕ, 1 ≤ k → ∀ (hm : 4 ≤ m) (B : Base m), Transcendental ℚ (Psc.BetaFamilyXi.xi k hm B)
+
+open Psc.BetaFamilyConditional (Echoing Theorem9) in
+def KloswWithoutLemma8Type : Prop :=
+  Theorem9 (fun _ u => Echoing u) →
+    ∀ k m : ℕ, 1 ≤ k → ∀ (hm : 4 ≤ m) (B : Base m), Transcendental ℚ (Psc.BetaFamilyXi.xi k hm B)
+
 theorem wrongTypeControl : True := trivial
 
 open Lean Elab Command Meta in
@@ -221,7 +241,8 @@ run_cmd do
       `PscVerif.BetaFamilyBalancedPairsK1Closed4, `PscVerif.BetaFamilyBalancedPairsK1Closed5,
       `PscVerif.BetaFamilyBalancedPairsK1Closed6, `PscVerif.BetaFamilyBalancedPairsK1Closed7,
       `PscVerif.BetaFamilyBalancedPairsK1,
-      `PscVerif.BetaFamilyAllK, `PscVerif.BetaFamilyConditional]
+      `PscVerif.BetaFamilyAllK, `PscVerif.BetaFamilyConditional,
+      `PscVerif.BetaFamilyReturns, `PscVerif.BetaFamilyReturnCertificate]
     let endpoints : Array (Name × Name × Name) := #[
       (`Psc.BetaGoldenEndpoint.isUnique_iff, ``GoldenUniqueType, `PscVerif.BetaGoldenEndpoint),
       (`Psc.BetaMetallicUnique.Base.isUnique_iff, ``MetallicUniqueType,
@@ -269,7 +290,13 @@ run_cmd do
       (`Psc.BetaFamilyConditional.xi_transcendental, ``ConditionalType,
         `PscVerif.BetaFamilyConditional),
       (`Psc.BetaFamilyConditional.echoing_of_periodic, ``EchoingPeriodicType,
-        `PscVerif.BetaFamilyConditional)]
+        `PscVerif.BetaFamilyConditional),
+      (`Psc.BetaFamilyReturnCertificate.returnCertificate_pos, ``ReturnPosType,
+        `PscVerif.BetaFamilyReturnCertificate),
+      (`Psc.BetaFamilyReturnCertificate.seedOnly_not_returnClosed, ``SeedOnlyNotReturnType,
+        `PscVerif.BetaFamilyReturnCertificate),
+      (`Psc.BetaFamilyReturnCertificate.xi_transcendental_klosw, ``KloswType,
+        `PscVerif.BetaFamilyReturnCertificate)]
     let semanticRefusals : Array (Name × Name) := #[
       (`Psc.BetaGoldenEndpoint.isUnique_iff, ``GoldenUniqueFalseOnlyType),
       (`Psc.BetaMetallicUnique.unique_not_countable, ``UncountableFromTwoType),
@@ -283,7 +310,9 @@ run_cmd do
       (`Psc.BetaFamilyBalancedPairs.K1.certificate1, ``Certificate1WrongParameterType),
       (`Psc.BetaFamilyUniform.certificate_pos, ``PosFromZeroType),
       (`Psc.BetaFamilyConditional.xi_transcendental, ``ConditionalSeedOnlyType),
-      (`Psc.BetaFamilyConditional.echoing_of_periodic, ``EchoingAllType)]
+      (`Psc.BetaFamilyConditional.echoing_of_periodic, ``EchoingAllType),
+      (`Psc.BetaFamilyReturnCertificate.returnCertificate_pos, ``ReturnFromZeroType),
+      (`Psc.BetaFamilyReturnCertificate.xi_transcendental_klosw, ``KloswWithoutLemma8Type)]
     let matchesType (name expected : Name) : Term.TermElabM Bool := do
       let some info := env.find? name | return false
       if !info.isTheorem then return false

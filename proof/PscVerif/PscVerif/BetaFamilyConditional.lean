@@ -23,10 +23,12 @@ Here they are typed hypotheses (`Lemma8`, `Theorem9`), and the rest is compiled:
 **The return hypothesis.** As literally stated, Lemma 8 would apply to the set of the three
 coincidences, which is trivially closed; that would make every primitive fixed point eventually
 periodic or echoing. Its proof uses more: every pair `(x y_i, y_i x)`, for every return word
-`y_i` of the prefix `x`, factors into `Γ`. `ReturnCertificate` states exactly this for `x = 0`.
-The certificates of `PscVerif.BetaFamilyAllK` start from the first return word only. They miss
-the factors of the return words `111` and `1^k 2`, and of `11` for `k = 1`. Discharging
-`ReturnCertificate` is open here.
+`y_i` of the prefix `x`, factors into `Γ`. `ReturnCertificate` states what the proof uses, for
+`x = 0`: `Γ` is closed, lifted, balanced and coincident, and contains the factors of `(0 y, y 0)`
+for every return word `y`; generation from a seed is not used and not required. The
+certificates of `PscVerif.BetaFamilyAllK` start from the first return word only and miss the
+return words `111` and `1^k 2` (and `11` for `k = 1`); `PscVerif.BetaFamilyReturnCertificate`
+adds the missing pairs and proves `∃ G, ReturnCertificate k G` for every `k ≥ 1`.
 
 `Lemma8` is stated only for `φ = σ_k²`, `u = w` and `x = 0`. This is an instance of the general
 lemma, since `σ_k²` is primitive and `σ_k²(0)` begins with `0`; the instance is a weaker
@@ -42,7 +44,7 @@ namespace Psc.BetaFamilyConditional
 
 open Polynomial
 open Psc.BetaFamilyFixedWord (word EventuallyPeriodic word_not_eventuallyPeriodic shifted)
-open Psc.BetaFamilyBalancedPairs (W Certificate split)
+open Psc.BetaFamilyBalancedPairs (W Certificate split Closed children img bal Reach)
 open Psc.BetaMetallicUnique (Base)
 
 /-! ## Definitions -/
@@ -108,10 +110,15 @@ theorem echoing_of_periodic {b : ℕ} (u : ℕ → Fin b) {p : ℕ} (hp : 0 < p)
 def IsReturn (k : ℕ) (y : W) : Prop :=
   0 ∉ y ∧ ∃ i, ∀ j < y.length + 2, (word k (i + j) : ℕ) = ([0] ++ y ++ [0]).getD j 0
 
-/-- A certificate whose pairs also contain the factors of `(0 y, y 0)` for every return word `y`
-of `0`, as the proof of KLOSW Lemma 8 uses. -/
+/-- The hypotheses the proof of KLOSW Lemma 8 uses, for `Γ = G` and `x = 0`: `G` is closed under
+the lifted `σ_k²`, the lift decomposes images, every pair is balanced and reaches a coincidence,
+and `G` contains the factors of `(0 y, y 0)` for every return word `y` of `0`. -/
 structure ReturnCertificate (k : ℕ) (G : List (W × W)) : Prop where
-  certificate : ∃ seed, Certificate k seed G
+  closed : Closed k G
+  lifted : ∀ p ∈ G, ((children k p).map Prod.fst).flatten = img k p.1 ∧
+    ((children k p).map Prod.snd).flatten = img k p.2
+  balanced : ∀ p ∈ G, bal p.1 p.2 = true
+  coincidence : ∀ p ∈ G, Reach k p
   returns : ∀ y, IsReturn k y → ∀ c ∈ split ([0] ++ y, y ++ [0]), c ∈ G
 
 /-- **KLOSW Lemma 8**, in the form its proof uses, for `φ = σ_k²`, `u = w`, `x = 0`. -/
