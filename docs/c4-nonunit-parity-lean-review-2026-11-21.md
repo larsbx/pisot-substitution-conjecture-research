@@ -282,6 +282,7 @@ publication.
 ### Non-claims / remaining gaps
 
 The Lean hull classification currently requires the actual seed equivalence.
+*Update:* Theorem E and Theorem R items 1–3 now hold [on the hull](c4-hull-theorem-r-2026-11-30.md) from named twin and eventual-range inputs.
 *Update:* [constructed](c4-fixed-point-classification-2026-11-29.md); `classify`
 discharges it at every positive power, and `hull_count`/`hull_parity` no longer take it.
 The natural next formalization is to extract the seed at zero and prove

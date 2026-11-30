@@ -228,6 +228,7 @@ import PscVerif.PeriodicPartnerLocalAction
 import PscVerif.C4FullFactorCriterion
 import PscVerif.C4ParameterFamilyFlow
 import PscVerif.PeriodicPartnerFixedPointClassification
+import PscVerif.PeriodicPartnerHullTheoremR
 import PscVerif.PeriodicPartnerHullContinuity
 import PscVerif.PeriodicPartnerLocalTopology
 import PscVerif.PeriodicPartnerLocalTopologyControls
