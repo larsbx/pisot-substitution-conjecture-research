@@ -27,6 +27,7 @@ Elements `u + v√D` are compared through the integer sign function `sgn`, so no
 | | `certificateReplayTest` | for `k = 2, …, 6` the closure of the seed factors under the lifted `σ_k²`, recomputed from the substitution alone, has 131, 63, 51, 51, 51 pairs and is closed, balanced and coincident | `Data.certificate_k` |
 | | `refusalNonVacuousTest` | a non-coincident pair, an unbalanced pair and a wrong size are refused | — |
 | `BalancedPairFamily` (2026-11-29) | `familyBeyondLeanTest` | for `k = 7, 8` the closure has 51 pairs and is closed, balanced and coincident | none (beyond the Lean range) |
+| `BalancedPairK1` (2026-11-30) | `k1ReplayTest` | for `k = 1` the closure, recomputed from `σ_1` alone by frontier expansion (16 rounds; depth 15), has 515 pairs and is closed, balanced and coincident within 3 rounds (rank 2) | `K1.certificate1` |
 
 ## Evidence and replay
 
@@ -34,11 +35,11 @@ Elements `u + v√D` are compared through the integer sign function `sgn`, so no
 python3 tools/check_beta_numeration_quint.py --output "$OUT"
 ```
 
-The runner pins Quint `0.33.1`, the `typescript` backend and seed `20261128`. It checks the declared test inventory against the source, runs every test, and requires each of nine mutants to fail its named assertion with `QNT508`. It binds the model and runner digests and the Git revision in `quint-receipt.json`, and refuses a stale or changed source. Local run on this branch: 20 tests passed, 9 mutants rejected (2026-11-29; 16 and 5 before the balanced-pair modules).
+The runner pins Quint `0.33.1`, the `typescript` backend and seed `20261128`. It checks the declared test inventory against the source, runs every test, and requires each of eleven mutants to fail its named assertion with `QNT508`. It binds the model and runner digests and the Git revision in `quint-receipt.json`, and refuses a stale or changed source. Local run on this branch: 21 tests passed, 11 mutants rejected (2026-11-30; 20 and 9 before `BalancedPairK1`, 16 and 5 before the balanced-pair modules).
 
 ## Negative controls
 
-The nine mutants: dropping the lower conjugate bound, flipping the digit sign in the remainder step, ignoring the return in the cycle test, transposing the carry transition, tightening the carry bound to `|z| ≤ r`; and, for the balanced pairs, changing `σ_k(2)` from `001` to `010`, replacing the seed `(0y, y0)` by `(0y, 0y)`, requiring every child (instead of some child) to reach a coincidence, and truncating the closure to two rounds.
+The eleven mutants: dropping the lower conjugate bound, flipping the digit sign in the remainder step, ignoring the return in the cycle test, transposing the carry transition, tightening the carry bound to `|z| ≤ r`; and, for the balanced pairs, changing `σ_k(2)` from `001` to `010`, replacing the seed `(0y, y0)` by `(0y, 0y)`, requiring every child (instead of some child) to reach a coincidence, and truncating the closure to two rounds; for `k = 1`, truncating the frontier closure to eight rounds and the coincidence search to one round.
 
 Two balanced-pair mutants were discarded. Cutting when the counts of letters 0 and 1 agree is *equivalent* to the full test: on equal-length prefixes the count of letter 2 then agrees too. Cutting on letter 0 alone fails with an index error (`QNT510`), not with the assertion, so it does not count.
 
@@ -47,5 +48,5 @@ A side finding from the mutation run: loosening the upper carry bound from `1 + 
 ## Non-claims / remaining gaps
 
 - The seven-state count is a Lean theorem for every `m` (`value_eq_iff_seven`, `seven_reachable`); this model is an independent replay for `m ≤ 6`.
-- The balanced-pair replay is finite evidence for `k = 2, …, 8`. The Lean certificates cover every `k ≥ 1` (`certificate_pos`, 2026-11-30); the replay does not cover `k = 1`. The replay computes the factorisation by prefix count vectors, as the Lean `splitGo` does, but shares no code or data with Lean.
+- The balanced-pair replay is finite evidence for `k = 2, …, 8`. The Lean certificates cover every `k ≥ 1` (`certificate_pos`, 2026-11-30). The replay covers `k = 1, …, 8` (`k = 1` since 2026-11-30, about 40 s on the TypeScript backend; the round-by-round closure took 177 s for the size alone). The replay computes the factorisation by prefix count vectors, as the Lean `splitGo` does, but shares no code or data with Lean.
 - The golden checks are confined to the coordinate box; their universal versions are the Lean theorems in the table.

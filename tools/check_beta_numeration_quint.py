@@ -57,6 +57,9 @@ EXPECTED = {
     "BalancedPairFamily": [
         "familyBeyondLeanTest",
     ],
+    "BalancedPairK1": [
+        "k1ReplayTest",
+    ],
 }
 
 # Each deliberately weakened model must reach, and fail, its named assertion.
@@ -126,6 +129,20 @@ MUTATIONS = [
         "    val g = gamma(k, 2)\n",
         "BalancedPairs",
         "certificateReplayTest",
+    ),
+    (
+        "k1-frontier-truncated-to-eight-rounds",
+        "certifiedDeep(1, 515, 16, 3)",
+        "certifiedDeep(1, 515, 8, 3)",
+        "BalancedPairK1",
+        "k1ReplayTest",
+    ),
+    (
+        "k1-coincidence-one-round",
+        "certifiedDeep(1, 515, 16, 3)",
+        "certifiedDeep(1, 515, 16, 1)",
+        "BalancedPairK1",
+        "k1ReplayTest",
     ),
 ]
 

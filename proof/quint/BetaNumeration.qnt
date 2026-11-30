@@ -250,3 +250,41 @@ module BalancedPairFamily {
   // The 51-pair shape persists beyond the Lean range (finite evidence only).
   run familyBeyondLeanTest = init.expect(7.to(8).forall(k => certified(k, 51)))
 }
+
+// ---- k = 1: the 515-pair closure of PscVerif.BetaFamilyBalancedPairsK1Data,
+// recomputed from sigma_1 alone. Depth 15 and words of length up to 4872 make the
+// round-by-round closure above too slow, so the frontier is expanded instead and
+// each pair's children are computed once.
+module BalancedPairK1 {
+  import BalancedPairDefinitions.*
+  var tick: int
+  action init = tick' = 0
+
+  // Frontier closure: only the pairs found in the previous round are expanded.
+  pure def frontierClose(t: List[List[int]], s: Set[Pair], rounds: int): Set[Pair] =
+    range(0, rounds).foldl((s, s), (st, _) =>
+      val fresh = st._2.fold(Set(), (acc, p) => acc.union(kids(t, p))).exclude(st._1)
+      (st._1.union(fresh), fresh))._1
+
+  // Each pair with its children, computed once and reused.
+  pure def withKids(t: List[List[int]], g: Set[Pair]): Set[(Pair, Set[Pair])] = g.map(p => (p, kids(t, p)))
+
+  pure def coincidentWith(ks: Set[(Pair, Set[Pair])], rounds: int): Set[Pair] =
+    range(0, rounds).foldl(ks.map(e => e._1).filter(p => p._1 == p._2), (r, _) =>
+      r.union(ks.filter(e => e._2.exists(c => r.contains(c))).map(e => e._1)))
+
+  // As `certified`, for the deeper k = 1 closure (depth 15, rank 2): closedness of the
+  // returned set shows that 16 frontier rounds reached the fixed point.
+  pure def certifiedDeep(k: int, n: int, rounds: int, ranks: int): bool =
+    val t = phiTable(k)
+    val g = frontierClose(t, factors(seed(k)), rounds)
+    val ks = withKids(t, g)
+    all {
+      g.size() == n,
+      ks.forall(e => e._2.subseteq(g)),
+      g.forall(p => balanced(p)),
+      coincidentWith(ks, ranks) == g,
+    }
+
+  run k1ReplayTest = init.expect(certifiedDeep(1, 515, 16, 3))
+}
