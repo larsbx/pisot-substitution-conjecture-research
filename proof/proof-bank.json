@@ -5882,6 +5882,174 @@
       "declaration": "@[simp] theorem K₁_eq_zero (a : Letter) : s.K₁ a = 0 := by"
     },
     {
+      "name": "Psc.BetaCarry.carry_zero",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 66,
+      "declaration": "theorem carry_zero (d e : ℕ → ℕ) : carry m d e 0 = (0, 0) := rfl"
+    },
+    {
+      "name": "Psc.BetaCarry.carry_succ",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 68,
+      "declaration": "theorem carry_succ (d e : ℕ → ℕ) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaCarry.re_step",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 71,
+      "declaration": "theorem re_step (c : ℤ × ℤ) (d e : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaCarry.cj_step",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 77,
+      "declaration": "theorem cj_step (c : ℤ × ℤ) (d e : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaCarry.Diverged.mono",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 83,
+      "declaration": "theorem Diverged.mono {d e : ℕ → ℕ} {n n' : ℕ} (h : Diverged d e n) (hn : n ≤ n') :"
+    },
+    {
+      "name": "Psc.BetaCarry.ne_iff_diverged",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 88,
+      "declaration": "theorem ne_iff_diverged {d e : ℕ → ℕ} : d ≠ e ↔ ∃ n, Diverged d e n := by"
+    },
+    {
+      "name": "Psc.BetaCarry.re_carry_add_tail",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 102,
+      "declaration": "theorem re_carry_add_tail {d e : ℕ → ℕ} (hd : Bounded m d) (he : Bounded m e) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaCarry.abs_cj_carry_le",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 115,
+      "declaration": "theorem abs_cj_carry_le {d e : ℕ → ℕ} (hd : Bounded m d) (he : Bounded m e) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaCarry.abs_cj_carry_lt",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 143,
+      "declaration": "theorem abs_cj_carry_lt {d e : ℕ → ℕ} (hd : Bounded m d) (he : Bounded m e) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaCarry.inCarrier_of_bounds",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 152,
+      "declaration": "theorem inCarrier_of_bounds {c : ℤ × ℤ} (h1 : |re m c| ≤ 1 + (beta m)⁻¹)"
+    },
+    {
+      "name": "Psc.BetaCarry.abs_re_le_of_inCarrier",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 202,
+      "declaration": "theorem abs_re_le_of_inCarrier {c : ℤ × ℤ} (hc : InCarrier m c) :"
+    },
+    {
+      "name": "Psc.BetaCarry.eq_zero_of_re_eq_zero",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 214,
+      "declaration": "theorem eq_zero_of_re_eq_zero {c : ℤ × ℤ} (hc : InCarrier m c) (h : re m c = 0) : c = (0, 0) := by"
+    },
+    {
+      "name": "Psc.BetaCarry.value_eq_iff",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 229,
+      "declaration": "theorem value_eq_iff {d e : ℕ → ℕ} (hd : Bounded m d) (he : Bounded m e) :"
+    },
+    {
+      "name": "Psc.BetaCarry.finite_value_eq_iff",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 279,
+      "declaration": "theorem finite_value_eq_iff {d e : ℕ → ℕ} (hd : Bounded m d) (he : Bounded m e) {n : ℕ}"
+    },
+    {
+      "name": "Psc.BetaCarry.collision_iff",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 302,
+      "declaration": "theorem collision_iff {d e : ℕ → ℕ} (hd : Bounded m d) (he : Bounded m e) :"
+    },
+    {
+      "name": "Psc.BetaCarry.isUnique_iff_carrier",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 308,
+      "declaration": "theorem isUnique_iff_carrier {d : ℕ → ℕ} :"
+    },
+    {
+      "name": "Psc.BetaCarry.carry_oneZeros_zeroM",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 333,
+      "declaration": "theorem carry_oneZeros_zeroM (k : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaCarry.carry_spike",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 362,
+      "declaration": "theorem carry_spike {N k : ℕ} (hk : k ≤ N) : carry m (fun _ => 0) (spike N) k = (0, 0) := by"
+    },
+    {
+      "name": "Psc.BetaCarry.finite_collision",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 376,
+      "declaration": "theorem finite_collision : value (beta m) w100 = value (beta m) (w0m1 m) := by"
+    },
+    {
+      "name": "Psc.BetaCarry.infinite_collision",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 402,
+      "declaration": "theorem infinite_collision :"
+    },
+    {
+      "name": "Psc.BetaCarry.prefix_acceptance_insufficient",
+      "module": "PscVerif.BetaCarry",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaCarry.lean",
+      "line": 430,
+      "declaration": "theorem prefix_acceptance_insufficient (N : ℕ) :"
+    },
+    {
       "name": "Psc.BetaFactorBounded.factor_take",
       "module": "PscVerif.BetaFactorBounded",
       "private": false,
@@ -6560,6 +6728,510 @@
       "source": "proof/PscVerif/PscVerif/BetaFamilyXi.lean",
       "line": 87,
       "declaration": "theorem xi_inputs (k : ℕ) (hk : 1 ≤ k) (hm : 4 ≤ m) (B : Base m) :"
+    },
+    {
+      "name": "Psc.BetaGolden.phi_sq",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 44,
+      "declaration": "theorem phi_sq : φ ^ 2 = φ + 1 := by"
+    },
+    {
+      "name": "Psc.BetaGolden.one_lt_phi",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 49,
+      "declaration": "theorem one_lt_phi : 1 < φ := one_lt_beta le_rfl"
+    },
+    {
+      "name": "Psc.BetaGolden.phi_pos",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 51,
+      "declaration": "theorem phi_pos : 0 < φ := beta_pos le_rfl"
+    },
+    {
+      "name": "Psc.BetaGolden.phi_inv",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 53,
+      "declaration": "theorem phi_inv : φ⁻¹ = φ - 1 := by"
+    },
+    {
+      "name": "Psc.BetaGolden.phi_lt",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 58,
+      "declaration": "theorem phi_lt : φ < 13 / 8 := by nlinarith [phi_sq, one_lt_phi]"
+    },
+    {
+      "name": "Psc.BetaGolden.lt_phi",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 60,
+      "declaration": "theorem lt_phi : 8 / 5 < φ := by nlinarith [phi_sq, one_lt_phi]"
+    },
+    {
+      "name": "Psc.BetaGolden.top_eq",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 62,
+      "declaration": "theorem top_eq : ((1 : ℕ) : ℝ) / (φ - 1) = φ := by"
+    },
+    {
+      "name": "Psc.BetaGolden.value_le_phi",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 67,
+      "declaration": "theorem value_le_phi {d : ℕ → ℕ} (hd : Bounded 1 d) : value φ d ≤ φ :="
+    },
+    {
+      "name": "Psc.BetaGolden.inZPhi_zero",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 76,
+      "declaration": "theorem inZPhi_zero : InZPhi 0 := ⟨0, 0, by simp⟩"
+    },
+    {
+      "name": "Psc.BetaGolden.inZPhi_phi",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 78,
+      "declaration": "theorem inZPhi_phi : InZPhi φ := ⟨0, 1, by simp⟩"
+    },
+    {
+      "name": "Psc.BetaGolden.inZPhi_of_step",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 81,
+      "declaration": "theorem inZPhi_of_step {y : ℝ} {c : ℕ} (h : InZPhi (φ * y - c)) : InZPhi y := by"
+    },
+    {
+      "name": "Psc.BetaGolden.bitDigit_true",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 95,
+      "declaration": "theorem bitDigit_true : bitDigit true = 1 := by simp [bitDigit]"
+    },
+    {
+      "name": "Psc.BetaGolden.bitDigit_false",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 97,
+      "declaration": "theorem bitDigit_false : bitDigit false = 0 := by simp [bitDigit]"
+    },
+    {
+      "name": "Psc.BetaGolden.bitDigit_injective",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 99,
+      "declaration": "theorem bitDigit_injective : Function.Injective bitDigit := by"
+    },
+    {
+      "name": "Psc.BetaGolden.digitOf_sw",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 108,
+      "declaration": "theorem digitOf_sw {y : ℝ} (h : Sw y) (b : Bool) : digitOf y b = bitDigit b := by"
+    },
+    {
+      "name": "Psc.BetaGolden.digitOf_low",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 111,
+      "declaration": "theorem digitOf_low {y : ℝ} (h : ¬ Sw y) (hy : y < φ - 1) (b : Bool) : digitOf y b = 0 := by"
+    },
+    {
+      "name": "Psc.BetaGolden.digitOf_high",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 114,
+      "declaration": "theorem digitOf_high {y : ℝ} (h : ¬ Sw y) (hy : ¬ y < φ - 1) (b : Bool) :"
+    },
+    {
+      "name": "Psc.BetaGolden.digitOf_le",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 118,
+      "declaration": "theorem digitOf_le (y : ℝ) (b : Bool) : digitOf y b ≤ 1 := by"
+    },
+    {
+      "name": "Psc.BetaGolden.step_mem",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 128,
+      "declaration": "theorem step_mem {y : ℝ} (h0 : 0 ≤ y) (h1 : y ≤ φ) (b : Bool) :"
+    },
+    {
+      "name": "Psc.BetaGolden.orb_zero",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 168,
+      "declaration": "theorem orb_zero : orb x s 0 = x := rfl"
+    },
+    {
+      "name": "Psc.BetaGolden.ctr_zero",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 170,
+      "declaration": "theorem ctr_zero : ctr x s 0 = 0 := rfl"
+    },
+    {
+      "name": "Psc.BetaGolden.orb_succ",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 172,
+      "declaration": "theorem orb_succ (n : ℕ) : orb x s (n + 1) = φ * orb x s n - sdig x s n := rfl"
+    },
+    {
+      "name": "Psc.BetaGolden.ctr_succ",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 175,
+      "declaration": "theorem ctr_succ (n : ℕ) : ctr x s (n + 1) = ctr x s n + if Sw (orb x s n) then 1 else 0 := rfl"
+    },
+    {
+      "name": "Psc.BetaGolden.ctr_sw",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 177,
+      "declaration": "theorem ctr_sw {n : ℕ} (h : Sw (orb x s n)) : ctr x s (n + 1) = ctr x s n + 1 := by"
+    },
+    {
+      "name": "Psc.BetaGolden.ctr_not",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 180,
+      "declaration": "theorem ctr_not {n : ℕ} (h : ¬ Sw (orb x s n)) : ctr x s (n + 1) = ctr x s n := by"
+    },
+    {
+      "name": "Psc.BetaGolden.ctr_le_succ",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 183,
+      "declaration": "theorem ctr_le_succ (n : ℕ) : ctr x s n ≤ ctr x s (n + 1) := by"
+    },
+    {
+      "name": "Psc.BetaGolden.sdig_bounded",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 188,
+      "declaration": "theorem sdig_bounded : Bounded 1 (sdig x s) := fun _ => digitOf_le _ _"
+    },
+    {
+      "name": "Psc.BetaGolden.orb_mem",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 194,
+      "declaration": "theorem orb_mem (n : ℕ) : 0 ≤ orb x s n ∧ orb x s n ≤ φ ∧ ¬ InZPhi (orb x s n) := by"
+    },
+    {
+      "name": "Psc.BetaGolden.value_sdig",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 204,
+      "declaration": "theorem value_sdig : value φ (sdig x s) = x := by"
+    },
+    {
+      "name": "Psc.BetaGolden.sw_frequently",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 225,
+      "declaration": "theorem sw_frequently (N : ℕ) : ∃ n, N ≤ n ∧ Sw (orb x s n) := by"
+    },
+    {
+      "name": "Psc.BetaGolden.ctr_unbounded",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 286,
+      "declaration": "theorem ctr_unbounded (k : ℕ) : ∃ n, k ≤ ctr x s n := by"
+    },
+    {
+      "name": "Psc.BetaGolden.exists_switch_ctr",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 298,
+      "declaration": "theorem exists_switch_ctr (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaGolden.sdig_injective",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 315,
+      "declaration": "theorem sdig_injective {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ φ) (hxz : ¬ InZPhi x) :"
+    },
+    {
+      "name": "Psc.BetaGolden.not_countable_of_not_inZPhi",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 340,
+      "declaration": "theorem not_countable_of_not_inZPhi {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ φ) (hxz : ¬ InZPhi x) :"
+    },
+    {
+      "name": "Psc.BetaGolden.getD_range_map",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 351,
+      "declaration": "theorem getD_range_map (u : ℕ → ℕ) {N i : ℕ} (h : i < N) :"
+    },
+    {
+      "name": "Psc.BetaGolden.periodic_iter",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 356,
+      "declaration": "theorem periodic_iter {u : ℕ → ℕ} {q p : ℕ} (hu : ∀ n, q ≤ n → u (n + p) = u n) :"
+    },
+    {
+      "name": "Psc.BetaGolden.countable_eventuallyPeriodic",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 366,
+      "declaration": "theorem countable_eventuallyPeriodic : {u : ℕ → ℕ | EventuallyPeriodic u}.Countable := by"
+    },
+    {
+      "name": "Psc.BetaGolden.pairs_fst_succ",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 401,
+      "declaration": "theorem pairs_fst_succ (p : ℤ × ℤ) (d : ℕ → ℕ) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaGolden.pairs_snd_succ",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 404,
+      "declaration": "theorem pairs_snd_succ (p : ℤ × ℤ) (d : ℕ → ℕ) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaGolden.digit_eq",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 407,
+      "declaration": "theorem digit_eq (p : ℤ × ℤ) (d : ℕ → ℕ) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaGolden.tail_pairs",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 411,
+      "declaration": "theorem tail_pairs (hd : Bounded 1 d) (hv : value φ d = pval p) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaGolden.pcnj_succ",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 422,
+      "declaration": "theorem pcnj_succ (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaGolden.abs_pcnj_succ",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 428,
+      "declaration": "theorem abs_pcnj_succ (hd : Bounded 1 d) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaGolden.eventually_pcnj",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 439,
+      "declaration": "theorem eventually_pcnj (hd : Bounded 1 d) :"
+    },
+    {
+      "name": "Psc.BetaGolden.inS7_of_bounds",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 486,
+      "declaration": "theorem inS7_of_bounds {a b : ℤ} (h0 : 0 ≤ (a : ℝ) + b * φ) (h1 : (a : ℝ) + b * φ ≤ φ)"
+    },
+    {
+      "name": "Psc.BetaGolden.zp_step",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 514,
+      "declaration": "theorem zp_step {a b a' b' : ℤ} {c : ℕ} (hc : c ≤ 1) (he1 : a' = b - c) (he2 : b' = a + b)"
+    },
+    {
+      "name": "Psc.BetaGolden.ico_step",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 518,
+      "declaration": "theorem ico_step {a b a' b' : ℤ} {c : ℕ} (hc : c ≤ 1) (he1 : a' = b - c) (he2 : b' = a + b)"
+    },
+    {
+      "name": "Psc.BetaGolden.oi_step",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 522,
+      "declaration": "theorem oi_step {a b a' b' : ℤ} {c : ℕ} (hc : c ≤ 1) (he1 : a' = b - c) (he2 : b' = a + b)"
+    },
+    {
+      "name": "Psc.BetaGolden.oi_two",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 526,
+      "declaration": "theorem oi_two {a b a' b' a'' b'' : ℤ} {c c' : ℕ} (hc : c ≤ 1) (hc' : c' ≤ 1)"
+    },
+    {
+      "name": "Psc.BetaGolden.eventually_inS7",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 536,
+      "declaration": "theorem eventually_inS7 : ∃ N, ∀ n, N ≤ n → InS7 (pairs p d n).1 (pairs p d n).2 := by"
+    },
+    {
+      "name": "Psc.BetaGolden.dichotomy",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 548,
+      "declaration": "theorem dichotomy : ∃ M, (ZP (pairs p d M).1 (pairs p d M).2 ∧"
+    },
+    {
+      "name": "Psc.BetaGolden.eventuallyPeriodic_of_val",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 577,
+      "declaration": "theorem eventuallyPeriodic_of_val : EventuallyPeriodic d := by"
+    },
+    {
+      "name": "Psc.BetaGolden.countable_of_inZPhi",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 602,
+      "declaration": "theorem countable_of_inZPhi {x : ℝ} (hx : InZPhi x) : (Expansions x).Countable := by"
+    },
+    {
+      "name": "Psc.BetaGolden.countable_iff",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 608,
+      "declaration": "theorem countable_iff {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ φ) :"
+    },
+    {
+      "name": "Psc.BetaGolden.exists_special",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 617,
+      "declaration": "theorem exists_special {d : ℕ → ℕ} (hd : Bounded 1 d) (h0 : 0 < value φ d)"
+    },
+    {
+      "name": "Psc.BetaGolden.tk_bounded",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 655,
+      "declaration": "theorem tk_bounded (k : ℕ) : Bounded 1 (tk k) := by"
+    },
+    {
+      "name": "Psc.BetaGolden.value_tk",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 660,
+      "declaration": "theorem value_tk (k : ℕ) : value φ (tk k) = φ - 1 := by"
+    },
+    {
+      "name": "Psc.BetaGolden.value_one_tk",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 673,
+      "declaration": "theorem value_one_tk (k : ℕ) : value φ (cons 1 (tk k)) = 1 := by"
+    },
+    {
+      "name": "Psc.BetaGolden.cons_inj",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 678,
+      "declaration": "theorem cons_inj {c c' : ℕ} {t t' : ℕ → ℕ} (h : cons c t = cons c' t') : c = c' ∧ t = t' :="
+    },
+    {
+      "name": "Psc.BetaGolden.tk_injective",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 681,
+      "declaration": "theorem tk_injective : Function.Injective tk := by"
+    },
+    {
+      "name": "Psc.BetaGolden.infinite_of_tail",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 700,
+      "declaration": "theorem infinite_of_tail {x : ℝ} {d : ℕ → ℕ} (hd : Bounded 1 d) (hv : value φ d = x) {n : ℕ}"
+    },
+    {
+      "name": "Psc.BetaGolden.infinite_of_special",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 707,
+      "declaration": "theorem infinite_of_special {x : ℝ} {d : ℕ → ℕ} (hd : Bounded 1 d) (hv : value φ d = x)"
+    },
+    {
+      "name": "Psc.BetaGolden.infinite_of_mem",
+      "module": "PscVerif.BetaGolden",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaGolden.lean",
+      "line": 717,
+      "declaration": "theorem infinite_of_mem {x : ℝ} (h0 : 0 < x) (h1 : x < φ) : (Expansions x).Infinite := by"
     },
     {
       "name": "Psc.BetaGoldenCoding.partial_succ",
@@ -7386,6 +8058,150 @@
       "declaration": "theorem golden_classification {x : ℝ} (h0 : 0 < x) (h1 : x < φ) :"
     },
     {
+      "name": "Psc.BetaMetallic.sqrt_sq",
+      "module": "PscVerif.BetaMetallic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallic.lean",
+      "line": 39,
+      "declaration": "theorem sqrt_sq (m : ℕ) : √((m : ℝ) ^ 2 + 4) ^ 2 = (m : ℝ) ^ 2 + 4 :="
+    },
+    {
+      "name": "Psc.BetaMetallic.beta_sq",
+      "module": "PscVerif.BetaMetallic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallic.lean",
+      "line": 42,
+      "declaration": "theorem beta_sq (m : ℕ) : beta m ^ 2 = m * beta m + 1 := by"
+    },
+    {
+      "name": "Psc.BetaMetallic.lt_beta",
+      "module": "PscVerif.BetaMetallic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallic.lean",
+      "line": 46,
+      "declaration": "theorem lt_beta (m : ℕ) : (m : ℝ) < beta m := by"
+    },
+    {
+      "name": "Psc.BetaMetallic.one_lt_beta",
+      "module": "PscVerif.BetaMetallic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallic.lean",
+      "line": 54,
+      "declaration": "theorem one_lt_beta {m : ℕ} (hm : 1 ≤ m) : 1 < beta m :="
+    },
+    {
+      "name": "Psc.BetaMetallic.beta_pos",
+      "module": "PscVerif.BetaMetallic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallic.lean",
+      "line": 57,
+      "declaration": "theorem beta_pos {m : ℕ} (hm : 1 ≤ m) : 0 < beta m := by linarith [one_lt_beta hm]"
+    },
+    {
+      "name": "Psc.BetaMetallic.beta_sub",
+      "module": "PscVerif.BetaMetallic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallic.lean",
+      "line": 60,
+      "declaration": "theorem beta_sub (m : ℕ) (hm : 1 ≤ m) : beta m - m = (beta m)⁻¹ := by"
+    },
+    {
+      "name": "Psc.BetaMetallic.top_sub_one",
+      "module": "PscVerif.BetaMetallic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallic.lean",
+      "line": 65,
+      "declaration": "theorem top_sub_one {m : ℕ} (hm : 1 ≤ m) : (m : ℝ) / (beta m - 1) - 1 = (beta m)⁻¹ := by"
+    },
+    {
+      "name": "Psc.BetaMetallic.beta_one",
+      "module": "PscVerif.BetaMetallic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallic.lean",
+      "line": 70,
+      "declaration": "theorem beta_one : beta 1 = Real.goldenRatio := by"
+    },
+    {
+      "name": "Psc.BetaMetallic.poly_monic",
+      "module": "PscVerif.BetaMetallic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallic.lean",
+      "line": 79,
+      "declaration": "theorem poly_monic (m : ℕ) : (poly m).Monic := by"
+    },
+    {
+      "name": "Psc.BetaMetallic.aeval_poly",
+      "module": "PscVerif.BetaMetallic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallic.lean",
+      "line": 83,
+      "declaration": "theorem aeval_poly {A : Type*} [CommRing A] [Algebra ℤ A] (m : ℕ) (z : A) :"
+    },
+    {
+      "name": "Psc.BetaMetallic.isPisot",
+      "module": "PscVerif.BetaMetallic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallic.lean",
+      "line": 87,
+      "declaration": "theorem isPisot {m : ℕ} (hm : 1 ≤ m) : IsPisot (beta m) := by"
+    },
+    {
+      "name": "Psc.BetaMetallic.low_top_lt_one",
+      "module": "PscVerif.BetaMetallic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallic.lean",
+      "line": 107,
+      "declaration": "theorem low_top_lt_one {m : ℕ} (hm : 1 ≤ m) : ((m - 1 : ℕ) : ℝ) / (beta m - 1) < 1 := by"
+    },
+    {
+      "name": "Psc.BetaMetallic.value_lt_one_of_low",
+      "module": "PscVerif.BetaMetallic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallic.lean",
+      "line": 113,
+      "declaration": "theorem value_lt_one_of_low {m : ℕ} (hm : 1 ≤ m) {d : ℕ → ℕ} (hd : Bounded (m - 1) d) :"
+    },
+    {
+      "name": "Psc.BetaMetallic.inv_lt_value_of_pos",
+      "module": "PscVerif.BetaMetallic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallic.lean",
+      "line": 118,
+      "declaration": "theorem inv_lt_value_of_pos {m : ℕ} (hm : 1 ≤ m) {d : ℕ → ℕ} (hd : Bounded m d)"
+    },
+    {
+      "name": "Psc.BetaMetallic.isUnique_of_low",
+      "module": "PscVerif.BetaMetallic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallic.lean",
+      "line": 128,
+      "declaration": "theorem isUnique_of_low {m : ℕ} (hm1 : 1 ≤ m) {d : ℕ → ℕ} (hd : Bounded (m - 1) d)"
+    },
+    {
+      "name": "Psc.BetaMetallic.isUnique_interior",
+      "module": "PscVerif.BetaMetallic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallic.lean",
+      "line": 138,
+      "declaration": "theorem isUnique_interior {m : ℕ} (hm : 2 ≤ m) {d : ℕ → ℕ}"
+    },
+    {
+      "name": "Psc.BetaMetallic.interior_value_mem",
+      "module": "PscVerif.BetaMetallic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallic.lean",
+      "line": 144,
+      "declaration": "theorem interior_value_mem {m : ℕ} (hm : 2 ≤ m) {d : ℕ → ℕ}"
+    },
+    {
+      "name": "Psc.BetaMetallic.interior_renyi",
+      "module": "PscVerif.BetaMetallic",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallic.lean",
+      "line": 152,
+      "declaration": "theorem interior_renyi {m : ℕ} (hm : 2 ≤ m) {d : ℕ → ℕ}"
+    },
+    {
       "name": "Psc.BetaMetallicUnique.Base.beta_sq",
       "module": "PscVerif.BetaMetallicCarry",
       "private": false,
@@ -7608,6 +8424,134 @@
       "source": "proof/PscVerif/PscVerif/BetaMetallicCarry.lean",
       "line": 447,
       "declaration": "theorem carry_100_011 (t : ℕ → Fin 2) :"
+    },
+    {
+      "name": "Psc.BetaMetallic.beta_le_succ",
+      "module": "PscVerif.BetaMetallicClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallicClassification.lean",
+      "line": 32,
+      "declaration": "theorem beta_le_succ {m : ℕ} (hm : 1 ≤ m) : beta m ≤ m + 1 := by"
+    },
+    {
+      "name": "Psc.BetaMetallic.isUnique_iff_metallic",
+      "module": "PscVerif.BetaMetallicClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallicClassification.lean",
+      "line": 39,
+      "declaration": "theorem isUnique_iff_metallic {m : ℕ} (hm : 1 ≤ m) {d : ℕ → ℕ} :"
+    },
+    {
+      "name": "Psc.BetaMetallic.pos_succ_of_isUnique",
+      "module": "PscVerif.BetaMetallicClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallicClassification.lean",
+      "line": 46,
+      "declaration": "theorem pos_succ_of_isUnique {m : ℕ} (hm : 1 ≤ m) {d : ℕ → ℕ} (hu : IsUnique (beta m) m d)"
+    },
+    {
+      "name": "Psc.BetaMetallic.lt_succ_of_isUnique",
+      "module": "PscVerif.BetaMetallicClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallicClassification.lean",
+      "line": 61,
+      "declaration": "theorem lt_succ_of_isUnique {m : ℕ} (hm : 1 ≤ m) {d : ℕ → ℕ} (hu : IsUnique (beta m) m d)"
+    },
+    {
+      "name": "Psc.BetaMetallic.pos_from",
+      "module": "PscVerif.BetaMetallicClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallicClassification.lean",
+      "line": 68,
+      "declaration": "theorem pos_from {m : ℕ} (hm : 1 ≤ m) {d : ℕ → ℕ} (hu : IsUnique (beta m) m d) {r : ℕ}"
+    },
+    {
+      "name": "Psc.BetaMetallic.lt_from",
+      "module": "PscVerif.BetaMetallicClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallicClassification.lean",
+      "line": 75,
+      "declaration": "theorem lt_from {m : ℕ} (hm : 1 ≤ m) {d : ℕ → ℕ} (hu : IsUnique (beta m) m d) {r : ℕ}"
+    },
+    {
+      "name": "Psc.BetaMetallic.classified_of_isUnique",
+      "module": "PscVerif.BetaMetallicClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallicClassification.lean",
+      "line": 92,
+      "declaration": "theorem classified_of_isUnique {m : ℕ} (hm : 1 ≤ m) {d : ℕ → ℕ} (hu : IsUnique (beta m) m d) :"
+    },
+    {
+      "name": "Psc.BetaMetallic.isUnique_of_zeroPrefixed",
+      "module": "PscVerif.BetaMetallicClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallicClassification.lean",
+      "line": 131,
+      "declaration": "theorem isUnique_of_zeroPrefixed {m : ℕ} (hm : 1 ≤ m) {d : ℕ → ℕ}"
+    },
+    {
+      "name": "Psc.BetaMetallic.classified_reflect",
+      "module": "PscVerif.BetaMetallicClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallicClassification.lean",
+      "line": 147,
+      "declaration": "theorem classified_reflect {m : ℕ} {d : ℕ → ℕ} (hd : Bounded m d)"
+    },
+    {
+      "name": "Psc.BetaMetallic.isUnique_iff_classified",
+      "module": "PscVerif.BetaMetallicClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallicClassification.lean",
+      "line": 159,
+      "declaration": "theorem isUnique_iff_classified {m : ℕ} (hm : 1 ≤ m) {d : ℕ → ℕ} :"
+    },
+    {
+      "name": "Psc.BetaMetallic.isUnique_golden_iff",
+      "module": "PscVerif.BetaMetallicClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallicClassification.lean",
+      "line": 178,
+      "declaration": "theorem isUnique_golden_iff {d : ℕ → ℕ} :"
+    },
+    {
+      "name": "Psc.BetaMetallic.zeroPrefixed_of_isUnique_of_lt_one",
+      "module": "PscVerif.BetaMetallicClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallicClassification.lean",
+      "line": 195,
+      "declaration": "theorem zeroPrefixed_of_isUnique_of_lt_one {m : ℕ} (hm : 1 ≤ m) {d : ℕ → ℕ}"
+    },
+    {
+      "name": "Psc.BetaMetallic.univoque_one",
+      "module": "PscVerif.BetaMetallicClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallicClassification.lean",
+      "line": 228,
+      "declaration": "theorem univoque_one : univoque 1 = {0} := by"
+    },
+    {
+      "name": "Psc.BetaMetallic.univoque_two_countable",
+      "module": "PscVerif.BetaMetallicClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallicClassification.lean",
+      "line": 245,
+      "declaration": "theorem univoque_two_countable : (univoque 2).Countable := by"
+    },
+    {
+      "name": "Psc.BetaMetallic.univoque_injection",
+      "module": "PscVerif.BetaMetallicClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallicClassification.lean",
+      "line": 266,
+      "declaration": "theorem univoque_injection {m : ℕ} (hm : 3 ≤ m) :"
+    },
+    {
+      "name": "Psc.BetaMetallic.univoque_not_countable",
+      "module": "PscVerif.BetaMetallicClassification",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaMetallicClassification.lean",
+      "line": 280,
+      "declaration": "theorem univoque_not_countable {m : ℕ} (hm : 3 ≤ m) : ¬ (univoque m).Countable := by"
     },
     {
       "name": "Psc.BetaMetallicUnique.isEnd_or_isInterior",
@@ -8170,6 +9114,366 @@
       "declaration": "theorem IsUnique.const_of_one {d : ℕ → Fin (m + 1)} (h : B.IsUnique d) (hm : m = 1) (n : ℕ) :"
     },
     {
+      "name": "Psc.BetaNumeration.shift_apply",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 53,
+      "declaration": "@[simp] theorem shift_apply (d : ℕ → ℕ) (n k : ℕ) : shift d n k = d (k + n) := rfl"
+    },
+    {
+      "name": "Psc.BetaNumeration.shift_zero",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 55,
+      "declaration": "@[simp] theorem shift_zero (d : ℕ → ℕ) : shift d 0 = d := by"
+    },
+    {
+      "name": "Psc.BetaNumeration.shift_shift",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 58,
+      "declaration": "theorem shift_shift (d : ℕ → ℕ) (n k : ℕ) : shift (shift d n) k = shift d (k + n) := by"
+    },
+    {
+      "name": "Psc.BetaNumeration.shift_shift_one",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 61,
+      "declaration": "theorem shift_shift_one (d : ℕ → ℕ) (n : ℕ) : shift (shift d n) 1 = shift d (n + 1) := by"
+    },
+    {
+      "name": "Psc.BetaNumeration.Bounded.shift",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 64,
+      "declaration": "theorem Bounded.shift {m : ℕ} {d : ℕ → ℕ} (hd : Bounded m d) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaNumeration.rinv_pos",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 72,
+      "declaration": "theorem rinv_pos : 0 < β⁻¹ := inv_pos.mpr (by linarith)"
+    },
+    {
+      "name": "Psc.BetaNumeration.rinv_lt_one",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 74,
+      "declaration": "theorem rinv_lt_one : β⁻¹ < 1 := inv_lt_one_of_one_lt₀ hβ"
+    },
+    {
+      "name": "Psc.BetaNumeration.summable_rpow",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 76,
+      "declaration": "theorem summable_rpow : Summable fun n : ℕ => β⁻¹ ^ (n + 1) :="
+    },
+    {
+      "name": "Psc.BetaNumeration.tsum_const_rpow",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 81,
+      "declaration": "theorem tsum_const_rpow (c : ℝ) : ∑' n : ℕ, c * β⁻¹ ^ (n + 1) = c / (β - 1) := by"
+    },
+    {
+      "name": "Psc.BetaNumeration.term_nonneg",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 92,
+      "declaration": "theorem term_nonneg (d : ℕ → ℕ) (n : ℕ) : 0 ≤ (d n : ℝ) * β⁻¹ ^ (n + 1) :="
+    },
+    {
+      "name": "Psc.BetaNumeration.summable_value",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 95,
+      "declaration": "theorem summable_value {m : ℕ} {d : ℕ → ℕ} (hd : Bounded m d) :"
+    },
+    {
+      "name": "Psc.BetaNumeration.value_nonneg",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 102,
+      "declaration": "theorem value_nonneg (d : ℕ → ℕ) : 0 ≤ value β d := tsum_nonneg (term_nonneg hβ d)"
+    },
+    {
+      "name": "Psc.BetaNumeration.value_le_of_le",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 105,
+      "declaration": "theorem value_le_of_le {b : ℕ} {d : ℕ → ℕ} (hd : Bounded b d) :"
+    },
+    {
+      "name": "Psc.BetaNumeration.le_value_of_le",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 114,
+      "declaration": "theorem le_value_of_le {a m : ℕ} {d : ℕ → ℕ} (hd : Bounded m d) (ha : ∀ n, a ≤ d n) :"
+    },
+    {
+      "name": "Psc.BetaNumeration.value_step",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 123,
+      "declaration": "theorem value_step {m : ℕ} {d : ℕ → ℕ} (hd : Bounded m d) :"
+    },
+    {
+      "name": "Psc.BetaNumeration.mul_value_shift",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 134,
+      "declaration": "theorem mul_value_shift {m : ℕ} {d : ℕ → ℕ} (hd : Bounded m d) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaNumeration.renyiExpansion_value",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 159,
+      "declaration": "theorem renyiExpansion_value {m : ℕ} {d : ℕ → ℕ} (hd : Bounded m d)"
+    },
+    {
+      "name": "Psc.BetaNumeration.isUnique_of_tails",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 190,
+      "declaration": "theorem isUnique_of_tails {m : ℕ} {d : ℕ → ℕ} (hd : Bounded m d)"
+    },
+    {
+      "name": "Psc.BetaNumeration.transcendental_of_greedy",
+      "module": "PscVerif.BetaNumeration",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "line": 243,
+      "declaration": "theorem transcendental_of_greedy (hAB : ABCorollary1) {β : ℝ} (hP : IsPisot β)"
+    },
+    {
+      "name": "Psc.BetaNumeration.eq_zero_of_expanding",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 33,
+      "declaration": "theorem eq_zero_of_expanding {β C : ℝ} (hβ : 1 < β) {G : ℕ → ℝ}"
+    },
+    {
+      "name": "Psc.BetaNumeration.value_zero",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 49,
+      "declaration": "@[simp] theorem value_zero (β : ℝ) : value β (fun _ => 0) = 0 := by"
+    },
+    {
+      "name": "Psc.BetaNumeration.value_shift_step",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 58,
+      "declaration": "theorem value_shift_step {m : ℕ} {d : ℕ → ℕ} (hd : Bounded m d) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaNumeration.value_eq_of_agree",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 64,
+      "declaration": "theorem value_eq_of_agree {m : ℕ} {d e : ℕ → ℕ} (hd : Bounded m d) (he : Bounded m e)"
+    },
+    {
+      "name": "Psc.BetaNumeration.cons_zero",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 88,
+      "declaration": "@[simp] theorem cons_zero (c : ℕ) (t : ℕ → ℕ) : cons c t 0 = c := rfl"
+    },
+    {
+      "name": "Psc.BetaNumeration.cons_succ",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 90,
+      "declaration": "@[simp] theorem cons_succ (c : ℕ) (t : ℕ → ℕ) (i : ℕ) : cons c t (i + 1) = t i := by"
+    },
+    {
+      "name": "Psc.BetaNumeration.shift_cons_one",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 93,
+      "declaration": "theorem shift_cons_one (c : ℕ) (t : ℕ → ℕ) : shift (cons c t) 1 = t := by"
+    },
+    {
+      "name": "Psc.BetaNumeration.shift_splice",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 96,
+      "declaration": "theorem shift_splice (d : ℕ → ℕ) (n : ℕ) (t : ℕ → ℕ) : shift (splice d n t) n = t := by"
+    },
+    {
+      "name": "Psc.BetaNumeration.splice_of_lt",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 100,
+      "declaration": "theorem splice_of_lt (d : ℕ → ℕ) {n i : ℕ} (t : ℕ → ℕ) (h : i < n) : splice d n t i = d i := by"
+    },
+    {
+      "name": "Psc.BetaNumeration.splice_self",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 103,
+      "declaration": "theorem splice_self (d : ℕ → ℕ) (n : ℕ) (t : ℕ → ℕ) : splice d n t n = t 0 := by"
+    },
+    {
+      "name": "Psc.BetaNumeration.Bounded.cons",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 106,
+      "declaration": "theorem Bounded.cons {m c : ℕ} {t : ℕ → ℕ} (ht : Bounded m t) (hc : c ≤ m) :"
+    },
+    {
+      "name": "Psc.BetaNumeration.Bounded.splice",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 112,
+      "declaration": "theorem Bounded.splice {m n : ℕ} {d t : ℕ → ℕ} (hd : Bounded m d) (ht : Bounded m t) :"
+    },
+    {
+      "name": "Psc.BetaNumeration.value_cons",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 123,
+      "declaration": "theorem value_cons {m c : ℕ} {t : ℕ → ℕ} (ht : Bounded m t) (hc : c ≤ m) :"
+    },
+    {
+      "name": "Psc.BetaNumeration.value_splice",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 128,
+      "declaration": "theorem value_splice {m n : ℕ} {d t : ℕ → ℕ} (hd : Bounded m d) (ht : Bounded m t)"
+    },
+    {
+      "name": "Psc.BetaNumeration.capOrbit_succ",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 149,
+      "declaration": "theorem capOrbit_succ (β : ℝ) (m : ℕ) (x : ℝ) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaNumeration.one_le_top",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 157,
+      "declaration": "theorem one_le_top : 1 ≤ (m : ℝ) / (β - 1) := by"
+    },
+    {
+      "name": "Psc.BetaNumeration.capOrbit_mem",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 160,
+      "declaration": "theorem capOrbit_mem {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ m / (β - 1)) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaNumeration.exists_value_eq",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 186,
+      "declaration": "theorem exists_value_eq {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ m / (β - 1)) :"
+    },
+    {
+      "name": "Psc.BetaNumeration.tails_of_isUnique",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 216,
+      "declaration": "theorem tails_of_isUnique {d : ℕ → ℕ} (hu : IsUnique β m d) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.BetaNumeration.isUnique_iff_tails",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 250,
+      "declaration": "theorem isUnique_iff_tails {d : ℕ → ℕ} :"
+    },
+    {
+      "name": "Psc.BetaNumeration.bounded_reflect",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 265,
+      "declaration": "theorem bounded_reflect (m : ℕ) (d : ℕ → ℕ) : Bounded m (reflect m d) := fun _ => Nat.sub_le _ _"
+    },
+    {
+      "name": "Psc.BetaNumeration.reflect_reflect",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 267,
+      "declaration": "theorem reflect_reflect {m : ℕ} {d : ℕ → ℕ} (hd : Bounded m d) : reflect m (reflect m d) = d := by"
+    },
+    {
+      "name": "Psc.BetaNumeration.value_reflect",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 278,
+      "declaration": "theorem value_reflect {m : ℕ} {d : ℕ → ℕ} (hd : Bounded m d) :"
+    },
+    {
+      "name": "Psc.BetaNumeration.IsUnique.reflect",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 293,
+      "declaration": "theorem IsUnique.reflect {m : ℕ} {d : ℕ → ℕ} (hu : IsUnique β m d) :"
+    },
+    {
+      "name": "Psc.BetaNumeration.not_countable_nat_bool",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 307,
+      "declaration": "theorem not_countable_nat_bool : ¬ Countable (ℕ → Bool) := by"
+    },
+    {
+      "name": "Psc.BetaNumeration.not_countable_of_nat_bool",
+      "module": "PscVerif.BetaRepresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BetaRepresentation.lean",
+      "line": 315,
+      "declaration": "theorem not_countable_of_nat_bool {α : Type*} {s : Set α} (f : (ℕ → Bool) → α)"
+    },
+    {
       "name": "Psc.Binomial.n2_append",
       "module": "PscVerif.Binomial",
       "private": false,
@@ -8456,6 +9760,70 @@
       "source": "proof/PscVerif/PscVerif/BoundarySeedPath.lean",
       "line": 46,
       "declaration": "theorem selected_stage_rank_decreases (i : ℕ) (hi : i < 6) :"
+    },
+    {
+      "name": "Psc.FamilyBetaTranscendence.code_injective",
+      "module": "PscVerif.C4FamilyBetaTranscendence",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyBetaTranscendence.lean",
+      "line": 35,
+      "declaration": "theorem code_injective : Function.Injective code := fun a b h => by"
+    },
+    {
+      "name": "Psc.FamilyBetaTranscendence.digits_interior",
+      "module": "PscVerif.C4FamilyBetaTranscendence",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyBetaTranscendence.lean",
+      "line": 45,
+      "declaration": "theorem digits_interior (k : ℕ) {m : ℕ} (hm : 4 ≤ m) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.FamilyBetaTranscendence.xi_isUnique",
+      "module": "PscVerif.C4FamilyBetaTranscendence",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyBetaTranscendence.lean",
+      "line": 51,
+      "declaration": "theorem xi_isUnique (k : ℕ) {m : ℕ} (hm : 4 ≤ m) : IsUnique (beta m) m (digits k) :="
+    },
+    {
+      "name": "Psc.FamilyBetaTranscendence.xi_mem",
+      "module": "PscVerif.C4FamilyBetaTranscendence",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyBetaTranscendence.lean",
+      "line": 54,
+      "declaration": "theorem xi_mem (k : ℕ) {m : ℕ} (hm : 4 ≤ m) : (beta m)⁻¹ < xi k m ∧ xi k m < 1 :="
+    },
+    {
+      "name": "Psc.FamilyBetaTranscendence.renyi_xi",
+      "module": "PscVerif.C4FamilyBetaTranscendence",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyBetaTranscendence.lean",
+      "line": 57,
+      "declaration": "theorem renyi_xi (k : ℕ) {m : ℕ} (hm : 4 ≤ m) : renyiExpansion (beta m) (xi k m) = digits k :="
+    },
+    {
+      "name": "Psc.FamilyBetaTranscendence.digits_not_eventuallyPeriodic",
+      "module": "PscVerif.C4FamilyBetaTranscendence",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyBetaTranscendence.lean",
+      "line": 60,
+      "declaration": "theorem digits_not_eventuallyPeriodic {k : ℕ} (hk : 1 ≤ k) : ¬ EventuallyPeriodic (digits k) :="
+    },
+    {
+      "name": "Psc.FamilyBetaTranscendence.digits_frequently_linear",
+      "module": "PscVerif.C4FamilyBetaTranscendence",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyBetaTranscendence.lean",
+      "line": 63,
+      "declaration": "theorem digits_frequently_linear {k : ℕ} (hk : 1 ≤ k) :"
+    },
+    {
+      "name": "Psc.FamilyBetaTranscendence.xi_transcendental",
+      "module": "PscVerif.C4FamilyBetaTranscendence",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyBetaTranscendence.lean",
+      "line": 71,
+      "declaration": "theorem xi_transcendental (hAB : ABCorollary1) {k m : ℕ} (hk : 1 ≤ k) (hm : 4 ≤ m) :"
     },
     {
       "name": "Psc.C4FamilyCanonicalSpectrum.pureDiscrete_shift_of_measure_eq",
@@ -8808,6 +10176,502 @@
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteZeroFibre.lean",
       "line": 216,
       "declaration": "theorem zero_fibre_stronglyRegionallyProximal (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull}"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.tau_zero",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 67,
+      "declaration": "theorem tau_zero : tau k [0] = [0] ++ Psc.ParameterFamilyWords.ones k ++ [2] := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.count_tau",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 72,
+      "declaration": "theorem count_tau (a b : Fin 3) :"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.length_eq_counts",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 76,
+      "declaration": "theorem length_eq_counts (w : List (Fin 3)) : w.length = w.count 0 + w.count 1 + w.count 2 := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.length_tau",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 82,
+      "declaration": "theorem length_tau (a : Fin 3) :"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.two_le_length_tau",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 87,
+      "declaration": "theorem two_le_length_tau (a : Fin 3) : 2 ≤ (tau k [a]).length := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.length_tau_le",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 90,
+      "declaration": "theorem length_tau_le (a : Fin 3) : (tau k [a]).length ≤ L k := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.mem_tau",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 93,
+      "declaration": "theorem mem_tau (hk : 1 ≤ k) (a b : Fin 3) : b ∈ tau k [a] := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.tau_eq_subst",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 100,
+      "declaration": "theorem tau_eq_subst (w : List (Fin 3)) : tau k w = subst (power (substitution k) 2) w := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.length_le_length_subst",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 104,
+      "declaration": "theorem length_le_length_subst (P : Fin 3 → List (Fin 3)) {w : List (Fin 3)} {b : Fin 3}"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.length_subst_le",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 114,
+      "declaration": "theorem length_subst_le (P : Fin 3 → List (Fin 3)) (w : List (Fin 3)) (K : ℕ)"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.two_mul_length_le",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 124,
+      "declaration": "theorem two_mul_length_le (w : List (Fin 3)) : 2 * w.length ≤ (tau k w).length := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.iter_succ",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 135,
+      "declaration": "theorem iter_succ (j : ℕ) : iter k (j + 1) = tau k (iter k j) := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.tau_prefix",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 139,
+      "declaration": "theorem tau_prefix {x y : List (Fin 3)} (h : x <+: y) : tau k x <+: tau k y :="
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.iter_prefix_succ",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 142,
+      "declaration": "theorem iter_prefix_succ (j : ℕ) : iter k j <+: iter k (j + 1) := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.iter_prefix",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 153,
+      "declaration": "theorem iter_prefix {j J : ℕ} (h : j ≤ J) : iter k j <+: iter k J := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.length_iter_pos",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 158,
+      "declaration": "theorem length_iter_pos (j : ℕ) : 0 < (iter k j).length := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.length_iter_lt",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 163,
+      "declaration": "theorem length_iter_lt (j : ℕ) : (iter k j).length < (iter k (j + 1)).length := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.length_iter_strictMono",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 169,
+      "declaration": "theorem length_iter_strictMono : StrictMono fun j => (iter k j).length :="
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.le_length_iter",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 172,
+      "declaration": "theorem le_length_iter (j : ℕ) : j + 1 ≤ (iter k j).length := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.fixedWord_eq",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 180,
+      "declaration": "theorem fixedWord_eq (J i : ℕ) (h : i < (iter k J).length) :"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.block_eq",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 188,
+      "declaration": "theorem block_eq (J i n : ℕ) (h : i + n ≤ (iter k J).length) :"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.block_zero_iter",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 195,
+      "declaration": "theorem block_zero_iter (j : ℕ) : block (fixedWord k) 0 (iter k j).length = iter k j := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.iter_split",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 201,
+      "declaration": "theorem iter_split (j t : ℕ) :"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.power_succ",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 207,
+      "declaration": "theorem power_succ (j : ℕ) (a : Fin 3) :"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.power_succ'",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 213,
+      "declaration": "theorem power_succ' (j : ℕ) (a : Fin 3) :"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.le_len",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 219,
+      "declaration": "theorem le_len (j : ℕ) (a : Fin 3) : j + 1 ≤ len k j a := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.len_le",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 229,
+      "declaration": "theorem len_le (hk : 1 ≤ k) (j : ℕ) (a b : Fin 3) : len k (j + 1) a ≤ L k * len k (j + 1) b := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.complexity_le",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 241,
+      "declaration": "theorem complexity_le (hk : 1 ≤ k) (j : ℕ) (a₀ : Fin 3) (hmin : ∀ c, len k (j + 1) a₀ ≤ len k (j + 1) c) :"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.frequently_linear",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 276,
+      "declaration": "theorem frequently_linear (hk : 1 ≤ k) :"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.A_eq",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 290,
+      "declaration": "theorem A_eq : A k = !![1, (k : ℚ) + 2, 1; (k : ℚ), (k : ℚ) ^ 2 + 2, (k : ℚ) + 2; 1, (k : ℚ), 1] := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.charpoly_identity",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 296,
+      "declaration": "theorem charpoly_identity :"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.count_iter",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 307,
+      "declaration": "theorem count_iter (j : ℕ) (a : Fin 3) : ((iter k j).count a : ℚ) = x k j a := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.length_iter",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 311,
+      "declaration": "theorem length_iter (j : ℕ) : ((iter k j).length : ℚ) = x k j 0 + x k j 1 + x k j 2 := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.x_rec",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 316,
+      "declaration": "theorem x_rec (j : ℕ) (a : Fin 3) :"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.x_succ",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 327,
+      "declaration": "theorem x_succ (j : ℕ) (a : Fin 3) :"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.gPoly_monic",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 337,
+      "declaration": "theorem gPoly_monic : (gPoly k).Monic := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.aeval_gPoly",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 341,
+      "declaration": "theorem aeval_gPoly {R : Type*} [CommRing R] [Algebra ℤ R] (z : R) :"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.no_rational_root",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 346,
+      "declaration": "theorem no_rational_root (hk : 1 ≤ k) (μ : ℚ) :"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.count_block_add_period",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 365,
+      "declaration": "theorem count_block_add_period {u : ℕ → Fin 3} {q p : ℕ} (hu : ∀ n, q ≤ n → u (n + p) = u n)"
+    },
+    {
+      "name": "Psc.ParameterFamilyFixedWord.not_eventuallyPeriodic",
+      "module": "PscVerif.C4FamilyFixedWord",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean",
+      "line": 376,
+      "declaration": "theorem not_eventuallyPeriodic (hk : 1 ≤ k) : ¬ EventuallyPeriodic (fixedWord k) := by"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.sparse_value_le",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 41,
+      "declaration": "theorem sparse_value_le {t : ℕ → ℕ} (ht : Bounded 1 t)"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.blockDigit_le",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 101,
+      "declaration": "theorem blockDigit_le (a : Fin 3) (j : ℕ) : blockDigit a j ≤ 1 := by"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.blockDigit_eq_one",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 104,
+      "declaration": "theorem blockDigit_eq_one {a : Fin 3} {j : ℕ} (h : blockDigit a j = 1) :"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.blockDigit_zero",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 110,
+      "declaration": "theorem blockDigit_zero (a : Fin 3) : blockDigit a 0 = 0 := by simp [blockDigit]"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.blockDigit_three",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 112,
+      "declaration": "theorem blockDigit_three (a : Fin 3) : blockDigit a 3 = 0 := by simp [blockDigit]"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.blockDigit_two_of_two",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 114,
+      "declaration": "theorem blockDigit_two_of_two {a : Fin 3} (ha : a.val = 2) : blockDigit a 2 = 0 := by"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.letter_eq",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 118,
+      "declaration": "theorem letter_eq {a b : Fin 3} (h1 : blockDigit a 1 = blockDigit b 1)"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.goldenDigits_bounded",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 131,
+      "declaration": "theorem goldenDigits_bounded : Bounded 1 (goldenDigits k) := fun _ => blockDigit_le _ _"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.goldenDigits_block",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 133,
+      "declaration": "theorem goldenDigits_block (i : ℕ) {j : ℕ} (hj : j < 4) :"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.goldenDigits_sparse",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 139,
+      "declaration": "theorem goldenDigits_sparse (n : ℕ) (h : goldenDigits k n = 1) :"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.goldenDigits_tail_lt_one",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 149,
+      "declaration": "theorem goldenDigits_tail_lt_one (n : ℕ) : value φ (shift (goldenDigits k) n) < 1 := by"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.goldenXi_le",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 159,
+      "declaration": "theorem goldenXi_le : goldenXi k ≤ φ / 2 :="
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.renyi_goldenXi",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 163,
+      "declaration": "theorem renyi_goldenXi : renyiExpansion φ (goldenXi k) = goldenDigits k :="
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.goldenDigits_not_eventuallyPeriodic",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 168,
+      "declaration": "theorem goldenDigits_not_eventuallyPeriodic {k : ℕ} (hk : 1 ≤ k) :"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.getD_map_range",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 187,
+      "declaration": "theorem getD_map_range {α : Type*} (u : ℕ → α) (a : α) {N t : ℕ} (h : t < N) :"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.block_goldenDigits",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 192,
+      "declaration": "theorem block_goldenDigits (n i : ℕ) :"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.complexity_goldenDigits",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 205,
+      "declaration": "theorem complexity_goldenDigits (n : ℕ) :"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.goldenDigits_frequently_linear",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 240,
+      "declaration": "theorem goldenDigits_frequently_linear {k : ℕ} (hk : 1 ≤ k) :"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.goldenXi_transcendental",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 257,
+      "declaration": "theorem goldenXi_transcendental (hAB : ABCorollary1) {k : ℕ} (hk : 1 ≤ k) :"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.goldenXi_not_isUnique",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 264,
+      "declaration": "theorem goldenXi_not_isUnique {k : ℕ} (hk : 1 ≤ k) : ¬ IsUnique φ 1 (goldenDigits k) := by"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.isAlgebraic_of_inZPhi",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 271,
+      "declaration": "theorem isAlgebraic_of_inZPhi {x : ℝ} (h : InZPhi x) : IsAlgebraic ℚ x := by"
+    },
+    {
+      "name": "Psc.FamilyGoldenCoding.goldenXi_expansions_not_countable",
+      "module": "PscVerif.C4FamilyGoldenCoding",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean",
+      "line": 282,
+      "declaration": "theorem goldenXi_expansions_not_countable (hAB : ABCorollary1) {k : ℕ} (hk : 1 ≤ k) :"
     },
     {
       "name": "Psc.C4FamilyHaarErgodicity.mul_conj_eq_one",
@@ -61170,6 +63034,158 @@
       "declaration": "theorem no_220_eigenvalue (f : Polynomial ℚ) (hf : Irreducible f) (hdeg : f.natDegree = 3)"
     },
     {
+      "name": "Psc.WordComplexity.length_block",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 49,
+      "declaration": "@[simp] theorem length_block (u : ℕ → α) (i n : ℕ) : (block u i n).length = n := by"
+    },
+    {
+      "name": "Psc.WordComplexity.getElem_block",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 52,
+      "declaration": "@[simp] theorem getElem_block (u : ℕ → α) (i n j : ℕ) (h : j < (block u i n).length) :"
+    },
+    {
+      "name": "Psc.WordComplexity.block_mem",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 56,
+      "declaration": "theorem block_mem (u : ℕ → α) (i n : ℕ) : block u i n ∈ Factors u n := ⟨i, rfl⟩"
+    },
+    {
+      "name": "Psc.WordComplexity.block_succ",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 58,
+      "declaration": "theorem block_succ (u : ℕ → α) (i n : ℕ) :"
+    },
+    {
+      "name": "Psc.WordComplexity.take_block",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 62,
+      "declaration": "theorem take_block (u : ℕ → α) (i n : ℕ) : (block u i (n + 1)).take n = block u i n := by"
+    },
+    {
+      "name": "Psc.WordComplexity.drop_one_block",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 66,
+      "declaration": "theorem drop_one_block (u : ℕ → α) (i n : ℕ) :"
+    },
+    {
+      "name": "Psc.WordComplexity.block_eq_ofFn",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 74,
+      "declaration": "theorem block_eq_ofFn (u : ℕ → α) (i n : ℕ) :"
+    },
+    {
+      "name": "Psc.WordComplexity.factors_finite",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 80,
+      "declaration": "theorem factors_finite [Finite α] (u : ℕ → α) (n : ℕ) : (Factors u n).Finite := by"
+    },
+    {
+      "name": "Psc.WordComplexity.block_comp",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 87,
+      "declaration": "theorem block_comp (f : α → β) (u : ℕ → α) (i n : ℕ) :"
+    },
+    {
+      "name": "Psc.WordComplexity.factors_comp",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 91,
+      "declaration": "theorem factors_comp (f : α → β) (u : ℕ → α) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.WordComplexity.complexity_comp",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 100,
+      "declaration": "theorem complexity_comp {f : α → β} (hf : Function.Injective f) (u : ℕ → α) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.WordComplexity.factors_finite_comp",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 106,
+      "declaration": "theorem factors_finite_comp (f : α → β) {u : ℕ → α} {n : ℕ} (h : (Factors u n).Finite) :"
+    },
+    {
+      "name": "Psc.WordComplexity.EventuallyPeriodic.of_comp",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 111,
+      "declaration": "theorem EventuallyPeriodic.of_comp {f : α → β} (hf : Function.Injective f) {u : ℕ → α}"
+    },
+    {
+      "name": "Psc.WordComplexity.factors_finite_of_bounded",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 117,
+      "declaration": "theorem factors_finite_of_bounded {d : ℕ → ℕ} {m : ℕ} (hd : ∀ n, d n ≤ m) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.WordComplexity.image_take_factors",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 126,
+      "declaration": "theorem image_take_factors (u : ℕ → α) (n : ℕ) :"
+    },
+    {
+      "name": "Psc.WordComplexity.complexity_le_succ",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 135,
+      "declaration": "theorem complexity_le_succ (u : ℕ → α) (n : ℕ) (hfin : (Factors u (n + 1)).Finite) :"
+    },
+    {
+      "name": "Psc.WordComplexity.eventuallyPeriodic_of_complexity_succ_le",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 143,
+      "declaration": "theorem eventuallyPeriodic_of_complexity_succ_le (u : ℕ → α) (n : ℕ)"
+    },
+    {
+      "name": "Psc.WordComplexity.succ_le_complexity",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 183,
+      "declaration": "theorem succ_le_complexity (u : ℕ → α) (hfin : ∀ n, (Factors u n).Finite)"
+    },
+    {
+      "name": "Psc.WordComplexity.window_flatten",
+      "module": "PscVerif.WordComplexity",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/WordComplexity.lean",
+      "line": 201,
+      "declaration": "theorem window_flatten (L : List (List α)) (n : ℕ) (hL : ∀ w ∈ L, n ≤ w.length) :"
+    },
+    {
       "name": "Psc.GeometricF.edgeDescendant_zero_iff",
       "module": "PscVerif.ZeroFibreOverlap",
       "private": false,
@@ -64111,6 +66127,7 @@
     "proof/PscVerif/BHWindowChoiceAudit.lean": "2c28a7a1f0efaf78eea797c6d0ffefbd016d3646e98c53ba05f7ad30adca6f0f",
     "proof/PscVerif/BargeDiamondBridgeAudit.lean": "848f69a4b29250196404182dd0013b324ff0da147657927943c1f10d1641b70d",
     "proof/PscVerif/BetaNumerationAudit.lean": "073e53b4542e856329f1545487765d552d7236cca252907577ff37097f6be0bf",
+    "proof/PscVerif/BetaNumerationObligationsAudit.lean": "196cf4beef96780498e358d133dfec38d43af9312491cf65243239aab72872c1",
     "proof/PscVerif/C4CharacterOrbitsAudit.lean": "23c1dae1939fe054375bb8de0fa9add025b21728f38b98a98956cb0d8f50191f",
     "proof/PscVerif/C4FamilyCanonicalMeasureAudit.lean": "ec64b73d643eea4b815ece6a110cbe5637edfe9c377ec921bdf3746c6b55bab4",
     "proof/PscVerif/C4FamilyHaarAudit.lean": "ce2e947f905a7da206827c6c7c6fa97943eae3823dffd4bf3881da385f3f0607",
@@ -64164,27 +66181,36 @@
     "proof/PscVerif/PscVerif/BargeDiamondBridge.lean": "d182a18512ffcd6989664f3e6786a0f4aa82b8ba9c03ab776321f39a415971fe",
     "proof/PscVerif/PscVerif/BargeDiamondBridgeControls.lean": "45bd1684ecbdfabdc02658405874358b5bfccd80b57d435f2c108f707b59f059",
     "proof/PscVerif/PscVerif/Basic.lean": "0bc7a2dfef40ef6ab7524a1655099645abf0d0637af03ae70c8111d7df0a1d64",
+    "proof/PscVerif/PscVerif/BetaCarry.lean": "cfd30aaf2d00f720a9280729e7a52b6af77404c4c2aafcbf161e23c8851c0d85",
     "proof/PscVerif/PscVerif/BetaFactorBounded.lean": "cf1f4c14e26fdb793c3a466d2d113cdff8c9ecb7452a67762282d2b8ebb00eec",
     "proof/PscVerif/PscVerif/BetaFamilyBalancedPairs.lean": "619cef366c449ef2b17cc970ddc0c105f35289c3e7fe4479f99daf6a44002d72",
     "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsData.lean": "f0264fbb18ea0da1d3a2df751f9f8b5168d682a199487350d6e3935249588dbc",
     "proof/PscVerif/PscVerif/BetaFamilyComplexity.lean": "0b2a08f40c1b2b9b706ff5ef8b5ac4c3c295d5725f40ae7c5556421266687eaf",
     "proof/PscVerif/PscVerif/BetaFamilyFixedWord.lean": "5682dd074352aefb0a1757927e5de82e84ff1c288cbf854a109c73cbd3b97b79",
     "proof/PscVerif/PscVerif/BetaFamilyXi.lean": "69f2f15e87aa18e94dc7772b6f61e187ec2c4b1c72601a3952da8104de43795a",
+    "proof/PscVerif/PscVerif/BetaGolden.lean": "20a268a7409023bb1321dd309f0b50fcd5c7af09bc675927342b7a6bb0a61cfb",
     "proof/PscVerif/PscVerif/BetaGoldenCoding.lean": "8c8892585c36cb94f2cb18ca80e862fd04f94eea52c4606360fc9e0197c75ab7",
     "proof/PscVerif/PscVerif/BetaGoldenEndpoint.lean": "9dd31daca70efc75cc5413ffadef7bee210ac47c2724efead22c1a84497a7270",
     "proof/PscVerif/PscVerif/BetaGoldenMultiplicity.lean": "d10c7cc72baa4543993364dba005933a83225120ae59681823c2845e6cea5c90",
+    "proof/PscVerif/PscVerif/BetaMetallic.lean": "f396fae1d6e8c7d424280b6b557e941bf68b8100c8e41cbf47851f8a94e34ce2",
     "proof/PscVerif/PscVerif/BetaMetallicCarry.lean": "8c7036f5ab2e872ee1d3c419accc75eca6790eb9b0246df2505d20fba7d2bab5",
+    "proof/PscVerif/PscVerif/BetaMetallicClassification.lean": "fe8d5d266b7b7f226bb16fe0452eb1d49d79fa5ef3155126c980b7c178f4029d",
     "proof/PscVerif/PscVerif/BetaMetallicNormalForm.lean": "4b4cb9db59ba8b2b54728faead17fdc8383600ad0ac8c9d78404aa101d34dded",
     "proof/PscVerif/PscVerif/BetaMetallicSchmidt.lean": "acca9ddea664115013b679eb4e6c91890d251b571601be16494412cce573cbac",
     "proof/PscVerif/PscVerif/BetaMetallicUnique.lean": "4dfc01ba47b2830afb8fd4c8cf91e9eef8bdc68d9ac1bf82b05340a2cc0eb0fd",
+    "proof/PscVerif/PscVerif/BetaNumeration.lean": "f591bfbd2554de58c50c44a7c18b93e448bb5bd165c9af3c26af60de5c1bd162",
+    "proof/PscVerif/PscVerif/BetaRepresentation.lean": "dedb049cf73967196c450955ed3a7deea96bc84ca7ec8d626ab943871d2312d8",
     "proof/PscVerif/PscVerif/Binomial.lean": "9aa1afee2d53a4f89cf47e26940b0a6f661f3469a04b4ce15cfa1100950771a8",
     "proof/PscVerif/PscVerif/BoundaryRounding.lean": "bbdcd56f2803ebdc4a84a2befb0e0c5299a4c072b0e9044f5a6e0857174308ff",
     "proof/PscVerif/PscVerif/BoundarySeedPath.lean": "bea69cb93d5bcd15b1b88c48062b4404a721908092af1b5f5b42e6184f7abae3",
+    "proof/PscVerif/PscVerif/C4FamilyBetaTranscendence.lean": "c1d5c8fdc7deac91a0d18fb188b679fb84f8cba484dcb5d7332b0071411b0333",
     "proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean": "0739f8f55f80fa92abf0865ed90e8bece467d6889f494085cb6d71fa0c70cda1",
     "proof/PscVerif/PscVerif/C4FamilyCharacterOrbits.lean": "a8604253adf021654c5b0cb572c54b7a7b9aad7fc255648c5460a6e53de2ebd6",
     "proof/PscVerif/PscVerif/C4FamilyFiniteFibreSynchronization.lean": "9dd07cf862829b61a18e82409893ebd9fba6855a3d0bda2543d786c92355f390",
     "proof/PscVerif/PscVerif/C4FamilyFiniteProximal.lean": "f0626913d31535e076e6afd0ce495ad5d4c49b1214d81c9b3b3f5b533244dc1c",
     "proof/PscVerif/PscVerif/C4FamilyFiniteZeroFibre.lean": "47832e3754b2cf087dced965641afc954537b94949d990f264f9bd91835221b8",
+    "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean": "efdd2c5996fbf7f8d0a066f5edeced006957c6416888a4a62b61c0e5a5b52a78",
+    "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean": "2ec6280c6d0386b84f3e4220c43a07ea361d970128f6bf88c8f3eabcd1f95ed1",
     "proof/PscVerif/PscVerif/C4FamilyHaarErgodicity.lean": "81cf9efa86e64520927307c305696ea4692c339f974daee94f87e1a37b5538ef",
     "proof/PscVerif/PscVerif/C4FamilyHaarSingletonFibres.lean": "66323188238cb1bcbe99c98e20cfdacd5e9adedcd60b3ff3e7f93ae125fb10e1",
     "proof/PscVerif/PscVerif/C4FamilyInvariantMeasureUniqueness.lean": "3256efcd2cc96ac7ca214850944dd5361d0b4dfeefc6b0dcdd0ec0371ed53133",
@@ -64476,8 +66502,9 @@
     "proof/PscVerif/PscVerif/VertexAsymptoteRange.lean": "c8328ddb30c748ed93c4399880b473b954c000f7f81b1035a70e1fbee0ba3191",
     "proof/PscVerif/PscVerif/WeightModulus.lean": "97c282aad3c9e3b9d8f61de0c061bdb7330d07dc83c540063ac43ee56ea21ebf",
     "proof/PscVerif/PscVerif/Wielandt.lean": "9ce9994e540f660f451ee6a364fb665d25c7422d3f0b1c7ffdf66fb8cd71f6d6",
+    "proof/PscVerif/PscVerif/WordComplexity.lean": "f9cdd56ece62dc3b004e42cbbc2a38b28c4522de98a6066d7a77db797704f649",
     "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean": "16b97726f11014e8f3086e1471858c8ea23d77a703c7680173b4dfd817af35f8",
-    "proof/PscVerif/PscVerif.lean": "c0bf56837f272591578e39759ae08f77048022aaf0676878bd993c562a47f287",
+    "proof/PscVerif/PscVerif.lean": "09376cc0ac46dc8db85ede1d4a3561ec662f0919919c656ba29b375c699f7927",
     "proof/PscVerif/lake-manifest.json": "7089f781dcbac1c268efbdb6af6822c1c46bf6a03230dd47168bcdbb75718fc2",
     "proof/PscVerif/lakefile.toml": "6e29b8d31552dad97a477c6ce60b016c3370d856886a4498a85e78a712e3489a",
     "proof/PscVerif/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88",
