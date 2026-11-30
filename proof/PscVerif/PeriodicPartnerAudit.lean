@@ -29,6 +29,10 @@ import PscVerif.PeriodicPartnerLiteralDefect
 import PscVerif.PeriodicPartnerEvenTails
 import PscVerif.PeriodicPartnerFixedPointParity
 import PscVerif.PeriodicPartnerFixedPointHull
+import PscVerif.PeriodicPartnerFixedPointClassification
+import PscVerif.PeriodicPartnerHullTheoremR
+import PscVerif.CoincidenceRankFoundations
+import PscVerif.GraphCohomology
 import PscVerif.PeriodicPartnerTwinEndpoint
 import PscVerif.PeriodicPartnerStackWordRigidity
 import PscVerif.PeriodicPartnerGradedLift
@@ -39,6 +43,11 @@ import PscVerif.PeriodicPartnerSpectral
 import PscVerif.PeriodicPartnerSpectralModels
 import PscVerif.PeriodicPartnerSpectralCertificate
 import PscVerif.PeriodicPartnerSpectralCensus
+import PscVerif.PeriodicPartnerHullNonempty
+import PscVerif.PeriodicPartnerLocalHausdorff
+import PscVerif.PeriodicPartnerHullLeft
+import PscVerif.PeriodicPartnerHullNonemptyCensus
+import PscVerif.PeriodicPartnerLocalAction
 import PscVerif.PeriodicPartnerHullContinuity
 import PscVerif.PeriodicPartnerLocalTopology
 import PscVerif.PeriodicPartnerLocalTopologyControls
@@ -81,7 +90,12 @@ run_cmd do
     `PscVerif.PeriodicPartnerHullComplete, `PscVerif.PeriodicPartnerOriginContinuity,
     `PscVerif.PeriodicPartnerHullCompact, `PscVerif.PeriodicPartnerDesubContinuity,
     `PscVerif.PeriodicPartnerLocalInflation, `PscVerif.PeriodicPartnerRealizationContinuity,
-    `PscVerif.PeriodicPartnerRealizationContinuityControls]
+    `PscVerif.PeriodicPartnerRealizationContinuityControls,
+    `PscVerif.PeriodicPartnerHullNonempty, `PscVerif.PeriodicPartnerLocalHausdorff,
+    `PscVerif.PeriodicPartnerHullLeft, `PscVerif.PeriodicPartnerHullNonemptyCensus,
+    `PscVerif.PeriodicPartnerLocalAction, `PscVerif.PeriodicPartnerFixedPointClassification,
+    `PscVerif.PeriodicPartnerHullTheoremR, `PscVerif.CoincidenceRankFoundations,
+    `PscVerif.GraphCohomology]
   for mod in required do
     unless (env.getModuleIdx? mod).isSome do
       throwError "Missing compiled periodic-partner module: {mod}"
