@@ -1,0 +1,43 @@
+name: KLOSW Mojo certificate packet
+
+# The committed KLOSW k = 1 certificate packet must be the Mojo driver's output.
+# This lives outside ci.yml because ci.yml is pinned byte for byte by accepted
+# Class D evidence (tests/test_class_d_integration_ci.py).
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/klosw-mojo-packet.yml'
+      - 'kernel/**'
+      - 'tools/data/klosw-certificate-*'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/klosw-mojo-packet.yml'
+      - 'kernel/**'
+      - 'tools/data/klosw-certificate-*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: klosw-mojo-packet-${{ github.event_name }}-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  packet:
+    name: The committed KLOSW k = 1 certificate packet is the Mojo driver's output
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pixi
+        run: |
+          set -o pipefail
+          curl --retry 5 --retry-all-errors --retry-delay 3 -fsSL https://pixi.sh/install.sh | PIXI_VERSION=v0.81.0 PIXI_NO_PATH_UPDATE=1 bash
+          echo "$HOME/.pixi/bin" >> "$GITHUB_PATH"
+      - name: Driver output equals the committed packet
+        working-directory: kernel
+        run: |
+          set -o pipefail
+          pixi run mojo run -I . klosw_certificate.mojo 1 | cmp - ../tools/data/klosw-certificate-k1.txt

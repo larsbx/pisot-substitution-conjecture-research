@@ -355,6 +355,7 @@ import PscVerif.BetaFamilyReturns
 import PscVerif.BetaFamilyReturnCertificate
 import PscVerif.BHCompanionPeriodicExit
 import PscVerif.BHCompanionNetThree
+import PscVerif.BHNineDeficitSelection
 import PscVerif.WordComplexity
 import PscVerif.BetaNumeration
 import PscVerif.BetaMetallic

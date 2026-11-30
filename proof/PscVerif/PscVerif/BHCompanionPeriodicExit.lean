@@ -433,35 +433,47 @@ def companionLength (β : ℝ) : (Fin 3 → ℤ) →+ ℝ where
   map_zero' := by simp
   map_add' v w := by simp only [Pi.add_apply, Int.cast_add]; ring
 
-/-- Construct the positive companion scaling lengths from the cubic root. -/
-theorem exists_companion_lengths (d n : ℕ) :
-    ∃ β : ℝ, 1 < β ∧ LengthData (substitution d n) (companionLength β) β := by
-  let r : ℝ := d + n + 3
+/-- A companion incidence of trace `r` has a Perron root `β ∈ (r + 1, r + 2)` of
+`X³ - rX² - (r + 2)X - 2`, and the lengths `1`, `β`, `β²` are length data. -/
+theorem exists_companion_lengths_of_incidence {σ : Fin 3 → List (Fin 3)} (r : ℕ)
+    (hinc : ∀ x y z : ℤ, incZ σ *ᵥ ![x, y, z] = ![2 * z, x + (r + 2 : ℤ) * z, y + (r : ℤ) * z]) :
+    ∃ β : ℝ, (r + 1 : ℝ) < β ∧ β ^ 3 = r * β ^ 2 + (r + 2) * β + 2 ∧
+      LengthData σ (companionLength β) β := by
   let poly (x : ℝ) := x ^ 3 - r * x ^ 2 - (r + 2) * x - 2
-  have hr : 3 ≤ r := by
-    have hdn : 0 ≤ (d : ℝ) + n := by positivity
-    dsimp [r]
-    linarith
+  have hr : (0 : ℝ) ≤ r := Nat.cast_nonneg r
   have hc : Continuous poly := by unfold poly; fun_prop
   have hlo : poly (r + 1) = -r - 3 := by unfold poly; ring
   have hhi : poly (r + 2) = (r + 2) ^ 2 - 2 := by unfold poly; ring
   have hz : (0 : ℝ) ∈ Set.Icc (poly (r + 1)) (poly (r + 2)) := by
     rw [hlo, hhi]
-    exact ⟨by linarith, by nlinarith [sq_nonneg r]⟩
-  obtain ⟨β, hβinterval, hroot⟩ := intermediate_value_Icc
-    (by linarith : r + 1 ≤ r + 2) hc.continuousOn hz
-  have hβ : 1 < β := by linarith [hβinterval.1]
-  refine ⟨β, hβ, ⟨by linarith, ?_, ?_⟩⟩
+    exact ⟨by linarith, by nlinarith⟩
+  obtain ⟨β, hβi, hroot⟩ := intermediate_value_Icc
+    (by linarith : (r : ℝ) + 1 ≤ r + 2) hc.continuousOn hz
+  have hne : β ≠ r + 1 := by rintro rfl; rw [hlo] at hroot; linarith
+  have hβ : (r + 1 : ℝ) < β := lt_of_le_of_ne hβi.1 (Ne.symm hne)
+  have hcubic : β ^ 3 = r * β ^ 2 + (r + 2) * β + 2 := by
+    dsimp [poly] at hroot
+    linear_combination hroot
+  have hb : 0 < β := by linarith
+  refine ⟨β, hβ, hcubic, ⟨hb, ?_, ?_⟩⟩
   · intro v
-    have hv : v = vec (v 0) (v 1) (v 2) := by
+    have hv : v = ![v 0, v 1, v 2] := by
       funext a
-      fin_cases a <;> simp [vec]
-    conv_lhs => rw [hv, incidence_vec]
-    simp [companionLength, vec, Int.cast_add, Int.cast_mul]
-    dsimp [poly, r] at hroot
-    linear_combination -(v 2 : ℝ) * hroot
+      fin_cases a <;> simp
+    conv_lhs => rw [hv, hinc]
+    simp [companionLength, Int.cast_add, Int.cast_mul]
+    linear_combination -(v 2 : ℝ) * hcubic
   · intro a
     fin_cases a <;> simp [companionLength, pvec] <;> positivity
+
+/-- Construct the positive companion scaling lengths from the cubic root. -/
+theorem exists_companion_lengths (d n : ℕ) :
+    ∃ β : ℝ, 1 < β ∧ LengthData (substitution d n) (companionLength β) β := by
+  obtain ⟨β, hβ, -, hL⟩ := exists_companion_lengths_of_incidence (d + n + 3)
+    fun x y z => by
+      rw [show ((d + n + 3 : ℕ) : ℤ) + 2 = d + n + 5 by push_cast; ring]
+      simpa [vec] using incidence_vec d n x y z
+  exact ⟨β, by push_cast at hβ; linarith, hL⟩
 
 /-- The two anchored strict exits with a scaling factor supplied by the companion cubic. -/
 theorem exists_both_phases_strict_exit (d n : ℕ) (hd : 2 ≤ d) :
