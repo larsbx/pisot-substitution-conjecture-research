@@ -12,7 +12,7 @@ case splits. The choice of intervals is given in the written proof.
 
 namespace Psc.BHCompanionNetThree
 
-private def qRank (s excess : ℤ) : ℤ := 10 * s + 9 - excess
+def qRank (s excess : ℤ) : ℤ := 10 * s + 9 - excess
 
 theorem direct_omission_descent (s net marks : ℤ)
     (hs : 12 ≤ s) (hnet : -9 ≤ net)
