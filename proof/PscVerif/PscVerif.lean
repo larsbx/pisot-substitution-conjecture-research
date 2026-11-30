@@ -315,6 +315,7 @@ import PscVerif.BetaFamilyBalancedPairs
 import PscVerif.BetaFamilyBalancedPairsData
 import PscVerif.BHCompanionPeriodicExit
 import PscVerif.BHCompanionNetThree
+import PscVerif.BHNineDeficitSelection
 import PscVerif.WordComplexity
 import PscVerif.BetaNumeration
 import PscVerif.BetaMetallic
