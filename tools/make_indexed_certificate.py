@@ -1,25 +1,26 @@
 #!/usr/bin/env python3
-"""Generate the indexed KLOSW balanced-pair certificate modules for sigma_k^2.
+"""Render the indexed KLOSW balanced-pair certificate modules for sigma_k^2.
 
-This is a data generator, not a mathematical oracle: the generated Lean modules
-carry no weight until the kernel re-checks them (`decide +kernel`). The method
-and its pitfalls are documented in docs/indexed-kernel-certificates-2026-11-30.md.
+Rendering and layout only. The certificate data (closure, children, rank and
+generation witnesses, seed) are computed by the canonical Mojo driver
+`kernel/klosw_certificate.mojo` and read here from its text packet; the
+independent Python oracle `oracles/python/klosw_balanced_pairs.py` reproduces
+the packet byte for byte (tests/test_klosw_oracle.py). The generated Lean
+modules carry no weight until the kernel re-checks them (`decide +kernel`). The
+method and its pitfalls are in docs/indexed-kernel-certificates-2026-11-30.md.
 
-Pipeline (each stage is a pure function of the previous one):
+Pipeline:
 
-1. closure   -- the KLOSW balanced-pair closure of the seed (0y, y0) under
-                phi = sigma_k^2, coincidences first, then discovery order;
-2. witnesses -- child indices, a rank witness (a child of rank one less), a
-                generation witness (a parent at the previous depth), the seed's
-                factor indices;
-3. chunks    -- consecutive pairs, at most `budget` first-component letters each;
-4. parts     -- chunks packed into `parts` modules by measured seconds (or by a
-                letter-count proxy), arranged in `chains` import chains, so that
-                at most `chains` kernel checks run at once;
-5. render    -- the data module (numeral-encoded), the part modules, and the
-                assembly module.
+1. packet  -- parse `tools/data/klosw-certificate-k{k}.txt` (or `--packet`);
+2. chunks  -- consecutive pairs, at most `budget` first-component letters each;
+3. parts   -- chunks packed into `parts` modules by measured seconds (or by a
+              letter-count proxy), arranged in `chains` import chains, so that
+              at most `chains` kernel checks run at once;
+4. render  -- the data module (numeral-encoded), the part modules, and the
+              assembly module.
 
 Usage:
+  (cd kernel && pixi run mojo run -I . klosw_certificate.mojo 1) > tools/data/klosw-certificate-k1.txt
   make_indexed_certificate.py --k 1 --timings tools/data/indexed-certificate-k1-seconds.json
   make_indexed_certificate.py --k 1 --timings ... --check     # committed files are current
   make_indexed_certificate.py --k 1 --measure OUT.json        # time each chunk with Lean
@@ -45,56 +46,7 @@ Word = tuple[int, ...]
 Pair = tuple[Word, Word]
 
 
-# -- 1. closure -----------------------------------------------------------------
-
-def sigma(k: int) -> dict[int, Word]:
-    """sigma_k = (1, 0 1^k 2, 0 0 1)."""
-    return {0: (1,), 1: (0,) + (1,) * k + (2,), 2: (0, 0, 1)}
-
-
-def square(s: dict[int, Word]) -> dict[int, Word]:
-    return {a: tuple(c for b in s[a] for c in s[b]) for a in s}
-
-
-def image(t: dict[int, Word], w: Word) -> Word:
-    return tuple(c for a in w for c in t[a])
-
-
-def split(u: Word, v: Word) -> list[Pair]:
-    """Factor an aligned pair at every balanced prefix (as `split` in Lean)."""
-    out, start, diff = [], 0, [0, 0, 0]
-    for j, (a, b) in enumerate(zip(u, v)):
-        diff[a] += 1
-        diff[b] -= 1
-        if diff == [0, 0, 0]:
-            out.append((u[start:j + 1], v[start:j + 1]))
-            start = j + 1
-    return out
-
-
-def first_return(t: dict[int, Word]) -> Word:
-    """y with 0 y 0 a prefix of the fixed word of t starting with 0."""
-    u: Word = (0,)
-    while 0 not in u[1:]:
-        u = image(t, u)
-    return u[1:u.index(0, 1)]
-
-
-def closure(t: dict[int, Word], seed: Pair) -> list[Pair]:
-    seen: dict[Pair, None] = {}
-    queue = list(dict.fromkeys(split(*seed)))
-    seen.update(dict.fromkeys(queue))
-    i = 0
-    while i < len(queue):
-        for c in split(image(t, queue[i][0]), image(t, queue[i][1])):
-            if c not in seen:
-                seen[c] = None
-                queue.append(c)
-        i += 1
-    return [p for p in queue if p[0] == p[1]] + [p for p in queue if p[0] != p[1]]
-
-
-# -- 2. witnesses ---------------------------------------------------------------
+# -- 1. packet ------------------------------------------------------------------
 
 @dataclass(frozen=True)
 class Certificate:
@@ -109,46 +61,32 @@ class Certificate:
     parent: list[int]
 
 
-def certificate(k: int) -> Certificate:
-    t = square(sigma(k))
-    y = first_return(t)
-    pairs = closure(t, ((0,) + y, y + (0,)))
-    index = {p: i for i, p in enumerate(pairs)}
-    children = [[index[c] for c in split(image(t, a), image(t, b))] for a, b in pairs]
-    seed = [index[c] for c in split((0,) + y, y + (0,))]
-    n = len(pairs)
-    # Ranks: 0 at coincidences; repeated sweeps assign the least-rank listed child.
-    rank: list[int | None] = [0 if a == b else None for a, b in pairs]
-    witness = [0] * n
-    changed = True
-    while changed:
-        changed = False
-        for i in range(n):
-            if rank[i] is None:
-                ranked = [j for j in children[i] if rank[j] is not None]
-                if ranked:
-                    best = min(ranked, key=lambda j: rank[j])
-                    rank[i], witness[i], changed = rank[best] + 1, best, True
-    if None in rank:
-        raise SystemExit("some pair reaches no coincidence: no certificate")
-    # Depths: breadth-first from the seed's factors.
-    depth: list[int | None] = [None] * n
-    parent = [0] * n
-    frontier = []
-    for i in seed:
-        if depth[i] is None:
-            depth[i] = 0
-            frontier.append(i)
-    while frontier:
-        nxt = []
-        for i in frontier:
-            for j in children[i]:
-                if depth[j] is None:
-                    depth[j], parent[j] = depth[i] + 1, i
-                    nxt.append(j)
-        frontier = nxt
-    assert None not in depth
-    return Certificate(k, y, pairs, children, rank, witness, seed, depth, parent)
+def packet_path(k: int) -> Path:
+    return ROOT / f"tools/data/klosw-certificate-k{k}.txt"
+
+
+def parse_packet(text: str) -> Certificate:
+    """Read the canonical packet of `kernel/klosw_certificate.mojo`; fail closed on any deviation."""
+    lines = text.split("\n")
+    if lines[-1] != "" or lines[0] != "klosw-certificate 1":
+        raise SystemExit("not a klosw-certificate 1 packet")
+    lines = lines[1:-1]
+    word = lambda s: tuple(int(ch) for ch in s)
+    field = lambda line, label: line.split(" ")[1:] if line.split(" ")[0] == label else None
+    k, y, n = int(field(lines[0], "k")[0]), word(field(lines[1], "y")[0]), int(field(lines[2], "pairs")[0])
+    body = lines[3:]
+    if len(body) != 2 * n + 5:
+        raise SystemExit("packet: wrong number of lines")
+    pairs = [(word(a), word(b)) for a, b in (field(line, "p") for line in body[:n])]
+    children = [[int(x) for x in field(line, "c")] for line in body[n:2 * n]]
+    rest = {}
+    for line, label in zip(body[2 * n:], ("rank", "witness", "seed", "depth", "parent")):
+        values = field(line, label)
+        if values is None:
+            raise SystemExit(f"packet: expected {label}")
+        rest[label] = [int(x) for x in values]
+    return Certificate(k, y, pairs, children, rest["rank"], rest["witness"], rest["seed"],
+                       rest["depth"], rest["parent"])
 
 
 # -- 3./4. chunks and parts -----------------------------------------------------
@@ -454,6 +392,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--parts", type=int, default=8)
     ap.add_argument("--chains", type=int, default=1, help="parallel import chains")
     ap.add_argument("--timings", type=Path, help="measured seconds per chunk (JSON)")
+    ap.add_argument("--packet", type=Path, help="certificate packet (default tools/data/klosw-certificate-kK.txt)")
     ap.add_argument("--out-dir", type=Path, default=OUT_DIR)
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="fail if the files are not current")
@@ -461,7 +400,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--jobs", type=int, default=2, help="parallel probes for --measure")
     args = ap.parse_args(argv)
 
-    cert = certificate(args.k)
+    cert = parse_packet((args.packet or packet_path(args.k)).read_text())
+    if cert.k != args.k:
+        raise SystemExit("the packet is for another k")
     summary = (f"k={args.k}: {len(cert.pairs)} pairs, longest {max(len(a) for a, _ in cert.pairs)}, "
                f"{len(chunks(cert, args.budget))} chunks, max rank {max(cert.rank)}, "
                f"max depth {max(cert.depth)}")

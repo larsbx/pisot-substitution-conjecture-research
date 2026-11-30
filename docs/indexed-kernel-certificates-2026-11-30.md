@@ -2,12 +2,18 @@
 
 How the KLOSW balanced-pair certificate for `σ_1²` became checkable by the kernel, packaged so that it can be replayed and reused. The result itself is recorded in the [stop/go note](beta-klosw-balanced-pairs-stop-go-2026-11-29.md) (follow-up of 2026-11-30). This note covers the process.
 
-The generator is [`tools/make_indexed_certificate.py`](../tools/make_indexed_certificate.py). Its tests are in [`tests/test_indexed_certificate.py`](../tests/test_indexed_certificate.py), and the measured chunk timings are in [`tools/data/indexed-certificate-k1-seconds.json`](../tools/data/indexed-certificate-k1-seconds.json).
+The pipeline has three parts:
+
+- **Data, canonical in Mojo.** [`kernel/psc/klosw_balanced_pairs.mojo`](../kernel/psc/klosw_balanced_pairs.mojo) computes the closure and witnesses, and the driver [`kernel/klosw_certificate.mojo`](../kernel/klosw_certificate.mojo) emits a text packet. The test [`kernel/tests/test_klosw_balanced_pairs.mojo`](../kernel/tests/test_klosw_balanced_pairs.mojo) pins it, and the committed packet is [`tools/data/klosw-certificate-k1.txt`](../tools/data/klosw-certificate-k1.txt).
+- **Independent oracle.** [`oracles/python/klosw_balanced_pairs.py`](../oracles/python/klosw_balanced_pairs.py) reproduces the packet byte for byte ([`tests/test_klosw_oracle.py`](../tests/test_klosw_oracle.py)).
+- **Rendering and layout only.** [`tools/make_indexed_certificate.py`](../tools/make_indexed_certificate.py) reads the packet and renders the Lean modules. Its tests are in [`tests/test_indexed_certificate.py`](../tests/test_indexed_certificate.py), and the measured chunk timings are in [`tools/data/indexed-certificate-k1-seconds.json`](../tools/data/indexed-certificate-k1-seconds.json).
 
 ## Replay
 
 ```sh
-# 1. The committed modules are exactly what the generator emits (closure, witnesses, layout).
+# 0. The committed packet is the Mojo driver's output (also a CI step).
+(cd kernel && pixi run mojo run -I . klosw_certificate.mojo 1) | cmp - tools/data/klosw-certificate-k1.txt
+# 1. The committed modules are exactly what the renderer emits from the packet.
 python3 tools/make_indexed_certificate.py --k 1 \
     --timings tools/data/indexed-certificate-k1-seconds.json --check
 # 2. The kernel re-checks them (one chain: about 38 min locally, peak about 6 GB per part).
@@ -16,7 +22,7 @@ cd proof/PscVerif && lake build PscVerif.BetaFamilyAllK
 ./tools/check_beta_numeration_lean.sh
 ```
 
-Step 1 also runs in `pytest` (`test_committed_k1_modules_are_current`). Python is trusted for nothing in the final claim. It recomputes the closure and the witnesses, and fixes the module layout. If any of these is wrong, step 2 fails.
+Step 1 also runs in `pytest` (`test_committed_k1_modules_are_current`). Neither Mojo nor Python is trusted for the final claim: Mojo computes the data, Python fixes the layout, and if any of it is wrong, step 2 fails. (Until 2026-11-30 the closure was computed in the Python renderer itself. A review pointed out that this violates the repository rule that executable computations live in `kernel/`, and it was ported to Mojo.)
 
 ## The trust boundary
 
@@ -75,10 +81,11 @@ Each move replaced something that did not scale. Each applies wherever a finite 
 **Another `k`.** No code changes are needed. For example, `k = 2`:
 
 ```sh
-python3 tools/make_indexed_certificate.py --k 2 --budget 300 --parts 4        # proxy layout
+(cd kernel && pixi run mojo run -I . klosw_certificate.mojo 2) > k2.txt            # data
+python3 tools/make_indexed_certificate.py --k 2 --packet k2.txt --budget 300 --parts 4  # proxy layout
 (cd proof/PscVerif && lake build PscVerif.BetaFamilyBalancedPairsK2Data)
-python3 tools/make_indexed_certificate.py --k 2 --budget 300 --measure k2.json  # time chunks
-python3 tools/make_indexed_certificate.py --k 2 --budget 300 --parts 4 --timings k2.json
+python3 tools/make_indexed_certificate.py --k 2 --packet k2.txt --budget 300 --measure k2.json
+python3 tools/make_indexed_certificate.py --k 2 --packet k2.txt --budget 300 --parts 4 --timings k2.json
 (cd proof/PscVerif && lake build PscVerif.BetaFamilyBalancedPairsK2)
 ```
 
@@ -89,7 +96,7 @@ This was run on 2026-11-30 as a control and not committed. 131 pairs in 7 chunks
 1. Index checkers and a soundness lemma of the shape `checkB data witnesses = true → Spec data`, as `certificate_of_idx` does for balanced pairs.
 2. Lemmas for conditions that follow structurally (an invariant of the map, a bound from the encoding), so that they are not evaluated.
 3. A decoder whose digit invariant gives the alphabet bound.
-4. A generator stage producing the data and witnesses. The layout stages, `chunks`, `parts` and the chain rendering, can be reused as they are.
+4. A Mojo driver in `kernel/` producing the data and witnesses as a packet, with a regression test and a Python oracle. The layout stages, `chunks`, `parts` and the chain rendering, can be reused as they are.
 
 Rules of thumb from this instance:
 
@@ -101,12 +108,13 @@ Rules of thumb from this instance:
 ## Negative controls
 
 - `--check` fails on any drift between the generator and the committed modules, and timings recorded for another `k` or budget are refused (`test_timings_for_another_budget_are_refused`).
-- The witnesses are re-validated in Python, condition by condition, as the Lean checkers state them (`test_k1_witnesses_satisfy_the_indexed_checkers`; this is the generator's own `split` and `image`, not an independent replay), and the closure sizes for `k = 2, …, 6` match the fixed-`k` certificates (`test_closure_sizes_match_the_fixed_k_certificates`).
+- The witnesses are re-validated condition by condition, as the Lean checkers state them, in Mojo (`kernel/tests/test_klosw_balanced_pairs.mojo`) and in the Python oracle (`tests/test_klosw_oracle.py`). Both also check that the closure sizes for `k = 1, …, 6` match the Lean certificates, and that the Mojo and Python packets agree byte for byte.
+- Malformed packets (wrong version, truncated, mislabelled field) are refused (`test_malformed_packets_are_refused`), and a closure beyond its cap raises in both implementations.
 - The audit refuses `certificate1` claimed at `k = 2`, and `certificate_pos` claimed without `1 ≤ k`.
 
 ## Non-claims
 
-- The generator carries no weight. The tests and `--check` guard against drift, not against wrong mathematics; the kernel does that.
+- The Mojo data, the Python oracle and the renderer carry no weight. The tests, the packet diff and `--check` guard against drift, not against wrong mathematics; the kernel does that.
 - The Lean checkers are specific to `σ_k²` on the alphabet `{0, 1, 2}`. Another substitution needs its own `children` and its own balance lemma.
 - Timings depend on the machine. The committed file fixes the layout, not a performance guarantee; CI time is bounded only by the workflow timeout of 120 minutes.
 - KLOSW Lemma 8 and Theorem 9 remain external.

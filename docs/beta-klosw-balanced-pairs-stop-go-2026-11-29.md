@@ -101,8 +101,8 @@ The reversal needed three changes of representation, not a smaller closure. Othe
 - Lake builds independent modules at once. Eight parallel parts reached 14.8 GB within 10 s. Two import chains passed locally, but in CI the runner was shut down while both chains built alongside the rest of the library. The committed layout is a single chain, one part at a time.
 - `lean` writes no output to a redirected stdout until it exits. A silent log therefore does not show where time goes; time each chunk as its own process.
 
-**Replay and reuse.** The generator `tools/make_indexed_certificate.py` reproduces the committed modules byte for byte (`--check`). The method, its trust boundary, the replay commands and how to reuse it are in the [indexed kernel certificates note](indexed-kernel-certificates-2026-11-30.md).
+**Replay and reuse.** The Mojo driver reproduces the committed packet, and the renderer `tools/make_indexed_certificate.py` reproduces the committed modules from it byte for byte (`--check`). The method, its trust boundary, the replay commands and how to reuse it are in the [indexed kernel certificates note](indexed-kernel-certificates-2026-11-30.md).
 
 **Cost.** A rebuild of `k = 1` takes about 38 min locally as a single chain (about 19 min as two chains), and an estimated 55 min on a CI runner (8 parts at about 410 s). The beta-numeration workflow timeout was raised from 60 to 120 minutes.
 
-**Controls.** The audit refuses `certificate1` claimed at `k = 2`, and `certificate_pos` claimed without `1 ≤ k`. The data are produced by `tools/make_indexed_certificate.py` and carry no weight: the kernel re-checks every claim.
+**Controls.** The audit refuses `certificate1` claimed at `k = 2`, and `certificate_pos` claimed without `1 ≤ k`. The data are computed by the canonical Mojo driver `kernel/klosw_certificate.mojo`, reproduced by the Python oracle `oracles/python/klosw_balanced_pairs.py`, and rendered by `tools/make_indexed_certificate.py`. They carry no weight: the kernel re-checks every claim.

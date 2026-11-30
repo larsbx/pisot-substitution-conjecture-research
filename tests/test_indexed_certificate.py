@@ -1,4 +1,4 @@
-"""Regressions for the indexed balanced-pair certificate generator."""
+"""Regressions for the indexed balanced-pair certificate renderer (packet in, Lean out)."""
 from __future__ import annotations
 
 import subprocess
@@ -10,6 +10,11 @@ sys.path.insert(0, str(ROOT / "tools"))
 import make_indexed_certificate as mic  # noqa: E402
 
 TIMINGS = ROOT / "tools/data/indexed-certificate-k1-seconds.json"
+ORACLE = __import__("runpy").run_path(str(ROOT / "oracles/python/klosw_balanced_pairs.py"))
+
+
+def packet(k):
+    return mic.parse_packet(ORACLE["render"](ORACLE["certificate"](k)))
 
 
 def dec(base: int, n: int) -> list[int]:
@@ -33,34 +38,25 @@ def test_encoding_round_trips_including_zero_entries():
         assert dec(base, mic.encode(w, base)) == list(w)
 
 
-def test_closure_sizes_match_the_fixed_k_certificates():
-    # Sizes of the independent membership certificates (stop/go note table).
-    assert {k: len(mic.certificate(k).pairs) for k in (2, 3, 4, 5, 6)} == \
-        {2: 131, 3: 63, 4: 51, 5: 51, 6: 51}
+def test_k1_packet_parses_and_matches_the_lean_shape():
+    c = mic.parse_packet(mic.packet_path(1).read_text())
+    assert (c.k, len(c.pairs), max(len(a) for a, _ in c.pairs), c.y) == (1, 515, 4872, (1, 2, 1))
+    assert (max(c.rank), max(c.depth), len(c.seed)) == (2, 15, 1)
 
 
-def test_k1_witnesses_satisfy_the_indexed_checkers():
-    c = mic.certificate(1)
-    n = len(c.pairs)
-    assert (n, max(len(a) for a, _ in c.pairs), c.y) == (515, 4872, (1, 2, 1))
-    t = mic.square(mic.sigma(1))
-    for i, (a, b) in enumerate(c.pairs):
-        assert mic.split(mic.image(t, a), mic.image(t, b)) == [c.pairs[j] for j in c.children[i]]
-        if c.rank[i] == 0:
-            assert a == b
-        else:
-            w = c.rank_witness[i]
-            assert w in c.children[i] and c.rank[w] == c.rank[i] - 1
-        if c.depth[i] == 0:
-            assert i in c.seed
-        else:
-            p = c.parent[i]
-            assert c.depth[p] == c.depth[i] - 1 and i in c.children[p]
-    assert mic.split((0,) + c.y, c.y + (0,)) == [c.pairs[j] for j in c.seed]
+def test_malformed_packets_are_refused():
+    text = mic.packet_path(1).read_text()
+    for bad in (text.replace("klosw-certificate 1", "klosw-certificate 2", 1),
+                text.rsplit("parent", 1)[0], text.replace("\nrank ", "\nranks ", 1)):
+        try:
+            mic.parse_packet(bad)
+        except SystemExit:
+            continue
+        raise AssertionError("malformed packet accepted")
 
 
 def test_chunks_respect_the_budget_and_parts_cover_every_chunk_once():
-    c = mic.certificate(1)
+    c = mic.parse_packet(mic.packet_path(1).read_text())
     chs = mic.chunks(c, 6000)
     assert [i for ch in chs for i in ch] == list(range(len(c.pairs)))
     assert all(len(ch) == 1 or sum(len(c.pairs[i][0]) for i in ch) <= 6000 for ch in chs)
@@ -70,7 +66,7 @@ def test_chunks_respect_the_budget_and_parts_cover_every_chunk_once():
 
 
 def test_parts_form_the_requested_import_chains():
-    files = mic.render(mic.certificate(4), 200, 4, 2, None)
+    files = mic.render(packet(4), 200, 4, 2, None)
     heads = {n: t.splitlines()[0] for n, t in files.items() if "Closed" in n}
     assert heads["BetaFamilyBalancedPairsK4Closed0.lean"] == "import PscVerif.BetaFamilyBalancedPairsK4Data"
     assert heads["BetaFamilyBalancedPairsK4Closed2.lean"] == "import PscVerif.BetaFamilyBalancedPairsK4Closed0"
