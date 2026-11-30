@@ -90,6 +90,20 @@ end Psc
         pb.lean_code("/- unterminated")
 
 
+def test_mutual_block_is_an_unnamed_scope(tmp_path):
+    project = tmp_path / pb.PROJECT / "PscVerif"
+    project.mkdir(parents=True)
+    (project / "Sample.lean").write_text('''namespace Psc
+mutual
+theorem even_ok : True := trivial
+theorem odd_ok : True := trivial
+end
+theorem after : True := trivial
+end Psc
+''')
+    assert [d["name"] for d in pb.lean_declarations(tmp_path)] == ["Psc.even_ok", "Psc.odd_ok", "Psc.after"]
+
+
 def test_pins_reject_unpinned_direct_requirements_and_wrong_checkouts(tmp_path):
     project = tmp_path / pb.PROJECT
     shutil.copytree(ROOT / pb.PROJECT, project, ignore=shutil.ignore_patterns(".lake"))

@@ -62,8 +62,20 @@ def splitAux : Nat → W → W → W → W → List (W × W)
       else splitAux n u' v' (accu ++ [a]) (accv ++ [b])
     | _, _ => []
 
+/-- The contribution of one aligned letter pair to the count difference. -/
+def dlt (a b i : Nat) : Int := (if a = i then 1 else 0) - (if b = i then 1 else 0)
+
+/-- Linear-time splitting: carry the three count differences and reversed
+accumulators. `splitGo_eq` proves it equal to the specification `splitAux`. -/
+def splitGo : W → W → Int → Int → Int → W → W → List (W × W)
+  | a :: u, b :: v, d0, d1, d2, ru, rv =>
+    if d0 + dlt a b 0 = 0 ∧ d1 + dlt a b 1 = 0 ∧ d2 + dlt a b 2 = 0 then
+      ((a :: ru).reverse, (b :: rv).reverse) :: splitGo u v 0 0 0 [] []
+    else splitGo u v (d0 + dlt a b 0) (d1 + dlt a b 1) (d2 + dlt a b 2) (a :: ru) (b :: rv)
+  | _, _, _, _, _, _, _ => []
+
 /-- Factor a balanced pair at every balanced prefix. -/
-def split (p : W × W) : List (W × W) := splitAux p.1.length p.1 p.2 [] []
+def split (p : W × W) : List (W × W) := splitGo p.1 p.2 0 0 0 [] []
 
 /-- The irreducible factors of `(φ p₁, φ p₂)`. -/
 def children (k : Nat) (p : W × W) : List (W × W) := split (img k p.1, img k p.2)
@@ -92,7 +104,53 @@ theorem splitAux_bal : ∀ (n : Nat) (u v au av : W), ∀ c ∈ splitAux n u v a
         · exact splitAux_bal n u' v' [] [] c hc
       · exact splitAux_bal n u' v' _ _ c hc
 
-theorem split_bal (p : W × W) : ∀ c ∈ split p, bal c.1 c.2 = true := splitAux_bal _ _ _ _ _
+theorem count_snoc_int (w : W) (a i : Nat) :
+    ((w ++ [a]).count i : Int) = w.count i + (if a = i then 1 else 0) := by
+  rw [List.count_append]
+  by_cases h : a = i
+  · subst h; simp
+  · simp [h]
+
+theorem splitGo_eq : ∀ (u v ru rv : W) (d0 d1 d2 : Int),
+    d0 = (ru.count 0 : Int) - rv.count 0 → d1 = (ru.count 1 : Int) - rv.count 1 →
+    d2 = (ru.count 2 : Int) - rv.count 2 →
+    splitGo u v d0 d1 d2 ru rv = splitAux u.length u v ru.reverse rv.reverse
+  | [], v, ru, rv, d0, d1, d2 => by intros; cases v <;> simp [splitGo, splitAux]
+  | a :: u, [], ru, rv, d0, d1, d2 => by intros; simp [splitGo, splitAux]
+  | a :: u, b :: v, ru, rv, d0, d1, d2 => by
+    intro h0 h1 h2
+    have key : (d0 + dlt a b 0 = 0 ∧ d1 + dlt a b 1 = 0 ∧ d2 + dlt a b 2 = 0) ↔
+        bal (ru.reverse ++ [a]) (rv.reverse ++ [b]) = true := by
+      rw [bal_iff]
+      have e : ∀ i, ((ru.reverse ++ [a]).count i : Int) - (rv.reverse ++ [b]).count i =
+          ((ru.count i : Int) - rv.count i) + dlt a b i := by
+        intro i
+        rw [count_snoc_int, count_snoc_int, List.count_reverse, List.count_reverse]
+        unfold dlt; ring
+      constructor
+      · rintro ⟨e0, e1, e2⟩
+        refine ⟨?_, ?_, ?_⟩ <;> [have := e 0; have := e 1; have := e 2] <;> omega
+      · rintro ⟨e0, e1, e2⟩
+        refine ⟨?_, ?_, ?_⟩ <;> [have := e 0; have := e 1; have := e 2] <;> omega
+    simp only [splitGo, splitAux, List.length_cons]
+    by_cases hc : d0 + dlt a b 0 = 0 ∧ d1 + dlt a b 1 = 0 ∧ d2 + dlt a b 2 = 0
+    · rw [ite_eq_left_of_eq_true _ _ (eq_true hc), ite_eq_left_of_eq_true _ _ (eq_true (key.mp hc))]
+      rw [splitGo_eq u v [] [] 0 0 0 (by simp) (by simp) (by simp)]
+      simp [List.reverse_cons]
+    · rw [ite_eq_right_of_eq_false _ _ (eq_false hc),
+        ite_eq_right_of_eq_false _ _ (eq_false (fun h => hc (key.mpr h)))]
+      rw [splitGo_eq u v (a :: ru) (b :: rv) _ _ _ (by rw [h0]; simp [List.count_cons, dlt]; split_ifs <;> simp_all <;> omega)
+        (by rw [h1]; simp [List.count_cons, dlt]; split_ifs <;> simp_all <;> omega)
+        (by rw [h2]; simp [List.count_cons, dlt]; split_ifs <;> simp_all <;> omega)]
+      simp [List.reverse_cons]
+
+theorem split_spec (p : W × W) : split p = splitAux p.1.length p.1 p.2 [] [] := by
+  unfold split
+  rw [splitGo_eq p.1 p.2 [] [] 0 0 0 (by simp) (by simp) (by simp)]
+  rfl
+
+theorem split_bal (p : W × W) : ∀ c ∈ split p, bal c.1 c.2 = true := by
+  rw [split_spec]; exact splitAux_bal _ _ _ _ _
 
 theorem count_append_eq {x y x' y' : W} (a : Nat) (h : (x ++ y).count a = (x' ++ y').count a)
     (h' : x.count a = x'.count a) : y.count a = y'.count a := by
@@ -145,7 +203,7 @@ theorem split_flatten (p : W × W) (hl : p.1.length = p.2.length) (h1 : Letters 
     ((split p).map Prod.fst).flatten = p.1 ∧ ((split p).map Prod.snd).flatten = p.2 := by
   have := splitAux_flatten p.1.length p.1 p.2 [] [] rfl hl.symm rfl (Or.inl rfl)
     (by simpa using h1) (by simpa using h2) (by simpa using hb)
-  unfold split
+  rw [split_spec]
   simpa using this
 
 /-! ## Certificate semantics and checkers -/
@@ -202,7 +260,7 @@ theorem reach_of_rankB {k : Nat} {G : List (W × W)} {R : List Nat} (h : rankB k
       intro p hp
       simp only [rankB, List.all_eq_true] at h
       have := h _ hp
-      simp only [Nat.add_one_ne_zero, if_false, List.any_eq_true, List.contains_iff_mem,
+      simp only [Nat.add_one_ne_zero, ↓reduceIte, List.any_eq_true, List.contains_iff_mem,
         Nat.add_sub_cancel] at this
       obtain ⟨c, hc, hcz⟩ := this
       exact Reach.step hc (ih c hcz)
@@ -225,7 +283,7 @@ theorem gen_of_depthB {k : Nat} {seed : W × W} {G : List (W × W)} {D : List Na
       intro p hp
       simp only [depthB, List.all_eq_true] at h
       have := h _ hp
-      simp only [Nat.add_one_ne_zero, if_false, List.any_eq_true, Bool.and_eq_true, beq_iff_eq,
+      simp only [Nat.add_one_ne_zero, ↓reduceIte, List.any_eq_true, Bool.and_eq_true, beq_iff_eq,
         List.contains_iff_mem, Nat.add_right_cancel_iff] at this
       obtain ⟨⟨q, e⟩, hq, rfl, hc⟩ := this
       exact Gen.step (ih q hq) hc
