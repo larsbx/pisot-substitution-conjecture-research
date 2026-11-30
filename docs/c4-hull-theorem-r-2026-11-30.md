@@ -36,6 +36,13 @@ Theorem R then combines Theorem E with `complete_range_of_edge_bound` and the
 unconditional `hull_parity`. Every compiled declaration uses only `propext`,
 `Classical.choice` and `Quot.sound`.
 
+## Foundations
+
+The [foundations note](c4-rank-two-research-path-and-foundations-2026-11-30.md) derives
+the `Twin` fields `involutive`, `free` and `commute` from Lemma 13's statement
+(`twinOfLemma13`). It also identifies `EventualRange.cycle` with `dim H¹(ER; ℚ) ≥ 1`
+(`cycle_iff_finrank_H1`).
+
 ## Non-claims / remaining gaps
 
 1. **The twin is an input.** Its construction needs coincidence rank, the stack relation and

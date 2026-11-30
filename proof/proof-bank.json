@@ -17010,6 +17010,142 @@
       "declaration": "theorem two_ssign :"
     },
     {
+      "name": "Psc.CoincidenceRank.Proximal.regionallyProximal",
+      "module": "PscVerif.CoincidenceRankFoundations",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean",
+      "line": 49,
+      "declaration": "theorem Proximal.regionallyProximal {x y : X} (h : Proximal act x y) :"
+    },
+    {
+      "name": "Psc.CoincidenceRank.Proximal.symm",
+      "module": "PscVerif.CoincidenceRankFoundations",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean",
+      "line": 54,
+      "declaration": "theorem Proximal.symm {x y : X} (h : Proximal act x y) : Proximal act y x := fun U hU => by"
+    },
+    {
+      "name": "Psc.CoincidenceRank.RegionallyProximal.symm",
+      "module": "PscVerif.CoincidenceRankFoundations",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean",
+      "line": 58,
+      "declaration": "theorem RegionallyProximal.symm {x y : X} (h : RegionallyProximal act x y) :"
+    },
+    {
+      "name": "Psc.CoincidenceRank.proximal_refl",
+      "module": "PscVerif.CoincidenceRankFoundations",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean",
+      "line": 64,
+      "declaration": "theorem proximal_refl (x : X) : Proximal act x x := fun _ hU => ⟨0, refl_mem_uniformity hU⟩"
+    },
+    {
+      "name": "Psc.CoincidenceRank.proximal_of_topologicallyProximal",
+      "module": "PscVerif.CoincidenceRankFoundations",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean",
+      "line": 67,
+      "declaration": "theorem proximal_of_topologicallyProximal {x y : X}"
+    },
+    {
+      "name": "Psc.CoincidenceRank.RegionallyProximal.map",
+      "module": "PscVerif.CoincidenceRankFoundations",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean",
+      "line": 81,
+      "declaration": "theorem RegionallyProximal.map {Y : Type*} [UniformSpace Y] {act' : ℝ → Y → Y} {f : X → Y}"
+    },
+    {
+      "name": "Psc.CoincidenceRank.proximal_of_rank_one",
+      "module": "PscVerif.CoincidenceRankFoundations",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean",
+      "line": 111,
+      "declaration": "theorem proximal_of_rank_one (h : HasCoincidenceRank act π 1) {x y : X} (hxy : π x = π y) :"
+    },
+    {
+      "name": "Psc.CoincidenceRank.proximal_of_rank_two",
+      "module": "PscVerif.CoincidenceRankFoundations",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean",
+      "line": 132,
+      "declaration": "theorem proximal_of_rank_two (h : HasCoincidenceRank act π 2) {x y z : X}"
+    },
+    {
+      "name": "Psc.CoincidenceRank.partner_spec",
+      "module": "PscVerif.CoincidenceRankFoundations",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean",
+      "line": 180,
+      "declaration": "theorem partner_spec (h : UniquePartner R) (x : X) : R x (partner h x) :="
+    },
+    {
+      "name": "Psc.CoincidenceRank.partner_eq",
+      "module": "PscVerif.CoincidenceRankFoundations",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean",
+      "line": 183,
+      "declaration": "theorem partner_eq (h : UniquePartner R) {x y : X} (hxy : R x y) : partner h x = y :="
+    },
+    {
+      "name": "Psc.CoincidenceRank.partner_involutive",
+      "module": "PscVerif.CoincidenceRankFoundations",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean",
+      "line": 186,
+      "declaration": "theorem partner_involutive (h : UniquePartner R) (hsymm : ∀ {x y}, R x y → R y x) :"
+    },
+    {
+      "name": "Psc.CoincidenceRank.partner_ne",
+      "module": "PscVerif.CoincidenceRankFoundations",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean",
+      "line": 190,
+      "declaration": "theorem partner_ne (h : UniquePartner R) (hirr : ∀ x, ¬ R x x) (x : X) : partner h x ≠ x :="
+    },
+    {
+      "name": "Psc.CoincidenceRank.partner_commute",
+      "module": "PscVerif.CoincidenceRankFoundations",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean",
+      "line": 196,
+      "declaration": "theorem partner_commute (h : UniquePartner R) {f : X → X} (hf : ∀ {x y}, R x y → R (f x) (f y)) :"
+    },
+    {
+      "name": "Psc.CoincidenceRank.twinRel_symm",
+      "module": "PscVerif.CoincidenceRankFoundations",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean",
+      "line": 222,
+      "declaration": "theorem twinRel_symm {T U : S.Hull} (h : TwinRel S T U) : TwinRel S U T :="
+    },
+    {
+      "name": "Psc.CoincidenceRank.twinRel_irrefl",
+      "module": "PscVerif.CoincidenceRankFoundations",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean",
+      "line": 225,
+      "declaration": "theorem twinRel_irrefl (T : S.Hull) : ¬ TwinRel S T T := by"
+    },
+    {
+      "name": "Psc.CoincidenceRank.regionallyProximal_inflate",
+      "module": "PscVerif.CoincidenceRankFoundations",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean",
+      "line": 232,
+      "declaration": "theorem regionallyProximal_inflate {T U : S.Hull}"
+    },
+    {
+      "name": "Psc.CoincidenceRank.twin_fields",
+      "module": "PscVerif.CoincidenceRankFoundations",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean",
+      "line": 246,
+      "declaration": "theorem twin_fields (hL13 : UniquePartner (TwinRel S))"
+    },
+    {
       "name": "Psc.CompactNeighborhood.eventually_translate_mem",
       "module": "PscVerif.CompactNeighborhood",
       "private": false,
@@ -25576,6 +25712,38 @@
       "source": "proof/PscVerif/PscVerif/GeometricPacketCarrier.lean",
       "line": 292,
       "declaration": "theorem undersized_box_control : ¬ ((2 : ℝ) ≤ (1 : ℕ)) := by"
+    },
+    {
+      "name": "Psc.GraphCohomology.ker_coboundary",
+      "module": "PscVerif.GraphCohomology",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/GraphCohomology.lean",
+      "line": 49,
+      "declaration": "theorem ker_coboundary (hc : Connected src tgt) {f : V → ℚ} :"
+    },
+    {
+      "name": "Psc.GraphCohomology.finrank_ker_coboundary",
+      "module": "PscVerif.GraphCohomology",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/GraphCohomology.lean",
+      "line": 68,
+      "declaration": "theorem finrank_ker_coboundary [Nonempty V] (hc : Connected src tgt) :"
+    },
+    {
+      "name": "Psc.GraphCohomology.finrank_H1",
+      "module": "PscVerif.GraphCohomology",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/GraphCohomology.lean",
+      "line": 84,
+      "declaration": "theorem finrank_H1 [Nonempty V] (hc : Connected src tgt) :"
+    },
+    {
+      "name": "Psc.GraphCohomology.cycle_iff_finrank_H1",
+      "module": "PscVerif.GraphCohomology",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/GraphCohomology.lean",
+      "line": 114,
+      "declaration": "theorem cycle_iff_finrank_H1 (hc : Connected (erSrc last first legal) (erTgt last first legal)) :"
     },
     {
       "name": "Psc.GraphRefinement.refines_iff",
@@ -64396,7 +64564,7 @@
     "proof/PscVerif/ClassAZeroDefectEscapeAudit.lean": "81efe5b8745576f8f15a59a263563b31e08307e9c432e78fa2ef9021a613b2d1",
     "proof/PscVerif/EvenRankTwoAudit.lean": "cfc2c3b6dfae0305e1ab27989607917e4ffe8944a513aa861dc5ca781ba620ca",
     "proof/PscVerif/MarkerReachabilityReplay.lean": "4d21e06344eff182c78196d2f8eb815e1dbb8f517920dedf6849cc1546d831a3",
-    "proof/PscVerif/PeriodicPartnerAudit.lean": "9ad15d7f9fad26f335d17066cdb8b53f7e8bd4f0e41dbaeb36fd93730de95fe4",
+    "proof/PscVerif/PeriodicPartnerAudit.lean": "9600f08ba7d07e549c771192bf293371e81e4e5361b8019208d8458f38866fbf",
     "proof/PscVerif/ProofBankAudit.lean": "7439ac51ecf1f83b356ffdd078a8cea6542a66e26cb5b6ba9c0f7063fd113824",
     "proof/PscVerif/PscVerif/A1PrimeTailCoincidence.lean": "f1c4480b95159800bb52cd42164763d01e6ab6045dc72b07874f164409a0eaf1",
     "proof/PscVerif/PscVerif/A1PrimeTailPisot.lean": "6387c221871d7b70efca50349c815fac07421bb44a28122f9157ff0652cb074f",
@@ -64505,6 +64673,7 @@
     "proof/PscVerif/PscVerif/ClassAZeroDefectEscape.lean": "04c10c8f84a07b5712dd1e5f05f713478d511a526496f4c1cb082a14d86188a7",
     "proof/PscVerif/PscVerif/ClassBRegime.lean": "1c873d0aea0201c3a60486dc90bce00e9f9612019ad72c5344cfa927d93a23e6",
     "proof/PscVerif/PscVerif/CocycleSpectrum.lean": "5937db527975a492a4c45f3bdbc7550b0a1d202dd4e71634d8b35ebcfcc24ed4",
+    "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean": "50a18ca3a98b0aea3e6ae7db79c7ceb2fad3e516432cb065defce089cc7cf681",
     "proof/PscVerif/PscVerif/CompactNeighborhood.lean": "bfc41eba2f94241d71f329458418d225c773e580b186cc9aac128957991409e4",
     "proof/PscVerif/PscVerif/CompactNeighborhoodControls.lean": "6c0fe9d92143d0c7441c606fc46d5148643dde152e9fea49cc36d55d875f3ee1",
     "proof/PscVerif/PscVerif/ConcentrationAlgebra.lean": "301a1a13eca8a554d1313afc96e0a374dfc0774dfa8d2a2e8e60b97345c921b2",
@@ -64551,6 +64720,7 @@
     "proof/PscVerif/PscVerif/GeometricFStrict.lean": "d21956f722083b84473d633854cd43173ebe99c1cde99e7292c57cd046221abb",
     "proof/PscVerif/PscVerif/GeometricFTriple.lean": "2e2b8d5cfb4a7c5ca2925c98c70093f4b5fc55f9a7a440c5e7e4d74dd42b4754",
     "proof/PscVerif/PscVerif/GeometricPacketCarrier.lean": "c3b266fc203b69f632063b38d044c0f76e7ec50825a16c6c04949fa696e275ec",
+    "proof/PscVerif/PscVerif/GraphCohomology.lean": "d6af15bb043d26eabfc509bc6ec0ffdb49e8782388230702a1b2ee4bddbb1f94",
     "proof/PscVerif/PscVerif/GraphEmbedding.lean": "ab4f4774921dbf755b0c93c1f7c1180d076194c4906f7d4ea96210635d37caee",
     "proof/PscVerif/PscVerif/GraphRefinement.lean": "23b9d53d396d65a1b38dffffccf0dd49b39e28afba29f18a3c0fe5ec612d1394",
     "proof/PscVerif/PscVerif/Incidence.lean": "b0c865d4177dac9485a2ddbd35201143ee3d263ad735af05785b077e1f6bd6ff",
@@ -64740,7 +64910,7 @@
     "proof/PscVerif/PscVerif/WeightModulus.lean": "97c282aad3c9e3b9d8f61de0c061bdb7330d07dc83c540063ac43ee56ea21ebf",
     "proof/PscVerif/PscVerif/Wielandt.lean": "9ce9994e540f660f451ee6a364fb665d25c7422d3f0b1c7ffdf66fb8cd71f6d6",
     "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean": "75edcb83b73bb41c2f99d0ee6e2ae13697b4e724ff52eb6f2da1e445d443bc89",
-    "proof/PscVerif/PscVerif.lean": "7929b5678cdf5429429bd31f59c650d69eb29f8fb745bdc12470894490581482",
+    "proof/PscVerif/PscVerif.lean": "1d29388a2d5529fb19980bcb59d7eadeb9103ea5590d7c694d49c404e4871579",
     "proof/PscVerif/lake-manifest.json": "7089f781dcbac1c268efbdb6af6822c1c46bf6a03230dd47168bcdbb75718fc2",
     "proof/PscVerif/lakefile.toml": "6e29b8d31552dad97a477c6ce60b016c3370d856886a4498a85e78a712e3489a",
     "proof/PscVerif/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88",

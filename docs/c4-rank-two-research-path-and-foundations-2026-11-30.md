@@ -1,0 +1,105 @@
+# Nonunit rank two: the open research path and the Lean foundations it needs
+
+**Status:** Planning note. It separates the mathematics that is still open from the
+formalization debt behind the written proofs, and fixes the order in which the Lean
+foundations are built. No governed claim changes. C4 and PSC remain open.
+
+Starting revision: `main@b81eb03c`, with the classification and hull Theorem R of this
+branch.
+
+## 1. The open research path
+
+Under the standing hypotheses of the [residue note](c4-nonunit-rank-two-residue-2026-11-21.md):
+- primitive and ternary;
+- irreducible Pisot incidence;
+- `|det M| ≠ 1`;
+- coincidence rank two.
+
+The configuration that remains is fully described by Theorem R. Items 1–3 are now in Lean on
+the hull, from named inputs:
+- the endpoint maps `g_L` and `g_R` each collapse one pair of letters and have two periodic
+  letters;
+- the eventual range is `K₂,₂`;
+- all four seams `T_(b,a)` are legal and periodic;
+- modulo two, `M³ ≡ 0`. This is item 4, which is still written only.
+
+**The open problem.** Exclude this residue, or show that it occurs. The written analysis
+isolates one geometric configuration that no current argument rules out:
+- **Twins branch on the collapsed pair, off the origin.** Every pair of seams sharing a ray
+  has twins that branch strictly off the origin, at a vertex whose differing labels form the
+  collapsed pair of the matching endpoint map. This is case (B) of
+  [Theorem S](c4-witness-selection-2026-11-19.md#results). The (NM_V) census shows that
+  such interior asymptotes do occur on the unit corpus, so the case is not vacuous a priori.
+- **The eight periodic tilings in play** are the four seams and their twins. Seams pair up on
+  each tail, and so do twins, but no two of the eight agree on both tails. The
+  [even-incidence tail theorem](c4-even-tails-2026-11-20.md) needs such a pair, so it does not
+  apply as it stands.
+
+Research directions recorded by the notes, none of them carried out:
+1. **A two-tail coincidence for twins.** Find a pair among the eight that agrees on both
+   tails. Using `M³ ≡ 0` modulo two, the even-tail theorem would then exclude the residue.
+2. **A cohomological obstruction.** On the residue, `dim H¹(Ω; ℚ) = 4` and the twin acts
+   trivially on `H¹`. One would show that a branch on the collapsed pair forces a
+   non-trivial anti-invariant class.
+3. **Marker automata.** Show that every remaining presentation has a cut violating the
+   marker law. This is the roadmap's marker row; a fixed-`k` certificate does not suffice.
+
+Unit determinant, coincidence rank at least three, and the extraction of a finite strict
+carrier from arbitrary failure are separate and also open.
+
+## 2. Formalization debt behind the written proofs
+
+| Written input | Used by | Lean status |
+| --- | --- | --- |
+| Twin involution (Barge, Lemma 13; Corollary T2) | Theorem E, parity | named structure `Twin` |
+| Twins share no vertex (Corollary V) | Theorem E | field of `Twin` |
+| Exact asymptotic preservation by the twin ((R3) and continuity) | Theorem E | field of `Twin` |
+| `ER` connected, vertices periodic (Lemma 7(2)) | Theorem E | `EventualRange.left_vertices`, `right_vertices` |
+| `dim H¹(Ω; ℚ) = 3 + β₁(ER)` (Lemma 7(3)) and Theorem H3 | Theorem R | `EventualRange.cycle` |
+| Lemma S+ (signed factor, cover dimensions) | item 4 | hypotheses of `cube_zero_of_signed_factors` |
+
+## 3. Foundations, in build order
+
+**C. Coincidence rank.**
+- **C1.** Regional proximality for a flow on a uniform space; ordinary proximality implies
+  it. Barge's twin relation: regionally proximal and disjoint.
+- **C2.** Coincidence rank of an equivariant factor: the maximal size of a pairwise
+  non-proximal family in a fibre.
+- **C3.** The twin as the unique twin-related partner. From existence and uniqueness of that
+  partner, as a premise (Lemma 13's statement), derive the `Twin` fields: involutive, free,
+  and commuting with inflation.
+- **C4.** Prove Lemma 13's existence and uniqueness from rank two. This needs Barge's
+  structure theory (Theorem 12, the stack relation, and the trivial-stack Theorem T), and is
+  a research-scale formalization.
+
+**H. Rational cohomology.**
+- **H1.** `H¹(G; ℚ)` of a finite graph, as the cokernel of the coboundary
+  `ℚ^V → ℚ^E`, with `dim = |E| − |V| + 1` for a connected graph.
+- **H2.** The Barge–Diamond complex of a one-dimensional substitution, and `H¹` as the direct
+  limit of `H¹` of the complex under the induced map, over `ℚ`.
+- **H3.** The dimension formula `3 + β₁(ER)` for irreducible ternary Pisot incidence. This is
+  Lemma 7(3) in the model of H2.
+- **H4.** Identification of the H2 model with Čech cohomology of the hull (Barge–Diamond,
+  Theorem 4; Anderson–Putnam). This is a research-scale formalization; until it is done,
+  every cohomological statement is about the model.
+
+This increment builds **C1–C3** and **H1**. C4, H2–H4, and the open research problem of §1
+remain.
+
+## 4. Built in this increment
+
+| Layer | Lean | Content |
+| --- | --- | --- |
+| C1 | [`CoincidenceRankFoundations`](../proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean): `Proximal`, `RegionallyProximal`, `proximal_of_topologicallyProximal`, `RegionallyProximal.map` | uniform proximality and regional proximality for a flow. The existing closure-of-orbit proximality implies `Proximal`, and `Proximal` implies `RegionallyProximal`. Uniformly continuous time-rescaling maps preserve regional proximality. |
+| C2 | `NonproximalFamily`, `HasCoincidenceRank`, `proximal_of_rank_one`, `proximal_of_rank_two` | coincidence rank of an equivariant factor. Rank one makes every fibre proximal; at rank two a non-proximal pair captures every third fibre member. |
+| C3 | `UniquePartner`, `partner_involutive`, `partner_ne`, `partner_commute`, `TwinRel`, `regionallyProximal_inflate`, `twin_fields`, `twinOfLemma13` | the twin as the unique partner under Barge's relation (regionally proximal in the ordinary hull's canonical uniformity, with no common tile). From Lemma 13's statement and disjointness preservation it is a free involution commuting with inflation. `twinOfLemma13` builds a `Twin S` with those three fields derived. |
+| H1 | [`GraphCohomology`](../proof/PscVerif/PscVerif/GraphCohomology.lean): `coboundary`, `H1`, `ker_coboundary`, `finrank_H1`, `cycle_iff_finrank_H1` | `H¹(G; ℚ)` as a cokernel, with `dim H¹ = |E| − |V| + 1` on a connected graph. On the eventual-range graph, the `cycle` field of `EventualRange` is exactly `dim H¹(ER; ℚ) ≥ 1`. |
+
+Every compiled declaration uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+Still open:
+- **Layer C4:** Lemma 13's existence and uniqueness from coincidence rank two, together with
+  the remaining `Twin` fields (exact asymptotic preservation, vertex-disjointness).
+- **Layers H2–H4:** the Barge–Diamond model, the formula `3 + β₁(ER)` in that model, and its
+  Čech identification.
+- **The research problem of §1:** excluding or exhibiting the residue.
