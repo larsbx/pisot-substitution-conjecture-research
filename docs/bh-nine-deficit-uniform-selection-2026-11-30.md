@@ -1,4 +1,4 @@
-# Uniform interval selection for the nine-deficit net-two and net-three cells
+# Uniform interval selection at Q₁(2,s): tilted rotation for the nine-deficit cells
 
 November 30, 2026. Repository baseline `95d99e24` (main after #664 and #665), merged
 forward to `efb2419e`.
@@ -7,45 +7,57 @@ forward to `efb2419e`.
 
 Lean module: [`BHNineDeficitSelection.lean`](../proof/PscVerif/PscVerif/BHNineDeficitSelection.lean).
 
-Every chart cell at \(Q_1(2,s)\) whose least end omission has net at most three
-has a uniform exit. The theorem quantifies over every rank list and every
-placement of the two A marks, with a single statement for these cells.
+Write \(\mathrm{om}(p)\) for the net of the width-\(j\) omission with prefix \(p\),
+where \(j=s-1\). Let \(e\) be the least such net, attained at \(p\). Put
+\(K=L-j\) and \(G=s+e-2\).
 
-- If some width-\(j\) omission has net at most one, the exit is direct.
-- Otherwise, an end omission of net \(e\in\{2,3\}\) is followed by a return gap
-  of \(s+e-2\) ranks with net at most \(2-e\). The gap has net at most \(0\)
-  after a net-two entry and negative net after a net-three entry.
+**Tilted rotation** (`exists_return_of_least`). If \(e\ge2\) and
+\[K(e-3)<(e-2)\,G,\]
+then a return gap of \(G\) ranks with net at most \(2-e\) exists. The net-\(e\)
+entry at \(p\) followed by that gap lowers the rank.
 
-Both alternatives lower the rank. The exit is a literal path of one or two cuts
-at actual C marks of the long image, and every packet on it is strict for the
-companion lengths.
+| Least net \(e\) | Size condition |
+| --- | --- |
+| \(\le 1\) | not needed: the exit is direct |
+| \(2, 3\) | always holds |
+| \(4\) | \(L<3s+3\) |
+| \(5\) | \(2(L-s+1)<3(s+3)\) |
+| \(6\) | \(3(L-s+1)<4(s+4)\) |
 
-The bound three is sharp for these moves. A `decide`-checked standing list with
-least end net four has no exit of either kind.
+The budget of eleven surplus units excludes \(e\ge7\).
 
-The proof is one residue-rotation lemma, used with two parameter sets:
+**Interval selection** (`exists_admissible_exit`). If some width-\(j\) omission,
+at an end or in the interior, has net at most three, an admissible exit exists. This
+strictly contains the end-omission cells with least net two or three
+(`low_entry_of_cell`).
 
-| Cell | Gap length \(G\) | Low threshold \(c\) | Gain per \(G\)-window \(d\) |
-| --- | --- | --- | --- |
-| net two | \(s\) | \(0\) | \(1\) |
-| net three | \(s+1\) | \(-1\) | \(0\) |
+The theorems quantify over every rank list and every placement of the two A
+marks. Each exit is a literal path of one or two cuts at actual C marks, and
+every packet on it is strict for the companion lengths
+(`Exit.strict_rank_lowering`, `exists_strict_rank_lowering_exit`).
 
-It does not split on the centre length, and it uses no surplus budget and no
-mark tie-break. The written case analyses of
+The proof is one residue-rotation lemma, applied to the integer tilted walk
+\(T(x)=K\,S(x)+(e-2)\,x\). It does not split on the centre length below the
+bound, and it uses no mark tie-break. The written case analyses of
 [the net-three note](bh-permanent-two-net-three-2026-11-29.md) are still
-correct. That includes its net-two fallback and its short- and long-centre
-net-three cells. For these two cells they are no longer needed.
+correct. For these cells they are no longer needed.
+
+**Residual.** Least net \(4\le e\le6\) with a centre beyond the bound is not
+covered. There, two-step exits can fail. A replay with \(e=4\) and \(L=202\)
+has no exit of depth at most two, but it has one of depth three that uses a
+\(T\to T\) drain move.
 
 | Endpoint | Content |
 | --- | --- |
-| `no_two_window_walk` | the rotation lemma on an integer walk, with threshold \(c\) and gain \(d\ge0\) |
-| `exists_admissible_exit` | interval selection over arbitrary rank lists, least end net \(\le3\) |
+| `no_two_window_walk` | the rotation lemma: threshold \(c\), gain \(d\ge0\), and high residues in \((M,G)\) |
+| `exists_return_of_least` | the tilted rotation for least net \(e\ge2\) under the size condition |
+| `exists_admissible_exit` | interval selection whenever some omission has net \(\le3\) |
 | `Exit.bounds` | excess in \([0,2]\), counter in \([0,s]\), rank below \(10s+9\) |
 | `Exit.literal_path` | one or two literal C-mark cuts from \(Q_1(2,s)\) to the exit chart |
+| `Exit.strict_rank_lowering` | rank decrease and strict `OverlapReach` for every admissible exit |
 | `exists_lengths` | companion lengths for every rank list, via the shared `exists_companion_lengths_of_incidence` |
-| `exists_strict_rank_lowering_exit` | the composite: admissible exit, rank decrease, strict `OverlapReach` |
 | `calibration_*` | a net-three cell with no direct exit, checked by `decide` |
-| `sharpness_*` | a least-net-four cell with no exit of either kind, checked by `decide` |
+| `residual_*` | a list with every omission of net \(\ge4\), exiting by a net-five return and by the tilted net-four return |
 
 ## Source decision
 
@@ -97,49 +109,51 @@ note. `qRank` is shared with `BHCompanionNetThree`, now public.
 
 ### Derivation / reduction
 
-**Rotation lemma.** Let \(G\ge2\), \(K\ge1\), \(K+G-2\le L\) and \(d\ge0\).
+**Rotation lemma.** Let \(G\ge2\), \(K\ge1\), \(K+M\le L\) and \(d\ge0\).
 Assume:
 
-- \(S(0)+d>c\), \(S(G-1)>c\) and \(S(K)\le c\);
-- \(S(K+x)\le S(x)\) for \(x\le G-2\);
+- \(S(0)+d>c\) and \(S(K)\le c\);
+- \(S(r)>c\) for every \(r\) with \(M<r<G\);
+- \(S(K+x)\le S(x)\) for \(x\le M\);
 - \(S(x)+d\le S(x+G)\) whenever \(x+G\le L\).
 
 Then there is a contradiction.
 
 *Proof.* Call \(y\) low when \(S(y)\le c\). A low \(y\le L\) has a low
 \(y\bmod G\), and if \(y\ge G\) then even \(S(y\bmod G)\le c-d\), because at
-least one \(G\)-window is crossed. A low residue \(r\le G-2\) gives a low
-\(K+r\le L\), hence a low \((r+K)\bmod G\). By induction every
-\((i+1)K\bmod G\) is low. None of these residues is \(G-1\), because
-\(S(G-1)>c\).
+least one \(G\)-window is crossed. A low residue lies in \([0,M]\), so
+\(K+r\le L\) is low and \((r+K)\bmod G\) is low. By induction every
+\((i+1)K\bmod G\) is low.
 
 At \(i=G-1\) the residue is \(GK\bmod G=0\). It is reached from
 \(y=K+r\equiv0\), and \(y\ge K\ge1\) forces \(y\ge G\). So
 \(S(0)\le c-d\), which contradicts the first assumption. ∎
 
-**Selection.** Suppose no exit is admissible. Then \(\mathrm{om}(p)\ge2\) for
-all \(p\le j\), which says \(S(K+p)\le S(p)\). In particular
-\(S(K)=2-\mathrm{om}(0)\le0\) and \(S(j)=\mathrm{om}(j)\ge2\). The least end
-net is therefore two or three.
+**Tilted rotation.** Let \(e=\mathrm{om}(p)\ge2\) be least, \(\delta=e-2\), and
+\(T(x)=K\,S(x)+\delta x\). Suppose every \(G\)-gap has net \(\ge3-e\). Apply the
+lemma to \(T\) with \(M=j\), \(c=0\) and \(d=K(3-e)+\delta G\).
 
-- **Net two.** Some end omission has net \(2\). Every \(s\)-gap has net
-  \(\ge1\). Apply the lemma with \(G=s\), \(c=0\), \(d=1\):
-  - \(S(0)+1=1>0\);
-  - \(S(s-1)=S(j)\ge2>0\);
-  - \(S(K)\le0\).
-- **Net three.** Both ends have net \(\ge3\), so \(S(K)\le-1\). Every
-  \((s+1)\)-gap is nonnegative. Apply the lemma with \(G=s+1\), \(c=-1\),
-  \(d=0\):
-  - \(S(0)=0>-1\);
-  - \(S(s)\ge S(j)-1\ge2\);
-  - \(S(K)\le-1\).
+- **Gain:** \(d>0\) is exactly the size condition.
+- **Value at \(K\):** \(\mathrm{om}(0)\ge e\) gives \(S(K)\le2-e\), so
+  \(T(K)=K(S(K)+\delta)\le0\).
+- **Omission windows:** \(\mathrm{om}(x)\ge e\) gives \(S(K+x)\le S(x)-\delta\),
+  so \(T(K+x)\le T(x)\) for \(x\le j\).
+- **Gap windows:** a \(G\)-gap of net \(\ge3-e\) gives
+  \(T(x+G)-T(x)\ge K(3-e)+\delta G=d\).
+- **High residues:** these are the \(\delta\) residues \(j<r<G=j+\delta+1\).
+  There \(S(r)\ge S(j)-(r-j)\ge e-\delta=2\), using \(\mathrm{om}(j)=S(j)\ge e\)
+  and steps \(\ge-1\) (`net_lower`). So \(T(r)\ge2K>0\).
 
-In both cases \(K=L-j\ge1\) because \(L\ge s\).
+For \(e=2\) the size condition reads \(-K<0\), and for \(e=3\) it reads
+\(0<G\). These are the earlier net-two and net-three cases.
 
-The two exits are:
+**Selection.** Take \(p\) minimizing \(\mathrm{om}\) over \([0,j]\). If
+\(\mathrm{om}(p)\le1\), the exit is direct. Otherwise, some omission of net
+\(\le3\) forces \(e=\mathrm{om}(p)\in\{2,3\}\), and the tilted rotation
+applies. The two exits are:
 
 - `direct p`: \(p\le j\) and \(\mathrm{om}(p)\le1\);
-- `viaReturn e p v`: \(e\in\{2,3\}\), \(\mathrm{om}(p)=e\),
+- `viaReturn e p v`: \(e\ge2\), \(\mathrm{om}(p)=e\),
   \(v+s+e-2\le L\) and \(S(v+s+e-2)-S(v)\le2-e\).
 
 **Rank.** A window with \(d\) B-free ranks has net at least \(-d\). This is
@@ -195,7 +209,7 @@ beyond guiding the statement.
   \(s\in\{12,\dots,16\}\) and centre lengths from \(1\) to \(3s\) used the four
   route types of #664: width-\(j\) and width-\(u\) direct, net-two return and
   net-three return. It found no exit-free sequence with least end net two or
-  three. Its targeted runs with least end net four produced the sharpness
+  three. Its targeted runs with least end net four produced the residual
   family below.
 - **Interval bound propagation.** For \(3\le j<30\) and \(1\le C<50\), with
   either end equal to two, propagation refuted "all \(s\)-gaps have net
@@ -203,16 +217,32 @@ beyond guiding the statement.
 
 ### Negative controls
 
-- **Sharpness at least end net four.** `sharpness` has \(s=12\), \(L=30\),
-  centre length ten, nine B-free ranks, eleven surplus units, and A's in ranks
-  15 and 29.
-  - `sharpness_no_exit` proves that every width-11 omission has net
-    \(\ge4\), so no exit of either kind exists.
-  - An independent Python check of the same list also finds no width-\(u\)
-    omission of net \(\le1\), or of net two containing an A. So all four route
-    types of #664 fail.
-  - Cells with least end net \(\ge4\) need further moves, and the theorem's
-    hypothesis \(\le3\) is the exact boundary for these exits.
+- **Residual list.** `residual` has \(s=12\), \(L=30\), centre length ten,
+  nine B-free ranks and eleven surplus units.
+  - `residual_no_low_entry` proves that every width-11 omission has net
+    \(\ge4\), so `exists_admissible_exit` does not apply.
+  - `residual_return` exhibits a net-five suffix entry followed by a gap of
+    \(15\) ranks of net \(-3\).
+  - `residual_return_of_least` obtains a net-four return from the tilted rotation,
+    since \(19<28\).
+
+  **Correction to the previous revision of this note.** That revision called this
+  list "sharp: no exit of either kind". This was true only for entries of net at
+  most three. Exits with \(e\ge4\) exist.
+- **Long centre needs depth three.** Take \(s=12\) and \(L=202\). The prefix and
+  suffix rise by four in their last four ranks. The middle carries nine single
+  deficits and three single surplus units fifteen ranks apart. Both A's sit on
+  surplus ranks in the middle.
+  - Every omission has net exactly \(4\), and every \(14\)-gap has net
+    \(\ge-1\), so no return of depth two exists. The size condition fails, since
+    \(191\cdot1\ge2\cdot14\).
+  - A breadth-first replay of the chart moves derived from the literal cut
+    formula, with track swaps allowed, confirms that no exit of depth \(\le2\)
+    exists. It finds a depth-three exit: \(Q(2,12)\to T(15)\to T(14)\to Q(11)\),
+    using a \(T\to T\) gap of \(t\) ranks. That move sends \(T(2+a,t)\) to
+    \(T(2+p,\,t-1-a+w)\).
+  - Before the A's were moved, the same list had a depth-two exit through an entry
+    that omits an A.
 - **No direct exit in the net-three cell.** `calibration_no_direct`
   (\(s=12\), \(L=28\), both A's in rank 25) shows that every exit there must use
   a return.
@@ -223,11 +253,14 @@ beyond guiding the statement.
 
 ### Non-claims / remaining gaps
 
-- Cells whose least end omission has net \(\ge4\) are not covered, and
-  `sharpness` shows that the present moves cannot cover them. The finite traces
-  of the other nine-deficit cells are not formalized either.
-- The result is one rank-lowering step from \(Q_1(2,s)\). Iterating to a
-  terminal chart, other starting charts, and end-to-end permanent-two BH remain
-  open.
+- **Residual.** Least omission net \(e\in\{4,5,6\}\) with a centre beyond the
+  size bound is not covered. Two-step returns can fail there, as the \(L=202\)
+  example shows. The \(T\to T\) drain move is derived from the literal formula
+  but not formalized. A uniform drain lemma, of the averaging-plus-budget type,
+  is the next target.
+- The finite traces of the other nine-deficit cells are not formalized.
+- **Scope of the step.** The result is one rank-lowering step from
+  \(Q_1(2,s)\). Iterating to a terminal chart, other starting charts, and
+  end-to-end permanent-two BH remain open.
 - Universal BH (#139), residual A1′ (#138), one-seed productivity (#84) and
   general C4 (#461) keep their recorded scopes. No claim status changes.

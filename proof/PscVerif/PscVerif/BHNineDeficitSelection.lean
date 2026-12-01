@@ -29,19 +29,20 @@ open Psc.BHCompanionPeriodicExit (companionLength exists_companion_lengths_of_in
 
 /-! ## The rotation lemma -/
 
-/-- A walk cannot have `K`-windows that never increase from every start `x ≤ G - 2`,
-`G`-windows that gain at least `d ≥ 0` throughout `[0, L]` with `K + G - 2 ≤ L`,
-a value at most `c` at `K ≥ 1`, a value above `c` at `G - 1`, and `S 0 + d > c`.
+/-- A walk cannot have `K`-windows that never increase from every start `x ≤ M`,
+`G`-windows that gain at least `d ≥ 0` throughout `[0, L]` with `K + M ≤ L`,
+a value at most `c` at `K ≥ 1`, values above `c` at every residue in `(M, G)`,
+and `S 0 + d > c`.
 
-Lowness (`S ≤ c`) at `K` passes to `K mod G` by the `G`-windows, and from a
-residue `r ≤ G - 2` to `(r + K) mod G` by both window families. The residues
-`(i + 1) K mod G` therefore stay low and avoid `G - 1`. At `i = G - 1` the
-residue is `0`, reached from `K + r ≥ G` through at least one `G`-window, so
-`S 0 ≤ c - d`. -/
-theorem no_two_window_walk (S : ℕ → ℤ) (K G L : ℕ) (c d : ℤ) (hG : 2 ≤ G) (hK : 1 ≤ K)
-    (hL : K + (G - 2) ≤ L) (hd : 0 ≤ d)
-    (h0 : c < S 0 + d) (hlast : c < S (G - 1)) (hKc : S K ≤ c)
-    (homit : ∀ x, x ≤ G - 2 → S (K + x) ≤ S x)
+Lowness (`S ≤ c`) at `K` passes to `K mod G` by the `G`-windows. A low residue
+lies in `[0, M]`, so it passes to `(r + K) mod G` by both window families. The
+residues `(i + 1) K mod G` therefore stay low. At `i = G - 1` the residue is `0`,
+reached from `K + r ≥ G` through at least one `G`-window, so `S 0 ≤ c - d`. -/
+theorem no_two_window_walk (S : ℕ → ℤ) (K G L M : ℕ) (c d : ℤ) (hG : 2 ≤ G) (hK : 1 ≤ K)
+    (hL : K + M ≤ L) (hd : 0 ≤ d)
+    (h0 : c < S 0 + d) (hKc : S K ≤ c)
+    (hhigh : ∀ r, M < r → r < G → c < S r)
+    (homit : ∀ x, x ≤ M → S (K + x) ≤ S x)
     (hgap : ∀ x, x + G ≤ L → S x + d ≤ S (x + G)) : False := by
   have down : ∀ y, y ≤ L → S y ≤ c → S (y % G) ≤ c ∧ (G ≤ y → S (y % G) ≤ c - d) := by
     intro y
@@ -67,14 +68,18 @@ theorem no_two_window_walk (S : ℕ → ℤ) (K G L : ℕ) (c d : ℤ) (hG : 2 �
     | zero => simpa using (down K (by omega) hKc).1
     | succ i ih =>
       have hr : (i + 1) * K % G < G := Nat.mod_lt _ (by omega)
-      have hne : (i + 1) * K % G ≠ G - 1 := fun h => by rw [h] at ih; linarith
-      have h₁ := homit ((i + 1) * K % G) (by omega)
+      have hle : (i + 1) * K % G ≤ M := by
+        by_contra h
+        linarith [hhigh _ (by omega) hr]
+      have h₁ := homit ((i + 1) * K % G) hle
       have h₂ := (down (K + (i + 1) * K % G) (by omega) (by linarith)).1
       rwa [Nat.add_mod_mod, show K + (i + 1) * K = (i + 1 + 1) * K by ring] at h₂
   have ih := orbit (G - 2)
   have hr : (G - 2 + 1) * K % G < G := Nat.mod_lt _ (by omega)
-  have hne : (G - 2 + 1) * K % G ≠ G - 1 := fun h => by rw [h] at ih; linarith
-  have h₁ := homit ((G - 2 + 1) * K % G) (by omega)
+  have hle : (G - 2 + 1) * K % G ≤ M := by
+    by_contra h
+    linarith [hhigh _ (by omega) hr]
+  have h₁ := homit ((G - 2 + 1) * K % G) hle
   obtain ⟨y, hy⟩ : ∃ y, y = K + (G - 2 + 1) * K % G := ⟨_, rfl⟩
   have hperiod : K + (G - 2 + 1) * K = G * K := by
     have hG' : G - 2 + 1 + 1 = G := by omega
@@ -175,10 +180,19 @@ lemma window_lower (R : List Rank) {a b : ℕ} (hab : a ≤ b) :
   simp only at this
   omega
 
+/-- A window of `b - a` ranks loses at most `b - a`. -/
+lemma net_lower (R : List Rank) {a b : ℕ} (hab : a ≤ b) : net R a - ((b : ℤ) - a) ≤ net R b := by
+  induction b, hab using Nat.le_induction with
+  | base => simp
+  | succ b _ ih =>
+    have := (net_step R b).1
+    push_cast
+    linarith
+
 /-! ## Exits from `Q₁(2,s)` -/
 
 /-- The selected routes. `direct p` omits a width-`(s - 1)` prefix–suffix pair
-with prefix `p`. `viaReturn e p v` takes such an omission of net `e ∈ {2, 3}` and
+with prefix `p`. `viaReturn e p v` takes such an omission of net `e ≥ 2` and
 then the return gap of `s + e - 2` ranks after the first `v`. -/
 inductive Exit where
   | direct (p : ℕ)
@@ -190,7 +204,7 @@ namespace Exit
 def Admissible (R : List Rank) (s : ℕ) : Exit → Prop
   | direct p => p ≤ s - 1 ∧ omittedNet R s p ≤ 1
   | viaReturn e p v =>
-      (e = 2 ∨ e = 3) ∧ p ≤ s - 1 ∧ omittedNet R s p = e ∧ v + (s + e - 2) ≤ R.length ∧
+      2 ≤ e ∧ p ≤ s - 1 ∧ omittedNet R s p = e ∧ v + (s + e - 2) ≤ R.length ∧
         gapNet R v (s + e - 2) + e ≤ 2
 
 /-- Counter of the exit chart. -/
@@ -211,77 +225,104 @@ def rank (R : List Rank) (s : ℕ) (e : Exit) : ℤ :=
 
 end Exit
 
-/-- **Interval selection.** For every rank list in the nine-deficit standing scope
-whose two end omissions have least net at most three, an admissible exit exists. -/
-theorem exists_admissible_exit {R : List Rank} {s : ℕ} (hR : Standing R s)
-    (hcell : min (omittedNet R s 0) (omittedNet R s (s - 1)) ≤ 3) :
-    ∃ e : Exit, e.Admissible R s := by
+/-- **Tilted rotation.** Let `p` attain the least net `e ≥ 2` among the
+width-`(s - 1)` omissions, and put `K = L - (s - 1)`, `G = s + e - 2`. If
+`K (e - 3) < (e - 2) G`, a return gap of `G` ranks with net at most `2 - e`
+exists. The rotation lemma runs on `T x = K · S x + (e - 2) x`: the omissions
+make the `K`-windows of `T` non-increasing, a gap-free `G`-window would gain
+`K (3 - e) + (e - 2) G > 0`, and the `e - 2` ranks after `s - 1` stay high.
+For `e ≤ 3` the size condition always holds. -/
+theorem exists_return_of_least {R : List Rank} {s : ℕ} (hR : Standing R s) {p e : ℕ}
+    (hp : p ≤ s - 1) (hent : omittedNet R s p = e) (he : 2 ≤ e)
+    (hleast : ∀ q ≤ s - 1, (e : ℤ) ≤ omittedNet R s q)
+    (hsize : ((R.length - (s - 1) : ℕ) : ℤ) * ((e : ℤ) - 3) <
+      ((e : ℤ) - 2) * ((s + e - 2 : ℕ) : ℤ)) :
+    ∃ v, (Exit.viaReturn e p v).Admissible R s := by
   by_contra hno
   push Not at hno
   have hs := hR.counter
   have hlen := hR.length
   have htot := hR.net
-  have homit : ∀ p ≤ s - 1, 2 ≤ omittedNet R s p := fun p hp => by
-    by_contra h
-    exact hno (.direct p) ⟨hp, by omega⟩
-  -- A return entry of net `e` forces every gap of `s + e - 2` ranks above `2 - e`.
-  have hgap : ∀ e p : ℕ, (e = 2 ∨ e = 3) → p ≤ s - 1 → omittedNet R s p = e →
-      ∀ v : ℕ, v + (s + e - 2) ≤ R.length → 2 - (e : ℤ) < gapNet R v (s + e - 2) :=
-    fun e p he hp hent v hv => by
+  have hgap : ∀ v, v + (s + e - 2) ≤ R.length → 3 - (e : ℤ) ≤ gapNet R v (s + e - 2) :=
+    fun v hv => by
       by_contra h
-      exact hno (.viaReturn e p v) ⟨he, hp, hent, hv, by omega⟩
-  have hfull : R.length - (s - 1) + (s - 1) = R.length := by omega
-  have hsuffix := homit 0 (Nat.zero_le _)
-  have hprefix := homit (s - 1) le_rfl
-  simp only [omittedNet, hfull, net_zero, zero_add, add_zero] at hsuffix hprefix
-  have hentry : ∀ e : ℕ, (e = 2 ∨ e = 3) →
-      min (omittedNet R s 0) (omittedNet R s (s - 1)) = e →
-      ∃ p ≤ s - 1, omittedNet R s p = e := fun e _ h => by
-    rcases min_choice (omittedNet R s 0) (omittedNet R s (s - 1)) with h' | h'
-    · exact ⟨0, Nat.zero_le _, h' ▸ h⟩
-    · exact ⟨s - 1, le_rfl, h' ▸ h⟩
-  have h₂ := homit 0 (Nat.zero_le _)
-  have h₃ := homit (s - 1) le_rfl
-  have hmin : min (omittedNet R s 0) (omittedNet R s (s - 1)) = (2 : ℕ) ∨
-      min (omittedNet R s 0) (omittedNet R s (s - 1)) = (3 : ℕ) := by
-    rw [min_def] at hcell ⊢
-    split_ifs at hcell ⊢ <;> push_cast <;> omega
-  rcases hmin with hm | hm
-  · -- Net two: every gap of `s` ranks gains at least one.
-    obtain ⟨p, hp, hent⟩ := hentry 2 (.inl rfl) hm
-    apply no_two_window_walk (net R) (R.length - (s - 1)) s R.length 0 1 (by omega) (by omega)
-      (by omega) (by norm_num) (by rw [net_zero]; norm_num) (by linarith) (by linarith)
-    · intro x hx
-      have h := homit x (by omega)
-      simp only [omittedNet] at h
-      omega
-    · intro x hx
-      have h := hgap 2 p (.inl rfl) hp hent x (by omega)
-      rw [show s + 2 - 2 = s by omega] at h
-      simp only [gapNet] at h
-      omega
-  · -- Net three: both ends are at least three, and every gap of `s + 1` ranks is nonnegative.
-    obtain ⟨p, hp, hent⟩ := hentry 3 (.inr rfl) hm
-    have hends : 3 ≤ omittedNet R s 0 ∧ 3 ≤ omittedNet R s (s - 1) := by
-      have := hm ▸ (min_le_left (omittedNet R s 0) (omittedNet R s (s - 1)))
-      have := hm ▸ (min_le_right (omittedNet R s 0) (omittedNet R s (s - 1)))
-      push_cast at *
-      constructor <;> omega
-    simp only [omittedNet, hfull, net_zero, zero_add, add_zero] at hends
-    apply no_two_window_walk (net R) (R.length - (s - 1)) (s + 1) R.length (-1) 0 (by omega)
-      (by omega) (by omega) le_rfl (by rw [net_zero]; norm_num)
-    · rw [show s + 1 - 1 = s - 1 + 1 by omega]
-      linarith [(net_step R (s - 1)).1]
-    · linarith
-    · intro x hx
-      have h := homit x (by omega)
-      simp only [omittedNet] at h
-      omega
-    · intro x hx
-      have h := hgap 3 p (.inr rfl) hp hent x (by omega)
-      rw [show s + 3 - 2 = s + 1 by omega] at h
-      simp only [gapNet] at h
-      omega
+      exact hno v ⟨he, hp, hent, hv, by omega⟩
+  obtain ⟨K, hKdef⟩ : ∃ K, K = R.length - (s - 1) := ⟨_, rfl⟩
+  obtain ⟨G, hGdef⟩ : ∃ G, G = s + e - 2 := ⟨_, rfl⟩
+  rw [← hKdef, ← hGdef] at hsize
+  rw [← hGdef] at hgap
+  have hfull : K + (s - 1) = R.length := by omega
+  have hsuffix := hleast 0 (Nat.zero_le _)
+  have hprefix := hleast (s - 1) le_rfl
+  simp only [omittedNet, net_zero, zero_add, add_zero, ← hKdef] at hsuffix
+  simp only [omittedNet, ← hKdef, hfull] at hprefix
+  have hK0 : (0 : ℤ) ≤ K := by positivity
+  have hK1 : (1 : ℤ) ≤ K := by omega
+  have hG0 : (0 : ℤ) ≤ G := by positivity
+  have hδ : (0 : ℤ) ≤ (e : ℤ) - 2 := by omega
+  have hd : 0 < (K : ℤ) * (3 - e) + ((e : ℤ) - 2) * G := by
+    have : (K : ℤ) * (3 - e) = -((K : ℤ) * ((e : ℤ) - 3)) := by ring
+    linarith
+  refine no_two_window_walk (fun x => (K : ℤ) * net R x + ((e : ℤ) - 2) * x) K G R.length
+    (s - 1) 0 ((K : ℤ) * (3 - e) + ((e : ℤ) - 2) * G) (by omega) (by omega) (by omega)
+    hd.le ?_ ?_ ?_ ?_ ?_
+  · simp [net_zero, hd]
+  · -- `S K ≤ 2 - e`, so `T K = K (S K + e - 2) ≤ 0`.
+    have h : net R K + ((e : ℤ) - 2) ≤ 0 := by linarith
+    nlinarith [mul_le_mul_of_nonneg_left h hK0]
+  · -- The `e - 2` ranks after `s - 1` keep `S ≥ 2`.
+    intro r hr₁ hr₂
+    have hlow := net_lower R (show s - 1 ≤ r by omega)
+    have hcast : (r : ℤ) - ((s - 1 : ℕ) : ℤ) ≤ (e : ℤ) - 2 := by omega
+    have hr : (2 : ℤ) ≤ net R r := by linarith
+    have hr0 : (0 : ℤ) ≤ r := by positivity
+    nlinarith [mul_le_mul_of_nonneg_left hr hK0, mul_nonneg hδ hr0]
+  · intro x hx
+    have h := hleast x (by omega)
+    simp only [omittedNet, ← hKdef] at h
+    have h' : net R (K + x) - net R x + ((e : ℤ) - 2) ≤ 0 := by linarith
+    push_cast
+    nlinarith [mul_le_mul_of_nonneg_left h' hK0]
+  · intro x hx
+    have h := hgap x hx
+    simp only [gapNet] at h
+    push_cast
+    nlinarith [mul_le_mul_of_nonneg_left h hK0]
+
+/-- **Interval selection.** For every rank list in the nine-deficit standing scope
+with some width-`(s - 1)` omission of net at most three, an admissible exit exists.
+The least omission net `e` is at most three, and either it is at most one (a direct
+exit) or `exists_return_of_least` applies with its size condition automatic. -/
+theorem exists_admissible_exit {R : List Rank} {s : ℕ} (hR : Standing R s)
+    (hlow : ∃ p ≤ s - 1, omittedNet R s p ≤ 3) :
+    ∃ e : Exit, e.Admissible R s := by
+  have hs := hR.counter
+  have hlen := hR.length
+  obtain ⟨p, hpmem, hpmin⟩ := Finset.exists_min_image (Finset.range s)
+    (fun q => omittedNet R s q) ⟨0, by simp; omega⟩
+  have hp : p ≤ s - 1 := by simp at hpmem; omega
+  have hleast : ∀ q ≤ s - 1, omittedNet R s p ≤ omittedNet R s q :=
+    fun q hq => hpmin q (by simp; omega)
+  by_cases h₁ : omittedNet R s p ≤ 1
+  · exact ⟨.direct p, hp, h₁⟩
+  obtain ⟨q, hq, hq₃⟩ := hlow
+  have h₃ := (hleast q hq).trans hq₃
+  obtain ⟨e, he⟩ : ∃ e : ℕ, omittedNet R s p = e := ⟨(omittedNet R s p).toNat, by omega⟩
+  obtain ⟨v, hv⟩ := exists_return_of_least hR hp he (by omega) (fun q hq => he ▸ hleast q hq)
+    (by
+      rcases (show e = 2 ∨ e = 3 by omega) with rfl | rfl
+      · norm_num
+        omega
+      · norm_num)
+  exact ⟨_, hv⟩
+
+/-- The end-omission cell form: a least end net at most three supplies the entry. -/
+theorem low_entry_of_cell {R : List Rank} {s : ℕ}
+    (hcell : min (omittedNet R s 0) (omittedNet R s (s - 1)) ≤ 3) :
+    ∃ p ≤ s - 1, omittedNet R s p ≤ 3 := by
+  rcases min_le_iff.mp hcell with h | h
+  · exact ⟨0, Nat.zero_le _, h⟩
+  · exact ⟨s - 1, le_rfl, h⟩
 
 /-! ## Rank bounds of the selected exits -/
 
@@ -543,18 +584,16 @@ private lemma qPacket_interior {R : List Rank} {β : ℝ} (hβ : (R.length + 2 :
   · nlinarith [mul_nonneg hb.le (sub_nonneg.mpr ht'.2), mul_pos hb (sub_pos.mpr hβ)]
   · nlinarith [mul_nonneg hb.le ht'.1]
 
-/-- **Uniform nine-deficit exit.** For every rank list in the standing scope whose
-end omissions have least net at most three, some admissible exit lowers the rank, and its
-literal C-mark path from `Q₁(2,s)` is strict throughout for the companion lengths. -/
-theorem exists_strict_rank_lowering_exit {R : List Rank} {s : ℕ} (hR : Standing R s)
-    (hcell : min (omittedNet R s 0) (omittedNet R s (s - 1)) ≤ 3) :
-    ∃ e : Exit, e.Admissible R s ∧ 0 ≤ e.counter R s ∧ e.rank R s < qRank s 0 ∧
+/-- Every admissible exit lowers the rank and is a strict literal path from
+`Q₁(2,s)` for the companion lengths. -/
+theorem Exit.strict_rank_lowering {R : List Rank} {s : ℕ} (hR : Standing R s) {e : Exit}
+    (he : e.Admissible R s) :
+    0 ≤ e.counter R s ∧ e.rank R s < qRank s 0 ∧
       ∃ β : ℝ, 1 < β ∧ LengthData (substitution R) (companionLength β) β ∧
         ∃ (hu : (qPacket R 2 s).Interior (companionLength β))
           (hv : (e.target R s).Interior (companionLength β)),
           OverlapReach (substitution R) (companionLength β) ⟨qPacket R 2 s, hu⟩
             ⟨e.target R s, hv⟩ := by
-  obtain ⟨e, he⟩ := exists_admissible_exit hR hcell
   obtain ⟨hx₀, hx₂, ht₀, hts, hrank⟩ := e.bounds hR he
   obtain ⟨β, hβ, hcubic, hL⟩ := exists_lengths hR
   have hs := hR.counter
@@ -569,7 +608,21 @@ theorem exists_strict_rank_lowering_exit {R : List Rank} {s : ℕ} (hR : Standin
     | direct p => exact tPacket_interior hβ h13 hx ht
     | viaReturn _ _ _ => exact qPacket_interior hβ h13 hcubic hx ht
   obtain ⟨hu, hreach⟩ := overlap_reach_of_literal_path hL (e.literal_path hR he) hv
-  exact ⟨e, he, ht₀, hrank, β, by linarith, hL, hu, hv, hreach⟩
+  exact ⟨ht₀, hrank, β, by linarith, hL, hu, hv, hreach⟩
+
+/-- **Uniform nine-deficit exit.** For every rank list in the standing scope with
+some width-`(s - 1)` omission of net at most three, some admissible exit lowers the
+rank, and its literal C-mark path from `Q₁(2,s)` is strict throughout. -/
+theorem exists_strict_rank_lowering_exit {R : List Rank} {s : ℕ} (hR : Standing R s)
+    (hlow : ∃ p ≤ s - 1, omittedNet R s p ≤ 3) :
+    ∃ e : Exit, e.Admissible R s ∧ 0 ≤ e.counter R s ∧ e.rank R s < qRank s 0 ∧
+      ∃ β : ℝ, 1 < β ∧ LengthData (substitution R) (companionLength β) β ∧
+        ∃ (hu : (qPacket R 2 s).Interior (companionLength β))
+          (hv : (e.target R s).Interior (companionLength β)),
+          OverlapReach (substitution R) (companionLength β) ⟨qPacket R 2 s, hu⟩
+            ⟨e.target R s, hv⟩ := by
+  obtain ⟨e, he⟩ := exists_admissible_exit hR hlow
+  exact ⟨e, he, e.strict_rank_lowering hR he⟩
 
 /-! ## Calibration: a cell without direct exits -/
 
@@ -593,37 +646,35 @@ theorem calibration_no_direct (p : ℕ) : ¬ (Exit.direct p).Admissible calibrat
 
 /-- The prefix end omission has net three and the gap after rank three has net `-2`. -/
 theorem calibration_return : (Exit.viaReturn 3 11 3).Admissible calibration 12 :=
-  ⟨.inr rfl, by norm_num, by decide, by decide, by decide⟩
+  ⟨by norm_num, by norm_num, by decide, by decide, by decide⟩
 
-/-! ## Sharpness: least end net four has no exit of either kind -/
+/-! ## The residual class: every omission has net at least four -/
 
 /-- Weights `(0,2,0,0,3,0,0,0,-1,0,0,-1,0,-1,-1,-1,-1,-1,-1,-1,0,2,1,1,1,0,1,0,0,0)`,
 with A letters in ranks 15 and 29. Here `s = 12` and the centre length is `10`. -/
-def sharpness : List Rank :=
+def residual : List Rank :=
   [⟨0, 1⟩, ⟨0, 3⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 4⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩,
     ⟨0, 0⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨0, 3⟩,
     ⟨0, 2⟩, ⟨0, 2⟩, ⟨0, 2⟩, ⟨0, 1⟩, ⟨0, 2⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨0, 1⟩]
 
-theorem sharpness_standing : Standing sharpness 12 :=
+theorem residual_standing : Standing residual 12 :=
   ⟨by norm_num, by decide, by decide, by decide, by decide⟩
 
-theorem sharpness_cell :
-    min (omittedNet sharpness 12 0) (omittedNet sharpness 12 (12 - 1)) = 4 := by decide
+/-- Every width-11 omission has net at least four, so the hypothesis of
+`exists_admissible_exit` fails and no exit has entry net at most three. -/
+theorem residual_no_low_entry : ∀ p ≤ 12 - 1, 4 ≤ omittedNet residual 12 p := by
+  intro p hp
+  interval_cases p <;> decide
 
-/-- Every width-11 omission has net at least four, so neither a direct exit nor a
-return entry exists: the hypothesis `≤ 3` of `exists_admissible_exit` is sharp. -/
-theorem sharpness_no_exit (e : Exit) : ¬ e.Admissible sharpness 12 := by
-  have hom : ∀ p ≤ 12 - 1, 4 ≤ omittedNet sharpness 12 p := by
-    intro p hp
-    interval_cases p <;> decide
-  cases e with
-  | direct p =>
-    rintro ⟨hp, h⟩
-    have := hom p hp
-    omega
-  | viaReturn e p v =>
-    rintro ⟨he, hp, h, -⟩
-    have := hom p hp
-    omega
+/-- The residual list still exits: the suffix end omission has net five, and the gap
+of `15` ranks after rank two has net `-3`. -/
+theorem residual_return : (Exit.viaReturn 5 0 2).Admissible residual 12 :=
+  ⟨by norm_num, by norm_num, by decide, by decide, by decide⟩
+
+/-- The residual list is also inside the tilted range: the least net is four at
+`p = 9`, and `K (e - 3) = 19 < 28 = (e - 2) G`. -/
+theorem residual_return_of_least : ∃ v, (Exit.viaReturn 4 9 v).Admissible residual 12 :=
+  exists_return_of_least residual_standing (by norm_num) (by decide) (by norm_num)
+    (fun q hq => by exact_mod_cast residual_no_low_entry q hq) (by decide)
 
 end Psc.BHNineDeficitSelection
