@@ -83,8 +83,8 @@ carrier from arbitrary failure are separate and also open.
   Theorem 4; Anderson–Putnam). This is a research-scale formalization; until it is done,
   every cohomological statement is about the model.
 
-This increment builds **C1–C3** and **H1**. C4, H2–H4, and the open research problem of §1
-remain.
+The first increment built **C1–C3** and **H1**; the second builds **H2** (§5). C4, H3, H4, and
+the open research problem of §1 remain.
 
 ## 4. Built in this increment
 
@@ -101,5 +101,30 @@ Still open:
 - **Layer C4:** Lemma 13's existence and uniqueness from coincidence rank two, together with
   the remaining `Twin` fields (exact asymptotic preservation, vertex-disjointness).
 - **Layers H2–H4:** the Barge–Diamond model, the formula `3 + β₁(ER)` in that model, and its
-  Čech identification.
+  Čech identification. H2 is built in §5.
 - **The research problem of §1:** excluding or exhibiting the residue.
+
+## 5. Second increment: layer H2
+
+Starting revision: `main@fbcd2786`.
+
+| Layer | Lean | Content |
+| --- | --- | --- |
+| H2, limits | [`BargeDiamondModel`](../proof/PscVerif/PscVerif/BargeDiamondModel.lean): `Lim`, `eventualRange`, `eventualAut`, `limEquiv`, `finrank_lim` | the direct limit of `M → M → ⋯` under an endomorphism `A` of a finite-dimensional rational space. `A` restricts to an automorphism of its eventual range `⋂ₙ range Aⁿ`, and the limit is linearly equivalent to that range. |
+| H2, complex | `Data`, `BDVertex`, `BDEdge`, `bdSrc`, `bdTgt`, `bdMap₀`, `bdMap₁`, `telescope`, `bdMap_commute`, `bdH1Map`, `BDH1` | the Barge–Diamond complex of a substitution with a two-letter language `L` closed under the substitution. There is one tile edge per letter and one vertex flap per legal word `ba`, from the end of `b` to the start of `a`. The substitution's cochain maps send a tile to the path of tiles and flaps of its image word, and a flap `ba` to the flap `last (σ b) · first (σ a)`. They commute with the coboundary by telescoping, so they induce a map on `H¹`, and `BDH1` is its direct limit. |
+| H2, dimension | `finrank_BDH1`, `finrank_bdH1`, `finrank_BDH1_le` | the model's dimension is that of the eventual range of the induced map. On a connected complex `dim H¹(K_BD) = |L| − |α| + 1`, so the model's dimension is at most that. |
+| Control | `fib`, `fib_connected`, `fib_finrank_bdH1` | for `a ↦ ab`, `b ↦ a` with language `{ab, ba, aa}`, the complex is connected and `dim H¹(K_BD) = 2`. This matches the classical rank of `H¹` of the Fibonacci hull. |
+
+Every compiled declaration uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+Not done, and not claimed:
+- **Layer H4.** The model is not identified with the Čech cohomology of the hull. Every
+  statement about `BDH1` is about the model.
+- **Layer H3.** The formula `3 + β₁(ER)` for ternary irreducible Pisot incidence is not derived
+  in the model.
+- **Fibonacci limit.** The control computes `H¹` of the complex. It does not show that the
+  induced map is bijective there, so `dim BDH1 = 2` for Fibonacci is not proved.
+
+## 6. Third increment: H3 written derivation
+
+[Relative cohomology and Fibonacci calibration](c4-bd-relative-cohomology-h3-2026-12-01.md) gives the finite-stage exact sequence, stable-range exactness argument, and eventual-range comparison, with an independent two-cycle Fibonacci proof. The model dimension is 3 + β₁(ER) under nonsingular ternary incidence and connected K and ER. This is a written derivation only: H3 and the Fibonacci limit endpoint remain open as Lean obligations; H4, C4 and governed PSC status are unchanged.
