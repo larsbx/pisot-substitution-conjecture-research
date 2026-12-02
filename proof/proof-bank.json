@@ -9184,6 +9184,142 @@
       "declaration": "theorem fib_relative :"
     },
     {
+      "name": "Psc.BDCohomology.GHom.pull₁_eq_id",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 41,
+      "declaration": "theorem GHom.pull₁_eq_id (f : GHom s t s t) (hE : ∀ e, f.fE e = e) :"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_H1_eq_of_iso",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 50,
+      "declaration": "theorem finrank_H1_eq_of_iso (f : GHom s t s' t') (g : GHom s' t' s t)"
+    },
+    {
+      "name": "Psc.BDCohomology.GHom.connected",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 59,
+      "declaration": "theorem GHom.connected (f : GHom s t s' t') (hf : Surjective f.fV) (hc : Connected s t) :"
+    },
+    {
+      "name": "Psc.BDCohomology.sumMap_iterate",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 80,
+      "declaration": "theorem sumMap_iterate {β γ : Type*} (f : β → β) (g : γ → γ) (k : ℕ) :"
+    },
+    {
+      "name": "Psc.BDCohomology.flapF_iterate",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 86,
+      "declaration": "theorem flapF_iterate (k : ℕ) (p : ↥D.L) :"
+    },
+    {
+      "name": "Psc.BDCohomology.periodic_iff",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 92,
+      "declaration": "private theorem periodic_iff {g : Fin 3 → Fin 3} {x : Fin 3} :"
+    },
+    {
+      "name": "Psc.BDCohomology.mem_evV_inl",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 96,
+      "declaration": "theorem mem_evV_inl (a : Fin 3) :"
+    },
+    {
+      "name": "Psc.BDCohomology.mem_evV_inr",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 101,
+      "declaration": "theorem mem_evV_inr (b : Fin 3) :"
+    },
+    {
+      "name": "Psc.BDCohomology.mem_evE_iff_eventual",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 106,
+      "declaration": "theorem mem_evE_iff_eventual (p : ↥D.L) :"
+    },
+    {
+      "name": "Psc.BDCohomology.ofEv_surjective",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 145,
+      "declaration": "theorem ofEv_surjective : Surjective (ofEv D).fV := by"
+    },
+    {
+      "name": "Psc.BDCohomology.toEv_surjective",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 150,
+      "declaration": "theorem toEv_surjective : Surjective (toEv D).fV := by"
+    },
+    {
+      "name": "Psc.BDCohomology.betti₁ER_eq",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 156,
+      "declaration": "theorem betti₁ER_eq :"
+    },
+    {
+      "name": "Psc.BDCohomology.cycle_iff_four_le_finrank_BDH1",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 163,
+      "declaration": "theorem cycle_iff_four_le_finrank_BDH1 (hc : Connected (bdSrc D) (bdTgt D))"
+    },
+    {
+      "name": "Psc.BDCohomology.last_eq",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 183,
+      "declaration": "theorem last_eq (hσ : D.σ = S.σ) : D.last = S.lastLetter := by"
+    },
+    {
+      "name": "Psc.BDCohomology.first_eq",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 189,
+      "declaration": "theorem first_eq (hσ : D.σ = S.σ) : D.first = S.firstLetter := by"
+    },
+    {
+      "name": "Psc.BDCohomology.eventualRange_cycle_iff",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 198,
+      "declaration": "theorem eventualRange_cycle_iff (hσ : D.σ = S.σ) (hL : D.L = legalSeams S)"
+    },
+    {
+      "name": "Psc.BDCohomology.four_le_finrank_BDH1",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 210,
+      "declaration": "theorem four_le_finrank_BDH1 (hσ : D.σ = S.σ) (hL : D.L = legalSeams S)"
+    },
+    {
       "name": "Psc.ind_self",
       "module": "PscVerif.Basic",
       "private": false,
@@ -71966,7 +72102,7 @@
     "proof/PscVerif/ClassAZeroDefectEscapeAudit.lean": "81efe5b8745576f8f15a59a263563b31e08307e9c432e78fa2ef9021a613b2d1",
     "proof/PscVerif/EvenRankTwoAudit.lean": "cfc2c3b6dfae0305e1ab27989607917e4ffe8944a513aa861dc5ca781ba620ca",
     "proof/PscVerif/MarkerReachabilityReplay.lean": "4d21e06344eff182c78196d2f8eb815e1dbb8f517920dedf6849cc1546d831a3",
-    "proof/PscVerif/PeriodicPartnerAudit.lean": "c6ad6d9a5a9e2f84f2d42f732936e26ad546323e83be481f7099586e85471f76",
+    "proof/PscVerif/PeriodicPartnerAudit.lean": "5020157f138d99f91ca5dcc9c909951c67a7fc4c016a9161d02689bd5987d8c5",
     "proof/PscVerif/ProofBankAudit.lean": "7439ac51ecf1f83b356ffdd078a8cea6542a66e26cb5b6ba9c0f7063fd113824",
     "proof/PscVerif/PscVerif/A1PrimeTailCoincidence.lean": "f1c4480b95159800bb52cd42164763d01e6ab6045dc72b07874f164409a0eaf1",
     "proof/PscVerif/PscVerif/A1PrimeTailPisot.lean": "6387c221871d7b70efca50349c815fac07421bb44a28122f9157ff0652cb074f",
@@ -72014,6 +72150,7 @@
     "proof/PscVerif/PscVerif/BargeDiamondEventual.lean": "5738f235f2c5e94c9aff242e7393a13555e9f7ca1f4c6239f9d99967bf8f558a",
     "proof/PscVerif/PscVerif/BargeDiamondModel.lean": "ea878f89e311754b9dfaa4f850d60234f9a239f9129566897a23c6a00d2e0305",
     "proof/PscVerif/PscVerif/BargeDiamondRelative.lean": "c0bfe404fc109ee5c7e4552d04fa5c1f5af863e58aa611dc798af2fc7dbcb632",
+    "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean": "5c09a90243876e02e75acf3238de818579785a00ab63970c708914b437b105ec",
     "proof/PscVerif/PscVerif/Basic.lean": "0bc7a2dfef40ef6ab7524a1655099645abf0d0637af03ae70c8111d7df0a1d64",
     "proof/PscVerif/PscVerif/BetaCarry.lean": "cfd30aaf2d00f720a9280729e7a52b6af77404c4c2aafcbf161e23c8851c0d85",
     "proof/PscVerif/PscVerif/BetaFactorBounded.lean": "cf1f4c14e26fdb793c3a466d2d113cdff8c9ecb7452a67762282d2b8ebb00eec",
@@ -72368,7 +72505,7 @@
     "proof/PscVerif/PscVerif/Wielandt.lean": "9ce9994e540f660f451ee6a364fb665d25c7422d3f0b1c7ffdf66fb8cd71f6d6",
     "proof/PscVerif/PscVerif/WordComplexity.lean": "f9cdd56ece62dc3b004e42cbbc2a38b28c4522de98a6066d7a77db797704f649",
     "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean": "16b97726f11014e8f3086e1471858c8ea23d77a703c7680173b4dfd817af35f8",
-    "proof/PscVerif/PscVerif.lean": "b1b241b8fbd3ccf1b556732998d7d35184fb341fc5c48e3460beb220db29565b",
+    "proof/PscVerif/PscVerif.lean": "0da20b5db734af6f7298192cfec96fc15a85f5f30b362c825ce850ce5c557746",
     "proof/PscVerif/lake-manifest.json": "7089f781dcbac1c268efbdb6af6822c1c46bf6a03230dd47168bcdbb75718fc2",
     "proof/PscVerif/lakefile.toml": "6e29b8d31552dad97a477c6ce60b016c3370d856886a4498a85e78a712e3489a",
     "proof/PscVerif/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88",
