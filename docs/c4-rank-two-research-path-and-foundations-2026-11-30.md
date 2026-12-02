@@ -135,16 +135,16 @@ Starting revision: `main@56914264`. The H2 increment (#669) is green on its head
 including the graph-proof audit re-run. Steps are listed in dependency order; each names its
 endpoint and what it does not settle.
 
-1. **Fibonacci limit endpoint** (closes the §5 control gap). Show `bdH1Map fib` is bijective on
+1. **Fibonacci limit endpoint** (closes the §5 control gap). *Done (§8).* Show `bdH1Map fib` is bijective on
    the two-dimensional `H1`, by computing its matrix on a cycle basis and checking its determinant is nonzero, then
    `eventualRange = ⊤` and `finrank ℚ (BDH1 fib) = 2` via `finrank_BDH1`. Endpoint:
    `fib_finrank_BDH1`. Calibrates the model only; no Čech claim.
-2. **Stable-range exactness, abstractly.** In the stationary section of `BargeDiamondModel`:
+2. **Stable-range exactness, abstractly.** *Done (§8).* In the stationary section of `BargeDiamondModel`:
    for a short exact sequence of finite-dimensional spaces with commuting endomorphisms,
    eventual ranges form a short exact sequence, so `finrank` adds. This is the lemma the
    [H3 derivation](c4-bd-relative-cohomology-h3-2026-12-01.md#stable-exactness) uses; it
    is independent of substitutions.
-3. **H3 in Lean.** Formalize the derivation's relative quotient-map exactness and its
+3. **H3 in Lean.** *Done (§8, §9), in the model.* Formalize the derivation's relative quotient-map exactness and its
    eventual-range (ER) graph correspondence in the model, then compose with step 2:
    `finrank ℚ (BDH1 D) = 3 + β₁(ER)` under nonsingular ternary incidence and connected `K`
    and ER. Replay the derivation's table (Fibonacci, the extra-transient-flap control) as
@@ -166,3 +166,49 @@ endpoint and what it does not settle.
 
 Non-claims: none of these steps is started; no claim status, proof-bank entry or PSC status
 changes with this section.
+
+## 8. Fourth increment: H3 in relative form, the Fibonacci limit
+
+Starting revision: `main@9d8c2c47`.
+
+| Step | Lean ([`BargeDiamondRelative`](../proof/PscVerif/PscVerif/BargeDiamondRelative.lean)) | Content |
+| --- | --- | --- |
+| 1 | `fib_bdH1Map_surjective`, `fib_finrank_BDH1` | the Fibonacci cochain map is onto modulo coboundaries, by an explicit preimage after correcting the `ab` flap with a coboundary. A surjective endomorphism has full eventual range, so `dim BDH1(fib) = 2`. |
+| 2 | `ker_inf_eventualRange`, `map_eventualRange_eq`, `finrank_eventualRange_split`, `finrank_eventualRange_five` | stable exactness: for equivariant maps of finite-dimensional rational spaces, `range f = ker g` gives `ker g ⊓ R_B = f(R_A)` and `g(R_B) = R_C ⊓ range g`. Along a five-term exact sequence the eventual ranges have alternating dimension sum zero. The proof uses one lemma: on an invariant subspace of its eventual range, every power of the endomorphism is onto. |
+| 3a | `rel₁`–`rel₄`, `rel₁_equiv`–`rel₄_equiv`, `rel₁_injective`, `rel_exact₂`–`rel_exact₄`, `rel₄_surjective`, `finrank_relative` | the relative sequence `0 → H⁰(K) → H⁰(S) → ℚ^α → H¹(K) → H¹(S) → 0` of the flap subgraph `S`, exact, and equivariant for `bdMap₀`, `Mᵀ` (`incT`), `bdH1Map` and the flap map. The middle square commutes on `ker δS` by telescoping with zero interior flap differences. |
+| 3a | `finrank_BDH1_relative`, `finrank_BDH1_nonsingular` | on a connected complex, `dim BDH1 + e₀(S) = rank_∞(Mᵀ) + e₁(S) + 1`. With injective `Mᵀ` the stable rank is `|α|`. Here `e_q(S)` is the eventual-range dimension of the flap map on `H^q(S)`. |
+| Control | `fib_incT_injective`, `fib_relative` | Fibonacci has injective incidence, and with `dim BDH1 = 2` the formula gives `e₀(S) = e₁(S) + 1`. |
+
+Every compiled declaration uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+Not done, and not claimed:
+- **ER comparison (rest of step 3).** `e₀(S) = β₀(ER)` and `e₁(S) = β₁(ER)` for the
+  eventual-range graph are not proved. They follow from the written argument's maps
+  `i : ER → S` and the corestriction `p` of `Fᴺ` (`ip = Fᴺ`, `pi = gᴺ`). Until then the
+  formula `3 + β₁(ER)` is in terms of `e₁(S)`, with `e₀(S)` in place of `β₀(ER) = 1`.
+- **Steps 4–7** of §7 are unchanged: the Theorem R dimension link, H4, C4 and the residue.
+
+## 9. Fifth increment: the eventual-range graph, H3 complete in the model
+
+Starting revision: `main@44e87fd7`.
+
+| Layer | Lean ([`BargeDiamondEventual`](../proof/PscVerif/PscVerif/BargeDiamondEventual.lean)) | Content |
+| --- | --- | --- |
+| Graph pullback | `GHom`, `GHom.pull₀`, `GHom.pull₁`, `pull₀_comp`, `pull₁_comp`, `pull₀_iter`, `pull₁_iter` | a morphism of finite graphs pulls back `H⁰ = ker δ` and `H¹ = coker δ`, functorially. |
+| Eventual subgraph | `exists_idempotent_iterate`, `exists_idempotent_iter`, `EvV`, `EvE`, `mem_evV_iff`, `mem_evE_iff` | a self-map of a finite type has an idempotent positive iterate; one iterate `e` serves vertices and edges together. The eventual subgraph is the image of `e`, and its vertices and edges are exactly the periodic ones. |
+| Comparison | `evProj`, `evIncl`, `finrank_eventualRange_of_retract`, `finrank_eventualRange_pull₀`, `finrank_eventualRange_pull₁` | the graph retracts onto its eventual subgraph, `e = incl ∘ proj` and `proj ∘ incl = id`, so `e*` factors through `H^q` of the subgraph with a left inverse. The eventual range of the pullback on `H^q` therefore has the dimension of `H^q` of the eventual subgraph. |
+| H3 | `flapHom`, `end₂_eq`, `end₅_eq`, `finrank_BDH1_ER`, `finrank_BDH1_eq` | on the flap subgraph the eventual subgraph is `ER`. On a connected complex `dim BDH1 + β₀(ER) = rank_∞(Mᵀ) + β₁(ER) + 1`. With injective `Mᵀ` and connected `ER`, `dim BDH1 = |α| + β₁(ER)`, which is `3 + β₁(ER)` for three letters. |
+
+Every compiled declaration uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+This completes the [written H3 derivation](c4-bd-relative-cohomology-h3-2026-12-01.md) in the
+model; the eventual-range comparison uses an idempotent iterate instead of a common multiple of
+periods, with the same retraction.
+
+Not done, and not claimed:
+- **Step 4.** `ER` here is the eventual subgraph of the Barge–Diamond flap graph over any finite
+  alphabet. It is not yet matched with `EventualRange` and `GraphCohomology.erSrc`/`erTgt` of
+  Theorem R, so the `cycle` field is not yet derived from H3.
+- **Hypotheses.** Connectivity of `K` and of `ER`, and injectivity of `Mᵀ`, are hypotheses. The
+  written note derives connectivity of `K` from primitivity; that is not formalized.
+- **H4, C4 and the residue** are unchanged.

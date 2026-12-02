@@ -34,6 +34,8 @@ import PscVerif.PeriodicPartnerHullTheoremR
 import PscVerif.CoincidenceRankFoundations
 import PscVerif.GraphCohomology
 import PscVerif.BargeDiamondModel
+import PscVerif.BargeDiamondRelative
+import PscVerif.BargeDiamondEventual
 import PscVerif.PeriodicPartnerTwinEndpoint
 import PscVerif.PeriodicPartnerStackWordRigidity
 import PscVerif.PeriodicPartnerGradedLift
@@ -96,7 +98,8 @@ run_cmd do
     `PscVerif.PeriodicPartnerHullLeft, `PscVerif.PeriodicPartnerHullNonemptyCensus,
     `PscVerif.PeriodicPartnerLocalAction, `PscVerif.PeriodicPartnerFixedPointClassification,
     `PscVerif.PeriodicPartnerHullTheoremR, `PscVerif.CoincidenceRankFoundations,
-    `PscVerif.GraphCohomology, `PscVerif.BargeDiamondModel]
+    `PscVerif.GraphCohomology, `PscVerif.BargeDiamondModel, `PscVerif.BargeDiamondRelative,
+    `PscVerif.BargeDiamondEventual]
   for mod in required do
     unless (env.getModuleIdx? mod).isSome do
       throwError "Missing compiled periodic-partner module: {mod}"
