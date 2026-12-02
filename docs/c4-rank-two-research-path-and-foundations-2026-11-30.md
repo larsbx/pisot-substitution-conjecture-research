@@ -144,7 +144,7 @@ endpoint and what it does not settle.
    eventual ranges form a short exact sequence, so `finrank` adds. This is the lemma the
    [H3 derivation](c4-bd-relative-cohomology-h3-2026-12-01.md#stable-exactness) uses; it
    is independent of substitutions.
-3. **H3 in Lean.** *Relative form done (§8); the ER comparison remains.* Formalize the derivation's relative quotient-map exactness and its
+3. **H3 in Lean.** *Done (§8, §9), in the model.* Formalize the derivation's relative quotient-map exactness and its
    eventual-range (ER) graph correspondence in the model, then compose with step 2:
    `finrank ℚ (BDH1 D) = 3 + β₁(ER)` under nonsingular ternary incidence and connected `K`
    and ER. Replay the derivation's table (Fibonacci, the extra-transient-flap control) as
@@ -187,3 +187,28 @@ Not done, and not claimed:
   `i : ER → S` and the corestriction `p` of `Fᴺ` (`ip = Fᴺ`, `pi = gᴺ`). Until then the
   formula `3 + β₁(ER)` is in terms of `e₁(S)`, with `e₀(S)` in place of `β₀(ER) = 1`.
 - **Steps 4–7** of §7 are unchanged: the Theorem R dimension link, H4, C4 and the residue.
+
+## 9. Fifth increment: the eventual-range graph, H3 complete in the model
+
+Starting revision: `main@44e87fd7`.
+
+| Layer | Lean ([`BargeDiamondEventual`](../proof/PscVerif/PscVerif/BargeDiamondEventual.lean)) | Content |
+| --- | --- | --- |
+| Graph pullback | `GHom`, `GHom.pull₀`, `GHom.pull₁`, `pull₀_comp`, `pull₁_comp`, `pull₀_iter`, `pull₁_iter` | a morphism of finite graphs pulls back `H⁰ = ker δ` and `H¹ = coker δ`, functorially. |
+| Eventual subgraph | `exists_idempotent_iterate`, `exists_idempotent_iter`, `EvV`, `EvE`, `mem_evV_iff`, `mem_evE_iff` | a self-map of a finite type has an idempotent positive iterate; one iterate `e` serves vertices and edges together. The eventual subgraph is the image of `e`, and its vertices and edges are exactly the periodic ones. |
+| Comparison | `evProj`, `evIncl`, `finrank_eventualRange_of_retract`, `finrank_eventualRange_pull₀`, `finrank_eventualRange_pull₁` | the graph retracts onto its eventual subgraph, `e = incl ∘ proj` and `proj ∘ incl = id`, so `e*` factors through `H^q` of the subgraph with a left inverse. The eventual range of the pullback on `H^q` therefore has the dimension of `H^q` of the eventual subgraph. |
+| H3 | `flapHom`, `end₂_eq`, `end₅_eq`, `finrank_BDH1_ER`, `finrank_BDH1_eq` | on the flap subgraph the eventual subgraph is `ER`. On a connected complex `dim BDH1 + β₀(ER) = rank_∞(Mᵀ) + β₁(ER) + 1`. With injective `Mᵀ` and connected `ER`, `dim BDH1 = |α| + β₁(ER)`, which is `3 + β₁(ER)` for three letters. |
+
+Every compiled declaration uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+This completes the [written H3 derivation](c4-bd-relative-cohomology-h3-2026-12-01.md) in the
+model; the eventual-range comparison uses an idempotent iterate instead of a common multiple of
+periods, with the same retraction.
+
+Not done, and not claimed:
+- **Step 4.** `ER` here is the eventual subgraph of the Barge–Diamond flap graph over any finite
+  alphabet. It is not yet matched with `EventualRange` and `GraphCohomology.erSrc`/`erTgt` of
+  Theorem R, so the `cycle` field is not yet derived from H3.
+- **Hypotheses.** Connectivity of `K` and of `ER`, and injectivity of `Mᵀ`, are hypotheses. The
+  written note derives connectivity of `K` from primitivity; that is not formalized.
+- **H4, C4 and the residue** are unchanged.
