@@ -8440,6 +8440,214 @@
       "declaration": "theorem permuted_prefixes_are_allowed :"
     },
     {
+      "name": "Psc.BDCohomology.exists_eventualRange_eq",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 64,
+      "declaration": "theorem exists_eventualRange_eq : ∃ N, ∀ n, N ≤ n → eventualRange A = LinearMap.range (A ^ n) :="
+    },
+    {
+      "name": "Psc.BDCohomology.eventualRange_eq",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 70,
+      "declaration": "theorem eventualRange_eq {n : ℕ} (h : stab A ≤ n) :"
+    },
+    {
+      "name": "Psc.BDCohomology.mapsTo_eventualRange",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 74,
+      "declaration": "theorem mapsTo_eventualRange {x : M} (hx : x ∈ eventualRange A) : A x ∈ eventualRange A := by"
+    },
+    {
+      "name": "Psc.BDCohomology.eventualRestrict_surjective",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 84,
+      "declaration": "theorem eventualRestrict_surjective : Function.Surjective (eventualRestrict A) := by"
+    },
+    {
+      "name": "Psc.BDCohomology.coe_restrict_pow",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 101,
+      "declaration": "theorem coe_restrict_pow (k : ℕ) (y : eventualRange A) :"
+    },
+    {
+      "name": "Psc.BDCohomology.proj_pow",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 114,
+      "declaration": "theorem proj_pow (k : ℕ) (x : M) :"
+    },
+    {
+      "name": "Psc.BDCohomology.inv_mul",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 128,
+      "declaration": "theorem inv_mul : inv A * eventualRestrict A = 1 := by"
+    },
+    {
+      "name": "Psc.BDCohomology.mul_inv",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 132,
+      "declaration": "theorem mul_inv : eventualRestrict A * inv A = 1 := by"
+    },
+    {
+      "name": "Psc.BDCohomology.inv_commute",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 136,
+      "declaration": "theorem inv_commute : Commute (inv A) (eventualRestrict A) :="
+    },
+    {
+      "name": "Psc.BDCohomology.inv_pow_mul",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 139,
+      "declaration": "theorem inv_pow_mul (a b : ℕ) (y : eventualRange A) :"
+    },
+    {
+      "name": "Psc.BDCohomology.pow_inv_pow",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 144,
+      "declaration": "theorem pow_inv_pow (n : ℕ) (y : eventualRange A) :"
+    },
+    {
+      "name": "Psc.BDCohomology.toRange_of",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 159,
+      "declaration": "theorem toRange_of (i : ℕ) (x : M) :"
+    },
+    {
+      "name": "Psc.BDCohomology.toRange_surjective",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 163,
+      "declaration": "theorem toRange_surjective : Function.Surjective (toRange A) := by"
+    },
+    {
+      "name": "Psc.BDCohomology.toRange_injective",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 173,
+      "declaration": "theorem toRange_injective : Function.Injective (toRange A) := by"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_lim",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 189,
+      "declaration": "theorem finrank_lim : finrank ℚ (Lim A) = finrank ℚ (eventualRange A) :="
+    },
+    {
+      "name": "Psc.BDCohomology.telescope",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 208,
+      "declaration": "theorem telescope (s t : α → ℚ) : ∀ (w : List α) (h : w ≠ []),"
+    },
+    {
+      "name": "Psc.BDCohomology.flapVal_add",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 262,
+      "declaration": "theorem flapVal_add (φ ψ : BDEdge D → ℚ) (p : α × α) :"
+    },
+    {
+      "name": "Psc.BDCohomology.flapVal_smul",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 266,
+      "declaration": "theorem flapVal_smul (c : ℚ) (φ : BDEdge D → ℚ) (p : α × α) :"
+    },
+    {
+      "name": "Psc.BDCohomology.flapVal_coboundary",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 296,
+      "declaration": "theorem flapVal_coboundary (ψ : BDVertex α → ℚ) {p : α × α} (h : p ∈ D.L) :"
+    },
+    {
+      "name": "Psc.BDCohomology.bdMap_commute",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 301,
+      "declaration": "theorem bdMap_commute :"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_BDH1",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 328,
+      "declaration": "theorem finrank_BDH1 :"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_bdH1",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 333,
+      "declaration": "theorem finrank_bdH1 [Nonempty α] (hc : Connected (bdSrc D) (bdTgt D)) :"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_BDH1_le",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 340,
+      "declaration": "theorem finrank_BDH1_le [Nonempty α] (hc : Connected (bdSrc D) (bdTgt D)) :"
+    },
+    {
+      "name": "Psc.BDCohomology.edge",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 361,
+      "declaration": "private theorem edge (e : BDEdge fib) :"
+    },
+    {
+      "name": "Psc.BDCohomology.fib_connected",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 366,
+      "declaration": "theorem fib_connected : Connected (bdSrc fib) (bdTgt fib) := by"
+    },
+    {
+      "name": "Psc.BDCohomology.fib_finrank_bdH1",
+      "module": "PscVerif.BargeDiamondModel",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "line": 380,
+      "declaration": "theorem fib_finrank_bdH1 : finrank ℚ (H1 (bdSrc fib) (bdTgt fib)) = 2 := by"
+    },
+    {
       "name": "Psc.ind_self",
       "module": "PscVerif.Basic",
       "private": false,
@@ -71222,7 +71430,7 @@
     "proof/PscVerif/ClassAZeroDefectEscapeAudit.lean": "81efe5b8745576f8f15a59a263563b31e08307e9c432e78fa2ef9021a613b2d1",
     "proof/PscVerif/EvenRankTwoAudit.lean": "cfc2c3b6dfae0305e1ab27989607917e4ffe8944a513aa861dc5ca781ba620ca",
     "proof/PscVerif/MarkerReachabilityReplay.lean": "4d21e06344eff182c78196d2f8eb815e1dbb8f517920dedf6849cc1546d831a3",
-    "proof/PscVerif/PeriodicPartnerAudit.lean": "9600f08ba7d07e549c771192bf293371e81e4e5361b8019208d8458f38866fbf",
+    "proof/PscVerif/PeriodicPartnerAudit.lean": "02587eb24dcc2d178dd2ac70840e61d8675df6140f17b29af378dbfcfd610eb5",
     "proof/PscVerif/ProofBankAudit.lean": "7439ac51ecf1f83b356ffdd078a8cea6542a66e26cb5b6ba9c0f7063fd113824",
     "proof/PscVerif/PscVerif/A1PrimeTailCoincidence.lean": "f1c4480b95159800bb52cd42164763d01e6ab6045dc72b07874f164409a0eaf1",
     "proof/PscVerif/PscVerif/A1PrimeTailPisot.lean": "6387c221871d7b70efca50349c815fac07421bb44a28122f9157ff0652cb074f",
@@ -71267,6 +71475,7 @@
     "proof/PscVerif/PscVerif/BPrimeCore.lean": "c3cfe60af11561d1a5b54fde4b2d3281d251dbc930316f6c30ea894600b651f3",
     "proof/PscVerif/PscVerif/BargeDiamondBridge.lean": "d182a18512ffcd6989664f3e6786a0f4aa82b8ba9c03ab776321f39a415971fe",
     "proof/PscVerif/PscVerif/BargeDiamondBridgeControls.lean": "45bd1684ecbdfabdc02658405874358b5bfccd80b57d435f2c108f707b59f059",
+    "proof/PscVerif/PscVerif/BargeDiamondModel.lean": "ea878f89e311754b9dfaa4f850d60234f9a239f9129566897a23c6a00d2e0305",
     "proof/PscVerif/PscVerif/Basic.lean": "0bc7a2dfef40ef6ab7524a1655099645abf0d0637af03ae70c8111d7df0a1d64",
     "proof/PscVerif/PscVerif/BetaCarry.lean": "cfd30aaf2d00f720a9280729e7a52b6af77404c4c2aafcbf161e23c8851c0d85",
     "proof/PscVerif/PscVerif/BetaFactorBounded.lean": "cf1f4c14e26fdb793c3a466d2d113cdff8c9ecb7452a67762282d2b8ebb00eec",
@@ -71621,7 +71830,7 @@
     "proof/PscVerif/PscVerif/Wielandt.lean": "9ce9994e540f660f451ee6a364fb665d25c7422d3f0b1c7ffdf66fb8cd71f6d6",
     "proof/PscVerif/PscVerif/WordComplexity.lean": "f9cdd56ece62dc3b004e42cbbc2a38b28c4522de98a6066d7a77db797704f649",
     "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean": "16b97726f11014e8f3086e1471858c8ea23d77a703c7680173b4dfd817af35f8",
-    "proof/PscVerif/PscVerif.lean": "c113f3a98bfd4fe2bdc86ceaa9c29b481818d94d20af1daa22f1bc69c3fb7535",
+    "proof/PscVerif/PscVerif.lean": "f4b10710c86511104bd5e17ae7d78853d0e42f38b3fe522af47b82f2bf392cf3",
     "proof/PscVerif/lake-manifest.json": "7089f781dcbac1c268efbdb6af6822c1c46bf6a03230dd47168bcdbb75718fc2",
     "proof/PscVerif/lakefile.toml": "6e29b8d31552dad97a477c6ce60b016c3370d856886a4498a85e78a712e3489a",
     "proof/PscVerif/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88",

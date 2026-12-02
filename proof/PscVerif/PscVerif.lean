@@ -231,6 +231,7 @@ import PscVerif.PeriodicPartnerFixedPointClassification
 import PscVerif.PeriodicPartnerHullTheoremR
 import PscVerif.CoincidenceRankFoundations
 import PscVerif.GraphCohomology
+import PscVerif.BargeDiamondModel
 import PscVerif.PeriodicPartnerHullContinuity
 import PscVerif.PeriodicPartnerLocalTopology
 import PscVerif.PeriodicPartnerLocalTopologyControls
