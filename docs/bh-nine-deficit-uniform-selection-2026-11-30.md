@@ -229,7 +229,7 @@ beyond guiding the statement.
   **Correction to the previous revision of this note.** That revision called this
   list "sharp: no exit of either kind". This was true only for entries of net at
   most three. Exits with \(e\ge4\) exist.
-- **Long centre needs depth three.** Take \(s=12\) and \(L=202\). The prefix and
+- **Long centre needs depth three.** Independent exact reconstruction and replay (December 2): [signed drain follow-up](bh-nine-deficit-signed-drain-2026-12-02.md). The original exploratory rank list was not preserved; the replacement reproduces the same signed-chart depth bound. Take \(s=12\) and \(L=202\). The prefix and
   suffix rise by four in their last four ranks. The middle carries nine single
   deficits and three single surplus units fifteen ranks apart. Both A's sit on
   surplus ranks in the middle.
