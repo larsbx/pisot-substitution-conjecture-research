@@ -84,7 +84,7 @@ carrier from arbitrary failure are separate and also open.
   every cohomological statement is about the model.
 
 The first increment built **C1–C3** and **H1**; the second builds **H2** (§5). C4, H3, H4, and
-the open research problem of §1 remain.
+the open research problem of §1 remain; §7 orders the next steps.
 
 ## 4. Built in this increment
 
@@ -128,3 +128,41 @@ Not done, and not claimed:
 ## 6. Third increment: H3 written derivation
 
 [Relative cohomology and Fibonacci calibration](c4-bd-relative-cohomology-h3-2026-12-01.md) gives the finite-stage exact sequence, stable-range exactness argument, and eventual-range comparison, with an independent two-cycle Fibonacci proof. The model dimension is 3 + β₁(ER) under nonsingular ternary incidence and connected K and ER. This is a written derivation only: H3 and the Fibonacci limit endpoint remain open as Lean obligations; H4, C4 and governed PSC status are unchanged.
+
+## 7. Next steps
+
+Starting revision: `main@56914264`. The H2 increment (#669) is green on its head `aae5cefe`,
+including the graph-proof audit re-run. Steps are listed in dependency order; each names its
+endpoint and what it does not settle.
+
+1. **Fibonacci limit endpoint** (closes the §5 control gap). Show `bdH1Map fib` is bijective on
+   the two-dimensional `H1`, by computing its matrix on a cycle basis and checking its determinant is nonzero, then
+   `eventualRange = ⊤` and `finrank ℚ (BDH1 fib) = 2` via `finrank_BDH1`. Endpoint:
+   `fib_finrank_BDH1`. Calibrates the model only; no Čech claim.
+2. **Stable-range exactness, abstractly.** In the stationary section of `BargeDiamondModel`:
+   for a short exact sequence of finite-dimensional spaces with commuting endomorphisms,
+   eventual ranges form a short exact sequence, so `finrank` adds. This is the lemma the
+   [H3 derivation](c4-bd-relative-cohomology-h3-2026-12-01.md#stable-exactness) uses; it
+   is independent of substitutions.
+3. **H3 in Lean.** Formalize the derivation's relative quotient-map exactness and its
+   eventual-range (ER) graph correspondence in the model, then compose with step 2:
+   `finrank ℚ (BDH1 D) = 3 + β₁(ER)` under nonsingular ternary incidence and connected `K`
+   and ER. Replay the derivation's table (Fibonacci, the extra-transient-flap control) as
+   `decide`/`norm_num` checks, and keep its three negative controls as rejected instances.
+   Gate: `./tools/check_c4_periodic_partner.sh` with the new module in the required list,
+   proof bank regenerated, `tools/make_ledger.py --check`.
+4. **Connect H3 to Theorem R's dimension input.** State the §2 debt row
+   (`dim H¹ = 3 + β₁(ER)`, behind `EventualRange.cycle`) for `BDH1`, and derive the `cycle`
+   field from it in the model. The hull statement still waits on H4.
+5. **H4** (research-scale). Anderson–Putnam: the hull as an inverse limit of the
+   Barge–Diamond complexes, and continuity of Čech cohomology. Needs an inverse-limit
+   presentation of the existing hull and Čech cohomology over `ℚ`, neither of which exists
+   in Mathlib; scope a feasibility note before any Lean.
+6. **C4** (research-scale). Lemma 13's existence and uniqueness from coincidence rank two,
+   through Barge's structure theory (Theorem 12, the stack relation, Theorem T). Scope a
+   feasibility note first, as for H4.
+7. **The research problem of §1.** Unchanged. Steps 1–4 make direction 2 (the cohomological
+   obstruction) statable in Lean against the model; they do not advance it.
+
+Non-claims: none of these steps is started; no claim status, proof-bank entry or PSC status
+changes with this section.
