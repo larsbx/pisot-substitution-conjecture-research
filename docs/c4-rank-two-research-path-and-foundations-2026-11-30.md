@@ -124,3 +124,7 @@ Not done, and not claimed:
   in the model.
 - **Fibonacci limit.** The control computes `H¹` of the complex. It does not show that the
   induced map is bijective there, so `dim BDH1 = 2` for Fibonacci is not proved.
+
+## 6. Third increment: H3 written derivation
+
+[Relative cohomology and Fibonacci calibration](c4-bd-relative-cohomology-h3-2026-12-01.md) gives the finite-stage exact sequence, stable-range exactness argument, and eventual-range comparison, with an independent two-cycle Fibonacci proof. The model dimension is 3 + β₁(ER) under nonsingular ternary incidence and connected K and ER. This is a written derivation only: H3 and the Fibonacci limit endpoint remain open as Lean obligations; H4, C4 and governed PSC status are unchanged.
