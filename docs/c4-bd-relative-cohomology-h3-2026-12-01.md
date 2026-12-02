@@ -51,11 +51,11 @@ The exact rational exploratory oracle was rerun locally on the unpublished packe
 | Fibonacci plus extra transient flap 11 | 3 | 1 | 0 | 2 |
 | sigma_2 (1,0112,001) | 5 | 1 | 1 | 4 |
 | Tribonacci (01,02,0) | 3 | 1 | 0 | 3 |
-| (012,120,201) | 1 | 3 | 0 | 1 |
+| Identity (0,1,2), language 01,12,20 | 1 | 3 | 0 | 1 |
 | (012,012,012) | 1 | 1 | 0 | 1 |
 | Identity (0,1,2), language 00,11,22 | 3 | 3 | 0 | 3 |
 
-For the nonidentity specimens except the explicitly enlarged Fibonacci language, use the least interior/flap-closed language. Replay construction: enumerate vertices and edges, build signed incidence boundary δ^T and the integer edge substitution matrix P, verify boundary commutation, choose a rational basis C of ker δ^T, solve P C=C A, and compute rank of A^d where d is its dimension. Compute ER by stabilizing the finite endpoint and flap images, retaining isolated vertices. Compare with the alternating dimension formula (replace 1 by b0(K) for disconnected K). No caps or approximation are needed for these small finite inputs.
+Use the least interior/flap-closed language except for the explicitly supplied languages and enlarged Fibonacci language. Replay construction: enumerate vertices and edges, build signed incidence boundary δ^T and the integer edge substitution matrix P, verify boundary commutation, choose a rational basis C of ker δ^T, solve P C=C A, and compute rank of A^d where d is its dimension. Compute ER by stabilizing the finite endpoint and flap images, retaining isolated vertices. Compare with the alternating dimension formula (replace 1 by b0(K) for disconnected K). No caps or approximation are needed for these small finite inputs.
 
 ## Negative controls
 
