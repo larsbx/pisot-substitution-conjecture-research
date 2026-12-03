@@ -47,3 +47,5 @@ The t=12,a=2 boundary calibration has nine -1 weights followed by two zero weigh
 ### Non-claims / remaining gaps
 
 No universal BH closure, no end-to-end permanent-two BH, no PSC closure. General short-centre T macro descent, counters 0..11, r=L+1 boundary, and anchor coverage remain open. The current change preserves the P1 witness and conditional written proof; Lean implementation, fresh kernel replay, axiom audit, proof-bank regeneration, and canonical Mojo verification remain pending. No existing formal declaration is changed or promoted.
+
+**Dated continuation (2026-12-02).** The long-centre condition is removed at the written-proof level by the [positive complementary-gap chain](bh-nine-deficit-positive-chain-2026-12-02.md). The archived Lean extension remains uncompiled; low-counter and terminal coverage remain open.
