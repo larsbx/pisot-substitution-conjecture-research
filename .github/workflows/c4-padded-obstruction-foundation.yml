@@ -1,0 +1,134 @@
+name: C4 padded obstruction foundation replay
+
+on:
+  pull_request:
+    paths:
+      - 'archive/2026-12-02/padded-obstruction/**'
+      - 'archive/2026-12-02/nonunit-galois-refresh/**'
+      - '.github/workflows/c4-padded-obstruction-foundation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  foundation:
+    name: Fresh cut-band and upper-band Lean replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pin revision and provision Lean
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          ./tools/setup_lean.sh --toolchain-only
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile foundational candidates and audit axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          source="$root/archive/2026-12-02/padded-obstruction"
+          fresh="$(mktemp -d)"
+          trap 'rm -rf "$fresh"' EXIT
+          receipts="$RUNNER_TEMP/padded-obstruction-receipts"
+          mkdir -p "$receipts"
+          git rev-parse HEAD HEAD^{tree} > "$receipts/revision.txt"
+          sha256sum "$source/"*.lean > "$receipts/source.sha256"
+          python3 tools/make_proof_bank.py --check --prepare-audit-workspace "$fresh/proof/PscVerif"
+          cd "$fresh/proof/PscVerif"
+          for name in ${!LEAN_@} ${!LAKE_@} ${!MATHLIB_CACHE_@}; do unset "$name"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          export MATHLIB_CACHE_DIR="$fresh/cache"
+          export MATHLIB_CACHE_GET_URL="https://cache.mathlib.org/mathlib4-master"
+          pin="$(cat lean-toolchain)"
+          release="${pin#leanprover/lean4:v}"
+          [[ "$(elan run "$pin" lean --version)" == "Lean (version $release,"* ]]
+          [[ "$(elan run "$pin" lake --version)" == *"(Lean version $release)" ]]
+          elan run "$pin" lake --no-cache env true
+          python3 - "$root" "$fresh" <<'PY'
+          import pathlib, sys
+          sys.path.insert(0, str(pathlib.Path(sys.argv[1]) / "tools"))
+          from make_proof_bank import check_pins
+          check_pins(pathlib.Path(sys.argv[2]), require_packages=True)
+          PY
+          RAYON_NUM_THREADS=2 elan run "$pin" lake --no-cache exe cache get Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.Tactic.Omega Mathlib.Tactic.NoncommRing Mathlib.Tactic.Abel
+          cp "$source/CutBandDraft.lean" "$source/UpperBandDraft.lean" .
+          cmp "$source/CutBandDraft.lean" CutBandDraft.lean
+          cmp "$source/UpperBandDraft.lean" UpperBandDraft.lean
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o CutBandDraft.olean CutBandDraft.lean && lean -o UpperBandDraft.olean UpperBandDraft.lean'
+          python3 - <<'PY'
+          from pathlib import Path
+          targets = {
+              "Psc.CutBandDraft": ["band_mul", "band_one", "band_zero_of_cap", "band_prod", "prod_zero_of_cap",
+                  "band_top_eq_corner", "corner_mul_strict", "strict_mul_corner", "corner_commutes_unitriangular",
+                  "exactBand_mul", "exactBand_one", "shift_exact", "wordMatrix_exact", "wordMatrix_entry"],
+              "Psc.PaddedObstructionDraft": ["upper_mul", "upper_one", "upper_prod", "upper_tight_mul", "upper_tight_prod"],
+          }
+          Path("AuditFoundation.lean").write_text("import UpperBandDraft\n" + "\n".join(
+              "#print axioms " + ns + "." + n for ns, names in targets.items() for n in names) + "\n")
+          PY
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean AuditFoundation.lean' 2>&1 | tee "$receipts/axioms.log"
+          python3 - "$receipts/axioms.log" <<'PY'
+          import pathlib, re, sys
+          text = pathlib.Path(sys.argv[1]).read_text()
+          if re.search(r"sorryAx|uses 'sorry'|error:", text):
+              raise SystemExit("unproved term or compilation error")
+          rows = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text, re.S)
+          empty = re.findall(r"'([^']+)' does not depend on any axioms", text)
+          expected = {"Psc.CutBandDraft." + n for n in ["band_mul", "band_one", "band_zero_of_cap", "band_prod", "prod_zero_of_cap",
+              "band_top_eq_corner", "corner_mul_strict", "strict_mul_corner", "corner_commutes_unitriangular",
+              "exactBand_mul", "exactBand_one", "shift_exact", "wordMatrix_exact", "wordMatrix_entry"]}
+          expected |= {"Psc.PaddedObstructionDraft." + n for n in ["upper_mul", "upper_one", "upper_prod", "upper_tight_mul", "upper_tight_prod"]}
+          if {n for n, _ in rows} | set(empty) != expected:
+              raise SystemExit("incomplete endpoint receipt")
+          for name, axioms in rows:
+              if {a.strip() for a in axioms.split(",") if a.strip()} - {"propext", "Classical.choice", "Quot.sound"}:
+                  raise SystemExit("nonstandard axiom in " + name)
+          print("PADDED_FOUNDATION_ENDPOINTS_VERIFIED", len(expected))
+          PY
+          cd "$root"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: padded-foundation-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/padded-obstruction-receipts
+          if-no-files-found: error
+
+  calibration:
+    name: Exact bounded padded-obstruction calibration
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay exact bounded controls
+        shell: bash
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          python3 -m pip install 'sympy==1.14.0'
+          cd archive/2026-12-02/padded-obstruction
+          test "$(git hash-object ../nonunit-galois-refresh/check_galois_refresh.py)" = 044731a580e8d7d14669c2ef5f7e6ad99d210f6f
+          test "$(git hash-object ../nonunit-galois-refresh/check_norm_tensor.py)" = c708bf31c0c59bff9bb396f3766a280362606c06
+          test "$(git hash-object ../nonunit-galois-refresh/check_prefix_shift.py)" = 3e81a64927ebf5deb1fad9ed516a4c0368585b03
+          PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=../nonunit-galois-refresh python3 check_padded_obstruction.py | diff -u replay.expected.txt -
+          echo PADDED_OBSTRUCTION_BOUNDED_REPLAY_PASS
