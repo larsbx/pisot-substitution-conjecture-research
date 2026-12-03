@@ -151,7 +151,7 @@ endpoint and what it does not settle.
    `decide`/`norm_num` checks, and keep its three negative controls as rejected instances.
    Gate: `./tools/check_c4_periodic_partner.sh` with the new module in the required list,
    proof bank regenerated, `tools/make_ledger.py --check`.
-4. **Connect H3 to Theorem R's dimension input.** *Done in the model (§10), for a presentation `D` of `S`.* State the §2 debt row
+4. **Connect H3 to Theorem R's dimension input.** *Done in the model (§10); the presentation of `S` is built (§11).* State the §2 debt row
    (`dim H¹ = 3 + β₁(ER)`, behind `EventualRange.cycle`) for `BDH1`, and derive the `cycle`
    field from it in the model. The hull statement still waits on H4.
 5. **H4** (research-scale). Anderson–Putnam: the hull as an inverse limit of the
@@ -228,7 +228,29 @@ Every compiled declaration uses only `propext`, `Classical.choice` and `Quot.sou
 
 Not done, and not claimed:
 - **The presentation.** That `legalSeams S` is closed under interior pairs and the flap map,
-  so that a `Data` presenting `S` exists, is not proved; it is a hypothesis (`hσ`, `hL`).
+  so that a `Data` presenting `S` exists, is not proved here; it is a hypothesis (`hσ`, `hL`).
+  §11 proves it.
+- **Hypotheses of H3.** Connectivity of the complex and of the eventual-range graph, and
+  injectivity of `Mᵀ`, stay hypotheses.
+- **H4.** `dim BDH1` is the model's dimension. Reading the `cycle` field as a statement about
+  `H¹(Ω; ℚ)` needs the Čech identification, which is not formalized.
+- **C4 and the residue** are unchanged.
+
+## 11. Seventh increment: the presentation of `S`
+
+Starting revision: `main@410c0640`.
+
+| Layer | Lean ([`BargeDiamondPresentation`](../proof/PscVerif/PscVerif/BargeDiamondPresentation.lean)) | Content |
+| --- | --- | --- |
+| Placement | `place_pairs`, `place_head`, `supertile_succ`, `supertile_one` | two consecutive letters of a placed word abut, so the left one ends where the right one begins; the first letter sits at the start; the level-one supertile of `c` is `σ c` placed at `0`. |
+| Interior | `pairs_mem_legalSeams` | each consecutive pair of an image word `σ c` is a legal seam, witnessed in the level-one supertile of `c`. |
+| Flap | `flap_mem_legalSeams` | if `ba` is a legal seam with its cut at `x` in `supertile c m`, then in `supertile c (m+1)` the last tile of `σ b` ends at `β x` (by the length eigenvector) and the first tile of `σ a` starts there, so `last(σ b) · first(σ a)` is a legal seam. |
+| Presentation | `ofSubst`, `ofSubst_σ`, `ofSubst_L` | the model `Data α` with `σ := S.σ` and `L := legalSeams S`, for any length substitution on a finite alphabet. |
+| Step 4, unconditional in `S` | `ofSubst_cycle_iff`, `ofSubst_four_le_finrank_BDH1` | §10's step 4 for `ofSubst S`, with the presentation hypotheses `hσ`, `hL` discharged by `rfl`. |
+
+Every compiled declaration uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+Not done, and not claimed:
 - **Hypotheses of H3.** Connectivity of the complex and of the eventual-range graph, and
   injectivity of `Mᵀ`, stay hypotheses.
 - **H4.** `dim BDH1` is the model's dimension. Reading the `cycle` field as a statement about
