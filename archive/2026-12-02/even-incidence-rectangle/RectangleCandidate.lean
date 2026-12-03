@@ -19,15 +19,14 @@ theorem prod_first_order (c : R) (hc : ∀ x : R, x * c = c * x)
   | nil => exact ⟨0, by simp⟩
   | cons a w ih =>
     obtain ⟨z, hz⟩ := ih
-    let t := (w.map f).sum
-    refine ⟨z + f a * t + c * (f a * z), ?_⟩
     simp only [List.map_cons, List.prod_cons, List.sum_cons]
+    generalize (w.map f).sum = t at hz ⊢
+    refine ⟨z + f a * t + c * (f a * z), ?_⟩
     rw [hz]
-    change (1 + c * f a) * (1 + c * t + c * c * z) = _
     calc
       _ = 1 + c * f a + c * t + c * c * z +
-          c * (f a * c) * t + c * (f a * c) * c * z := by noncomm_ring
-      _ = _ := by rw [hc (f a)]; noncomm_ring
+          c * (f a * c) * t + c * (f a * c * c) * z := by noncomm_ring
+      _ = _ := by rw [hc (f a * c), hc (f a)]; noncomm_ring
 
 theorem even_sum_product (k : R) (hk : ∀ x : R, x * k = k * x)
     (f : α → R) (w : List α) (y : R) (hy : (w.map f).sum = 2 * y) :
@@ -147,6 +146,7 @@ end RectangleGeometryDraft
 open Psc.PeriodicPartnerReflection
 open Psc.PeriodicPartnerFixedPointHull Psc.PeriodicPartnerFixedPointParity
 open Psc.PeriodicPartnerFixedPointClassification
+open Psc.PeriodicPartnerSelection
 namespace TwinRectangleEndpointDraft
 variable {S : LengthSubst (Fin 3)}
 
