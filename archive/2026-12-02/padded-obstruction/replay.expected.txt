@@ -1,0 +1,7 @@
+binary rectangles 1296 branch-normalized 82 noncyclically-reduced refusals 1214
+dense matrix padding conjugacy comparisons 6642
+nonunit incidence cubic (trace,e2,det) (2, -2, 2)
+nonunit incidence cubic (trace,e2,det) (2, -1, 2)
+nonunit incidence cubic (trace,e2,det) (3, -2, 3)
+nonunit word-power obstructions 1164 full target refresh entries 4320
+negative controls PASS (identity padded, reducible nonunit, Fibonacci squared leading fixed)

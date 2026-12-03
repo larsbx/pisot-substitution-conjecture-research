@@ -562,6 +562,11 @@ by deleting it.
   exists in the repository or the archive. Superseded by the exact
   formal-overlap carrier census. · `formal-overlap-carriers-2026-10-04.md` §1
 
+- 2026-12-02 · #675 rectangle padding figure 16502 withdrawn as executable
+  evidence: original domain/count convention missing; replacement counts
+  assignments on a declared domain, not distinct rectangles. ·
+  `../archive/2026-12-02/even-incidence-rectangle/README.md` (Evidence).
+
 ## 5. Finite observations worth not recomputing
 
 - 2026-10-04 · Formal carriers: 13,260 on the corpus (6,078 realized, 7,182
@@ -637,6 +642,20 @@ by deleting it.
   isolates the successor check, and the literal-address correspondence
   makes that check sufficient for a prescribed ray pair. ·
   `c4-marker-reachability-2026-11-20.md`, Lean correspondence
+
+- 2026-12-02 · #675 rectangle calibration: independent replay verifies 4686
+  ternary detector/Magnus cases, 5200 binary word/morphism cases, 13200
+  depth refreshes, 50625 rectangles and 831 identity loops; explicit new
+  padding domain gives 67311 identity assignments and 49794 nonidentity
+  controls. Odd incidence, small modulus, zero-abelianization commutator
+  and cut-sign controls replay. Mojo driver/test proposed, native receipt
+  pending (compiler unavailable); detector/contraction and normal-form
+  Lean instantiations and geometry-to-RectangleOrigin remain open. No
+  Theorem R(4), H3/H4, C4 or PSC promotion. ·
+  `../archive/2026-12-02/even-incidence-rectangle/README.md` and
+  `replay.expected.txt` in that archive.
+
+- 2026-12-03 · Literal signed-run binding after #683: positive-length runs by construction, reconstruction by prepend induction, reducedness implies adjacent distinct labels, unit evaluation respects append and powers. Independent bounded replay enumerates 9,331 signed ternary words through length five (4,687 reduced including empty, 4,644 refused), 135,727 contiguous partitions, 14,058 two-sided generator unit checks, 4,686 literal matrix bindings and nonzero corners. Twenty Lean endpoints proposed, not compiled locally; free-group quotient binding, leading coefficient and tensor/hull composition remain open. No claim promotion. · `archive/2026-12-02/padded-obstruction/LiteralRunBindingDraft.lean`, `check_literal_binding.py`, `literal-binding.expected.txt`.
 
 ## 6. Tooling pitfalls
 
@@ -772,6 +791,8 @@ by deleting it.
   paths where each merge differs from its main-side parent and replay those as
   an ordinary commit; afterwards check that every file `main` never touched is
   byte-identical to the old head. · PR #576 rebase comment
+
+- 2026-12-03 · Archived #681/#683 Lean replay first failed at a `/-!` module documentation command before imports (jobs 143941526497 and 143959449716); use ordinary comments before imports or move module docs after imports. Four header-only corrections proposed, without weakening audits; fresh Lean replay pending. #679's native research checks passed (run 47005255300). · `archive/2026-12-02/nonunit-galois-refresh/` and `archive/2026-12-02/padded-obstruction/`.
 
 ## 7. Review outcomes
 
@@ -3609,3 +3630,22 @@ claim-ledger promotion. Evidence: `docs/occurrence-path-replay-2026-10-16.md`,
 - **2026-11-30 — the net-two cell closes by the same rotation, and least end net four is sharp.** With a gain of one per s-window and threshold zero, the rotation lemma refutes "all s-gaps have net at least one" whenever no width-(s-1) omission has net at most one. A net-two end omission followed by an s-gap of net at most zero lowers the rank, so `exists_admissible_exit` covers every cell with least end net at most three. The decide-checked list `sharpness` (s = 12, L = 30, least end net four) has every width-11 omission of net at least four, so it has no exit of any of the four #664 route types; do not search for a uniform statement at net four with these moves. [Note](bh-nine-deficit-uniform-selection-2026-11-30.md).
 
 - **2026-12-01 — tilted rotation: one Lean theorem for every cell up to a centre bound; correction of the 2026-11-30 "net four is sharp" entry.** With e the least width-(s-1) omission net and K = L - (s-1), G = s + e - 2, running the rotation lemma on T(x) = K S(x) + (e-2) x gives a return gap of G ranks with net at most 2 - e whenever K(e-3) < (e-2)G (`exists_return_of_least`); for e <= 3 this always holds, so any omission of net <= 3, end or interior, yields an exit. Correction: the list `sharpness` (now `residual`) has no exit with entry net <= 3, but it does exit through net-five and net-four returns; the earlier entry's "no exit of any of the four #664 route types" holds only for entry nets <= 3. The real residual is least net 4..6 with a long centre: at s = 12, L = 202 no chart path of depth <= 2 exists and a depth-three path needs a T -> T drain move (gap of t ranks, T(2+a,t) -> T(2+p, t-1-a+w)). [Note](bh-nine-deficit-uniform-selection-2026-11-30.md).
+
+- **2026-12-02 — H3 in relative form and the Fibonacci limit are in Lean.** Eventual ranges preserve exactness for equivariant maps of finite-dimensional rational spaces, so along a five-term exact sequence their dimensions have alternating sum zero; the one lemma needed is that every power of an endomorphism is onto an invariant subspace of its eventual range. The relative sequence `0 → H⁰(K) → H⁰(S) → ℚ^α → H¹(K) → H¹(S) → 0` of the flap subgraph is exact and equivariant, which gives `dim BDH1 + e₀(S) = rank_∞(Mᵀ) + e₁(S) + 1` on a connected complex, with stable rank `|α|` for injective `Mᵀ`. The Fibonacci cochain map is onto modulo coboundaries, so `dim BDH1(fib) = 2`. The comparison `e_q(S) = β_q(ER)` remains, so `3 + β₁(ER)` is not yet compiled; H4, C4 and PSC status are unchanged. Locators: [research path and foundations, §8](c4-rank-two-research-path-and-foundations-2026-11-30.md#8-fourth-increment-h3-in-relative-form-the-fibonacci-limit), `PscVerif.BargeDiamondRelative`.
+
+- **2026-12-02 — H3 is complete in the Barge–Diamond model: `dim BDH1 = |α| + β₁(ER)`.** A graph endomorphism of a finite graph has an idempotent positive iterate on vertices and edges together; its image is the eventual subgraph, whose vertices and edges are exactly the periodic ones. The graph retracts onto it, so the eventual range of the pullback on `H^q` has the dimension of `H^q` of the eventual subgraph. On the flap subgraph this turns the relative formula into `dim BDH1 + β₀(ER) = rank_∞(Mᵀ) + β₁(ER) + 1`, and with injective `Mᵀ` and connected `ER` into `dim BDH1 = |α| + β₁(ER)` (`3 + β₁(ER)` for three letters). Pitfall: rewriting a subtype's value under its membership proof fails ("motive is not type correct"); `subst` the witness equation instead. Matching `ER` with Theorem R's `EventualRange` (step 4), H4, C4 and PSC status are unchanged. Locators: [research path and foundations, §9](c4-rank-two-research-path-and-foundations-2026-11-30.md#9-fifth-increment-the-eventual-range-graph-h3-complete-in-the-model), `PscVerif.BargeDiamondEventual`.
+
+- **2026-12-02 — signed drain replay and boundary correction (written candidate).** #671's undocumented L=202 witness is independently reconstructed; exhaustive depth-three signed Q/T replay gives no lower-rank chart at depths one or two and five at depth three. The untilted rotation at threshold -1 forces negative drain windows for least omission net >=3, with no size bound. General high T return needs an additional lower-counter selection at t=12,a=2,w=-9; the sliding-window correction is documented. The one-edge T descent counterexample at L=25,t=20 does not refute two-edge descent. Python calibration only; no Lean or claim promotion. [Note and replay](bh-nine-deficit-signed-drain-2026-12-02.md).
+
+- **2026-12-02 — Theorem R's `cycle` field is equivalent to `dim BDH1 ≥ 4` in the model.** For ternary data the model's eventual subgraph of the flap graph is isomorphic to Theorem R's eventual-range graph with the vertex tags swapped, since a flap is periodic exactly when both of its letters are; mutually inverse graph morphisms give equal `β₁`. With H3 (`dim BDH1 = 3 + β₁(ER)`) and the existing `cycle_iff_finrank_H1`, the cycle bound `|L| + |R| ≤ |E|` holds iff `dim BDH1 ≥ 4`, also for a length substitution presented by the data (same images, language `legalSeams S`). The presentation's closure properties, the connectivity and nonsingularity hypotheses, and H4 remain; no C4/PSC status changes. Locators: [research path and foundations, §10](c4-rank-two-research-path-and-foundations-2026-11-30.md#10-sixth-increment-h3-meets-theorem-rs-eventual-range), `PscVerif.BargeDiamondTheoremR`.
+
+- **2026-12-02 — positive complementary-gap chain removes the high-T centre-size restriction (written candidate).** If every length-j gap is positive, the negated prefix walk and #671's rotation lemma force a positive gap of each length 1..L-j+1. After a T return, Q-to-Q complementary cuts lower the counter, with a guarded Q-to-T cut at q=t=12,b=2,w=11 to avoid underflow. The deficit budget gives at most six cuts; composition with prior high-Q and boundary routes reaches counters <=11. Exact replay: 51,000 high-T roots and 91,272 complete high reductions; depth-three witness refutes uniform two-cut descent. Counter-zero charts have no Q/T child; no Q/T chart has a one-edge common-start terminal. The new Lean candidate is archived, not imported or kernel-checked. [Derivation, replay and candidate](bh-nine-deficit-positive-chain-2026-12-02.md).
+
+- 2026-12-02 — Nonunit seam-cycle spectral continuation: the existing ternary Galois transitivity and diagonalization interfaces suffice for the written fixed-tensor obstruction; a separate candidate replay preserves the scoped audit's refusal of whole-Mathlib imports. The signed coefficient replay distinguishes singular refresh (possible degree annihilation), wrong transpose, insufficient truncation and reducible/unit cases. See [archived candidate and bounded replay](../archive/2026-12-02/nonunit-galois-refresh/README.md). No proof-bank or governed claim promotion.
+
+- **2026-12-02 — Padded nonunit obstruction, first staged formal replay.** Complementary upper/lower bandwidth filters give a unique tight path at maximum displacement and a central leading corner at minimum positive degree. The written signed-run detector and spectral refresh contradiction remain conditional on the named hull contracts and outstanding Lean bindings. The archived foundational slice has a fresh 19-endpoint axiom gate; exact bounded controls replay 1296 rectangles, 6642 padding identities, 1164 nonunit word-power tests and 4320 refresh entries, with unit/reducible negative controls. [Candidate and reproducible evidence](../archive/2026-12-02/padded-obstruction/README.md). No proof-bank or PSC promotion.
+
+- **2026-12-03 — Every length substitution has a Barge–Diamond presentation.** Consecutive letters of an image word `σ c` abut in the level-one supertile of `c`, so they are legal seams. If `ba` is a legal seam with cut `x` in `supertile c m`, inflating one level places the last tile of `σ b` ending at `β x` (length eigenvector) and the first tile of `σ a` starting there, so the flap `last(σ b) · first(σ a)` is legal. Hence `ofSubst S` (`σ := S.σ`, `L := legalSeams S`) is a model, and step 4 holds for it with the presentation hypotheses discharged by `rfl`. Connectivity, nonsingularity, H4, C4 and PSC status are unchanged. Locators: [research path and foundations, §11](c4-rank-two-research-path-and-foundations-2026-11-30.md#11-seventh-increment-the-presentation-of-s), `PscVerif.BargeDiamondPresentation`.
+
+- **2026-12-03 — Primitivity connects the Barge–Diamond complex.** Consecutive letters of `σᵏ(c)` abut in `supertile c k`, so they are legal seams. A tile joins the start of a letter to its end, and a seam `ba` joins the end of `b` to the start of `a`, so all letters of `σᵏ(c)` are linked. If one `σᵏ(c)` contains every letter, the complex of `ofSubst S` is connected, and step 4 drops the hypothesis `hc`. Injectivity of `Mᵀ`, connectivity of the eventual-range graph, H4, C4 and PSC status are unchanged. Locators: [research path and foundations, §12](c4-rank-two-research-path-and-foundations-2026-11-30.md#12-eighth-increment-primitivity-connects-the-complex), `PscVerif.BargeDiamondConnected`.
+

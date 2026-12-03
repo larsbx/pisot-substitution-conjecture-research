@@ -8440,6 +8440,286 @@
       "declaration": "theorem permuted_prefixes_are_allowed :"
     },
     {
+      "name": "Psc.BDCohomology.pairs_iterWord_mem_legalSeams",
+      "module": "PscVerif.BargeDiamondConnected",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondConnected.lean",
+      "line": 29,
+      "declaration": "theorem pairs_iterWord_mem_legalSeams (k : ℕ) (c : α) :"
+    },
+    {
+      "name": "Psc.BDCohomology.tile_linked",
+      "module": "PscVerif.BargeDiamondConnected",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondConnected.lean",
+      "line": 43,
+      "declaration": "theorem tile_linked (D : Data α) (a : α) : Linked D (.inl a) (.inr a) :="
+    },
+    {
+      "name": "Psc.BDCohomology.seam_linked",
+      "module": "PscVerif.BargeDiamondConnected",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondConnected.lean",
+      "line": 47,
+      "declaration": "theorem seam_linked (D : Data α) {p : α × α} (hp : p ∈ D.L) :"
+    },
+    {
+      "name": "Psc.BDCohomology.word_linked",
+      "module": "PscVerif.BargeDiamondConnected",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondConnected.lean",
+      "line": 53,
+      "declaration": "theorem word_linked (D : Data α) : ∀ (w : List α) (hw : w ≠ []), (∀ p ∈ pairs w, p ∈ D.L) →"
+    },
+    {
+      "name": "Psc.BDCohomology.ofSubst_connected",
+      "module": "PscVerif.BargeDiamondConnected",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondConnected.lean",
+      "line": 67,
+      "declaration": "theorem ofSubst_connected (hfull : ∃ k c, ∀ a, a ∈ S.iterWord k c) :"
+    },
+    {
+      "name": "Psc.BDCohomology.ofSubst_cycle_iff'",
+      "module": "PscVerif.BargeDiamondConnected",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondConnected.lean",
+      "line": 85,
+      "declaration": "theorem ofSubst_cycle_iff' (hfull : ∃ k c, ∀ a, a ∈ S.iterWord k c)"
+    },
+    {
+      "name": "Psc.BDCohomology.ofSubst_four_le_finrank_BDH1'",
+      "module": "PscVerif.BargeDiamondConnected",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondConnected.lean",
+      "line": 95,
+      "declaration": "theorem ofSubst_four_le_finrank_BDH1' (hfull : ∃ k c, ∀ a, a ∈ S.iterWord k c)"
+    },
+    {
+      "name": "Psc.BDCohomology.exists_idempotent_iterate",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 36,
+      "declaration": "theorem exists_idempotent_iterate {X : Type*} [Finite X] (g : X → X) :"
+    },
+    {
+      "name": "Psc.BDCohomology.mem_range_iterate_iff",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 57,
+      "declaration": "theorem mem_range_iterate_iff {X : Type*} (g : X → X) {N : ℕ} (hN : 0 < N)"
+    },
+    {
+      "name": "Psc.BDCohomology.GHom.cob_comm",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 111,
+      "declaration": "theorem GHom.cob_comm (f : GHom s t s' t') :"
+    },
+    {
+      "name": "Psc.BDCohomology.GHom.pull₀_comp",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 131,
+      "declaration": "theorem GHom.pull₀_comp (g : GHom s' t' s'' t'') (f : GHom s t s' t') :"
+    },
+    {
+      "name": "Psc.BDCohomology.GHom.pull₁_comp",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 135,
+      "declaration": "theorem GHom.pull₁_comp (g : GHom s' t' s'' t'') (f : GHom s t s' t') :"
+    },
+    {
+      "name": "Psc.BDCohomology.GHom.pull₀_id",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 141,
+      "declaration": "theorem GHom.pull₀_id : (GHom.id s t).pull₀ = LinearMap.id := rfl"
+    },
+    {
+      "name": "Psc.BDCohomology.GHom.pull₁_id",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 144,
+      "declaration": "theorem GHom.pull₁_id : (GHom.id s t).pull₁ = LinearMap.id := by"
+    },
+    {
+      "name": "Psc.BDCohomology.GHom.pull₀_iter",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 149,
+      "declaration": "theorem GHom.pull₀_iter (f : GHom s t s t) (n : ℕ) : (f.iter n).pull₀ = f.pull₀ ^ n := by"
+    },
+    {
+      "name": "Psc.BDCohomology.GHom.pull₁_iter",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 159,
+      "declaration": "theorem GHom.pull₁_iter (f : GHom s t s t) (n : ℕ) : (f.iter n).pull₁ = f.pull₁ ^ n := by"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_range_of_retract",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 178,
+      "declaration": "theorem finrank_range_of_retract [FiniteDimensional ℚ Y] (a : X →ₗ[ℚ] Y) (b : Y →ₗ[ℚ] X)"
+    },
+    {
+      "name": "Psc.BDCohomology.eventualRange_eq_of_idempotent",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 190,
+      "declaration": "theorem eventualRange_eq_of_idempotent [FiniteDimensional ℚ X] (A : X →ₗ[ℚ] X) {N : ℕ}"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_eventualRange_of_retract",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 200,
+      "declaration": "theorem finrank_eventualRange_of_retract [FiniteDimensional ℚ X] [FiniteDimensional ℚ Y]"
+    },
+    {
+      "name": "Psc.BDCohomology.exists_idempotent_iter",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 224,
+      "declaration": "theorem exists_idempotent_iter : ∃ n, 0 < n ∧ f.fV^[n] ∘ f.fV^[n] = f.fV^[n] ∧"
+    },
+    {
+      "name": "Psc.BDCohomology.idemN_pos",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 238,
+      "declaration": "theorem idemN_pos : 0 < idemN f := (exists_idempotent_iter f).choose_spec.1"
+    },
+    {
+      "name": "Psc.BDCohomology.idem_V",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 243,
+      "declaration": "theorem idem_V (v : V) : (idem f).fV ((idem f).fV v) = (idem f).fV v :="
+    },
+    {
+      "name": "Psc.BDCohomology.idem_E",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 246,
+      "declaration": "theorem idem_E (e : E) : (idem f).fE ((idem f).fE e) = (idem f).fE e :="
+    },
+    {
+      "name": "Psc.BDCohomology.mem_evV_iff",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 256,
+      "declaration": "theorem mem_evV_iff (v : V) : v ∈ EvV f ↔ ∃ k, 0 < k ∧ f.fV^[k] v = v :="
+    },
+    {
+      "name": "Psc.BDCohomology.mem_evE_iff",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 260,
+      "declaration": "theorem mem_evE_iff (e : E) : e ∈ EvE f ↔ ∃ k, 0 < k ∧ f.fE^[k] e = e :="
+    },
+    {
+      "name": "Psc.BDCohomology.pull₀_idem",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 280,
+      "declaration": "theorem pull₀_idem : (idem f).pull₀ = (evProj f).pull₀ ∘ₗ (evIncl f).pull₀ := rfl"
+    },
+    {
+      "name": "Psc.BDCohomology.pull₁_idem",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 282,
+      "declaration": "theorem pull₁_idem : (idem f).pull₁ = (evProj f).pull₁ ∘ₗ (evIncl f).pull₁ := by"
+    },
+    {
+      "name": "Psc.BDCohomology.pull₀_retract",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 285,
+      "declaration": "theorem pull₀_retract : (evIncl f).pull₀ ∘ₗ (evProj f).pull₀ = LinearMap.id := by"
+    },
+    {
+      "name": "Psc.BDCohomology.pull₁_retract",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 290,
+      "declaration": "theorem pull₁_retract : (evIncl f).pull₁ ∘ₗ (evProj f).pull₁ = LinearMap.id := by"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_eventualRange_pull₀",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 298,
+      "declaration": "theorem finrank_eventualRange_pull₀ :"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_eventualRange_pull₁",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 305,
+      "declaration": "theorem finrank_eventualRange_pull₁ :"
+    },
+    {
+      "name": "Psc.BDCohomology.end₂_eq",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 326,
+      "declaration": "theorem end₂_eq : end₂ D = (flapHom D).pull₀ :="
+    },
+    {
+      "name": "Psc.BDCohomology.end₅_eq",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 329,
+      "declaration": "theorem end₅_eq : end₅ D = (flapHom D).pull₁ := by"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_BDH1_ER",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 345,
+      "declaration": "theorem finrank_BDH1_ER [Nonempty α] (hc : Connected (bdSrc D) (bdTgt D)) :"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_BDH1_eq",
+      "module": "PscVerif.BargeDiamondEventual",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "line": 358,
+      "declaration": "theorem finrank_BDH1_eq [Nonempty α] (hc : Connected (bdSrc D) (bdTgt D))"
+    },
+    {
       "name": "Psc.BDCohomology.exists_eventualRange_eq",
       "module": "PscVerif.BargeDiamondModel",
       "private": false,
@@ -8646,6 +8926,534 @@
       "source": "proof/PscVerif/PscVerif/BargeDiamondModel.lean",
       "line": 380,
       "declaration": "theorem fib_finrank_bdH1 : finrank ℚ (H1 (bdSrc fib) (bdTgt fib)) = 2 := by"
+    },
+    {
+      "name": "Psc.BDCohomology.place_pairs",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 26,
+      "declaration": "theorem place_pairs : ∀ (w : List α) (x : ℝ), ∀ p ∈ pairs w,"
+    },
+    {
+      "name": "Psc.BDCohomology.place_head",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 38,
+      "declaration": "theorem place_head {w : List α} (hw : w ≠ []) (x : ℝ) : (w.head hw, x) ∈ S.place w x := by"
+    },
+    {
+      "name": "Psc.BDCohomology.supertile_succ",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 42,
+      "declaration": "theorem supertile_succ (c : α) (m : ℕ) :"
+    },
+    {
+      "name": "Psc.BDCohomology.supertile_one",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 46,
+      "declaration": "theorem supertile_one (c : α) : S.supertile c 1 = {q | q ∈ S.place (S.σ c) 0} := by"
+    },
+    {
+      "name": "Psc.BDCohomology.pairs_mem_legalSeams",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 53,
+      "declaration": "theorem pairs_mem_legalSeams (c : α) : ∀ p ∈ pairs (S.σ c), p ∈ legalSeams S := by"
+    },
+    {
+      "name": "Psc.BDCohomology.flap_mem_legalSeams",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 61,
+      "declaration": "theorem flap_mem_legalSeams {p : α × α} (hp : p ∈ legalSeams S) :"
+    },
+    {
+      "name": "Psc.BDCohomology.ofSubst_σ",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 87,
+      "declaration": "@[simp] theorem ofSubst_σ : (ofSubst S).σ = S.σ := rfl"
+    },
+    {
+      "name": "Psc.BDCohomology.ofSubst_L",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 89,
+      "declaration": "@[simp] theorem ofSubst_L : (ofSubst S).L = legalSeams S := rfl"
+    },
+    {
+      "name": "Psc.BDCohomology.ofSubst_cycle_iff",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 97,
+      "declaration": "theorem ofSubst_cycle_iff (hc : Connected (bdSrc (ofSubst S)) (bdTgt (ofSubst S)))"
+    },
+    {
+      "name": "Psc.BDCohomology.ofSubst_four_le_finrank_BDH1",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 107,
+      "declaration": "theorem ofSubst_four_le_finrank_BDH1 (hc : Connected (bdSrc (ofSubst S)) (bdTgt (ofSubst S)))"
+    },
+    {
+      "name": "Psc.BDCohomology.eventualRange_eq_top_of_surjective",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 41,
+      "declaration": "theorem eventualRange_eq_top_of_surjective {A : V →ₗ[ℚ] V} (h : Function.Surjective A) :"
+    },
+    {
+      "name": "Psc.BDCohomology.exists_pow_preimage",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 49,
+      "declaration": "theorem exists_pow_preimage [FiniteDimensional ℚ V] (A : V →ₗ[ℚ] V) {S : Submodule ℚ V}"
+    },
+    {
+      "name": "Psc.BDCohomology.map_eventualRange_le",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 69,
+      "declaration": "theorem map_eventualRange_le {A : U →ₗ[ℚ] U} {B : V →ₗ[ℚ] V} {f : U →ₗ[ℚ] V}"
+    },
+    {
+      "name": "Psc.BDCohomology.ker_inf_eventualRange",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 78,
+      "declaration": "theorem ker_inf_eventualRange [FiniteDimensional ℚ U] [FiniteDimensional ℚ V]"
+    },
+    {
+      "name": "Psc.BDCohomology.map_eventualRange_eq",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 100,
+      "declaration": "theorem map_eventualRange_eq [FiniteDimensional ℚ V] [FiniteDimensional ℚ W]"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_eventualRange_split",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 115,
+      "declaration": "theorem finrank_eventualRange_split [FiniteDimensional ℚ U] [FiniteDimensional ℚ V]"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_map_of_injective",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 131,
+      "declaration": "theorem finrank_map_of_injective {f : U →ₗ[ℚ] V} (hf : Function.Injective f) (S : Submodule ℚ U) :"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_eventualRange_five",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 138,
+      "declaration": "theorem finrank_eventualRange_five"
+    },
+    {
+      "name": "Psc.BDCohomology.bdMap₁_inl",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 168,
+      "declaration": "@[simp] theorem bdMap₁_inl (φ : BDEdge D → ℚ) (a : α) :"
+    },
+    {
+      "name": "Psc.BDCohomology.bdMap₁_inr",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 172,
+      "declaration": "@[simp] theorem bdMap₁_inr (φ : BDEdge D → ℚ) (p : ↥D.L) :"
+    },
+    {
+      "name": "Psc.BDCohomology.fib_edge_cases",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 185,
+      "declaration": "private theorem fib_edge_cases (e : BDEdge fib) :"
+    },
+    {
+      "name": "Psc.BDCohomology.cob",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 193,
+      "declaration": "private theorem cob (ψ : BDVertex (Fin 2) → ℚ) (e : BDEdge fib) :"
+    },
+    {
+      "name": "Psc.BDCohomology.fib_bdH1Map_surjective",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 198,
+      "declaration": "theorem fib_bdH1Map_surjective : Function.Surjective (bdH1Map fib) := by"
+    },
+    {
+      "name": "Psc.BDCohomology.fib_finrank_BDH1",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 214,
+      "declaration": "theorem fib_finrank_BDH1 : finrank ℚ (BDH1 fib) = 2 := by"
+    },
+    {
+      "name": "Psc.BDCohomology.flapVal_of_mem",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 275,
+      "declaration": "theorem flapVal_of_mem (φ : BDEdge D → ℚ) (p : ↥D.L) : flapVal D φ p.1 = φ (.inr p) := by"
+    },
+    {
+      "name": "Psc.BDCohomology.flapRes_δK",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 278,
+      "declaration": "theorem flapRes_δK : flapRes D ∘ₗ δK D = δS D := rfl"
+    },
+    {
+      "name": "Psc.BDCohomology.flapMap_δS",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 280,
+      "declaration": "theorem flapMap_δS : flapMap D ∘ₗ δS D = δS D ∘ₗ bdMap₀ D := rfl"
+    },
+    {
+      "name": "Psc.BDCohomology.flapRes_bdMap₁",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 282,
+      "declaration": "theorem flapRes_bdMap₁ : flapRes D ∘ₗ bdMap₁ D = flapMap D ∘ₗ flapRes D := by"
+    },
+    {
+      "name": "Psc.BDCohomology.bdMap₁_tileExt",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 285,
+      "declaration": "theorem bdMap₁_tileExt : bdMap₁ D ∘ₗ tileExt D = tileExt D ∘ₗ incT D := by"
+    },
+    {
+      "name": "Psc.BDCohomology.incT_tileCob",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 297,
+      "declaration": "theorem incT_tileCob {ψ : BDVertex α → ℚ} (hψ : δS D ψ = 0) :"
+    },
+    {
+      "name": "Psc.BDCohomology.ker_δK_le",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 308,
+      "declaration": "theorem ker_δK_le : LinearMap.ker (δK D) ≤ LinearMap.ker (δS D) := fun ψ hψ => by"
+    },
+    {
+      "name": "Psc.BDCohomology.rel₁_equiv",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 344,
+      "declaration": "theorem rel₁_equiv : end₂ D ∘ₗ rel₁ D = rel₁ D ∘ₗ end₁ D := rfl"
+    },
+    {
+      "name": "Psc.BDCohomology.rel₂_equiv",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 346,
+      "declaration": "theorem rel₂_equiv : incT D ∘ₗ rel₂ D = rel₂ D ∘ₗ end₂ D := by"
+    },
+    {
+      "name": "Psc.BDCohomology.rel₃_equiv",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 350,
+      "declaration": "theorem rel₃_equiv : bdH1Map D ∘ₗ rel₃ D = rel₃ D ∘ₗ incT D := by"
+    },
+    {
+      "name": "Psc.BDCohomology.rel₄_equiv",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 356,
+      "declaration": "theorem rel₄_equiv : end₅ D ∘ₗ rel₄ D = rel₄ D ∘ₗ bdH1Map D := by"
+    },
+    {
+      "name": "Psc.BDCohomology.δK_inl",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 366,
+      "declaration": "theorem δK_inl (ψ : BDVertex α → ℚ) (a : α) : δK D ψ (.inl a) = tileCob ψ a := rfl"
+    },
+    {
+      "name": "Psc.BDCohomology.δK_inr",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 367,
+      "declaration": "theorem δK_inr (ψ : BDVertex α → ℚ) (p : ↥D.L) : δK D ψ (.inr p) = δS D ψ p := rfl"
+    },
+    {
+      "name": "Psc.BDCohomology.rel₁_injective",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 369,
+      "declaration": "theorem rel₁_injective : Function.Injective (rel₁ D) := Submodule.inclusion_injective _"
+    },
+    {
+      "name": "Psc.BDCohomology.rel_exact₂",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 371,
+      "declaration": "theorem rel_exact₂ : LinearMap.range (rel₁ D) = LinearMap.ker (rel₂ D) := by"
+    },
+    {
+      "name": "Psc.BDCohomology.rel_exact₃",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 382,
+      "declaration": "theorem rel_exact₃ : LinearMap.range (rel₂ D) = LinearMap.ker (rel₃ D) := by"
+    },
+    {
+      "name": "Psc.BDCohomology.rel_exact₄",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 397,
+      "declaration": "theorem rel_exact₄ : LinearMap.range (rel₃ D) = LinearMap.ker (rel₄ D) := by"
+    },
+    {
+      "name": "Psc.BDCohomology.rel₄_surjective",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 420,
+      "declaration": "theorem rel₄_surjective : Function.Surjective (rel₄ D) := by"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_relative",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 428,
+      "declaration": "theorem finrank_relative :"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_eventualRange_end₁",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 437,
+      "declaration": "theorem finrank_eventualRange_end₁ [Nonempty α] (hc : Connected (bdSrc D) (bdTgt D)) :"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_eventualRange_incT",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 449,
+      "declaration": "theorem finrank_eventualRange_incT (hM : Function.Injective (incT D)) :"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_BDH1_relative",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 457,
+      "declaration": "theorem finrank_BDH1_relative [Nonempty α] (hc : Connected (bdSrc D) (bdTgt D)) :"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_BDH1_nonsingular",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 467,
+      "declaration": "theorem finrank_BDH1_nonsingular [Nonempty α] (hc : Connected (bdSrc D) (bdTgt D))"
+    },
+    {
+      "name": "Psc.BDCohomology.fib_incT_injective",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 475,
+      "declaration": "theorem fib_incT_injective : Function.Injective (incT fib) := by"
+    },
+    {
+      "name": "Psc.BDCohomology.fib_relative",
+      "module": "PscVerif.BargeDiamondRelative",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "line": 488,
+      "declaration": "theorem fib_relative :"
+    },
+    {
+      "name": "Psc.BDCohomology.GHom.pull₁_eq_id",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 41,
+      "declaration": "theorem GHom.pull₁_eq_id (f : GHom s t s t) (hE : ∀ e, f.fE e = e) :"
+    },
+    {
+      "name": "Psc.BDCohomology.finrank_H1_eq_of_iso",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 50,
+      "declaration": "theorem finrank_H1_eq_of_iso (f : GHom s t s' t') (g : GHom s' t' s t)"
+    },
+    {
+      "name": "Psc.BDCohomology.GHom.connected",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 59,
+      "declaration": "theorem GHom.connected (f : GHom s t s' t') (hf : Surjective f.fV) (hc : Connected s t) :"
+    },
+    {
+      "name": "Psc.BDCohomology.sumMap_iterate",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 80,
+      "declaration": "theorem sumMap_iterate {β γ : Type*} (f : β → β) (g : γ → γ) (k : ℕ) :"
+    },
+    {
+      "name": "Psc.BDCohomology.flapF_iterate",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 86,
+      "declaration": "theorem flapF_iterate (k : ℕ) (p : ↥D.L) :"
+    },
+    {
+      "name": "Psc.BDCohomology.periodic_iff",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 92,
+      "declaration": "private theorem periodic_iff {g : Fin 3 → Fin 3} {x : Fin 3} :"
+    },
+    {
+      "name": "Psc.BDCohomology.mem_evV_inl",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 96,
+      "declaration": "theorem mem_evV_inl (a : Fin 3) :"
+    },
+    {
+      "name": "Psc.BDCohomology.mem_evV_inr",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 101,
+      "declaration": "theorem mem_evV_inr (b : Fin 3) :"
+    },
+    {
+      "name": "Psc.BDCohomology.mem_evE_iff_eventual",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 106,
+      "declaration": "theorem mem_evE_iff_eventual (p : ↥D.L) :"
+    },
+    {
+      "name": "Psc.BDCohomology.ofEv_surjective",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 145,
+      "declaration": "theorem ofEv_surjective : Surjective (ofEv D).fV := by"
+    },
+    {
+      "name": "Psc.BDCohomology.toEv_surjective",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 150,
+      "declaration": "theorem toEv_surjective : Surjective (toEv D).fV := by"
+    },
+    {
+      "name": "Psc.BDCohomology.betti₁ER_eq",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 156,
+      "declaration": "theorem betti₁ER_eq :"
+    },
+    {
+      "name": "Psc.BDCohomology.cycle_iff_four_le_finrank_BDH1",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 163,
+      "declaration": "theorem cycle_iff_four_le_finrank_BDH1 (hc : Connected (bdSrc D) (bdTgt D))"
+    },
+    {
+      "name": "Psc.BDCohomology.last_eq",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 183,
+      "declaration": "theorem last_eq (hσ : D.σ = S.σ) : D.last = S.lastLetter := by"
+    },
+    {
+      "name": "Psc.BDCohomology.first_eq",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 189,
+      "declaration": "theorem first_eq (hσ : D.σ = S.σ) : D.first = S.firstLetter := by"
+    },
+    {
+      "name": "Psc.BDCohomology.eventualRange_cycle_iff",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 198,
+      "declaration": "theorem eventualRange_cycle_iff (hσ : D.σ = S.σ) (hL : D.L = legalSeams S)"
+    },
+    {
+      "name": "Psc.BDCohomology.four_le_finrank_BDH1",
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "line": 210,
+      "declaration": "theorem four_le_finrank_BDH1 (hσ : D.σ = S.σ) (hL : D.L = legalSeams S)"
     },
     {
       "name": "Psc.ind_self",
@@ -71430,7 +72238,7 @@
     "proof/PscVerif/ClassAZeroDefectEscapeAudit.lean": "81efe5b8745576f8f15a59a263563b31e08307e9c432e78fa2ef9021a613b2d1",
     "proof/PscVerif/EvenRankTwoAudit.lean": "cfc2c3b6dfae0305e1ab27989607917e4ffe8944a513aa861dc5ca781ba620ca",
     "proof/PscVerif/MarkerReachabilityReplay.lean": "4d21e06344eff182c78196d2f8eb815e1dbb8f517920dedf6849cc1546d831a3",
-    "proof/PscVerif/PeriodicPartnerAudit.lean": "02587eb24dcc2d178dd2ac70840e61d8675df6140f17b29af378dbfcfd610eb5",
+    "proof/PscVerif/PeriodicPartnerAudit.lean": "cc6d511d99a72b86be487ee602737f5679da6f5c790de9aab84b82f2110021cd",
     "proof/PscVerif/ProofBankAudit.lean": "7439ac51ecf1f83b356ffdd078a8cea6542a66e26cb5b6ba9c0f7063fd113824",
     "proof/PscVerif/PscVerif/A1PrimeTailCoincidence.lean": "f1c4480b95159800bb52cd42164763d01e6ab6045dc72b07874f164409a0eaf1",
     "proof/PscVerif/PscVerif/A1PrimeTailPisot.lean": "6387c221871d7b70efca50349c815fac07421bb44a28122f9157ff0652cb074f",
@@ -71475,7 +72283,12 @@
     "proof/PscVerif/PscVerif/BPrimeCore.lean": "c3cfe60af11561d1a5b54fde4b2d3281d251dbc930316f6c30ea894600b651f3",
     "proof/PscVerif/PscVerif/BargeDiamondBridge.lean": "d182a18512ffcd6989664f3e6786a0f4aa82b8ba9c03ab776321f39a415971fe",
     "proof/PscVerif/PscVerif/BargeDiamondBridgeControls.lean": "45bd1684ecbdfabdc02658405874358b5bfccd80b57d435f2c108f707b59f059",
+    "proof/PscVerif/PscVerif/BargeDiamondConnected.lean": "856a02540ddd3024d7d4276893349f9359dff8bb6e80cc86e62b19a6b965bd65",
+    "proof/PscVerif/PscVerif/BargeDiamondEventual.lean": "5738f235f2c5e94c9aff242e7393a13555e9f7ca1f4c6239f9d99967bf8f558a",
     "proof/PscVerif/PscVerif/BargeDiamondModel.lean": "ea878f89e311754b9dfaa4f850d60234f9a239f9129566897a23c6a00d2e0305",
+    "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean": "78345652e1864e919f66a594e57eb123a2b2af14ee7151b61710014d34fa7445",
+    "proof/PscVerif/PscVerif/BargeDiamondRelative.lean": "c0bfe404fc109ee5c7e4552d04fa5c1f5af863e58aa611dc798af2fc7dbcb632",
+    "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean": "5c09a90243876e02e75acf3238de818579785a00ab63970c708914b437b105ec",
     "proof/PscVerif/PscVerif/Basic.lean": "0bc7a2dfef40ef6ab7524a1655099645abf0d0637af03ae70c8111d7df0a1d64",
     "proof/PscVerif/PscVerif/BetaCarry.lean": "cfd30aaf2d00f720a9280729e7a52b6af77404c4c2aafcbf161e23c8851c0d85",
     "proof/PscVerif/PscVerif/BetaFactorBounded.lean": "cf1f4c14e26fdb793c3a466d2d113cdff8c9ecb7452a67762282d2b8ebb00eec",
@@ -71830,7 +72643,7 @@
     "proof/PscVerif/PscVerif/Wielandt.lean": "9ce9994e540f660f451ee6a364fb665d25c7422d3f0b1c7ffdf66fb8cd71f6d6",
     "proof/PscVerif/PscVerif/WordComplexity.lean": "f9cdd56ece62dc3b004e42cbbc2a38b28c4522de98a6066d7a77db797704f649",
     "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean": "16b97726f11014e8f3086e1471858c8ea23d77a703c7680173b4dfd817af35f8",
-    "proof/PscVerif/PscVerif.lean": "f4b10710c86511104bd5e17ae7d78853d0e42f38b3fe522af47b82f2bf392cf3",
+    "proof/PscVerif/PscVerif.lean": "f8abd5851710adc31df861555566bcbd34264525ebab192b881f635deeeca5ff",
     "proof/PscVerif/lake-manifest.json": "7089f781dcbac1c268efbdb6af6822c1c46bf6a03230dd47168bcdbb75718fc2",
     "proof/PscVerif/lakefile.toml": "6e29b8d31552dad97a477c6ce60b016c3370d856886a4498a85e78a712e3489a",
     "proof/PscVerif/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88",
