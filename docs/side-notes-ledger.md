@@ -655,6 +655,8 @@ by deleting it.
   `../archive/2026-12-02/even-incidence-rectangle/README.md` and
   `replay.expected.txt` in that archive.
 
+- 2026-12-03 · Literal signed-run binding after #683: positive-length runs by construction, reconstruction by prepend induction, reducedness implies adjacent distinct labels, unit evaluation respects append and powers. Independent bounded replay enumerates 9,331 signed ternary words through length five (4,687 reduced including empty, 4,644 refused), 135,727 contiguous partitions, 14,058 two-sided generator unit checks, 4,686 literal matrix bindings and nonzero corners. Twenty Lean endpoints proposed, not compiled locally; free-group quotient binding, leading coefficient and tensor/hull composition remain open. No claim promotion. · `archive/2026-12-02/padded-obstruction/LiteralRunBindingDraft.lean`, `check_literal_binding.py`, `literal-binding.expected.txt`.
+
 ## 6. Tooling pitfalls
 
 - 2026-10-04 · `pkill -f PATTERN` inside a shell command whose own text
@@ -789,6 +791,8 @@ by deleting it.
   paths where each merge differs from its main-side parent and replay those as
   an ordinary commit; afterwards check that every file `main` never touched is
   byte-identical to the old head. · PR #576 rebase comment
+
+- 2026-12-03 · Archived #681/#683 Lean replay first failed at a `/-!` module documentation command before imports (jobs 143941526497 and 143959449716); use ordinary comments before imports or move module docs after imports. Four header-only corrections proposed, without weakening audits; fresh Lean replay pending. #679's native research checks passed (run 47005255300). · `archive/2026-12-02/nonunit-galois-refresh/` and `archive/2026-12-02/padded-obstruction/`.
 
 ## 7. Review outcomes
 

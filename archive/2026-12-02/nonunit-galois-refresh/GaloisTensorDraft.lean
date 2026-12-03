@@ -1,4 +1,4 @@
-/-!
+/-
 Candidate continuation, not kernel-checked. Uses the merged repository's
 SectorBridge and GaloisOrbit rather than a new field-norm development.
 -/

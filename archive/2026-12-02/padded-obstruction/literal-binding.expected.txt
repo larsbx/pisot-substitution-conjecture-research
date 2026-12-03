@@ -1,0 +1,10 @@
+all_words 9331
+reduced_including_empty 4687
+unreduced_refused 4644
+contiguous_partitions 135727
+two_sided_unit_checks 14058
+nonempty_literal_bindings 4686
+signed_runs 18750
+negative_runs 9375
+nonzero_corner_checks 4686
+negative_control_groups 5

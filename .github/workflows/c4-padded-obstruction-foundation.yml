@@ -97,6 +97,15 @@ jobs:
                   raise SystemExit("nonstandard axiom in " + name)
           print("PADDED_FOUNDATION_ENDPOINTS_VERIFIED", len(expected))
           PY
+          for module in SignedRunDetectorDraft LiteralRunBindingDraft AuditSignedRunDetector AuditLiteralRunBinding; do
+            cp "$source/$module.lean" .
+            cmp "$source/$module.lean" "$module.lean"
+          done
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o SignedRunDetectorDraft.olean SignedRunDetectorDraft.lean && lean -o LiteralRunBindingDraft.olean LiteralRunBindingDraft.lean'
+          for audit in AuditSignedRunDetector AuditLiteralRunBinding; do
+            elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean "$1.lean"' _ "$audit" 2>&1 | tee "$receipts/$audit.log"
+            python3 "$source/check_receipts.py" "$audit.lean" "$receipts/$audit.log"
+          done
           cd "$root"
           test -z "$(git status --porcelain)"
       - uses: actions/upload-artifact@v4
@@ -132,3 +141,6 @@ jobs:
           test "$(git hash-object ../nonunit-galois-refresh/check_prefix_shift.py)" = 3e81a64927ebf5deb1fad9ed516a4c0368585b03
           PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=../nonunit-galois-refresh python3 check_padded_obstruction.py | diff -u replay.expected.txt -
           echo PADDED_OBSTRUCTION_BOUNDED_REPLAY_PASS
+          PYTHONDONTWRITEBYTECODE=1 python3 check_signed_runs.py | diff -u signed-runs.expected.txt -
+          PYTHONDONTWRITEBYTECODE=1 python3 check_literal_binding.py | diff -u literal-binding.expected.txt -
+          echo LITERAL_RUN_BINDING_BOUNDED_REPLAY_PASS
