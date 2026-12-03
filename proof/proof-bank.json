@@ -8872,6 +8872,86 @@
       "declaration": "theorem fib_finrank_bdH1 : finrank ℚ (H1 (bdSrc fib) (bdTgt fib)) = 2 := by"
     },
     {
+      "name": "Psc.BDCohomology.place_pairs",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 26,
+      "declaration": "theorem place_pairs : ∀ (w : List α) (x : ℝ), ∀ p ∈ pairs w,"
+    },
+    {
+      "name": "Psc.BDCohomology.place_head",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 38,
+      "declaration": "theorem place_head {w : List α} (hw : w ≠ []) (x : ℝ) : (w.head hw, x) ∈ S.place w x := by"
+    },
+    {
+      "name": "Psc.BDCohomology.supertile_succ",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 42,
+      "declaration": "theorem supertile_succ (c : α) (m : ℕ) :"
+    },
+    {
+      "name": "Psc.BDCohomology.supertile_one",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 46,
+      "declaration": "theorem supertile_one (c : α) : S.supertile c 1 = {q | q ∈ S.place (S.σ c) 0} := by"
+    },
+    {
+      "name": "Psc.BDCohomology.pairs_mem_legalSeams",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 53,
+      "declaration": "theorem pairs_mem_legalSeams (c : α) : ∀ p ∈ pairs (S.σ c), p ∈ legalSeams S := by"
+    },
+    {
+      "name": "Psc.BDCohomology.flap_mem_legalSeams",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 61,
+      "declaration": "theorem flap_mem_legalSeams {p : α × α} (hp : p ∈ legalSeams S) :"
+    },
+    {
+      "name": "Psc.BDCohomology.ofSubst_σ",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 87,
+      "declaration": "@[simp] theorem ofSubst_σ : (ofSubst S).σ = S.σ := rfl"
+    },
+    {
+      "name": "Psc.BDCohomology.ofSubst_L",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 89,
+      "declaration": "@[simp] theorem ofSubst_L : (ofSubst S).L = legalSeams S := rfl"
+    },
+    {
+      "name": "Psc.BDCohomology.ofSubst_cycle_iff",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 97,
+      "declaration": "theorem ofSubst_cycle_iff (hc : Connected (bdSrc (ofSubst S)) (bdTgt (ofSubst S)))"
+    },
+    {
+      "name": "Psc.BDCohomology.ofSubst_four_le_finrank_BDH1",
+      "module": "PscVerif.BargeDiamondPresentation",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "line": 107,
+      "declaration": "theorem ofSubst_four_le_finrank_BDH1 (hc : Connected (bdSrc (ofSubst S)) (bdTgt (ofSubst S)))"
+    },
+    {
       "name": "Psc.BDCohomology.eventualRange_eq_top_of_surjective",
       "module": "PscVerif.BargeDiamondRelative",
       "private": false,
@@ -72102,7 +72182,7 @@
     "proof/PscVerif/ClassAZeroDefectEscapeAudit.lean": "81efe5b8745576f8f15a59a263563b31e08307e9c432e78fa2ef9021a613b2d1",
     "proof/PscVerif/EvenRankTwoAudit.lean": "cfc2c3b6dfae0305e1ab27989607917e4ffe8944a513aa861dc5ca781ba620ca",
     "proof/PscVerif/MarkerReachabilityReplay.lean": "4d21e06344eff182c78196d2f8eb815e1dbb8f517920dedf6849cc1546d831a3",
-    "proof/PscVerif/PeriodicPartnerAudit.lean": "5020157f138d99f91ca5dcc9c909951c67a7fc4c016a9161d02689bd5987d8c5",
+    "proof/PscVerif/PeriodicPartnerAudit.lean": "0c13f3b1c3f8debdc9620a2cb88c2207901603313efa80f507e3bd21d9d96a3a",
     "proof/PscVerif/ProofBankAudit.lean": "7439ac51ecf1f83b356ffdd078a8cea6542a66e26cb5b6ba9c0f7063fd113824",
     "proof/PscVerif/PscVerif/A1PrimeTailCoincidence.lean": "f1c4480b95159800bb52cd42164763d01e6ab6045dc72b07874f164409a0eaf1",
     "proof/PscVerif/PscVerif/A1PrimeTailPisot.lean": "6387c221871d7b70efca50349c815fac07421bb44a28122f9157ff0652cb074f",
@@ -72149,6 +72229,7 @@
     "proof/PscVerif/PscVerif/BargeDiamondBridgeControls.lean": "45bd1684ecbdfabdc02658405874358b5bfccd80b57d435f2c108f707b59f059",
     "proof/PscVerif/PscVerif/BargeDiamondEventual.lean": "5738f235f2c5e94c9aff242e7393a13555e9f7ca1f4c6239f9d99967bf8f558a",
     "proof/PscVerif/PscVerif/BargeDiamondModel.lean": "ea878f89e311754b9dfaa4f850d60234f9a239f9129566897a23c6a00d2e0305",
+    "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean": "78345652e1864e919f66a594e57eb123a2b2af14ee7151b61710014d34fa7445",
     "proof/PscVerif/PscVerif/BargeDiamondRelative.lean": "c0bfe404fc109ee5c7e4552d04fa5c1f5af863e58aa611dc798af2fc7dbcb632",
     "proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean": "5c09a90243876e02e75acf3238de818579785a00ab63970c708914b437b105ec",
     "proof/PscVerif/PscVerif/Basic.lean": "0bc7a2dfef40ef6ab7524a1655099645abf0d0637af03ae70c8111d7df0a1d64",
@@ -72505,7 +72586,7 @@
     "proof/PscVerif/PscVerif/Wielandt.lean": "9ce9994e540f660f451ee6a364fb665d25c7422d3f0b1c7ffdf66fb8cd71f6d6",
     "proof/PscVerif/PscVerif/WordComplexity.lean": "f9cdd56ece62dc3b004e42cbbc2a38b28c4522de98a6066d7a77db797704f649",
     "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean": "16b97726f11014e8f3086e1471858c8ea23d77a703c7680173b4dfd817af35f8",
-    "proof/PscVerif/PscVerif.lean": "0da20b5db734af6f7298192cfec96fc15a85f5f30b362c825ce850ce5c557746",
+    "proof/PscVerif/PscVerif.lean": "3e87f49cd4fad453f1464e74afd4731813acd02d44b7cac92c91c4d36cc433c6",
     "proof/PscVerif/lake-manifest.json": "7089f781dcbac1c268efbdb6af6822c1c46bf6a03230dd47168bcdbb75718fc2",
     "proof/PscVerif/lakefile.toml": "6e29b8d31552dad97a477c6ce60b016c3370d856886a4498a85e78a712e3489a",
     "proof/PscVerif/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88",

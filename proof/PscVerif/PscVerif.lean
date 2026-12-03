@@ -235,6 +235,7 @@ import PscVerif.BargeDiamondModel
 import PscVerif.BargeDiamondRelative
 import PscVerif.BargeDiamondEventual
 import PscVerif.BargeDiamondTheoremR
+import PscVerif.BargeDiamondPresentation
 import PscVerif.PeriodicPartnerHullContinuity
 import PscVerif.PeriodicPartnerLocalTopology
 import PscVerif.PeriodicPartnerLocalTopologyControls
