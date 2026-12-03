@@ -43,7 +43,6 @@ theorem upper_tight_mul {n p q : ℕ} {A B : Mat ℚ n}
     (hA : Upper p A) (hB : Upper q B) (i t j : Cut n)
     (hit : t.val=i.val+p) (htj : j.val=t.val+q) : (A*B) i j=A i t*B t j := by
   rw [Matrix.mul_apply,Finset.sum_eq_single t]
-  · rfl
   · intro u _ hne
     have hv : u.val ≠ t.val := fun e => hne (Fin.ext e)
     by_cases h : t.val < u.val
