@@ -1,0 +1,9 @@
+ternary_matrix_magnus 4686
+even_morphisms 100
+binary_contraction_cases 5200
+depth_refreshes 13200
+rectangles 50625
+identity_loops 831
+identity_padding_assignments 67311
+nonidentity_padding_controls 49794
+negative_control_groups 4

@@ -16,7 +16,39 @@ For a periodic tiling rectangle, pass to a common inflation period divisible by 
 
 ## Evidence
 
-Local exact integer matrix and Magnus exploratory replays on Dec 2: 4686 nontrivial reduced words of length <=5 on three generators; 5200 nonempty reduced binary signed words of length <=3 across 100 even binary morphisms with images of length 2 or 4; 13200 intermediate congruence checks; 50625 binary word rectangles of words of length <=3 (831 identity loops); 16502 actual padding rectangles in that finite domain. Negative controls: odd-count period doubling, insufficient separating modulus, integral-zero commutator and cut signs. These are finite calibration results, not a canonical kernel or proof of a universal theorem. The archived CI candidate is only Lean; no Python-only theorem-support implementation is promoted under the Mojo-first policy.
+The original December 2 exploratory report is superseded by this deterministic reconstruction (PR #675 review findings 4773608227 and 4773608235). It reproduces 4686 detector/Magnus cases, 5200 word/morphism cases, 13200 congruence refreshes, 50625 rectangles and 831 identity loops. The original 16502 padding figure is withdrawn as evidence: its input domain and counting convention were not retained. The replacement counts **assignments**, not distinct padded rectangles: 67311 identity-padding assignments and 49794 nonidentity-padding controls. No claim that these recover the original padding search.
+
+### Assumptions and hypotheses
+
+Letters are numbered 1..r (equivalent to 0..r-1); negatives denote inverse letters. Enumerate every nonempty freely reduced ternary signed word of length <=5 (4686), every nonempty freely reduced binary signed word of length <=3 (52), and each ordered pair of positive binary images of length 2 or 4 in which both letter counts are even (10 images, 100 morphisms). Rectangles are ordered row-major tuples of positive binary words of length 0..3, including the empty word (15^4). For each identity loop use every ordered tuple of four pads from {empty,1,2}; for each nonidentity loop use the fixed pads (1,empty,2,1). Padding may extend the words beyond length three.
+
+### Derivation / reduction
+
+For each reduced word the detector uses one elementary superdiagonal entry per maximal run. Check the exact upper-right entry against 2^k times the product of signed run exponents, and check the corresponding Magnus coefficient (product of exponents) by the truncated noncommutative expansion of each signed letter. Choose the least power 2^m strictly larger than the absolute detector entry. In the binary domain m=2,3,4 occurs for 4,16,32 words respectively. Refresh generator and inverse matrices by the ordered image words, checking depth d=2..m and the signed word's evaluation at every refresh; thus 100*(4+2*16+3*32)=13200 refreshes, each checking all entries, not a count of individual matrix entries. The independent oracle instead expands the signed substitution words and evaluates by column recurrence. The finite dimensions are <=6 and the binary modulus is <=16; no unbounded machine-integer arithmetic is claimed. Integral detector products have at most five factors with entries of magnitude <=2 off the diagonal (row-sum norm <=3^5); modular refresh products use at most four summands of magnitude <=15^2 per entry. All bounds are fixed, not a capped universal search.
+
+For row-major (a,b,c,d), reduce a c^-1 d b^-1 and compare identity with literal row/column factorization. The native test strips maximal row prefixes; the oracle tries every first-row cut. Padding by (L0,L1,R0,R1) conjugates the loop by L0; check that exact reduced equality and the factorization equivalence. The identity domain has 831*3^4 assignments. The nonidentity domain has 50625-831 cases. The oracle additionally checks transport of an explicit factor witness. These are finite positive-word controls, not geometric padding existence.
+
+### Evidence and replay
+
+Canonical implementation proposed in `kernel/psc/even_incidence_rectangle.mojo`, driver `kernel/even_incidence_rectangle.mojo`, and auto-discovered regression `kernel/tests/test_even_incidence_rectangle.mojo` (contract receipt only after all checks pass). Independent reference: `oracles/python/even_incidence_rectangle.py`. From the repository root, with the repository's provisioned Mojo environment:
+
+```bash
+set -euo pipefail
+expected=archive/2026-12-02/even-incidence-rectangle/replay.expected.txt
+mojo run -I kernel kernel/even_incidence_rectangle.mojo | diff -u "$expected" -
+python3 oracles/python/even_incidence_rectangle.py | diff -u "$expected" -
+mojo run -I kernel kernel/tests/test_even_incidence_rectangle.mojo
+```
+
+The expected output is the independently executed Python oracle receipt; native execution is **pending** because Mojo and Lean were unavailable in the repair environment. The existing candidate Lean workflow is unchanged; the Mojo test belongs to the existing kernel test runner. Count drift or a failed predicate raises; an unavailable compiler does not produce a native receipt. Do not promote Python-only results to canonical evidence; the documented environment blocker must be cleared before integration acceptance.
+
+### Negative controls
+
+Period doubling 1->12, 2->11 fails the first depth refresh (mod 4); the nonidentity word 1 collides modulo 2; the commutator 12(-1)(-2) has zero abelianization but Magnus coefficient 1 at target 12 and integral detector entry 16. Signed-cut checks use z=-3,0,3, positive row/column lengths (4,5)/(6,7), and expansion factor 2 through four steps: the negative/positive cuts pass -32/+32 respectively; zero stays zero. This is arithmetic calibration only, not a test of tiling equality or an actual seam realization.
+
+### Non-claims / remaining gaps
+
+The replay calibrates the existing written reduction only. It does not instantiate the Lean separation or eventual-killing hypotheses, establish the universal literal normal form, prove the geometry-to-RectangleOrigin bridge, or establish Theorem R(4), H3 ER comparison, H4, C4 or PSC. The nilpotent mod-two incidence hypothesis and all other original proof boundaries remain unchanged.
 
 ## Open boundaries
 

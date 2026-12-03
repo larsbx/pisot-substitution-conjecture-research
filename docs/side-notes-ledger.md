@@ -562,6 +562,11 @@ by deleting it.
   exists in the repository or the archive. Superseded by the exact
   formal-overlap carrier census. · `formal-overlap-carriers-2026-10-04.md` §1
 
+- 2026-12-02 · #675 rectangle padding figure 16502 withdrawn as executable
+  evidence: original domain/count convention missing; replacement counts
+  assignments on a declared domain, not distinct rectangles. ·
+  `../archive/2026-12-02/even-incidence-rectangle/README.md` (Evidence).
+
 ## 5. Finite observations worth not recomputing
 
 - 2026-10-04 · Formal carriers: 13,260 on the corpus (6,078 realized, 7,182
@@ -637,6 +642,18 @@ by deleting it.
   isolates the successor check, and the literal-address correspondence
   makes that check sufficient for a prescribed ray pair. ·
   `c4-marker-reachability-2026-11-20.md`, Lean correspondence
+
+- 2026-12-02 · #675 rectangle calibration: independent replay verifies 4686
+  ternary detector/Magnus cases, 5200 binary word/morphism cases, 13200
+  depth refreshes, 50625 rectangles and 831 identity loops; explicit new
+  padding domain gives 67311 identity assignments and 49794 nonidentity
+  controls. Odd incidence, small modulus, zero-abelianization commutator
+  and cut-sign controls replay. Mojo driver/test proposed, native receipt
+  pending (compiler unavailable); detector/contraction and normal-form
+  Lean instantiations and geometry-to-RectangleOrigin remain open. No
+  Theorem R(4), H3/H4, C4 or PSC promotion. ·
+  `../archive/2026-12-02/even-incidence-rectangle/README.md` and
+  `replay.expected.txt` in that archive.
 
 ## 6. Tooling pitfalls
 
