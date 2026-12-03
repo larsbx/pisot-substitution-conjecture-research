@@ -1,11 +1,11 @@
 {
   "alphabet": 3,
-  "last_shard": "L0005/000001131319-000001181318.tsv",
-  "last_shard_sha256": "0870e60c877b435c530d19625e535cb614cce1ce4b2dbb8d8aeade31ac261cd8",
+  "last_shard": "L0005/000001181319-000001231318.tsv",
+  "last_shard_sha256": "9d20971b8d6f1871752255a5763822d3c4df666b735623c8a228a186cb1e7be9",
   "max_image_length_cap": 8,
-  "next_band_offset": 1181319,
+  "next_band_offset": 1231319,
   "next_max_image_length": 5,
   "schema": "psc-growing-corpus-state/v1",
-  "total_accepted": 162682,
-  "total_screened": 2850000
+  "total_accepted": 163495,
+  "total_screened": 2900000
 }
