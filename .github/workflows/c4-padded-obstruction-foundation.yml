@@ -62,7 +62,7 @@ jobs:
           from make_proof_bank import check_pins
           check_pins(pathlib.Path(sys.argv[2]), require_packages=True)
           PY
-          RAYON_NUM_THREADS=2 elan run "$pin" lake --no-cache exe cache get Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.Tactic.Omega Mathlib.Tactic.NoncommRing Mathlib.Tactic.Abel
+          RAYON_NUM_THREADS=2 elan run "$pin" lake --no-cache exe cache get Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.Tactic.NoncommRing Mathlib.Tactic.Abel Mathlib.GroupTheory.FreeGroup.Reduce
           cp "$source/CutBandDraft.lean" "$source/UpperBandDraft.lean" .
           cmp "$source/CutBandDraft.lean" CutBandDraft.lean
           cmp "$source/UpperBandDraft.lean" UpperBandDraft.lean
@@ -97,12 +97,12 @@ jobs:
                   raise SystemExit("nonstandard axiom in " + name)
           print("PADDED_FOUNDATION_ENDPOINTS_VERIFIED", len(expected))
           PY
-          for module in SignedRunDetectorDraft LiteralRunBindingDraft AuditSignedRunDetector AuditLiteralRunBinding; do
+          for module in SignedRunDetectorDraft LiteralRunBindingDraft FreeGroupBindingDraft AuditSignedRunDetector AuditLiteralRunBinding AuditFreeGroupBinding; do
             cp "$source/$module.lean" .
             cmp "$source/$module.lean" "$module.lean"
           done
-          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o SignedRunDetectorDraft.olean SignedRunDetectorDraft.lean && lean -o LiteralRunBindingDraft.olean LiteralRunBindingDraft.lean'
-          for audit in AuditSignedRunDetector AuditLiteralRunBinding; do
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o SignedRunDetectorDraft.olean SignedRunDetectorDraft.lean && lean -o LiteralRunBindingDraft.olean LiteralRunBindingDraft.lean && lean -o FreeGroupBindingDraft.olean FreeGroupBindingDraft.lean'
+          for audit in AuditSignedRunDetector AuditLiteralRunBinding AuditFreeGroupBinding; do
             elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean "$1.lean"' _ "$audit" 2>&1 | tee "$receipts/$audit.log"
             python3 "$source/check_receipts.py" "$audit.lean" "$receipts/$audit.log"
           done
