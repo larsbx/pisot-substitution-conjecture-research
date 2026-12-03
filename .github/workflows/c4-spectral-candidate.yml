@@ -1,0 +1,119 @@
+name: C4 spectral candidate replay
+
+on:
+  pull_request:
+    paths:
+      - 'archive/2026-12-02/nonunit-galois-refresh/**'
+      - '.github/workflows/c4-spectral-candidate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    name: Fresh spectral candidate Lean replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Provision pinned Lean and bind exact source
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          ./tools/setup_lean.sh --toolchain-only
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Replay the two archived candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          source="$root/archive/2026-12-02/nonunit-galois-refresh"
+          fresh="$(mktemp -d)"
+          trap 'rm -rf "$fresh"' EXIT
+          python3 tools/make_proof_bank.py --check --prepare-audit-workspace "$fresh/proof/PscVerif"
+          receipts="$RUNNER_TEMP/spectral-receipts"
+          mkdir -p "$receipts"
+          git rev-parse HEAD HEAD^{tree} > "$receipts/revision.txt"
+          sha256sum "$source/"*.lean > "$receipts/source.sha256"
+          cd "$fresh/proof/PscVerif"
+          for name in ${!LEAN_@} ${!LAKE_@} ${!MATHLIB_CACHE_@}; do unset "$name"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          export MATHLIB_CACHE_DIR="$fresh/cache"
+          export MATHLIB_CACHE_GET_URL="https://cache.mathlib.org/mathlib4-master"
+          pin="$(cat lean-toolchain)"
+          release="${pin#leanprover/lean4:v}"
+          [[ "$(elan run "$pin" lean --version)" == "Lean (version $release,"* ]]
+          [[ "$(elan run "$pin" lake --version)" == *"(Lean version $release)" ]]
+          elan run "$pin" lake --no-cache env true
+          python3 - "$root" "$fresh" <<'PY'
+          import pathlib, sys
+          sys.path.insert(0, str(pathlib.Path(sys.argv[1]) / "tools"))
+          from make_proof_bank import check_pins
+          check_pins(pathlib.Path(sys.argv[2]), require_packages=True)
+          PY
+          # This separate research-candidate gate uses the full upstream cache,
+          # because the existing GaloisOrbit dependency imports Mathlib.
+          # It is not a relaxation of the scoped periodic-partner audit.
+          RAYON_NUM_THREADS=2 elan run "$pin" lake --no-cache exe cache get
+          elan run "$pin" lake --no-cache build PscVerif.SectorBridge PscVerif.GaloisOrbit
+          python3 - "$source" <<'PY'
+          import pathlib, sys
+          source = pathlib.Path(sys.argv[1])
+          targets = {
+              "GaloisTensorDraft": ["cyclic_relations", "monomial_ne_one", "tensor_mul",
+                  "tensor_one", "tensor_pow", "tensor_diagonal", "fixed_tensor_zero",
+                  "similarity_pow", "counts_total", "diagValue_counts", "tensor_map_rat",
+                  "fixed_tensor_zero_nonunit"],
+              "LeadingRefreshDraft": ["coeffProduct_zero_of_short", "coeffProduct_cons_equal",
+                  "coeffProduct_equal_tensor", "refresh_leading"],
+          }
+          for mod, names in targets.items():
+              original = (source / (mod + ".lean")).read_text()
+              pathlib.Path(mod + ".lean").write_text(original + "\n" +
+                  "\n".join("#print axioms Psc." + mod + "." + n for n in names) + "\n")
+          PY
+          elan run "$pin" lake --no-cache env lean GaloisTensorDraft.lean 2>&1 | tee "$receipts/galois.log"
+          elan run "$pin" lake --no-cache env lean LeadingRefreshDraft.lean 2>&1 | tee "$receipts/refresh.log"
+          python3 - "$receipts" <<'PY'
+          import pathlib, re, sys
+          p = pathlib.Path(sys.argv[1])
+          targets = {
+              "galois.log": ("GaloisTensorDraft", ["cyclic_relations", "monomial_ne_one", "tensor_mul",
+                  "tensor_one", "tensor_pow", "tensor_diagonal", "fixed_tensor_zero",
+                  "similarity_pow", "counts_total", "diagValue_counts", "tensor_map_rat",
+                  "fixed_tensor_zero_nonunit"]),
+              "refresh.log": ("LeadingRefreshDraft", ["coeffProduct_zero_of_short",
+                  "coeffProduct_cons_equal", "coeffProduct_equal_tensor", "refresh_leading"]),
+          }
+          for log, (mod, names) in targets.items():
+              text = (p / log).read_text()
+              if re.search(r"sorryAx|uses 'sorry'|error:", text):
+                  raise SystemExit("unproved term or compilation error in " + log)
+              rows = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text, re.S)
+              empty = re.findall(r"'([^']+)' does not depend on any axioms", text)
+              expected = {"Psc." + mod + "." + n for n in names}
+              if {n for n, _ in rows} | set(empty) != expected:
+                  raise SystemExit("missing or unexpected endpoint receipt in " + log)
+              for name, axioms in rows:
+                  if {x.strip() for x in axioms.split(",") if x.strip()} - {"propext", "Classical.choice", "Quot.sound"}:
+                      raise SystemExit("nonstandard axiom in " + name)
+          print("SPECTRAL_CANDIDATE_ENDPOINTS_VERIFIED", sum(len(v[1]) for v in targets.values()))
+          PY
+          cd "$root"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spectral-candidate-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/spectral-receipts
+          if-no-files-found: error
