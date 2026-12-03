@@ -151,7 +151,7 @@ endpoint and what it does not settle.
    `decide`/`norm_num` checks, and keep its three negative controls as rejected instances.
    Gate: `./tools/check_c4_periodic_partner.sh` with the new module in the required list,
    proof bank regenerated, `tools/make_ledger.py --check`.
-4. **Connect H3 to Theorem R's dimension input.** State the §2 debt row
+4. **Connect H3 to Theorem R's dimension input.** *Done in the model (§10), for a presentation `D` of `S`.* State the §2 debt row
    (`dim H¹ = 3 + β₁(ER)`, behind `EventualRange.cycle`) for `BDH1`, and derive the `cycle`
    field from it in the model. The hull statement still waits on H4.
 5. **H4** (research-scale). Anderson–Putnam: the hull as an inverse limit of the
@@ -212,3 +212,25 @@ Not done, and not claimed:
 - **Hypotheses.** Connectivity of `K` and of `ER`, and injectivity of `Mᵀ`, are hypotheses. The
   written note derives connectivity of `K` from primitivity; that is not formalized.
 - **H4, C4 and the residue** are unchanged.
+
+## 10. Sixth increment: H3 meets Theorem R's eventual range
+
+Starting revision: `main@fb329460`.
+
+| Layer | Lean ([`BargeDiamondTheoremR`](../proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean)) | Content |
+| --- | --- | --- |
+| Isomorphism | `finrank_H1_eq_of_iso`, `GHom.connected` | mutually inverse graph morphisms give equal `β₁`; a morphism onto the vertices carries connectivity forward. |
+| Bridge | `mem_evV_inl`, `mem_evV_inr`, `mem_evE_iff_eventual`, `toEv`, `ofEv`, `betti₁ER_eq` | for ternary data, the model's eventual subgraph of the flap graph is Theorem R's eventual-range graph on `(D.last, D.first, D.L)` with the vertex tags swapped (the end of `b` is the left vertex `b`, the start of `a` the right vertex `a`). A flap is periodic exactly when both of its letters are. |
+| Step 4 | `cycle_iff_four_le_finrank_BDH1` | with a connected complex, injective `Mᵀ` and a connected eventual-range graph, the cycle bound `|L| + |R| ≤ |E|` of Theorem R holds iff `dim BDH1 ≥ 4`. |
+| Step 4, for `S` | `last_eq`, `first_eq`, `eventualRange_cycle_iff`, `four_le_finrank_BDH1` | if `D` presents a length substitution `S` (`D.σ = S.σ`, `D.L = legalSeams S`), the `cycle` field of `EventualRange S` is equivalent to `dim BDH1 ≥ 4`. In particular it gives `dim BDH1 ≥ 4` on Theorem R's residue. |
+
+Every compiled declaration uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+Not done, and not claimed:
+- **The presentation.** That `legalSeams S` is closed under interior pairs and the flap map,
+  so that a `Data` presenting `S` exists, is not proved; it is a hypothesis (`hσ`, `hL`).
+- **Hypotheses of H3.** Connectivity of the complex and of the eventual-range graph, and
+  injectivity of `Mᵀ`, stay hypotheses.
+- **H4.** `dim BDH1` is the model's dimension. Reading the `cycle` field as a statement about
+  `H¹(Ω; ℚ)` needs the Čech identification, which is not formalized.
+- **C4 and the residue** are unchanged.
