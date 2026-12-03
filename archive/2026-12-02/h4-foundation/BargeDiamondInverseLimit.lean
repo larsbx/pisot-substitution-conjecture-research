@@ -1,5 +1,5 @@
 /- Archived H4 candidate: generic stationary inverse-limit coordinates.
-   Kernel replay pending. Deliberately does not define Cech cohomology or assume H4. -/
+   Kernel-replayed in CI. Deliberately does not define Cech cohomology or assume H4. -/
 import PscVerif.PeriodicPartnerLocalAction
 
 namespace Psc.BDInverseLimit
@@ -15,6 +15,7 @@ variable (F : K → K) (e : X ≃ X) (p : X → K)
 /-- Actual inverse-level iterates, not forward inflation iterates. -/
 def coordinates (h : ∀ x, F (p x) = p (e x)) (x : X) : InverseLimit F :=
   ⟨fun n => p ((e.symm : X → X)^[n] x), fun n => by
+    show F (p ((e.symm : X → X)^[n+1] x)) = p ((e.symm : X → X)^[n] x)
     rw [Function.iterate_succ_apply', h, e.apply_symm_apply]⟩
 
 /-- Separating coordinates suffice for injectivity. -/

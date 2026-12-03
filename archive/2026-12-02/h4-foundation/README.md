@@ -75,8 +75,11 @@ The three archived Lean source files are not imported by the governed
 project. The dedicated workflow prepares the pinned fresh audit workspace,
 builds the imported modules and compiles the exact archived files, requiring
 18 named standard-axiom receipts and checking the head and source hashes.
-No local Lean, Lake or Elan executable was available. Fresh CI is pending
-at publication; no proof-bank or ledger files are changed.
+No local Lean, Lake or Elan executable was available at publication, and the
+first fresh replay failed: in `coordinates` the `rw` could not see the
+iterate through the subtype's `fun n => …` application. A `show` restating
+the level-`n` goal fixes it (follow-up PR); all 18 receipts are then
+standard-axiom. No proof-bank or ledger files are changed.
 
 Run the bounded independent Python calibration from repository root:
 
