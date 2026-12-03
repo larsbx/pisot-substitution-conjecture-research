@@ -1,4 +1,4 @@
-/-! Uncompiled candidate for finite cut matrices. No abstract power-series
+/- Uncompiled candidate for finite cut matrices. No abstract power-series
 algebra is required. Band support, product length, corner centrality, and
 ordered word readout are explicit. Not a governed proof-bank module. -/
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse

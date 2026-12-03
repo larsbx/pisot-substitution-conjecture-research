@@ -1,4 +1,4 @@
-/-!
+/-
 Uncompiled finite coefficient candidate. The recursion is the literal
 coefficient of a product of substituted generators, in the ordered word
 basis. It does not require analytic power series or arbitrary free groups.

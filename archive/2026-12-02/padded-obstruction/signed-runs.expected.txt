@@ -1,0 +1,7 @@
+words_by_length 6 30 150 750 3750
+reduced_words 4686
+signed_run_binding_checks 18750
+negative_run_checks 9375
+whole_word_bindings 4686
+nonzero_corner_checks 4686
+negative_control_groups 5

@@ -1,4 +1,4 @@
-/-! Independent first integration slice of the padded obstruction.
+/- Independent first integration slice of the padded obstruction.
 The full conditional residue composition remains in the continuation packet.
 This file extracts the upper-bandwidth endpoints without importing the
 uncompiled signed-word and tensor drafts. -/

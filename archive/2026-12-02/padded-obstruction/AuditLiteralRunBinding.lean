@@ -1,0 +1,21 @@
+import LiteralRunBindingDraft
+#print axioms Psc.LiteralRunBindingDraft.expand_push
+#print axioms Psc.LiteralRunBindingDraft.expand_compress
+#print axioms Psc.LiteralRunBindingDraft.head_push
+#print axioms Psc.LiteralRunBindingDraft.head_compress
+#print axioms Psc.LiteralRunBindingDraft.good_push
+#print axioms Psc.LiteralRunBindingDraft.compress_good
+#print axioms Psc.LiteralRunBindingDraft.eval_append
+#print axioms Psc.LiteralRunBindingDraft.eval_replicate
+#print axioms Psc.LiteralRunBindingDraft.eval_expand
+#print axioms Psc.LiteralRunBindingDraft.eval_compress
+#print axioms Psc.LiteralRunBindingDraft.weight_ne_zero
+#print axioms Psc.LiteralRunBindingDraft.good_noRepeat
+#print axioms Psc.LiteralRunBindingDraft.matches_cons_shift
+#print axioms Psc.LiteralRunBindingDraft.matches_self
+#print axioms Psc.LiteralRunBindingDraft.nat_matrix_mul_eq_smul
+#print axioms Psc.LiteralRunBindingDraft.eval_run
+#print axioms Psc.LiteralRunBindingDraft.literal_binding
+#print axioms Psc.LiteralRunBindingDraft.literal_detects
+#print axioms Psc.LiteralRunBindingDraft.letterUnit_val
+#print axioms Psc.LiteralRunBindingDraft.eval_unit_val
