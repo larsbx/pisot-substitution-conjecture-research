@@ -8440,6 +8440,62 @@
       "declaration": "theorem permuted_prefixes_are_allowed :"
     },
     {
+      "name": "Psc.BDCohomology.pairs_iterWord_mem_legalSeams",
+      "module": "PscVerif.BargeDiamondConnected",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondConnected.lean",
+      "line": 29,
+      "declaration": "theorem pairs_iterWord_mem_legalSeams (k : ℕ) (c : α) :"
+    },
+    {
+      "name": "Psc.BDCohomology.tile_linked",
+      "module": "PscVerif.BargeDiamondConnected",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondConnected.lean",
+      "line": 43,
+      "declaration": "theorem tile_linked (D : Data α) (a : α) : Linked D (.inl a) (.inr a) :="
+    },
+    {
+      "name": "Psc.BDCohomology.seam_linked",
+      "module": "PscVerif.BargeDiamondConnected",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondConnected.lean",
+      "line": 47,
+      "declaration": "theorem seam_linked (D : Data α) {p : α × α} (hp : p ∈ D.L) :"
+    },
+    {
+      "name": "Psc.BDCohomology.word_linked",
+      "module": "PscVerif.BargeDiamondConnected",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondConnected.lean",
+      "line": 53,
+      "declaration": "theorem word_linked (D : Data α) : ∀ (w : List α) (hw : w ≠ []), (∀ p ∈ pairs w, p ∈ D.L) →"
+    },
+    {
+      "name": "Psc.BDCohomology.ofSubst_connected",
+      "module": "PscVerif.BargeDiamondConnected",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondConnected.lean",
+      "line": 67,
+      "declaration": "theorem ofSubst_connected (hfull : ∃ k c, ∀ a, a ∈ S.iterWord k c) :"
+    },
+    {
+      "name": "Psc.BDCohomology.ofSubst_cycle_iff'",
+      "module": "PscVerif.BargeDiamondConnected",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondConnected.lean",
+      "line": 85,
+      "declaration": "theorem ofSubst_cycle_iff' (hfull : ∃ k c, ∀ a, a ∈ S.iterWord k c)"
+    },
+    {
+      "name": "Psc.BDCohomology.ofSubst_four_le_finrank_BDH1'",
+      "module": "PscVerif.BargeDiamondConnected",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/BargeDiamondConnected.lean",
+      "line": 95,
+      "declaration": "theorem ofSubst_four_le_finrank_BDH1' (hfull : ∃ k c, ∀ a, a ∈ S.iterWord k c)"
+    },
+    {
       "name": "Psc.BDCohomology.exists_idempotent_iterate",
       "module": "PscVerif.BargeDiamondEventual",
       "private": false,
@@ -72182,7 +72238,7 @@
     "proof/PscVerif/ClassAZeroDefectEscapeAudit.lean": "81efe5b8745576f8f15a59a263563b31e08307e9c432e78fa2ef9021a613b2d1",
     "proof/PscVerif/EvenRankTwoAudit.lean": "cfc2c3b6dfae0305e1ab27989607917e4ffe8944a513aa861dc5ca781ba620ca",
     "proof/PscVerif/MarkerReachabilityReplay.lean": "4d21e06344eff182c78196d2f8eb815e1dbb8f517920dedf6849cc1546d831a3",
-    "proof/PscVerif/PeriodicPartnerAudit.lean": "0c13f3b1c3f8debdc9620a2cb88c2207901603313efa80f507e3bd21d9d96a3a",
+    "proof/PscVerif/PeriodicPartnerAudit.lean": "cc6d511d99a72b86be487ee602737f5679da6f5c790de9aab84b82f2110021cd",
     "proof/PscVerif/ProofBankAudit.lean": "7439ac51ecf1f83b356ffdd078a8cea6542a66e26cb5b6ba9c0f7063fd113824",
     "proof/PscVerif/PscVerif/A1PrimeTailCoincidence.lean": "f1c4480b95159800bb52cd42164763d01e6ab6045dc72b07874f164409a0eaf1",
     "proof/PscVerif/PscVerif/A1PrimeTailPisot.lean": "6387c221871d7b70efca50349c815fac07421bb44a28122f9157ff0652cb074f",
@@ -72227,6 +72283,7 @@
     "proof/PscVerif/PscVerif/BPrimeCore.lean": "c3cfe60af11561d1a5b54fde4b2d3281d251dbc930316f6c30ea894600b651f3",
     "proof/PscVerif/PscVerif/BargeDiamondBridge.lean": "d182a18512ffcd6989664f3e6786a0f4aa82b8ba9c03ab776321f39a415971fe",
     "proof/PscVerif/PscVerif/BargeDiamondBridgeControls.lean": "45bd1684ecbdfabdc02658405874358b5bfccd80b57d435f2c108f707b59f059",
+    "proof/PscVerif/PscVerif/BargeDiamondConnected.lean": "856a02540ddd3024d7d4276893349f9359dff8bb6e80cc86e62b19a6b965bd65",
     "proof/PscVerif/PscVerif/BargeDiamondEventual.lean": "5738f235f2c5e94c9aff242e7393a13555e9f7ca1f4c6239f9d99967bf8f558a",
     "proof/PscVerif/PscVerif/BargeDiamondModel.lean": "ea878f89e311754b9dfaa4f850d60234f9a239f9129566897a23c6a00d2e0305",
     "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean": "78345652e1864e919f66a594e57eb123a2b2af14ee7151b61710014d34fa7445",
@@ -72586,7 +72643,7 @@
     "proof/PscVerif/PscVerif/Wielandt.lean": "9ce9994e540f660f451ee6a364fb665d25c7422d3f0b1c7ffdf66fb8cd71f6d6",
     "proof/PscVerif/PscVerif/WordComplexity.lean": "f9cdd56ece62dc3b004e42cbbc2a38b28c4522de98a6066d7a77db797704f649",
     "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean": "16b97726f11014e8f3086e1471858c8ea23d77a703c7680173b4dfd817af35f8",
-    "proof/PscVerif/PscVerif.lean": "3e87f49cd4fad453f1464e74afd4731813acd02d44b7cac92c91c4d36cc433c6",
+    "proof/PscVerif/PscVerif.lean": "f8abd5851710adc31df861555566bcbd34264525ebab192b881f635deeeca5ff",
     "proof/PscVerif/lake-manifest.json": "7089f781dcbac1c268efbdb6af6822c1c46bf6a03230dd47168bcdbb75718fc2",
     "proof/PscVerif/lakefile.toml": "6e29b8d31552dad97a477c6ce60b016c3370d856886a4498a85e78a712e3489a",
     "proof/PscVerif/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88",

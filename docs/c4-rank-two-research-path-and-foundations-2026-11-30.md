@@ -151,7 +151,7 @@ endpoint and what it does not settle.
    `decide`/`norm_num` checks, and keep its three negative controls as rejected instances.
    Gate: `./tools/check_c4_periodic_partner.sh` with the new module in the required list,
    proof bank regenerated, `tools/make_ledger.py --check`.
-4. **Connect H3 to Theorem R's dimension input.** *Done in the model (§10); the presentation of `S` is built (§11).* State the §2 debt row
+4. **Connect H3 to Theorem R's dimension input.** *Done in the model (§10); the presentation of `S` is built (§11), and primitivity gives connectivity of the complex (§12).* State the §2 debt row
    (`dim H¹ = 3 + β₁(ER)`, behind `EventualRange.cycle`) for `BDH1`, and derive the `cycle`
    field from it in the model. The hull statement still waits on H4.
 5. **H4** (research-scale). Anderson–Putnam: the hull as an inverse limit of the
@@ -256,3 +256,25 @@ Not done, and not claimed:
 - **H4.** `dim BDH1` is the model's dimension. Reading the `cycle` field as a statement about
   `H¹(Ω; ℚ)` needs the Čech identification, which is not formalized.
 - **C4 and the residue** are unchanged.
+
+## 12. Eighth increment: primitivity connects the complex
+
+Starting revision: `main@ad663c8b`. The H4 feasibility analysis is in the archived
+[H4 foundation README](../archive/2026-12-02/h4-foundation/README.md) (#680). It notes that
+primitivity gives connectivity of the complex, which was not yet formalized; this increment does that.
+
+| Layer | Lean ([`BargeDiamondConnected`](../proof/PscVerif/PscVerif/BargeDiamondConnected.lean)) | Content |
+| --- | --- | --- |
+| Supertile seams | `pairs_iterWord_mem_legalSeams` | consecutive letters of `σᵏ(c)` abut in `supertile c k`, so they are legal seams. |
+| Paths | `tile_linked`, `seam_linked`, `word_linked` | a tile joins the start of `a` to its end, and a seam `ba` joins the end of `b` to the start of `a`, so a seam links the starts of `b` and `a`. If every consecutive pair of a word is a seam, all of its letters' starts are linked. |
+| Connectivity | `ofSubst_connected` | if some `σᵏ(c)` contains every letter, the Barge–Diamond complex of `ofSubst S` is connected. |
+| Step 4 | `ofSubst_cycle_iff'`, `ofSubst_four_le_finrank_BDH1'` | §11's step 4 with `hc` replaced by that condition. |
+
+Every compiled declaration uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+Not done, and not claimed:
+- **Remaining hypotheses of H3.** Injectivity of `Mᵀ` (incidence nonsingularity) and
+  connectivity of the eventual-range graph stay hypotheses.
+- **H4.** The Čech identification follows the archived plan and is not formalized.
+- **C4 and the residue** are unchanged.
+
