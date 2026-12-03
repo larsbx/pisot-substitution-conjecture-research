@@ -1,0 +1,8 @@
+alphabet=2, all nonempty images of length <=2: 36 exact language comparisons PASS
+alphabet=3, all nonempty images of length <=2: 1728 exact language comparisons PASS
+Fibonacci artificially enlarged flap-closed language: rejected by exact source comparison
+normalized edge path: ((0, 1), (1, 0)): (2, 4, '1/8') PASS
+normalized edge path: ((0, 1, 1), (0,)): (2, 4, '1/8') PASS
+normalized edge path: ((1,), (0, 2), (1, 2, 0)): (3, 8, '1/8') PASS
+normalized edge path: ((0, 0),): (1, 1, '1/8') PASS
+identity vs constant bonding map: distinct compatible histories control PASS
