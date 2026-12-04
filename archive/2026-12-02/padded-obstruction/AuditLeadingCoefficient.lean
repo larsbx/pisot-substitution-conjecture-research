@@ -1,0 +1,26 @@
+import LeadingCoefficientDraft
+#print axioms Psc.LeadingCoefficientDraft.pow_cap
+#print axioms Psc.LeadingCoefficientDraft.geom_left
+#print axioms Psc.LeadingCoefficientDraft.geom_right
+#print axioms Psc.LeadingCoefficientDraft.letter
+#print axioms Psc.LeadingCoefficientDraft.E
+#print axioms Psc.LeadingCoefficientDraft.coeff
+#print axioms Psc.LeadingCoefficientDraft.E_eq_evalHom
+#print axioms Psc.LeadingCoefficientDraft.E_band_both
+#print axioms Psc.LeadingCoefficientDraft.restrict_mul
+#print axioms Psc.LeadingCoefficientDraft.restrict_shift
+#print axioms Psc.LeadingCoefficientDraft.restrict_E
+#print axioms Psc.LeadingCoefficientDraft.coeff_nil
+#print axioms Psc.LeadingCoefficientDraft.E_entry
+#print axioms Psc.LeadingCoefficientDraft.E_sub_one_band
+#print axioms Psc.LeadingCoefficientDraft.E_leading
+#print axioms Psc.LeadingCoefficientDraft.coeff_conj
+#print axioms Psc.LeadingCoefficientDraft.coeff_mul
+#print axioms Psc.LeadingCoefficientDraft.coeff_inv
+#print axioms Psc.LeadingCoefficientDraft.coeff_one
+#print axioms Psc.LeadingCoefficientDraft.dimSub
+#print axioms Psc.LeadingCoefficientDraft.dimSub_normal
+#print axioms Psc.LeadingCoefficientDraft.coeff_pow
+#print axioms Psc.LeadingCoefficientDraft.coeff_cutWord
+#print axioms Psc.LeadingCoefficientDraft.exists_coeff_ne_zero
+#print axioms Psc.LeadingCoefficientDraft.exists_leading_degree

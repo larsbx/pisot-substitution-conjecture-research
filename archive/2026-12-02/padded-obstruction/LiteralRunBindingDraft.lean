@@ -129,7 +129,8 @@ def labels (rs : List (Run α)) : List α := rs.map (fun r => r.1.1)
 
 theorem weight_ne_zero (r : Run α) : weight r ≠ 0 := by
   unfold weight
-  split <;> simp
+  have h0 : (0 : ℚ) ≤ r.2 := Nat.cast_nonneg _
+  split <;> · push_cast; intro h; linarith
 
 theorem good_noRepeat (rs : List (Run α)) (hg : Good rs) : NoRepeat (labels rs) := by
   induction rs with
@@ -175,7 +176,8 @@ theorem letterUnit_val (v : List α) (h : NoRepeat v) (a : Letter α) :
   cases hs : a.2 <;> simp [letterUnit, letterValue, signedUnit, hs]
 
 theorem eval_unit_val (v : List α) (h : NoRepeat v) (w : List (Letter α)) :
-    (eval (letterUnit v h) w : Mat ℚ v.length) = eval (letterValue v) w := by
+    ((eval (letterUnit v h) w : (Mat ℚ v.length)ˣ) : Mat ℚ v.length) =
+      eval (letterValue v) w := by
   induction w with
   | nil => simp [eval]
   | cons a w ih =>

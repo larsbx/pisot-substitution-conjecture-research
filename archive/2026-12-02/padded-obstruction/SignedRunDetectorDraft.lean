@@ -60,8 +60,10 @@ theorem shift_sqzero (v : List α) (h : NoRepeat v) (a : α) :
   · have hn : ¬ (j.val = t.val + 1 ∧ v[t.val]? = some a) := by
       intro hj
       exact h i.val a ⟨ht.2, by simpa [ht.1] using hj.2⟩
-    simp [shift, ht, hn]
-  · simp [shift, ht]
+    simp only [shift]
+    rw [if_pos ht, if_neg hn, mul_zero]
+  · simp only [shift]
+    rw [if_neg ht, zero_mul]
 
 /-- A run factor with its signed exponent as rational weight. -/
 def factor (v : List α) (r : α × ℚ) : Mat ℚ v.length :=

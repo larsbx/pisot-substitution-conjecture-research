@@ -2,7 +2,6 @@
 algebra is required. Band support, product length, corner centrality, and
 ordered word readout are explicit. Not a governed proof-bank module. -/
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Tactic.Omega
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Abel
 
@@ -71,7 +70,7 @@ theorem corner_mul_strict {n : ℕ} (c : R) {A : Mat R n} (hA : Band 1 A) :
   intro t _
   by_cases h : i.val=0 ∧ t.val=n
   · rw [hA t j (by have := j.isLt; omega), mul_zero]
-  · simp [corner,h]
+  · simp only [corner, if_neg h, zero_mul]
 
 theorem strict_mul_corner {n : ℕ} (c : R) {A : Mat R n} (hA : Band 1 A) :
     A * corner n c = 0 := by
@@ -81,7 +80,7 @@ theorem strict_mul_corner {n : ℕ} (c : R) {A : Mat R n} (hA : Band 1 A) :
   intro t _
   by_cases h : t.val=0 ∧ j.val=n
   · rw [hA i t (by omega), zero_mul]
-  · simp [corner,h]
+  · simp only [corner, if_neg h, mul_zero]
 
 theorem corner_commutes_unitriangular {n : ℕ} (c : R) {A : Mat R n}
     (hA : Band 1 A) :
@@ -153,16 +152,18 @@ theorem wordMatrix_entry (v u : List α) (i j : Cut v.length) :
   | cons a u ih =>
     by_cases hj : j.val=i.val+(a::u).length
     · let t : Cut v.length := ⟨i.val+1, by have := j.isLt; simp at hj; omega⟩
-      change (shift v a * wordMatrix v u) i j = _
+      change (shift (R := R) v a * wordMatrix (R := R) v u) i j = _
       rw [Matrix.mul_apply, Finset.sum_eq_single t]
       · rw [ih t j]
         have ht : j.val=t.val+u.length := by dsimp [t]; simp at hj; omega
-        simp [shift,t,ht,hj,Matches,ite_mul, mul_ite]
+        have e : i.val + 1 + u.length = i.val + (u.length + 1) := by omega
+        simp only [shift, t, ht, Matches, ite_mul, mul_ite, one_mul, zero_mul, mul_zero, e,
+          true_and, List.length_cons]
+        split_ifs <;> simp_all
       · intro q _ hq
         have hq' : q.val ≠ i.val+1 := fun he => hq (Fin.ext he)
         simp [shift,hq']
       · simp
-    · rw [wordMatrix_exact v (a::u) i j hj]
-      simp [hj]
+    · rw [wordMatrix_exact v (a::u) i j hj, if_neg (fun h => hj h.1)]
 end Word
 end Psc.CutBandDraft

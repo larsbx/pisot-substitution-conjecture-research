@@ -167,6 +167,16 @@ endpoint and what it does not settle.
 Non-claims: none of these steps is started; no claim status, proof-bank entry or PSC status
 changes with this section.
 
+Route note (2026-12-03). The direct nonunit routes do not use Theorem R(4):
+- the Galois-refresh obstruction ([archive](../archive/2026-12-02/nonunit-galois-refresh/README.md), #681);
+- the padded obstruction ([archive](../archive/2026-12-02/padded-obstruction/README.md), #683, #686).
+
+From Theorem R they take only the complete square and its seam tilings. Steps 4–5 here serve R(4) and so
+are off the critical path for the nonunit residue. The next obligations on that route are in the padded
+obstruction archive, starting with its [free-group binding](../archive/2026-12-02/padded-obstruction/free-group-binding.md).
+The second, the [minimal homogeneous coefficient](../archive/2026-12-02/padded-obstruction/leading-coefficient.md),
+is archived (2026-12-04); the refresh and tensor binding to #681 is next.
+
 ## 8. Fourth increment: H3 in relative form, the Fibonacci limit
 
 Starting revision: `main@9d8c2c47`.

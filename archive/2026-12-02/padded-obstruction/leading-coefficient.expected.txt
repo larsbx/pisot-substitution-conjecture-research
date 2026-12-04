@@ -1,0 +1,10 @@
+reduced words: 936; targets: 39; conjugators: 37
+readout: 36504
+cut_word: 936
+leading_form: 2952
+conjugation: 109224
+additivity: 1728
+inverse: 2952
+neg_conj_above: 1
+neg_repeat_target: 1
+LEADING_COEFFICIENT_BOUNDED_REPLAY_PASS
