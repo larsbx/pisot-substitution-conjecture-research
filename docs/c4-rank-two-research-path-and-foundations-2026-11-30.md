@@ -174,6 +174,8 @@ Route note (2026-12-03). The direct nonunit routes do not use Theorem R(4):
 From Theorem R they take only the complete square and its seam tilings. Steps 4–5 here serve R(4) and so
 are off the critical path for the nonunit residue. The next obligations on that route are in the padded
 obstruction archive, starting with its [free-group binding](../archive/2026-12-02/padded-obstruction/free-group-binding.md).
+The second, the [minimal homogeneous coefficient](../archive/2026-12-02/padded-obstruction/leading-coefficient.md),
+is archived (2026-12-04); the refresh and tensor binding to #681 is next.
 
 ## 8. Fourth increment: H3 in relative form, the Fibonacci limit
 
