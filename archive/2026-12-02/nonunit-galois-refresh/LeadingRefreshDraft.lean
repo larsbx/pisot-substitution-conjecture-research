@@ -5,9 +5,8 @@ basis. It does not require analytic power series or arbitrary free groups.
 The binding of the signed generator evaluations to this recursion remains
 an explicit next step.
 -/
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.List.TakeDrop
-import Mathlib.Tactic.Omega
 
 namespace Psc.LeadingRefreshDraft
 open scoped BigOperators
