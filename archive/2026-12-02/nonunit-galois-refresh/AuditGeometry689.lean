@@ -1,0 +1,15 @@
+import NonunitEventualRangeDraft
+#print axioms Psc.PeriodicPartnerHull.HullSeamCycleDraft.common_period_four
+#print axioms Psc.PeriodicPartnerHull.HullSeamCycleDraft.left_branch_negative
+#print axioms Psc.PeriodicPartnerHull.HullSeamCycleDraft.right_branch_positive
+#print axioms Psc.PeriodicPartnerHull.HullSeamCycleDraft.central_word
+#print axioms Psc.PeriodicPartnerHull.HullSeamCycleDraft.extract_padded_words
+#print axioms Psc.PeriodicPartnerHull.HullSeamCycleDraft.no_interior_rectangle
+#print axioms Psc.PeriodicPartnerHull.HullSeamCycleDraft.no_complete_nonunit_twin_square
+#print axioms Psc.PeriodicPartnerHull.HullSeamCycleDraft.no_nonunit_residue_named_contracts
+#print axioms Psc.NonunitEventualRangeDraft.incident_of_connected
+#print axioms Psc.NonunitEventualRangeDraft.periodic_seed
+#print axioms Psc.NonunitEventualRangeDraft.coverage_of_connected
+#print axioms Psc.NonunitEventualRangeDraft.no_cycle_of_connected
+#print axioms Psc.NonunitEventualRangeDraft.er_betti_zero
+#print axioms Psc.NonunitEventualRangeDraft.model_dimension_three
