@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'archive/2026-12-02/nonunit-galois-refresh/**'
+      - 'archive/2026-12-02/even-incidence-rectangle/**'
+      - 'archive/2026-12-02/padded-obstruction/**'
       - '.github/workflows/c4-spectral-candidate.yml'
   workflow_dispatch:
 
@@ -32,19 +34,21 @@ jobs:
           test -z "$(git status --porcelain)"
           ./tools/setup_lean.sh --toolchain-only
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Replay the two archived candidates
+      - name: Replay the archived candidates and the periodic-conjugacy composition
         shell: bash
         run: |
           set -euo pipefail
           root="$PWD"
           source="$root/archive/2026-12-02/nonunit-galois-refresh"
+          padded="$root/archive/2026-12-02/padded-obstruction"
+          geometry="$root/archive/2026-12-02/even-incidence-rectangle"
           fresh="$(mktemp -d)"
           trap 'rm -rf "$fresh"' EXIT
           python3 tools/make_proof_bank.py --check --prepare-audit-workspace "$fresh/proof/PscVerif"
           receipts="$RUNNER_TEMP/spectral-receipts"
           mkdir -p "$receipts"
           git rev-parse HEAD HEAD^{tree} > "$receipts/revision.txt"
-          sha256sum "$source/"*.lean > "$receipts/source.sha256"
+          sha256sum "$source/"*.lean "$padded/"*.lean "$geometry/"*.lean "$padded/check_receipts.py" > "$receipts/source.sha256"
           cd "$fresh/proof/PscVerif"
           for name in ${!LEAN_@} ${!LAKE_@} ${!MATHLIB_CACHE_@}; do unset "$name"; done
           export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
@@ -65,7 +69,7 @@ jobs:
           # because the existing GaloisOrbit dependency imports Mathlib.
           # It is not a relaxation of the scoped periodic-partner audit.
           RAYON_NUM_THREADS=2 elan run "$pin" lake --no-cache exe cache get
-          elan run "$pin" lake --no-cache build PscVerif.SectorBridge PscVerif.GaloisOrbit
+          elan run "$pin" lake --no-cache build PscVerif.SectorBridge PscVerif.GaloisOrbit PscVerif.PeriodicPartnerEvenTails PscVerif.PeriodicPartnerHullTheoremR
           python3 - "$source" <<'PY'
           import pathlib, sys
           source = pathlib.Path(sys.argv[1])
@@ -82,7 +86,7 @@ jobs:
               pathlib.Path(mod + ".lean").write_text(original + "\n" +
                   "\n".join("#print axioms Psc." + mod + "." + n for n in names) + "\n")
           PY
-          elan run "$pin" lake --no-cache env lean GaloisTensorDraft.lean 2>&1 | tee "$receipts/galois.log"
+          elan run "$pin" lake --no-cache env lean -o GaloisTensorDraft.olean GaloisTensorDraft.lean 2>&1 | tee "$receipts/galois.log"
           elan run "$pin" lake --no-cache env lean LeadingRefreshDraft.lean 2>&1 | tee "$receipts/refresh.log"
           python3 - "$receipts" <<'PY'
           import pathlib, re, sys
@@ -109,6 +113,42 @@ jobs:
                       raise SystemExit("nonstandard axiom in " + name)
           print("SPECTRAL_CANDIDATE_ENDPOINTS_VERIFIED", sum(len(v[1]) for v in targets.values()))
           PY
+          # The composition: the padded chain through the refresh binding, then
+          # PeriodicConjugacyDraft over the GaloisTensorDraft olean built above.
+          chain="CutBandDraft UpperBandDraft SignedRunDetectorDraft LiteralRunBindingDraft FreeGroupBindingDraft LeadingCoefficientDraft RefreshBindingDraft"
+          for module in $chain; do
+            cp "$padded/$module.lean" .
+            cmp "$padded/$module.lean" "$module.lean"
+          done
+          for module in PeriodicConjugacyDraft AuditPeriodicConjugacy PaddedRectangleDraft AuditPaddedRectangle RectangleOriginDraft AuditRectangleOrigin; do
+            cp "$source/$module.lean" .
+            cmp "$source/$module.lean" "$module.lean"
+          done
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; for m in "$@"; do lean -o "$m.olean" "$m.lean" || exit 1; done' _ $chain PeriodicConjugacyDraft PaddedRectangleDraft
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean AuditPeriodicConjugacy.lean' 2>&1 | tee "$receipts/periodic.log"
+          python3 "$padded/check_receipts.py" AuditPeriodicConjugacy.lean "$receipts/periodic.log"
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean AuditPaddedRectangle.lean' 2>&1 | tee "$receipts/rectangle.log"
+          python3 "$padded/check_receipts.py" AuditPaddedRectangle.lean "$receipts/rectangle.log"
+          # Check the geometric bridge on the very same source revision, then
+          # instantiate its literal-factorization proposition with #689.
+          for module in RectangleCandidate RectangleGeometryBridgeDraft AuditRectangleGeometryBridge; do
+            cp "$geometry/$module.lean" .
+            cmp "$geometry/$module.lean" "$module.lean"
+          done
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean -o RectangleCandidate.olean RectangleCandidate.lean' 2>&1 | tee "$receipts/geometry-base.log"
+          python3 "$padded/check_receipts.py" RectangleCandidate.lean "$receipts/geometry-base.log"
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean -o RectangleGeometryBridgeDraft.olean RectangleGeometryBridgeDraft.lean' 2>&1 | tee "$receipts/geometry-build.log"
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean AuditRectangleGeometryBridge.lean' 2>&1 | tee "$receipts/geometry.log"
+          python3 "$padded/check_receipts.py" AuditRectangleGeometryBridge.lean "$receipts/geometry.log"
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean -o RectangleOriginDraft.olean RectangleOriginDraft.lean' 2>&1 | tee "$receipts/origin-build.log"
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean AuditRectangleOrigin.lean' 2>&1 | tee "$receipts/origin.log"
+          python3 "$padded/check_receipts.py" AuditRectangleOrigin.lean "$receipts/origin.log"
+          for module in RectangleCandidate RectangleGeometryBridgeDraft AuditRectangleGeometryBridge; do
+            cmp "$geometry/$module.lean" "$module.lean"
+          done
+          cmp "$source/RectangleOriginDraft.lean" RectangleOriginDraft.lean
+          cmp "$source/AuditRectangleOrigin.lean" AuditRectangleOrigin.lean
+          sha256sum --check --strict "$receipts/source.sha256"
           cd "$root"
           test -z "$(git status --porcelain)"
       - uses: actions/upload-artifact@v4

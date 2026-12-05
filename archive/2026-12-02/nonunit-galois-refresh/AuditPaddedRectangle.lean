@@ -1,0 +1,22 @@
+import PaddedRectangleDraft
+#print axioms Psc.PaddedRectangleDraft.pos_append
+#print axioms Psc.PaddedRectangleDraft.inv_pos
+#print axioms Psc.PaddedRectangleDraft.isReduced_pos_neg
+#print axioms Psc.PaddedRectangleDraft.exists_common_suffix
+#print axioms Psc.PaddedRectangleDraft.toWord_pos_div
+#print axioms Psc.PaddedRectangleDraft.pos_div_eq
+#print axioms Psc.PaddedRectangleDraft.loop
+#print axioms Psc.PaddedRectangleDraft.loop_pad
+#print axioms Psc.PaddedRectangleDraft.loop_factor
+#print axioms Psc.PaddedRectangleDraft.Branched
+#print axioms Psc.PaddedRectangleDraft.not_branched_of_factor
+#print axioms Psc.PaddedRectangleDraft.substHom
+#print axioms Psc.PaddedRectangleDraft.iter
+#print axioms Psc.PaddedRectangleDraft.substHom_iterate
+#print axioms Psc.PaddedRectangleDraft.coeff_pos_single
+#print axioms Psc.PaddedRectangleDraft.incQ
+#print axioms Psc.PaddedRectangleDraft.incMat_substHom
+#print axioms Psc.PaddedRectangleDraft.padded_loop_trivial
+#print axioms Psc.PaddedRectangleDraft.padded_rectangle_factors
+#print axioms Psc.PaddedRectangleDraft.no_branched_padded_rectangle
+#print axioms Psc.PaddedRectangleDraft.no_branched_padded_rectangle_hull

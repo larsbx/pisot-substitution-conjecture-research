@@ -1,0 +1,19 @@
+import RectangleGeometryBridgeDraft
+#print axioms Psc.RectangleGeometryBridgeDraft.common_period_four
+#print axioms Psc.RectangleGeometryBridgeDraft.shared_left_vertex
+#print axioms Psc.RectangleGeometryBridgeDraft.shared_right_vertex
+#print axioms Psc.RectangleGeometryBridgeDraft.PaddedWords
+#print axioms Psc.RectangleGeometryBridgeDraft.extract_padded_words
+#print axioms Psc.RectangleGeometryBridgeDraft.agree_on_placed_span
+#print axioms Psc.RectangleGeometryBridgeDraft.extend_left
+#print axioms Psc.RectangleGeometryBridgeDraft.extend_right
+#print axioms Psc.RectangleGeometryBridgeDraft.SharedSeparator
+#print axioms Psc.RectangleGeometryBridgeDraft.factor_cut
+#print axioms Psc.RectangleGeometryBridgeDraft.shared_separator_zero
+#print axioms Psc.RectangleGeometryBridgeDraft.factor_cut_zero
+#print axioms Psc.RectangleGeometryBridgeDraft.common_hull_power
+#print axioms Psc.RectangleGeometryBridgeDraft.extract_hull_rectangle
+#print axioms Psc.RectangleGeometryBridgeDraft.LiteralPaddingFactorization
+#print axioms Psc.RectangleGeometryBridgeDraft.origin_cut_of_factorization
+#print axioms Psc.RectangleGeometryBridgeDraft.rectangleOrigin_of_factorization
+#print axioms Psc.RectangleGeometryBridgeDraft.no_twin_eventualRange_of_rectangleOrigin

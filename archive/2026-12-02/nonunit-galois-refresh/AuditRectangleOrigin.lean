@@ -1,0 +1,9 @@
+import RectangleOriginDraft
+#print axioms Psc.RectangleOriginDraft.padded_rectangle_factors_hull
+#print axioms Psc.RectangleOriginDraft.literal_padding_factorization_nonunit
+#print axioms Psc.RectangleOriginDraft.no_branched_extraction
+#print axioms Psc.RectangleOriginDraft.extract_factored_hull_rectangle
+#print axioms Psc.RectangleOriginDraft.origin_cut_nonunit
+#print axioms Psc.RectangleOriginDraft.rectangleOrigin_nonunit
+#print axioms Psc.RectangleOriginDraft.no_complete_twin_rectangle_nonunit
+#print axioms Psc.RectangleOriginDraft.no_twin_eventualRange_nonunit

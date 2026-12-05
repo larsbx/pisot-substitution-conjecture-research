@@ -97,12 +97,12 @@ jobs:
                   raise SystemExit("nonstandard axiom in " + name)
           print("PADDED_FOUNDATION_ENDPOINTS_VERIFIED", len(expected))
           PY
-          for module in SignedRunDetectorDraft LiteralRunBindingDraft FreeGroupBindingDraft LeadingCoefficientDraft AuditSignedRunDetector AuditLiteralRunBinding AuditFreeGroupBinding AuditLeadingCoefficient; do
+          for module in SignedRunDetectorDraft LiteralRunBindingDraft FreeGroupBindingDraft LeadingCoefficientDraft RefreshBindingDraft AuditSignedRunDetector AuditLiteralRunBinding AuditFreeGroupBinding AuditLeadingCoefficient AuditRefreshBinding; do
             cp "$source/$module.lean" .
             cmp "$source/$module.lean" "$module.lean"
           done
-          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o SignedRunDetectorDraft.olean SignedRunDetectorDraft.lean && lean -o LiteralRunBindingDraft.olean LiteralRunBindingDraft.lean && lean -o FreeGroupBindingDraft.olean FreeGroupBindingDraft.lean && lean -o LeadingCoefficientDraft.olean LeadingCoefficientDraft.lean'
-          for audit in AuditSignedRunDetector AuditLiteralRunBinding AuditFreeGroupBinding AuditLeadingCoefficient; do
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o SignedRunDetectorDraft.olean SignedRunDetectorDraft.lean && lean -o LiteralRunBindingDraft.olean LiteralRunBindingDraft.lean && lean -o FreeGroupBindingDraft.olean FreeGroupBindingDraft.lean && lean -o LeadingCoefficientDraft.olean LeadingCoefficientDraft.lean && lean -o RefreshBindingDraft.olean RefreshBindingDraft.lean'
+          for audit in AuditSignedRunDetector AuditLiteralRunBinding AuditFreeGroupBinding AuditLeadingCoefficient AuditRefreshBinding; do
             elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean "$1.lean"' _ "$audit" 2>&1 | tee "$receipts/$audit.log"
             python3 "$source/check_receipts.py" "$audit.lean" "$receipts/$audit.log"
           done
@@ -145,3 +145,5 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 check_literal_binding.py | diff -u literal-binding.expected.txt -
           echo LITERAL_RUN_BINDING_BOUNDED_REPLAY_PASS
           PYTHONDONTWRITEBYTECODE=1 python3 check_leading_coefficient.py | diff -u leading-coefficient.expected.txt -
+          PYTHONDONTWRITEBYTECODE=1 python3 check_refresh_binding.py | diff -u refresh-binding.expected.txt -
+          PYTHONDONTWRITEBYTECODE=1 python3 check_padded_rectangle.py | diff -u padded-rectangle.expected.txt -

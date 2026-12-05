@@ -1,0 +1,7 @@
+words: 186; positive maps: 1728; signed maps: 216
+positive: 321408
+signed: 40176
+iterate: 186624
+neg_above: 1
+neg_rotation: 1
+REFRESH_BINDING_BOUNDED_REPLAY_PASS
