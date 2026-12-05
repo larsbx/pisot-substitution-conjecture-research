@@ -127,6 +127,14 @@ jobs:
           python3 "$padded/check_receipts.py" AuditPeriodicConjugacy.lean "$receipts/periodic.log"
           elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean AuditPaddedRectangle.lean' 2>&1 | tee "$receipts/rectangle.log"
           python3 "$padded/check_receipts.py" AuditPaddedRectangle.lean "$receipts/rectangle.log"
+          # Compile-only verification of the unpublished geometry candidates.
+          elan run "$pin" lake --no-cache build PscVerif.PeriodicPartnerHullTheoremR PscVerif.BargeDiamondConnected
+          for module in HullSeamCycleDraft NonunitEventualRangeDraft AuditGeometry689; do
+            cp "$source/$module.lean" .
+            cmp "$source/$module.lean" "$module.lean"
+          done
+          elan run "$pin" lake --no-cache env bash -c 'set -e; export LEAN_PATH="$LEAN_PATH:$PWD"; lean -o HullSeamCycleDraft.olean HullSeamCycleDraft.lean; lean -o NonunitEventualRangeDraft.olean NonunitEventualRangeDraft.lean; lean AuditGeometry689.lean' 2>&1 | tee "$receipts/geometry.log"
+          python3 "$padded/check_receipts.py" AuditGeometry689.lean "$receipts/geometry.log"
           cd "$root"
           test -z "$(git status --porcelain)"
       - uses: actions/upload-artifact@v4
