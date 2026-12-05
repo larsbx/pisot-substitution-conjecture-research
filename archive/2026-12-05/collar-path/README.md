@@ -1,5 +1,16 @@
 # Actual collar projection and exact cellular-path comparison
 
+**Current status, December 5 reconciliation after #694:** the original
+written candidate below is now locally kernel-replayed after the repairs
+documented at the end of this note. All 30 named receipts pass; the first
+hosted candidate run failed, and the repaired head still needs fresh
+hosted verification. The [H4 topology continuation](../h4-topology/README.md)
+constructs compact Hausdorff quotient, graph gluing, homotopy and Čech
+continuity, and proves its actual collar and path parameterizations agree
+with this archive. The final nerve edge-sum binding and the circle-phase
+assembly remain separate. The historical status and evidence below refer
+to the original submitted candidate, not the repaired one.
+
 **Status: written proof of the tree-phase collar/path fragment, with uncompiled Lean candidates and independently executed bounded arithmetic controls. Not a new kernel-certified theorem.** Baseline `7b92dbf600883f1e7778ba05adcb7a8c6c305a29` (merged #691). Read #693 at `97a7f4815052152fb2024de2851d57a4efff012d` as a separate written H4 checkpoint, not a verified kernel development or a dependency to merge here. The source modules are `PeriodicPartnerHull`, `PeriodicPartnerLocalHausdorff`, `PeriodicPartnerHullLeft`, `PeriodicPartnerHullPatches`, `BargeDiamondPresentation`, and `BargeDiamondRelative`. This increment avoids the full Čech nerve and direct-limit naturality obligation by proving the direct path-sum formula needed by the tree-phase argument.
 
 ## Work shown
@@ -35,3 +46,39 @@ Boundary touching under non-strict inequalities spuriously retains another tile;
 ### Non-claims / remaining gaps
 
 The two Lean candidate modules must be elaborated and repaired if necessary using the pinned dependency chain; 30 proposed endpoints are not 30 audited endpoints. The compact Hausdorff quotient and glued-interval homeomorphism, endpoint-fixed homotopy on the actual graph, full circle-lift correspondence and iteration assembly remain written rather than kernel-certified. No proof-bank or claim-governance promotion, no recognizability result, actual twin construction, H4, C4, nonunit rank-two theorem, or PSC closure. The source baseline is pinned; reconcile with later main and with #693 without losing append-only ledger entries. No remote writes, PR or merge are part of this continuation.
+
+## 2026-12-05 correction and source-bound local replay
+
+Exact #694 head `57715def6c3866690744ee958b6f12b678c2b106`, merged as
+`6727b0e8d132e03b316cdc3e245089e41f90c7b5`, had a failed dedicated
+[run 47574947619](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/47574947619),
+job `145846021661`: after **2,230** prerequisite jobs built successfully,
+the compiler looked for `PscVerif/PeriodicPartnerLocalHausdorff.olean`
+inside the source project rather than the Lake build directory. This is
+not hosted acceptance of the original Lean code.
+
+The repair preserves the 30 endpoint statements and scopes:
+
+- Place candidate sources in a separate fresh directory and append that
+  directory to Lake's `LEAN_PATH`, never prepend the governed source tree.
+  Check pinned project sources, compare exact candidate bytes before and
+  after compilation, require all 30 standard-axiom receipts and fail on
+  `sorryAx` or compilation errors. Fetch the complete dependency closure
+  of the existing five build targets, with no source slicing.
+- Give `Quotient.mk` the explicit collar setoid rather than relying on an
+  absent typeclass instance. Mark real ramps and their primitive
+  noncomputable. Use the existing `Rat.cast_list_sum` and map composition
+  facts to avoid the local polymorphic cast/rewrite failure.
+
+Local pinned Lean `4.34.0-rc2` (commit
+`6a10ac8c22beadecabdbb0919c2b50214762f91d`) compiled both repaired modules
+with all 2,230 prerequisite jobs and all **30** audit declarations;
+only `propext`, `Classical.choice`, `Quot.sound` occur. The unchanged exact
+rational exploratory replay matches `collar-path.expected.txt` byte for
+byte. The complete H4 candidate replay additionally includes these two
+modules and the five `H4CollarInterop` endpoints, giving 116 H4 receipts
+and 30 collar-path receipts under the same explicit hypotheses. Tree-phase's
+five existing endpoints also pass a separate local replay, not a new phase
+theorem. No proof-bank promotion, mathematical scope expansion or claim
+of hosted acceptance of the repaired revision. Mojo-first H¹ calibration
+is the distinct required native gate of the H4 workflow.

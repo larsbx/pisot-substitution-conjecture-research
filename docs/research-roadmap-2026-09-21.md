@@ -1,12 +1,43 @@
 # PSC research roadmap — 2026-09-21
 
-**Status.** Updated 23 November 2026. Lean proves the measured real
+**Status.** Updated 5 December 2026 for the nonunit rank-two/H4 track (below).
+The family status from 23 November remains: Lean proves the measured real
 translation and actual two-sided symbolic-shift theorems for the literal
 family at `k ≥ 2`, together with uniqueness of its invariant symbolic
 probability and explicit measure transport of the spectral conclusion.
 Universal BH, residual A1′, general C4 and PSC remain open. Independent
 human review is pending; current integration acceptance is tracked separately
 from the recorded local proof acceptance.
+
+## 2026-12-05 current priorities: nonunit rank-two and H4
+
+Reviewed base `main@6727b0e8d132e03b316cdc3e245089e41f90c7b5` after #692,
+#691 and #694. The [nonunit rank-two research path](c4-rank-two-research-path-and-foundations-2026-11-30.md) is the detailed dependency surface.
+The literal padded-rectangle factorization (#689) and geometry-to-origin
+binding (#692) exclude the direct nonunit residue **under the named hull
+Twin and EventualRange contracts**. They do not depend on H4 or R(4), and
+do not independently construct the contracts from rank two. Unit cases,
+other coincidence ranks and arbitrary finite-carrier extraction remain separate.
+
+H4's [actual ordinary hull and rational Čech comparison](../archive/2026-12-05/h4-topology/README.md)
+has a complete written argument with primitive expanding recognizable
+substitutions as its scope. The archived Lean development constructs the
+quotient and finite graph of the actual hull, inverse-limit homeomorphism,
+finite-cover Čech theory and its continuity, homotopy and finite-stage
+cellular isomorphism. The one remaining comparison witness is the literal
+path-sum identity of compressed inflation, `GeometryPathBinding.edgeSums`;
+the geometric refinement already exists. Do not assert a kernel-closed H4
+or promote the governed H3-to-hull dimension implication before its proof
+and replay. Recognizability remains an explicit Lean premise. The
+[collar-path repair](../archive/2026-12-05/collar-path/README.md) records
+#694's failed hosted gate and the source-bound local repairs rather than
+equating merge with proof acceptance. #691's tree-phase circle-lift and
+bounded-discrepancy steps retain their separate hypotheses.
+
+Continue universal BH (#139), residual A1′ (#138), and their #84 assembly in
+parallel at the existing scopes. General C4 (#461), Theorem R(4), PSC and
+final independent human validation remain open. No generated claim status
+or proof-bank entry changes on the strength of an archived candidate.
 
 <a id="2026-11-21-current-priorities-family-spectral-endpoint-and-universal-coincidence"></a>
 

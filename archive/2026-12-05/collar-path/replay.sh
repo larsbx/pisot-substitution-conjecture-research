@@ -10,7 +10,7 @@ trap 'rm -rf "$fresh"' EXIT
 cd "$root"
 test -z "$(git status --porcelain)"
 git rev-parse HEAD HEAD^{tree} > "$receipts/revision.txt"
-sha256sum "$source/"*.lean "$source/check_collar_path.py" "$source/collar-path.expected.txt" > "$receipts/source.sha256"
+sha256sum "$source/"*.lean "$source/check_collar_path.py" "$source/collar-path.expected.txt" "$source/replay.sh" > "$receipts/source.sha256"
 python3 tools/make_proof_bank.py --check --prepare-audit-workspace "$fresh/proof/PscVerif"
 cd "$fresh/proof/PscVerif"
 for name in ${!LEAN_@} ${!LAKE_@} ${!MATHLIB_CACHE_@}; do unset "$name"; done
@@ -29,17 +29,33 @@ from make_proof_bank import check_pins
 check_pins(pathlib.Path(sys.argv[2]), require_packages=True)
 PY
 # Dedicated research-candidate gate; do not modify scoped proof-bank cache rules.
-RAYON_NUM_THREADS=2 elan run "$pin" lake --no-cache exe cache get
+RAYON_NUM_THREADS=2 elan run "$pin" lake --no-cache exe cache get PscVerif.PeriodicPartnerLocalHausdorff PscVerif.PeriodicPartnerHullLeft PscVerif.PeriodicPartnerHullPatches PscVerif.BargeDiamondPresentation PscVerif.BargeDiamondRelative
 elan run "$pin" lake --no-cache build PscVerif.PeriodicPartnerLocalHausdorff PscVerif.PeriodicPartnerHullLeft PscVerif.PeriodicPartnerHullPatches PscVerif.BargeDiamondPresentation PscVerif.BargeDiamondRelative
+candidate="$fresh/candidate"
+mkdir "$candidate"
 for module in CollarProjectionDraft CellularPathDraft AuditCollarPath; do
-  cp "$source/$module.lean" .
-  cmp "$source/$module.lean" "$module.lean"
+  cp "$source/$module.lean" "$candidate/"
+  cmp "$source/$module.lean" "$candidate/$module.lean"
 done
-for module in CollarProjectionDraft CellularPathDraft; do
-  elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o "$1.olean" "$1.lean"' _ "$module" 2>&1 | tee "$receipts/$module.log"
+elan run "$pin" lake --no-cache env bash -c '
+  set -euo pipefail
+  export LEAN_PATH="$LEAN_PATH:$1"
+  cd "$1"
+  for module in CollarProjectionDraft CellularPathDraft; do
+    lean -o "$module.olean" "$module.lean" 2>&1 | tee "$2/$module.log"
+  done
+  lean AuditCollarPath.lean 2>&1 | tee "$2/axioms.log"
+' _ "$candidate" "$receipts"
+if grep -E 'sorryAx|uses .sorry.|error:' "$receipts"/*.log; then
+  echo 'unproved or failed declaration in collar-path compilation' >&2
+  exit 1
+fi
+python3 "$root/archive/2026-12-02/padded-obstruction/check_receipts.py" "$candidate/AuditCollarPath.lean" "$receipts/axioms.log" | tee "$receipts/receipt-count.txt"
+grep -Fqx 'VERIFIED_ENDPOINT_RECEIPTS 30' "$receipts/receipt-count.txt"
+for module in CollarProjectionDraft CellularPathDraft AuditCollarPath; do
+  cmp "$source/$module.lean" "$candidate/$module.lean"
 done
-elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean AuditCollarPath.lean' 2>&1 | tee "$receipts/axioms.log"
-python3 "$root/archive/2026-12-02/padded-obstruction/check_receipts.py" AuditCollarPath.lean "$receipts/axioms.log"
+sha256sum --check --strict "$receipts/source.sha256"
 python3 "$source/check_collar_path.py" | tee "$receipts/exact-replay.txt" | diff -u "$source/collar-path.expected.txt" -
 cd "$root"
 test -z "$(git status --porcelain)"

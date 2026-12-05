@@ -1,4 +1,28 @@
-PSC AGENT PRIORITY ADDENDUM — 2026-11-23 (current source reconciliation)
+PSC AGENT PRIORITY ADDENDUM — 2026-12-05 (nonunit rank-two / H4)
+=======================================================================
+Reconciled base: main@6727b0e8d132e03b316cdc3e245089e41f90c7b5, after
+#692, #691 and #694. Read the new December 5 roadmap section and
+docs/c4-rank-two-research-path-and-foundations-2026-11-30.md section 13.
+The direct nonunit padded-rectangle exclusion now composes literal
+factorization with actual rectangle-origin geometry under named Twin and
+EventualRange inputs. Do not require R(4) or H4 for that route, and do not
+derive Twin/ER or general C4 from the conditional exclusion.
+The archived H4 topology continuation constructs actualStageIso and the
+stationary hull Cech limit; use the named GeometryPathBinding.edgeSums as
+the remaining geometric cochain obligation, not an assumed hull/model
+isomorphism. General recognizability is a written published import, still
+an explicit bijective-inflation premise in Lean. Reuse exact positive open
+collars, legal-flap endpoints and the literal compressed paths. The #694
+collar and H4 collar commute via H4CollarInterop.sameCollar_bond; the tile
+and flap ramps agree with the H4 parameter charts. Repair and replay the
+#694 archived declarations rather than treating its merge as a green gate.
+Read archive/2026-12-05/h4-topology/README.md for exact candidate evidence
+and replay, archive/2026-12-05/collar-path/README.md for the hosted failure
+and local repair, and the dated ledger for the status boundary. No H4
+proof-bank promotion, unconditional C4, R(4), universal BH/A1-prime or PSC
+claim; all older dated paragraphs below are historical where superseded.
+
+PSC AGENT PRIORITY ADDENDUM — 2026-11-23 (historical source reconciliation)
 =======================================================================
 Reconciled base: main@b479faf1677e891d658ba24fd2aa654ddc5948ce, including
 #650 and #652. This integration adds #653's literal symbolic spectrum and
