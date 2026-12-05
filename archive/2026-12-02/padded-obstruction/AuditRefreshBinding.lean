@@ -1,0 +1,22 @@
+import RefreshBindingDraft
+#print axioms Psc.RefreshBindingDraft.wordsOf
+#print axioms Psc.RefreshBindingDraft.mem_wordsOf
+#print axioms Psc.RefreshBindingDraft.sum_wordsOf_succ
+#print axioms Psc.RefreshBindingDraft.band_tight_mul
+#print axioms Psc.RefreshBindingDraft.band_tight_prod
+#print axioms Psc.RefreshBindingDraft.coeff_of_mul_cons
+#print axioms Psc.RefreshBindingDraft.coeff_of_mul_nil
+#print axioms Psc.RefreshBindingDraft.grade
+#print axioms Psc.RefreshBindingDraft.series
+#print axioms Psc.RefreshBindingDraft.series_of_mul
+#print axioms Psc.RefreshBindingDraft.series_one
+#print axioms Psc.RefreshBindingDraft.expand
+#print axioms Psc.RefreshBindingDraft.inc
+#print axioms Psc.RefreshBindingDraft.refreshLetter_band
+#print axioms Psc.RefreshBindingDraft.tw
+#print axioms Psc.RefreshBindingDraft.pathWeight_refresh
+#print axioms Psc.RefreshBindingDraft.coeff_map_expand
+#print axioms Psc.RefreshBindingDraft.low_map
+#print axioms Psc.RefreshBindingDraft.map_leading
+#print axioms Psc.RefreshBindingDraft.refresh
+#print axioms Psc.RefreshBindingDraft.iterate_leading

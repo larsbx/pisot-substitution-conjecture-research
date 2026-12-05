@@ -176,6 +176,11 @@ are off the critical path for the nonunit residue. The next obligations on that 
 obstruction archive, starting with its [free-group binding](../archive/2026-12-02/padded-obstruction/free-group-binding.md).
 The second, the [minimal homogeneous coefficient](../archive/2026-12-02/padded-obstruction/leading-coefficient.md),
 is archived (2026-12-04); the refresh and tensor binding to #681 is next.
+The third, the [refresh binding](../archive/2026-12-02/padded-obstruction/refresh-binding.md), is archived
+(2026-12-05) and composed with #681: an irreducible nonunit incidence admits no nontrivial periodic
+conjugacy class. The algebraic half of the fourth, [literal padding](../archive/2026-12-02/padded-obstruction/padded-rectangle.md),
+is archived (2026-12-05): a rectangle padded by a substitution power with that incidence factors literally.
+The geometric bridge from seam twins to padded words at the origin (#675's `RectangleOrigin`) remains.
 
 ## 8. Fourth increment: H3 in relative form, the Fibonacci limit
 

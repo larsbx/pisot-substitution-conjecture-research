@@ -1,0 +1,11 @@
+rectangles: 28561
+trivial_loops: 469
+pad_conjugacy: 7311616
+branched_nontrivial: 7458
+substitutions: 7794
+padded_found: 3230028
+padded_nonempty: 2808648
+padded_factor: 3230028
+neg_identity: 1
+neg_branch_needs_loop: 1
+PADDED_RECTANGLE_BOUNDED_REPLAY_PASS
