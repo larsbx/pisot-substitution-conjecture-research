@@ -53,3 +53,7 @@ Cyclic ER has non-gradient basis cochains, so step C cannot discard the seam ter
 ### Non-claims / remaining gaps
 
 The finite cochain theorem is a Lean candidate, the rest is a written conditional reduction. Collar projection continuity, exact fibers, surjectivity and geometric/cellular path compatibility (H4 fragment) still require formal proof. Continuous phase/cocycle lifting, contraction-based bounded discrepancy, compact skew-product correction and ordinary ray conversion still require Lean binding. The C4 existence/uniqueness and vertex-disjoint transfer from coincidence rank two, ER connectivity, primitivity/minimality, recognizability and the identification of the relevant coincidence rank remain named inputs or separate obligations. No universal nonunit rank-two theorem, H4, C4, BH, or PSC closure is asserted. No remote publication or merge.
+
+## 2026-12-05 hosted replay repair
+
+Exact head `82a323a04059fd48957f58c70402b29d1cea59b0`: tree-phase job `145695874793` failed during Lean elaboration (missing `DecidableEq V`/`E` prerequisites and real arithmetic instances). The full `lean-proofs` job `145695874938` separately ended on a runner shutdown. The repair supplies the existing eventual-graph API's decidable equality prerequisites and explicitly imports real arithmetic and linarith. The five audit endpoints, proof bodies, exact replay and gate are preserved. New head must pass fresh CI; no kernel acceptance is claimed here.

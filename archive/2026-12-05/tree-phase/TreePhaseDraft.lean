@@ -2,6 +2,8 @@
    Finite cochain normalization for the circle-phase obstruction.
    No topological or coincidence-rank assumption is hidden here. -/
 import PscVerif.BargeDiamondEventual
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
 
 namespace Psc.TreePhaseDraft
 open Function Module Psc.GraphCohomology Psc.BDCohomology
@@ -23,7 +25,7 @@ theorem gradient_of_zero (h : finrank ℚ (H1 s t) = 0) (c : E → ℚ) :
 
 /-- Pullback from the eventual subgraph gives a potential on all vertices;
     transient flaps are included, not dropped. -/
-theorem eventual_gradient (f : GHom s t s t)
+theorem eventual_gradient [DecidableEq V] [DecidableEq E] (f : GHom s t s t)
     (h : finrank ℚ (H1 (evSrc f) (evTgt f)) = 0) (c : E → ℚ) :
     ∃ p : V → ℚ, ∀ e, c ((idem f).fE e) = p (t e) - p (s e) := by
   obtain ⟨q, hq⟩ := gradient_of_zero h (fun e : EvE f => c e.1)
