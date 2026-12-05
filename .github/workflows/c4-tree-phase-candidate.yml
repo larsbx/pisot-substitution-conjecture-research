@@ -1,0 +1,83 @@
+name: C4 tree phase candidate replay
+
+on:
+  pull_request:
+    paths:
+      - 'archive/2026-12-05/tree-phase/**'
+      - 'proof/PscVerif/**'
+      - '.github/workflows/c4-tree-phase-candidate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    name: Fresh tree phase candidate Lean replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Provision pinned Lean and bind exact source
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          ./tools/setup_lean.sh --toolchain-only
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Replay the five archived tree phase endpoints
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          source="$root/archive/2026-12-05/tree-phase"
+          padded="$root/archive/2026-12-02/padded-obstruction"
+          fresh="$(mktemp -d)"
+          trap 'rm -rf "$fresh"' EXIT
+          python3 tools/make_proof_bank.py --check --prepare-audit-workspace "$fresh/proof/PscVerif"
+          receipts="$RUNNER_TEMP/tree-phase-receipts"
+          mkdir -p "$receipts"
+          git rev-parse HEAD HEAD^{tree} > "$receipts/revision.txt"
+          sha256sum "$source/"*.lean "$source/check_tree_phase.py" "$source/tree-phase.expected.txt" "$padded/check_receipts.py" > "$receipts/source.sha256"
+          cd "$fresh/proof/PscVerif"
+          for name in ${!LEAN_@} ${!LAKE_@} ${!MATHLIB_CACHE_@}; do unset "$name"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          export MATHLIB_CACHE_DIR="$fresh/cache"
+          export MATHLIB_CACHE_GET_URL="https://cache.mathlib.org/mathlib4-master"
+          pin="$(cat lean-toolchain)"
+          release="${pin#leanprover/lean4:v}"
+          [[ "$(elan run "$pin" lean --version)" == "Lean (version $release,"* ]]
+          [[ "$(elan run "$pin" lake --version)" == *"(Lean version $release)" ]]
+          elan run "$pin" lake --no-cache env true
+          python3 - "$root" "$fresh" <<'PY'
+          import pathlib, sys
+          sys.path.insert(0, str(pathlib.Path(sys.argv[1]) / "tools"))
+          from make_proof_bank import check_pins
+          check_pins(pathlib.Path(sys.argv[2]), require_packages=True)
+          PY
+          RAYON_NUM_THREADS=2 elan run "$pin" lake --no-cache exe cache get
+          elan run "$pin" lake --no-cache build PscVerif.BargeDiamondEventual
+          for module in TreePhaseDraft AuditTreePhase; do
+            cp "$source/$module.lean" .
+            cmp "$source/$module.lean" "$module.lean"
+          done
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean -o TreePhaseDraft.olean TreePhaseDraft.lean' 2>&1 | tee "$receipts/compile.log"
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean AuditTreePhase.lean' 2>&1 | tee "$receipts/axioms.log"
+          python3 "$padded/check_receipts.py" AuditTreePhase.lean "$receipts/axioms.log"
+          cd "$root"
+          python3 "$source/check_tree_phase.py" | tee "$receipts/exact-replay.txt" | diff -u "$source/tree-phase.expected.txt" -
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tree-phase-candidate-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/tree-phase-receipts
+          if-no-files-found: error
