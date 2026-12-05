@@ -85,3 +85,10 @@ locate the common cut of the literal factorization at the origin. #675 records t
 `exists_word`, `inflate_word`, `left_pads`/`right_pads`, then `rectangle_cut` and `separator_zero`. With
 `padded_rectangle_factors` in place of the mod-2 contraction, that route needs no nilpotence premise.
 `Twin` and `EventualRange` remain inputs. H4, C4 and PSC status are unchanged.
+
+**December 5 continuation (proposed).** See [geometry of padded rectangles](rectangle-origin.md).
+The separate geometry candidate derives the exact conditional `RectangleOrigin`
+contract from literal padding factorization, and the spectral candidate binds it
+to the original-incidence algebra above (the eight endpoints pass the local
+dependency-slice replay; full unmodified-source replay is pending). The two replay scopes and the named
+Twin/ER boundaries are recorded there; the status above describes #689 itself.

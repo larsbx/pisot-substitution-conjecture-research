@@ -180,7 +180,14 @@ The third, the [refresh binding](../archive/2026-12-02/padded-obstruction/refres
 (2026-12-05) and composed with #681: an irreducible nonunit incidence admits no nontrivial periodic
 conjugacy class. The algebraic half of the fourth, [literal padding](../archive/2026-12-02/padded-obstruction/padded-rectangle.md),
 is archived (2026-12-05): a rectangle padded by a substitution power with that incidence factors literally.
-The geometric bridge from seam twins to padded words at the origin (#675's `RectangleOrigin`) remains.
+The [geometric bridge](../archive/2026-12-02/padded-obstruction/rectangle-origin.md) from seam twins to padded words
+at the origin (#675's `RectangleOrigin`) is now a proposed archived continuation: common-period
+extraction, actual row/column pads, the unique zero separator and the conditional geometry consumer
+are locally Lean-checked against the exact literal-factorization proposition. The separate spectral
+binding also passes all eight endpoints in a local dependency-slice kernel replay; a full
+unmodified-source hosted spectral replay remains pending (the local full build was killed in
+the older LieWeights dependency). The original incidence, Twin and EventualRange inputs remain
+explicit. No proof-bank promotion, H4/C4 closure, R(4) derivation or universal PSC result is asserted.
 
 ## 8. Fourth increment: H3 in relative form, the Fibonacci limit
 
