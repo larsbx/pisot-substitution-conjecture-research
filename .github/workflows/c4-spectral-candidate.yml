@@ -67,7 +67,7 @@ jobs:
           # because the existing GaloisOrbit dependency imports Mathlib.
           # It is not a relaxation of the scoped periodic-partner audit.
           RAYON_NUM_THREADS=2 elan run "$pin" lake --no-cache exe cache get
-          elan run "$pin" lake --no-cache build PscVerif.SectorBridge PscVerif.GaloisOrbit
+          elan run "$pin" lake --no-cache build PscVerif.SectorBridge PscVerif.GaloisOrbit PscVerif.PeriodicPartnerEvenTails
           python3 - "$source" <<'PY'
           import pathlib, sys
           source = pathlib.Path(sys.argv[1])
@@ -118,13 +118,15 @@ jobs:
             cp "$padded/$module.lean" .
             cmp "$padded/$module.lean" "$module.lean"
           done
-          for module in PeriodicConjugacyDraft AuditPeriodicConjugacy; do
+          for module in PeriodicConjugacyDraft AuditPeriodicConjugacy PaddedRectangleDraft AuditPaddedRectangle; do
             cp "$source/$module.lean" .
             cmp "$source/$module.lean" "$module.lean"
           done
-          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; for m in "$@"; do lean -o "$m.olean" "$m.lean" || exit 1; done' _ $chain PeriodicConjugacyDraft
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; for m in "$@"; do lean -o "$m.olean" "$m.lean" || exit 1; done' _ $chain PeriodicConjugacyDraft PaddedRectangleDraft
           elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean AuditPeriodicConjugacy.lean' 2>&1 | tee "$receipts/periodic.log"
           python3 "$padded/check_receipts.py" AuditPeriodicConjugacy.lean "$receipts/periodic.log"
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean AuditPaddedRectangle.lean' 2>&1 | tee "$receipts/rectangle.log"
+          python3 "$padded/check_receipts.py" AuditPaddedRectangle.lean "$receipts/rectangle.log"
           cd "$root"
           test -z "$(git status --porcelain)"
       - uses: actions/upload-artifact@v4
