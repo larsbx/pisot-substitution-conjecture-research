@@ -122,8 +122,8 @@ jobs:
             cp "$source/$module.lean" .
             cmp "$source/$module.lean" "$module.lean"
           done
-          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; for m in "$@"; do lean -o "$m.olean" "$m.lean" || exit 1; done' _ $chain PeriodicConjugacyDraft
-          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean AuditPeriodicConjugacy.lean' 2>&1 | tee "$receipts/periodic.log"
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; for m in "$@"; do lean -o "$m.olean" "$m.lean" || exit 1; done' _ $chain PeriodicConjugacyDraft
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean AuditPeriodicConjugacy.lean' 2>&1 | tee "$receipts/periodic.log"
           python3 "$padded/check_receipts.py" AuditPeriodicConjugacy.lean "$receipts/periodic.log"
           cd "$root"
           test -z "$(git status --porcelain)"
