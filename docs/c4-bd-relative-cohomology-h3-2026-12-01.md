@@ -3,6 +3,13 @@
 Baseline: PR #669, merge commit `50f23b8761a152107980f9f37704094c6009d91d`.
 This is a written proof-development note, not a claim promotion or a compiled Lean endpoint. It develops the existing H3 target in [the rank-two foundations note](c4-rank-two-research-path-and-foundations-2026-11-30.md), following the Barge–Diamond relative sequence and stationary model already selected there. No novelty claim.
 
+**December 6 continuation.** The [end-to-end H4 closure](../archive/2026-12-05/h4-edge-sums/README.md)
+is locally kernel-verified at the explicit recognizable primitive expanding
+scope. Transport of the H3 model dimension formula to the actual ordinary
+hull must still retain H3's nonsingularity and connectivity assumptions;
+the direct final dimension consumer and C4 inputs are separate work.
+The original written H3 note below is historical.
+
 ## Assumptions and hypotheses
 
 Let D be the existing Data α with finite nonempty alphabet, nonempty images, interior and flap closure. K is its BD graph and S its spanning flap-only subgraph. Let ER be the graph of periodic endpoint vertices and periodic legal flaps. If K is connected, then over Q:

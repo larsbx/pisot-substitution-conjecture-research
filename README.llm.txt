@@ -1,3 +1,18 @@
+PSC AGENT PRIORITY ADDENDUM — 2026-12-06 (H4 formal closure candidate)
+=======================================================================
+Reviewed main: cc7d866fbff547b2275e598a8a989c65c7191a2d (merged #695).
+Read archive/2026-12-05/h4-edge-sums/README.md and roadmap December 6.
+H4Closure.geometryBinding supplies GeometryPathBinding.edgeSums on every
+literal source edge; H4Closure.h4 and H4Closure.h4_equivariant give the
+actual ordinary-hull rational Cech identification without a path witness.
+Explicit bijective inflation, finite alphabet, expansion and actual placed
+primitivity remain. Fresh pinned local Lean: 63 + 116 + 30 audited
+endpoints, standard axioms only. Retain the unchanged native H1/AP job and
+fresh hosted acceptance; no proof-bank/governance promotion by this archive.
+Proceed on C4's actual rank-two Twin/ER construction and H3-to-hull
+consumer under their own assumptions; no universal C4, R(4), BH, A1-prime
+or PSC result follows. Earlier dated H4 debt statements below are historical.
+
 PSC AGENT PRIORITY ADDENDUM — 2026-12-05 (nonunit rank-two / H4)
 =======================================================================
 Reconciled base: main@6727b0e8d132e03b316cdc3e245089e41f90c7b5, after

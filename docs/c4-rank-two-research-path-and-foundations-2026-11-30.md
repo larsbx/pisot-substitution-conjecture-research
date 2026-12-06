@@ -4,7 +4,12 @@
 formalization debt behind the written proofs, and fixes the order in which the Lean
 foundations are built. No governed claim changes. C4 and PSC remain open.
 
-**Current snapshot (2026-12-05):** §§1–12 record the earlier research
+**Current snapshot (2026-12-06):** See §14 for the locally kernel-verified
+end-to-end H4 closure with explicit bijective inflation; the former
+`GeometryPathBinding.edgeSums` formal debt is discharged. Hosted gate
+acceptance and governance are separate. C4's named Twin/ER inputs remain.
+
+**Historical snapshot (2026-12-05):** §§1–12 record the earlier research
 increments. The direct nonunit padded-rectangle route is now conditionally
 excluded by #689/#692, without H4 or R(4), retaining the named Twin and
 EventualRange inputs. H4 has a written argument and a compiled actual-hull
@@ -366,3 +371,24 @@ nonsingularity and ER connectivity, the named Twin/EventualRange inputs,
 R(4), C4 and PSC remain distinct obligations. No proof-bank entry or
 governed claim is changed.
 
+
+
+## 14. December 6: end-to-end formal H4 closure
+
+[Complete source and replay](../archive/2026-12-05/h4-edge-sums/README.md)
+discharges step 5's `GeometryPathBinding.edgeSums` for all source edges
+using actual placed-child and legal seam traces, with ordered partitions
+and exact cochain sums. `H4Closure.h4` and `H4Closure.h4_equivariant`
+choose the small collar internally; their only substitution premises are
+the finite nonempty alphabet, positive length data, expanding inflation,
+placed primitivity and bijective inflation. The proof passes pinned local
+Lean with 63 new standard-axiom receipts and the unchanged 116 + 30
+predecessor receipts. Earlier statements of pending H4 are historical.
+Fresh hosted replay and native H1/AP acceptance remain separate from local
+kernel acceptance and governed registration.
+
+Step 4's actual-hull dimension transport can now use H4 under its exact
+recognition premise together with H3's incidence and ER hypotheses.
+Step 6 (actual rank-two Twin/ER construction), other coincidence ranks,
+unit cases, general C4, R(4) and PSC remain open. No general recognition
+theorem or proof-bank promotion is asserted.

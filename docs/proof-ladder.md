@@ -581,3 +581,8 @@ and explicit recognizability. No unconditional H4, R(4), C4, BH, A1′ or PSC
 closure or governed status change follows. Follow the
 [rank-two research path](c4-rank-two-research-path-and-foundations-2026-11-30.md)
 for the exact next obligation and verification gates.
+
+
+### December 6 H4 formal closure candidate
+
+The [end-to-end local Lean closure](../archive/2026-12-05/h4-edge-sums/README.md) supplies the literal `GeometryPathBinding.edgeSums` field using actual placed-word geometry and strictly ordered path partitions for every tile and legal flap. At the explicit primitive expanding recognizable scope, `H4Closure.h4` and `H4Closure.h4_equivariant` require no remaining path certificate. Explicit bijective inflation is retained. The previous paragraph records the historical December 5 checkpoint; fresh hosted acceptance and governed registration are not conflated with local kernel closure. No general C4, rank-two, R(4), BH, A1′ or PSC promotion.
