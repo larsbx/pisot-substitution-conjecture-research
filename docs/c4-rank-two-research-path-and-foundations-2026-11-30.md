@@ -4,6 +4,20 @@
 formalization debt behind the written proofs, and fixes the order in which the Lean
 foundations are built. No governed claim changes. C4 and PSC remain open.
 
+**Current snapshot (2026-12-06):** See §14 for the locally kernel-verified
+end-to-end H4 closure with explicit bijective inflation; the former
+`GeometryPathBinding.edgeSums` formal debt is discharged. Hosted gate
+acceptance and governance are separate. C4's named Twin/ER inputs remain.
+
+**Historical snapshot (2026-12-05):** §§1–12 record the earlier research
+increments. The direct nonunit padded-rectangle route is now conditionally
+excluded by #689/#692, without H4 or R(4), retaining the named Twin and
+EventualRange inputs. H4 has a written argument and a compiled actual-hull
+and cofinal finite-stage comparison; its last Lean path-sum witness remains
+open. See §13 for the exact current dependencies, #694 replay repair, and
+status. Do not read the older "not started" and model-only statements as
+current evidence of absence of these archived candidate components.
+
 Starting revision: `main@b81eb03c`, with the classification and hull Theorem R of this
 branch.
 
@@ -154,15 +168,19 @@ endpoint and what it does not settle.
 4. **Connect H3 to Theorem R's dimension input.** *Done in the model (§10); the presentation of `S` is built (§11), and primitivity gives connectivity of the complex (§12).* State the §2 debt row
    (`dim H¹ = 3 + β₁(ER)`, behind `EventualRange.cycle`) for `BDH1`, and derive the `cycle`
    field from it in the model. The hull statement still waits on H4.
-5. **H4** (research-scale). Anderson–Putnam: the hull as an inverse limit of the
-   Barge–Diamond complexes, and continuity of Čech cohomology. Needs an inverse-limit
-   presentation of the existing hull and Čech cohomology over `ℚ`, neither of which exists
-   in Mathlib; scope a feasibility note before any Lean.
+5. **H4.** *Advanced in §13.* The actual ordinary hull inverse-limit homeomorphism,
+   finite-cover rational Čech theory and continuity, exact finite graph comparison and
+   geometric refinement exist in the archived Lean candidate. Construct the remaining
+   `GeometryPathBinding.edgeSums` from the literal compressed paths and bind the
+   inflation-equivariant consumer; retain explicit recognition and replay before promotion.
 6. **C4** (research-scale). Lemma 13's existence and uniqueness from coincidence rank two,
    through Barge's structure theory (Theorem 12, the stack relation, Theorem T). Scope a
    feasibility note first, as for H4.
-7. **The research problem of §1.** Unchanged. Steps 1–4 make direction 2 (the cohomological
-   obstruction) statable in Lean against the model; they do not advance it.
+7. **The research problem of §1.** Steps 1–4 make the cohomological obstruction statable in
+   the model. The direct #689/#692 route now excludes the original nonunit rectangle
+   under its named inputs. Derive the actual Twin/EventualRange contracts from rank two
+   for the unconditional target; the independent cohomological route retains its
+   signed-action, phase and R(4) obligations.
 
 Non-claims: none of these steps is started; no claim status, proof-bank entry or PSC status
 changes with this section.
@@ -300,3 +318,77 @@ Not done, and not claimed:
 - **H4.** The Čech identification follows the archived plan and is not formalized.
 - **C4 and the residue** are unchanged.
 
+## 13. December 5 continuation: the H4 hull–Čech comparison
+
+Starting revision: `main@ee096d1dc5621d94254790148fea129173d55afe`.
+Reconciled revision: `main@6727b0e8d132e03b316cdc3e245089e41f90c7b5`
+(#691 and #694 merged without changes to the governed H4 dependencies).
+The earlier geometry entry's hosted-pending qualification is historical:
+#692 was merged after all 33 pull-request workflows succeeded, including
+the unmodified spectral candidate replay and Mojo-first rectangle control.
+It excludes the direct nonunit residue only under its explicit Twin and
+EventualRange inputs; it does not supply H4.
+
+The [H4 comparison note](../archive/2026-12-05/h4-topology/README.md) gives
+the written source-bound identification for primitive expanding length
+substitutions with bijective inflation, including the complete finite-graph
+star-cover and oriented-path argument. It applies the published
+Barge–Diamond comparison, rather than asserting a novel theorem. The
+archived Lean continuation now constructs the compact Hausdorff collar
+quotient; its ordinary-hull inverse-limit homeomorphism; exact legal
+tile/flap graph realization and endpoint gluing; rational Čech H¹ from
+finite-cover nerve cocycles; stationary continuity, homotopy invariance,
+actual inflated-cell image formulas, and the cellular subdivision and
+nerve algebras. The concrete cofinal star covers and their exact
+refinement cochain sums now give `actualStageIso`: the cellular H¹ of the
+finite graph really is the Čech H¹ of the geometric approximant. It also
+transports the actual inflation pullback and Theorem R's cycle threshold
+via `FiniteStageComparison`.
+
+The #694 [collar projection and clipped-path candidate](../archive/2026-12-05/collar-path/README.md)
+had a failed hosted replay (run 47574947619, job 145846021661) after
+2,230 prerequisite jobs. The repair separates the candidate load path
+from the governed source tree, uses explicit quotient construction,
+noncomputable real ramps and the existing rational list-sum cast. All 30
+named collar-path receipts and 116 H4 receipts pass the pinned local replay.
+`H4CollarInterop.sameCollar_bond` identifies the two actual quotient maps
+and their geometric inflation; `tileRamp_eq_compressed` and
+`flapRamp_eq_seam` bind the two path parameterizations. Exact hosted
+verification of the resulting head remains distinct from local acceptance.
+
+The remaining **formal** H4 requirement is the elementary edgewise sum
+identity `GeometryPathBinding.edgeSums` for the literal oriented paths
+of compressed inflation. The existence of a suitable uniform geometric
+refinement and the finite-stage isomorphism are already constructed;
+`comparisonOfGeometryPaths` and `h4OfGeometryPaths_equivariant` bind the
+remaining identity to H4. The mathematical argument, using a common
+nonuniform path-aligned refinement, is recorded in the note. Until that
+Lean witness is compiled
+and the package passes its fresh hosted replay, the governed H4 status
+is unchanged. General recognition is still a written published import;
+the Lean hull inverse-limit endpoint retains bijective inflation. H3's
+nonsingularity and ER connectivity, the named Twin/EventualRange inputs,
+R(4), C4 and PSC remain distinct obligations. No proof-bank entry or
+governed claim is changed.
+
+
+
+## 14. December 6: end-to-end formal H4 closure
+
+[Complete source and replay](../archive/2026-12-05/h4-edge-sums/README.md)
+discharges step 5's `GeometryPathBinding.edgeSums` for all source edges
+using actual placed-child and legal seam traces, with ordered partitions
+and exact cochain sums. `H4Closure.h4` and `H4Closure.h4_equivariant`
+choose the small collar internally; their only substitution premises are
+the finite nonempty alphabet, positive length data, expanding inflation,
+placed primitivity and bijective inflation. The proof passes pinned local
+Lean with 63 new standard-axiom receipts and the unchanged 116 + 30
+predecessor receipts. Earlier statements of pending H4 are historical.
+Fresh hosted replay and native H1/AP acceptance remain separate from local
+kernel acceptance and governed registration.
+
+Step 4's actual-hull dimension transport can now use H4 under its exact
+recognition premise together with H3's incidence and ER hypotheses.
+Step 6 (actual rank-two Twin/ER construction), other coincidence ranks,
+unit cases, general C4, R(4) and PSC remain open. No general recognition
+theorem or proof-bank promotion is asserted.

@@ -1,5 +1,20 @@
 # Claim status and source map
 
+**2026-12-06 H4 formal closure candidate:** [complete pinned Lean path binding](../archive/2026-12-05/h4-edge-sums/README.md) discharges `GeometryPathBinding.edgeSums` and composes the ordinary-hull isomorphism and inflation equivariance without a path-witness premise. Explicit bijective inflation remains required. The December 5 locator below is historical; new hosted native/replay acceptance and governed registration remain separate.
+
+
+**2026-12-05 non-governed research locator.** The
+[H4 actual hull candidate](../archive/2026-12-05/h4-topology/README.md) gives
+the written recognizable primitive hull/Čech comparison and compiled
+topological and finite-stage components, with the last literal path-sum
+witness and general recognition still explicit at the Lean endpoint.
+The [#689/#692 direct nonunit rectangle exclusion](../archive/2026-12-02/padded-obstruction/rectangle-origin.md)
+retains named Twin and EventualRange premises; it does not close general
+C4, R(4) or PSC. See the [current research path](c4-rank-two-research-path-and-foundations-2026-11-30.md)
+and its exact candidate replay. This locator does not reclassify any claim
+row, promote an archive into the proof bank or enlarge the no-assumption
+proof path. The dated status rows below retain their original scope.
+
 ## 2026-10-19 project-acceptance convention
 
 Repository-proved, finite-domain, and computer-assisted scoped results whose
