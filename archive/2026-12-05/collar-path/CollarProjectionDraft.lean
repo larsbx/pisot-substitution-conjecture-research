@@ -44,7 +44,7 @@ def collarSetoid (r : ℝ) : Setoid (LocalHull S) where
 
 abbrev K (r : ℝ) := Quotient (collarSetoid S r)
 
-def project (r : ℝ) : LocalHull S → K S r := Quotient.mk'
+def project (r : ℝ) : LocalHull S → K S r := Quotient.mk (collarSetoid S r)
 
 theorem project_continuous (r : ℝ) : Continuous (project S r) := continuous_quotient_mk'
 

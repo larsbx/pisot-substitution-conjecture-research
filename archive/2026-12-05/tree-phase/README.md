@@ -57,3 +57,19 @@ The finite cochain theorem is a Lean candidate, the rest is a written conditiona
 ## 2026-12-05 hosted replay repair
 
 Exact head `82a323a04059fd48957f58c70402b29d1cea59b0`: tree-phase job `145695874793` failed during Lean elaboration (missing `DecidableEq V`/`E` prerequisites and real arithmetic instances). The full `lean-proofs` job `145695874938` separately ended on a runner shutdown. The repair supplies the existing eventual-graph API's decidable equality prerequisites and explicitly imports real arithmetic and linarith. The five audit endpoints, proof bodies, exact replay and gate are preserved. New head must pass fresh CI; no kernel acceptance is claimed here.
+
+## 2026-12-05 continuation after #694
+
+In the pinned local workspace at main's #694 merge, the five unchanged
+`AuditTreePhase` declarations compiled with only the three standard axioms,
+and the unchanged exact exploratory replay matched its committed output.
+Reuse the [repaired collar-path archive](../collar-path/README.md) for
+literal projection fibres, continuity, geometric inflation and the
+ordered ramp path sums. The [H4 topology archive](../h4-topology/README.md)
+constructs compactness/Hausdorffness, graph realization, actual inverse
+histories and the compression homotopy, and binds the two collar
+constructions. Those verified components supersede the earlier local
+collar-topology gaps. The full circle-lift/phase correspondence, bounded
+Pisot discrepancy and skew-product correction still need formal assembly;
+the final H4 nerve-cochain path binding remains explicit. No change to
+TreePhaseDraft's statements, governed status, or C4/PSC scope.

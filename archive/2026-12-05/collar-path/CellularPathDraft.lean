@@ -8,7 +8,7 @@ namespace Psc.CellularPathDraft
 open Psc.BDCohomology Psc.PeriodicPartnerHull
 
 /-- Normalized affine traversal, constant before and after the active interval. -/
-def ramp (lo hi x : ℝ) : ℝ := max 0 (min 1 ((x-lo)/(hi-lo)))
+noncomputable def ramp (lo hi x : ℝ) : ℝ := max 0 (min 1 ((x-lo)/(hi-lo)))
 
 theorem ramp_zero {lo hi x : ℝ} (h : lo < hi) (hx : x ≤ lo) : ramp lo hi x = 0 := by
   have hz : (x-lo)/(hi-lo) ≤ 0 := div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hx) (by linarith)
@@ -20,17 +20,17 @@ theorem ramp_one {lo hi x : ℝ} (h : lo < hi) (hx : hi ≤ x) : ramp lo hi x = 
   simp [ramp, min_eq_left ho]
 
 /-- Active child-core interval: [start+δ,start+length−δ]. -/
-def tileRamp (δ len start x : ℝ) : ℝ := ramp (start+δ) (start+len-δ) x
+noncomputable def tileRamp (δ len start x : ℝ) : ℝ := ramp (start+δ) (start+len-δ) x
 
 /-- Active flap interval: [cut−r,cut+r]. -/
-def flapRamp (r cut x : ℝ) : ℝ := ramp (cut-r) (cut+r) x
+noncomputable def flapRamp (r cut x : ℝ) : ℝ := ramp (cut-r) (cut+r) x
 
 variable {α : Type*} (ℓ : α → ℝ) (r δ : ℝ)
 variable (tile : α → ℝ) (flap : α × α → ℝ)
 
 /-- A real primitive of the clipped traversals along the literal placed word.
     One contribution per occurrence, not per distinct letter or seam. -/
-def primitive : List α → ℝ → ℝ → ℝ
+noncomputable def primitive : List α → ℝ → ℝ → ℝ
   | [], _, _ => 0
   | [a], s, x => tile a * tileRamp δ (ℓ a) s x
   | a::b::w, s, x => tile a * tileRamp δ (ℓ a) s x +
@@ -115,13 +115,7 @@ theorem bdMap_tile_path [Fintype α] [DecidableEq α] (D : Data α)
   rw [tile_path_sum ℓ r δ _ _ hr hrδ hℓ]
   change ((D.σ a).map fun b => (c (.inl b) : ℝ)).sum +
       ((pairs (D.σ a)).map fun p => (flapVal D c p : ℝ)).sum = _
-  have castList {ι : Type*} (f : ι → ℚ) (w : List ι) :
-      (w.map fun a => (f a : ℝ)).sum = ((w.map f).sum : ℝ) := by
-    induction w with
-    | nil => simp
-    | cons a w ih => simp [ih]
-  rw [castList,castList]
-  simp [bdMap₁]
+  simp [bdMap₁, Rat.cast_list_sum, List.map_map, Function.comp_def]
 
 /-- Flap weights include the literal endpoint map, whether the output flap is transient or periodic. -/
 theorem bdMap_flap_path [Fintype α] [DecidableEq α] (D : Data α)

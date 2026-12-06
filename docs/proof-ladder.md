@@ -565,3 +565,19 @@ Every proposed completion proof must preserve:
 7. **P4 — realization bridge.** Discharge G0–G6 only if pursuing the coincidence-rank/collar certification route.
 
 No additional fixed-size SCC sieve, collar depth, coincidence-depth census, or determinant-restricted argument should displace P1a/P1b unless it supplies a credible uniform theorem feeding #84.
+
+## December 5 nonunit rank-two / H4 scope reconciliation
+
+The direct #689/#692 [padded rectangle route](../archive/2026-12-02/padded-obstruction/rectangle-origin.md)
+proves exclusion with irreducible nonunit incidence and the named
+`Twin`/`EventualRange` hull inputs. The general coincidence-rank-two
+construction of those inputs is still required for C4; this route bypasses
+R(4) and H4 rather than proving either. On the cohomological route the
+[H4 actual hull candidate](../archive/2026-12-05/h4-topology/README.md)
+establishes inverse histories, Čech continuity and the actual finite-stage
+comparison in Lean. Its inflation-equivariant final consumer still needs
+`GeometryPathBinding.edgeSums` (the written geometric cochain computation)
+and explicit recognizability. No unconditional H4, R(4), C4, BH, A1′ or PSC
+closure or governed status change follows. Follow the
+[rank-two research path](c4-rank-two-research-path-and-foundations-2026-11-30.md)
+for the exact next obligation and verification gates.
