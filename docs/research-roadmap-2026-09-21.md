@@ -1,6 +1,6 @@
 # PSC research roadmap — 2026-09-21
 
-**Status.** Updated 5 December 2026 for the nonunit rank-two/H4 track (below).
+**Status.** Updated 6 December 2026 for the nonunit rank-two/H4 track (below).
 The family status from 23 November remains: Lean proves the measured real
 translation and actual two-sided symbolic-shift theorems for the literal
 family at `k ≥ 2`, together with uniqueness of its invariant symbolic
@@ -9,7 +9,22 @@ Universal BH, residual A1′, general C4 and PSC remain open. Independent
 human review is pending; current integration acceptance is tracked separately
 from the recorded local proof acceptance.
 
-## 2026-12-05 current priorities: nonunit rank-two and H4
+## 2026-12-06 current priorities: formally closed H4, remaining C4 inputs
+
+The [full H4 Lean closure](../archive/2026-12-05/h4-edge-sums/README.md)
+discharges the remaining literal `GeometryPathBinding.edgeSums` witness.
+`H4Closure.h4` and `H4Closure.h4_equivariant` identify actual ordinary-hull
+rational Čech H¹ and the Barge–Diamond model, with explicit bijective
+inflation, expanding lengths and actual placed primitivity. No external
+path-sum premise remains. Fresh local pinned Lean replay: 209 audited
+endpoints (63 new, 116 H4 predecessor, 30 collar path). Native H1/AP and
+fresh hosted acceptance remain distinct; no governed proof-bank row is
+changed by this archive. Next bind the H3 dimension formula to the hull
+at its own incidence and ER hypotheses, and derive actual Twin/ER inputs
+from rank two. General recognition, C4, R(4), universal BH, residual A1′
+and PSC remain separate. Keep the prior dated priorities as history.
+
+## 2026-12-05 current priorities (historical): nonunit rank-two and H4
 
 Reviewed base `main@6727b0e8d132e03b316cdc3e245089e41f90c7b5` after #692,
 #691 and #694. The [nonunit rank-two research path](c4-rank-two-research-path-and-foundations-2026-11-30.md) is the detailed dependency surface.

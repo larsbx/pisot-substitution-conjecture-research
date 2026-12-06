@@ -49,3 +49,12 @@ homotopic identity/constant maps of an interval have different inverse-limit
 spaces; distinct refinement choices of a nerve can move a cocycle by an exact
 coboundary, not necessarily leave the cochain unchanged. These controls must
 not be replaced by a finite census claiming to prove a topological statement.
+
+
+## December 6 implementation result
+
+The approved source-binding route is now complete in pinned local Lean
+at the explicit recognizable scope. See [the H4 closure archive](../archive/2026-12-05/h4-edge-sums/README.md)
+for all actual-geometry and path-sum constructions, the final equivariant
+endpoints, source-bound receipt audit and remaining hosted acceptance gate.
+There is no change to the literature decision or the hypothesis boundary.

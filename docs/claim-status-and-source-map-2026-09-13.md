@@ -1,5 +1,8 @@
 # Claim status and source map
 
+**2026-12-06 H4 formal closure candidate:** [complete pinned Lean path binding](../archive/2026-12-05/h4-edge-sums/README.md) discharges `GeometryPathBinding.edgeSums` and composes the ordinary-hull isomorphism and inflation equivariance without a path-witness premise. Explicit bijective inflation remains required. The December 5 locator below is historical; new hosted native/replay acceptance and governed registration remain separate.
+
+
 **2026-12-05 non-governed research locator.** The
 [H4 actual hull candidate](../archive/2026-12-05/h4-topology/README.md) gives
 the written recognizable primitive hull/Čech comparison and compiled
