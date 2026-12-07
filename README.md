@@ -2,6 +2,10 @@
 
 This repository studies the Pisot Substitution Conjecture (PSC), with particular attention to exact overlap calculations and the non-unimodular case. It contains mathematical reductions, proofs for particular families, finite computations, and work toward the remaining general arguments. **The conjecture is still open.**
 
+[![Animated Tribonacci return orbit on the Rauzy torus, synchronized with its identified fundamental square](docs/rauzy-torus-hero.gif)](docs/rauzy-torus-leaf.html)
+
+[**Interactive Three.js / D3.js orbit viewer**](docs/rauzy-torus-leaf.html) · Download the HTML and open it in a browser. The animated line is a display interpolation between return times; the colored points are diagnostic samples, not a covering-degree certificate.
+
 This page introduces the mathematics and the evidence behind it. Research and coding agents should use [README.llm.txt](README.llm.txt) and [AGENTS.md](AGENTS.md) for implementation and verification conventions.
 
 **December 6 — H4 formal closure candidate and nonunit rank-two research.** [The rectangle-origin reduction](archive/2026-12-02/padded-obstruction/rectangle-origin.md) (#689, #692) excludes the branched padded rectangle with the original irreducible nonunit incidence and named `Twin`/`EventualRange` inputs. It does not derive those inputs from coincidence rank two. The [H4 formal closure](archive/2026-12-05/h4-edge-sums/README.md) now proves the literal path sum `GeometryPathBinding.edgeSums` and the inflation-equivariant ordinary-hull Barge–Diamond/Čech identification in pinned Lean, under actual placed primitivity, expansion and explicit bijective inflation. The small collar is chosen internally. Fresh local replay: 63 new plus 146 predecessor standard-axiom receipts, with no `sorryAx`. Hosted acceptance remains a distinct gate. The [collar-path repair](archive/2026-12-05/collar-path/README.md) and [current rank-two research path](docs/c4-rank-two-research-path-and-foundations-2026-11-30.md) distinguish local receipts from hosted acceptance. No claim-governance or proof-bank promotion; general C4, R(4), and PSC remain open.
