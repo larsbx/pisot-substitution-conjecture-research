@@ -1,0 +1,8 @@
+FIRST_DEPENDENCY_RESTORE: 279 exact source-hashed missing modules, exit 0
+SECOND_DEPENDENCY_RESTORE: 690 exact source-hashed missing modules, exit 0
+FULL_MODULE_ATTEMPT: exit 137 (killed by memory pressure before PeriodicPartner completed)
+REPLAY_RESOURCE_RECOVERY: 669 optional later-stage generated artifacts unloaded, 540.5 MiB; original source-hashed compressed cache retained
+HULL_GROUP: 8 exact source bodies, exit 0
+BD_GROUP: 4 exact source bodies, exit 0
+ORIENTED_TRACE_PATHMAP_PREFIX: exact source extraction, exit 0
+INTERVAL_CERTIFICATE_PREFIX: exact source extraction, exit 0

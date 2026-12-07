@@ -1,0 +1,6 @@
+import C4StrictDefectWall
+
+#print axioms Psc.C4StrictDefectWall.intertwiner_zero_of_coprime
+#print axioms Psc.C4StrictDefectWall.defect_zero
+#print axioms Psc.C4StrictDefectWall.defect_refutes_support
+#print axioms Psc.C4StrictDefectWall.not_injective_of_neutral_support

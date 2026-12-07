@@ -1,0 +1,15 @@
+Local isolated algebra replay; pinned project revision d438bae41a64dab97dcdf0978f15c43c3d44df35.
+All nine recorded Lean invocations exited zero; audited exact source bodies plus audit tails.
+The graded predecessor was copied byte-for-byte; the stack-rigidity predecessor was restricted to its verbatim pure algebra declarations as described in replay-pure.sh.
+The source-bound actual BD, actual stack graph, raw-cut/whole-tile geometry, interval and Twin/ER candidates were not compiled in this environment.
+Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+AuditC4SpectrumControls VERIFIED_ENDPOINT_RECEIPTS 4
+AuditC4TensorPure VERIFIED_ENDPOINT_RECEIPTS 23
+AuditC4CollaredSpectrum VERIFIED_ENDPOINT_RECEIPTS 21
+AuditC4LiftTower VERIFIED_ENDPOINT_RECEIPTS 5
+AuditC4StrictDefectWall VERIFIED_ENDPOINT_RECEIPTS 4
+AuditC4TensorAction VERIFIED_ENDPOINT_RECEIPTS 8
+AuditC4TruncatedTop VERIFIED_ENDPOINT_RECEIPTS 14
+AuditC4WordLift VERIFIED_ENDPOINT_RECEIPTS 13
+AuditC4WordOperators VERIFIED_ENDPOINT_RECEIPTS 3
+VERIFIED_PURE_ENDPOINT_RECEIPTS 95

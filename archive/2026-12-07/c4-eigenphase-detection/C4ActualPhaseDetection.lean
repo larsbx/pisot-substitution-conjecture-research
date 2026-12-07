@@ -7,11 +7,11 @@ compatible torus history, no-small-shift result and stack graph.
 No further phase detection premise is carried into these endpoints.
 -/
 namespace Psc.C4ActualPhaseDetection
-open Function Set
+open Function Set Matrix
 open Psc.PeriodicPartnerHull Psc.PeriodicPartnerHull.LengthSubst
 open Psc.PeriodicPartnerLocalTopology Psc.PeriodicPartnerRealization
 open Psc.PeriodicPartnerLocalRealization Psc.CoincidenceRank
-open Psc.C4EigenphaseSaturation Psc.C4PhaseDetectionBinding
+open Psc.C4EigenphaseSaturation Psc.C4PhaseDetectionBinding Psc.C4ActualEigenphases
 open Psc.C4CollarChainQuotient Psc.C4CollarChainBound Psc.C4StackInverseLimit Psc.C4StackRelation
 open Psc.C4StackBindingEndpoint Psc.BDInverseLimit
 open Psc.C4InvariantFlow
