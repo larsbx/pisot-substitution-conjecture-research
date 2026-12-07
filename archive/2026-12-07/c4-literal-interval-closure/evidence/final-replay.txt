@@ -1,0 +1,5 @@
+Final combined invocation exited zero; all 42 named endpoints audited.
+Five new accepted invocations: legal collars (11), BD (3), trace (5), interval-label certificate (2), combined (42).
+All 63 endpoints use only standard Lean axioms; no admitted or nonstandard dependency.
+Exact generated source check: PASS
+Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)

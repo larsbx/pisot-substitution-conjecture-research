@@ -1,0 +1,4 @@
+'Psc.C4SpectrumControls.transient_not_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4SpectrumControls.flip_not_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4SpectrumControls.plus_one_resonance' depends on axioms: [propext]
+'Psc.C4SpectrumControls.minus_one_resonance' depends on axioms: [propext]

@@ -1,0 +1,11 @@
+09e671408feca2acb7695be6744206fd92ce85c1ec54e2792c230a89620ba25b  archive/2026-12-07/c4-stack-spectrum/AuditC4SpectralAlgebra.lean
+67b1d5c2e8f6296475f1b5d0dfe4db8cf28ee39ff1a030eb9d44c31cf9746d8a  archive/2026-12-07/c4-stack-spectrum/AuditC4SpectrumControls.lean
+89830ee1306816b3408aa17d5924b366c9b54b5964e08dd09b98189d8eafde1c  archive/2026-12-07/c4-stack-spectrum/AuditC4StackSpectralExclusion.lean
+8e5ac1fbf06c0bb2adb3eec7007a3497aa475d8bafe6729b2e5fe458733317e5  archive/2026-12-07/c4-stack-spectrum/AuditC4TensorPure.lean
+5b25beace1ef0a02c9fc346a51778f8666749999e6ca158d010ae15cab4e631f  archive/2026-12-07/c4-stack-spectrum/C4ActualStackSpectrum.lean
+eb88d86128805e585b410df3d861ae4602c2d5198f6d7cf5d92d21bc33b863eb  archive/2026-12-07/c4-stack-spectrum/C4SpectralAlgebra.lean
+19cdaf9389e23c3701678256794f77c6b1f1c0e1740526196b664cedc9f7c125  archive/2026-12-07/c4-stack-spectrum/C4SpectrumControls.lean
+752fb5a2a6c5b6b4c40c88eafca6b4e84d7ab6e675a4edbda9933c8cb39054b5  archive/2026-12-07/c4-stack-spectrum/C4SpectrumCore.lean
+cb3cdadeef1f43c1b0ef82911edafb1d2bd79eee34746f0e0d8ca9d616409d4e  archive/2026-12-07/c4-stack-spectrum/C4StackSpectralExclusion.lean
+789be5e5256fc796832f3adc958a1c409615571738d7bfc837bfc4820bae56e4  archive/2026-12-07/c4-stack-spectrum/C4TensorSpectrum.lean
+bda3fc6b16db7642ad9cc5d691170fab1a73736e2863b2dc1ef7b91aa78bdf9a  archive/2026-12-07/c4-stack-spectrum/replay.sh

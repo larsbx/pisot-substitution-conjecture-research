@@ -1,0 +1,38 @@
+C4CollaredSpectrum.lean:74:27: warning: This simp argument is unused:
+  add_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [seams, List.zip]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C4CollaredSpectrum.lean:197:0: warning: automatically included section variable(s) unused in theorem `Psc.C4CollaredSpectrum.aux_ann`:
+  [Nonempty α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty α] [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+C4CollaredSpectrum.lean:220:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Psc.C4CollaredSpectrum.decorate_middle' depends on axioms: [propext]
+'Psc.C4CollaredSpectrum.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4CollaredSpectrum.decor_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4CollaredSpectrum.decor_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4CollaredSpectrum.collared_raw' depends on axioms: [propext]
+'Psc.C4CollaredSpectrum.lift_intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4CollaredSpectrum.collar_image_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4CollaredSpectrum.aux_ann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4CollaredSpectrum.collar_ann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4CollaredSpectrum.restricted_literal' depends on axioms: [propext, Quot.sound]
+'Psc.C4CollaredSpectrum.restrict_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4CollaredSpectrum.legal_ann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4CollaredSpectrum.sum_basis_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4CollaredSpectrum.wordPull_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4CollaredSpectrum.wordPull_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4CollaredSpectrum.eigen_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4CollaredSpectrum.matrix_ann_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4CollaredSpectrum.wordMatrix_ann_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4CollaredSpectrum.legal_collar_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4CollaredSpectrum.legal_collar_tensor_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4CollaredSpectrum.singleton_rectangle_fails' depends on axioms: [propext, Classical.choice, Quot.sound]

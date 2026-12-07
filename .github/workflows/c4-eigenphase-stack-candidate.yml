@@ -1,0 +1,149 @@
+name: C4 eigenphase and actual-stack replay
+
+on:
+  pull_request:
+    paths:
+      - 'archive/2026-12-06/c4-twin-transport/**'
+      - 'archive/2026-12-07/c4-stack-bonding/**'
+      - 'archive/2026-12-07/c4-eigenphase-detection/**'
+      - 'archive/2026-12-05/h4-topology/**'
+      - 'archive/2026-12-05/h4-edge-sums/**'
+      - 'archive/2026-12-02/h4-foundation/**'
+      - 'archive/2026-12-02/padded-obstruction/check_receipts.py'
+      - 'proof/PscVerif/**'
+      - '.github/workflows/c4-eigenphase-stack-candidate.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'archive/2026-12-06/c4-twin-transport/**'
+      - 'archive/2026-12-07/c4-stack-bonding/**'
+      - 'archive/2026-12-07/c4-eigenphase-detection/**'
+      - 'archive/2026-12-05/h4-topology/**'
+      - 'archive/2026-12-05/h4-edge-sums/**'
+      - 'archive/2026-12-02/h4-foundation/**'
+      - 'archive/2026-12-02/padded-obstruction/check_receipts.py'
+      - 'proof/PscVerif/**'
+      - '.github/workflows/c4-eigenphase-stack-candidate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-bound:
+    name: Fresh C4 phase detection and actual-stack candidate (no claim promotion)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Bind exact revision and provision Lean
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          ./tools/setup_lean.sh --toolchain-only
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Replay pinned main and archived theorem dependency closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          fresh="$(mktemp -d)"
+          out="$RUNNER_TEMP/c4-eigenphase-stack-receipts"
+          mkdir -p "$out"
+          trap 'rm -rf "$fresh"' EXIT
+          git rev-parse HEAD HEAD^{tree} > "$out/revision.txt"
+          python3 tools/make_proof_bank.py --check --prepare-audit-workspace "$fresh/proof/PscVerif"
+          cd "$fresh/proof/PscVerif"
+          for name in ${!LEAN_@} ${!LAKE_@} ${!MATHLIB_CACHE_@}; do unset "$name"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          export MATHLIB_CACHE_DIR="$fresh/cache"
+          export MATHLIB_CACHE_GET_URL="https://cache.mathlib.org/mathlib4-master"
+          pin="$(<lean-toolchain)"
+          elan run "$pin" lake --no-cache env true
+          python3 - "$root" "$fresh" <<'PYTHON'
+          import pathlib, sys
+          sys.path.insert(0, str(pathlib.Path(sys.argv[1]) / 'tools'))
+          from make_proof_bank import check_pins
+          check_pins(pathlib.Path(sys.argv[2]), require_packages=True)
+          PYTHON
+          targets=(
+            Mathlib.Analysis.Convex.Contractible
+            Mathlib.Analysis.Convex.Integral
+            Mathlib.Analysis.InnerProductSpace.JointEigenspace
+            Mathlib.Analysis.InnerProductSpace.LinearMap
+            Mathlib.Analysis.InnerProductSpace.Spectrum
+            Mathlib.Analysis.Normed.Group.AddCircle
+            Mathlib.Analysis.SpecialFunctions.Complex.Circle
+            Mathlib.Analysis.SpecificLimits.Basic
+            Mathlib.Data.Set.Finite.List
+            Mathlib.LinearAlgebra.Basis.Fin
+            Mathlib.LinearAlgebra.Dimension.OrzechProperty
+            Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+            Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+            Mathlib.LinearAlgebra.Matrix.Nondegenerate
+            Mathlib.MeasureTheory.Function.L2Space
+            Mathlib.MeasureTheory.Function.LpSpace.Indicator
+            Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+            Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+            Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+            Mathlib.MeasureTheory.Measure.OpenPos
+            Mathlib.Tactic.Module
+            Mathlib.Topology.ContinuousMap.Algebra
+            Mathlib.Topology.Covering.AddCircle
+            Mathlib.Topology.Homotopy.Lifting
+            Mathlib.Topology.Instances.RealVectorSpace
+            Mathlib.Topology.Maps.Proper.Basic
+            Mathlib.Topology.Order.IntermediateValue
+            Mathlib.Topology.PartitionOfUnity
+            Mathlib.Topology.Separation.Connected
+            Mathlib.Topology.UniformSpace.Compact
+            Mathlib.Topology.UniformSpace.HeineCantor
+            Mathlib.Topology.UrysohnsLemma
+            PscVerif.BargeDiamondConnected
+            PscVerif.BargeDiamondModel
+            PscVerif.BargeDiamondPresentation
+            PscVerif.BargeDiamondRelative
+            PscVerif.BargeDiamondTheoremR
+            PscVerif.CoincidenceRankFoundations
+            PscVerif.PeriodicPartnerDesubContinuity
+            PscVerif.PeriodicPartnerGradedLift
+            PscVerif.PeriodicPartnerHull
+            PscVerif.PeriodicPartnerHullLeft
+            PscVerif.PeriodicPartnerHullPatches
+            PscVerif.PeriodicPartnerHullTheoremR
+            PscVerif.PeriodicPartnerLocalAction
+            PscVerif.PeriodicPartnerLocalHausdorff
+            PscVerif.PeriodicPartnerRealizationFinite
+            PscVerif.StrictSystemCore
+          )
+          RAYON_NUM_THREADS=2 elan run "$pin" lake --no-cache exe cache get "${targets[@]}" 2>&1 | tee "$out/cache.log"
+          elan run "$pin" lake --no-cache build "${targets[@]}" 2>&1 | tee "$out/prerequisites.log"
+          cd "$root"
+          bash archive/2026-12-07/c4-eigenphase-detection/replay.sh "$fresh/proof/PscVerif" "$out/full" 2>&1 | tee "$out/full.log"
+          grep -Fqx 'VERIFIED_ENDPOINT_RECEIPTS 32' "$out/full/literal/generic/receipt-count.txt"
+          grep -Fqx 'VERIFIED_ENDPOINT_RECEIPTS 2' "$out/full/literal/receipt-count.txt"
+          grep -Fqx 'VERIFIED_ENDPOINT_RECEIPTS 395' "$out/full/stack/c4/receipt-count.txt"
+          grep -Fqx 'VERIFIED_ENDPOINT_RECEIPTS 116' "$out/full/stack/h4/base/receipt-count.txt"
+          grep -Fqx 'VERIFIED_ENDPOINT_RECEIPTS 63' "$out/full/stack/h4/receipt-count.txt"
+          grep -Fqx 'VERIFIED_ENDPOINT_RECEIPTS 47' "$out/full/stack/receipt-count.txt"
+          grep -Fqx 'VERIFIED_ENDPOINT_RECEIPTS 5' "$out/full/receipt-count.txt"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c4-eigenphase-stack-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/c4-eigenphase-stack-receipts/**/*.log
+            ${{ runner.temp }}/c4-eigenphase-stack-receipts/**/*.txt
+            ${{ runner.temp }}/c4-eigenphase-stack-receipts/**/source.sha256
+          if-no-files-found: error
