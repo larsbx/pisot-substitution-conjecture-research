@@ -1,0 +1,53 @@
+PowerSumIsolated.lean:76:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PowerSumIsolated.lean:77:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PowerSumIsolated.lean:78:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PowerSumIsolated.lean:72:47: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PowerSumIsolated.lean:131:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PowerSumIsolated.lean:157:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+PowerSumIsolated.lean:157:8: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Psc.C4PowerSumBound.coordinate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PowerSumBound.unit_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PowerSumBound.cell_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PowerSumBound.same_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PowerSumBound.square_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PowerSumBound.common_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PowerSumBound.power_sum_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PowerSumBound.roots_in_closed_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PowerSumBound.cofactor_disk_of_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]

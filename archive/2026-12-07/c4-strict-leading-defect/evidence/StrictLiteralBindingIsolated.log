@@ -1,0 +1,25 @@
+StrictLiteralBindingIsolated.lean:142:2: warning: The namespace `StrictSystem` is duplicated in the declaration `Psc.StrictSystem.StrictSystem.nonempty`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+StrictLiteralBindingIsolated.lean:141:10: warning: The namespace `StrictSystem` is duplicated in the declaration `Psc.StrictSystem.StrictSystem.mk`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+StrictLiteralBindingIsolated.lean:144:2: warning: The namespace `StrictSystem` is duplicated in the declaration `Psc.StrictSystem.StrictSystem.noncoincident`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+StrictLiteralBindingIsolated.lean:145:2: warning: The namespace `StrictSystem` is duplicated in the declaration `Psc.StrictSystem.StrictSystem.closed`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+StrictLiteralBindingIsolated.lean:141:10: warning: The namespace `StrictSystem` is duplicated in the declaration `Psc.StrictSystem.StrictSystem`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+StrictLiteralBindingIsolated.lean:143:2: warning: The namespace `StrictSystem` is duplicated in the declaration `Psc.StrictSystem.StrictSystem.isBlock`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+'Psc.C4StrictLiteralBinding.children_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLiteralBinding.child_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLiteralBinding.child_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLiteralBinding.child_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLiteralBinding.literal_first_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLiteralBinding.literal_refutes_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLiteralBinding.literal_not_injective_of_TT' depends on axioms: [propext, Classical.choice, Quot.sound]
