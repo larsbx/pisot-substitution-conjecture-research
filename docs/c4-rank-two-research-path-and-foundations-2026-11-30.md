@@ -184,6 +184,12 @@ The geometric half, the [rectangle origin](../archive/2026-12-02/padded-obstruct
 (2026-12-05): #675's `RectangleOrigin` holds under an irreducible nonunit incidence. Composed with Theorem R,
 whose even determinant discharges `|det| > 1`, `no_rank_two_residue` excludes an irreducible incidence
 under `Twin` and `EventualRange`. The direct nonunit route now rests on those two named inputs (through them, on H3 and C4).
+The [residue assembly](../archive/2026-12-02/padded-obstruction/residue-assembly.md) (2026-12-07) proves
+`EventualRange`'s vertex fields (Lemma 7(2)) under primitivity and the injectivity of `Mᵀ` from
+irreducibility. `no_twin_of_cycle` excludes a twin under the finite cycle bound, which holds for 3156 of
+the 7746 primitive substitutions of the bounded domain. `no_twin` excludes it under a connected eventual
+range and `dim BDH1 ≥ 4`. What remains on this route is `Twin` (C4), plus, for `no_twin`, ER connectivity
+and the hull identification of `BDH1` (H4).
 
 ## 8. Fourth increment: H3 in relative form, the Fibonacci limit
 
