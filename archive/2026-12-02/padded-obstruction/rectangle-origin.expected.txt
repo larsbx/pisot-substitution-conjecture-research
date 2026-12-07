@@ -1,0 +1,9 @@
+substitutions: 7794
+seam_rectangles: 38688
+padded_rectangles: 3133728
+factorizations: 3133728
+neg_equal_rows: 2787696
+neg_equal_rows_offcut: 2787696
+neg_interior_letter: 3312
+neg_interior_example: 1/2/020
+RECTANGLE_ORIGIN_BOUNDED_REPLAY_PASS

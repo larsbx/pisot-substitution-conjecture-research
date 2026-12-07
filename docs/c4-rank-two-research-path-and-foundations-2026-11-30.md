@@ -180,7 +180,10 @@ The third, the [refresh binding](../archive/2026-12-02/padded-obstruction/refres
 (2026-12-05) and composed with #681: an irreducible nonunit incidence admits no nontrivial periodic
 conjugacy class. The algebraic half of the fourth, [literal padding](../archive/2026-12-02/padded-obstruction/padded-rectangle.md),
 is archived (2026-12-05): a rectangle padded by a substitution power with that incidence factors literally.
-The geometric bridge from seam twins to padded words at the origin (#675's `RectangleOrigin`) remains.
+The geometric half, the [rectangle origin](../archive/2026-12-02/padded-obstruction/rectangle-origin.md), is archived
+(2026-12-05): #675's `RectangleOrigin` holds under an irreducible nonunit incidence. Composed with Theorem R,
+whose even determinant discharges `|det| > 1`, `no_rank_two_residue` excludes an irreducible incidence
+under `Twin` and `EventualRange`. The direct nonunit route now rests on those two named inputs (through them, on H3 and C4).
 
 ## 8. Fourth increment: H3 in relative form, the Fibonacci limit
 

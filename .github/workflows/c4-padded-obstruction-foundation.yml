@@ -147,3 +147,4 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 check_leading_coefficient.py | diff -u leading-coefficient.expected.txt -
           PYTHONDONTWRITEBYTECODE=1 python3 check_refresh_binding.py | diff -u refresh-binding.expected.txt -
           PYTHONDONTWRITEBYTECODE=1 python3 check_padded_rectangle.py | diff -u padded-rectangle.expected.txt -
+          PYTHONDONTWRITEBYTECODE=1 python3 check_rectangle_origin.py | diff -u rectangle-origin.expected.txt -
