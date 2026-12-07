@@ -1,0 +1,100 @@
+C4GeometryCombined.lean:60:22: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [letterVec, he, Ne.symm he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C4GeometryCombined.lean:60:38: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [letterVec, Pi.single_apply, Ne.symm he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C4GeometryCombined.lean:298:0: warning: automatically included section variable(s) unused in theorem `Psc.C4DecoratedTraces.read_trace_of_boundaries`:
+  [Nonempty α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+C4GeometryCombined.lean:465:0: warning: automatically included section variable(s) unused in theorem `Psc.C4GraphSpectralTransfer.literal_cochain`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+C4GeometryCombined.lean:476:0: warning: automatically included section variable(s) unused in theorem `Psc.C4GraphSpectralTransfer.edge_ann_of_stage`:
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+C4GeometryCombined.lean:629:0: warning: automatically included section variable(s) unused in theorem `Psc.C4SingletonTransience.uniform_rect`:
+  [Nonempty α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty α] [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+C4GeometryCombined.lean:648:0: warning: automatically included section variable(s) unused in theorem `Psc.C4SingletonTransience.rect_lifts`:
+  [Fintype α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+C4GeometryCombined.lean:806:0: warning: automatically included section variable(s) unused in theorem `Psc.C4HullIntervalTheorem.path_commutes`:
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+C4GeometryCombined.lean:823:0: warning: automatically included section variable(s) unused in theorem `Psc.C4HullIntervalTheorem.actual_read_path`:
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Psc.C4DegreeOneBinding.tensor_one_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4DegreeOneBinding.sum_letterVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4DegreeOneBinding.raw_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4DegreeOneBinding.embed_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4DegreeOneBinding.raw_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4DegreeOneBinding.lift_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4DegreeOneBinding.path_labelOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4DegreeOneBinding.good_of_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4DegreeOneBinding.certificate_of_literal_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4DecoratedTraces.located_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4DecoratedTraces.extend_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4DecoratedTraces.extend_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4DecoratedTraces.inflated_collar_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4DecoratedTraces.read_trace_of_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4DecoratedTraces.actual_collared_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GraphSpectralTransfer.shift_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GraphSpectralTransfer.shift_ann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GraphSpectralTransfer.stage_zero_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GraphSpectralTransfer.stage_ann_of_shift_ann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GraphSpectralTransfer.transfer_stage_ann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GraphSpectralTransfer.literal_cochain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GraphSpectralTransfer.incidence_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GraphSpectralTransfer.edge_ann_of_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GraphSpectralTransfer.finite_path_ann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GraphSpectralTransfer.finite_path_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GraphSpectralTransfer.finite_path_tensor_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4SingletonTransience.rect_expanding_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4SingletonTransience.rect_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4SingletonTransience.singleton_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4SingletonTransience.rect_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4SingletonTransience.uniform_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4SingletonTransience.rect_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4SingletonTransience.collar_ann_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4SingletonTransience.actual_original_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4SingletonTransience.actual_original_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4SingletonTransience.stationary_collar_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4SingletonTransience.stationary_mixed_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4HullIntervalTheorem.path_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4HullIntervalTheorem.stack_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4HullIntervalTheorem.actual_read_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4HullIntervalTheorem.interval_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4HullIntervalTheorem.interval_word_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
