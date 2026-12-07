@@ -1,0 +1,3 @@
+'Psc.C4BDAnnihilator.tile_flap_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4BDAnnihilator.bd_cochain_ann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4BDAnnihilator.bd_stage_ann' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'Psc.C4LiftTower.lift_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4LiftTower.pullback_unique' depends on axioms: [propext, Quot.sound]
+'Psc.C4LiftTower.tower' depends on axioms: [Classical.choice]
+'Psc.C4LiftTower.tower_drop' depends on axioms: [Classical.choice]
+'Psc.C4LiftTower.tower_unique' depends on axioms: [Classical.choice]

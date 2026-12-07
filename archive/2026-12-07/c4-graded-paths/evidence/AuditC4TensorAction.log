@@ -1,0 +1,23 @@
+C4TensorAction.lean:32:4: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C4TensorAction.lean:72:8: warning: This simp argument is unused:
+  coeff_smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp w hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Psc.C4TensorAction.subst_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4TensorAction.subst_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4TensorAction.subst_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4TensorAction.above_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4TensorAction.subst_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4TensorAction.truncSubst_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4TensorAction.truncSubst_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4TensorAction.truncSubst_top' depends on axioms: [propext, Classical.choice, Quot.sound]

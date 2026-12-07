@@ -1,0 +1,64 @@
+Baseline revision 72cbed68132b63b668082706d266f9f350aa9ec7
+Baseline tree 2c465e3d5c8b2d27a584097bcf1b543b3e896bd8
+Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+Mathlib 4edb0dbaa3b3cf729d86d1e2f035474d5ae2ac09
+Reused verified, byte-matched prerequisite replays:
+  C4 twin transport: VERIFIED_ENDPOINT_RECEIPTS 395
+  H4 topology: VERIFIED_ENDPOINT_RECEIPTS 116
+  H4 edge sums: VERIFIED_ENDPOINT_RECEIPTS 63
+Command-line Lean exit status: 0
+VERIFIED_ENDPOINT_RECEIPTS 47
+'Psc.C4LengthGrid.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4LengthGrid.direct_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GridSegments.finite_direct_grid_segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GridSegments.finite_markedGridReach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GridSegments.finite_chain_grid_segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GridSegments.actual_grid_binding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GridSegments.cuts_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4FiniteCutOrbit.origin_orbit_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4FiniteCutOrbit.marked_orbit_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ForwardRefinement.extraCuts_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ForwardRefinement.augment_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ForwardRefinement.augmented_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ForwardRefinement.augmented_no_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ForwardRefinement.actual_forward_subdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4OrientedTrace.Trace.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4OrientedTrace.Trace.reparam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4OrientedTrace.Walk.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualFlowPaths.right_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualFlowPaths.step_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualFlowPaths.flow_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4AffineOpenStars.presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GraphPathCech.PathMap.coboundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GraphPathCech.PathMap.h1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GraphPathCech.trace_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GraphPathCech.finiteGraphCech_path_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualBondPaths.forwardGraph_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualBondPaths.bond_trace_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualBondPaths.ForwardGraph.pathMap_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualBondPaths.ForwardGraph.pathMap_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualBondPaths.ForwardGraph.operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualBondPaths.ForwardGraph.stage_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualStackCech.stage_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualStackCech.stages_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualStackCech.stackCechLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualStackCech.stackGraphH1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualStackCech.stackGraphH1_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualStackCech.stackToBD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualStackCech.stackToBD_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualStackCech.stackToBD_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StackBindingEndpoint.exists_grid_collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StackBindingEndpoint.binding_of_noSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StackBindingEndpoint.rankTwo_binding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StackBindingEndpoint.ActualStackBinding.cohomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StackBindingEndpoint.ActualStackBinding.toBD_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Psc.C4StackBindingEndpoint.ActualStackBinding.toBD_equivariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Psc.C4EdgeOperatorBinding.edge_matrix_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4EdgeOperatorBinding.edge_charpoly_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2ba6943f39be6006aa612dc9f5b3161473bb6039fc74f4c25511fe55cea2280f  C4StackBondingClosure.lean
+15b07690a71c999aa5d07831e5a41daa9ec0724498b7ee139430fa13b1dd01f0  AuditC4StackBonding.lean
+ca772bc70b7917a76f7b46f09ba03e3b6f0eea274c5465ccc2ef75ad799d0803  replay.sh

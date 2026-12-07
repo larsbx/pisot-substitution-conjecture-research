@@ -1,0 +1,12 @@
+import C4GraphSpectralTransfer
+#print axioms Psc.C4GraphSpectralTransfer.shift_stage
+#print axioms Psc.C4GraphSpectralTransfer.shift_ann
+#print axioms Psc.C4GraphSpectralTransfer.stage_zero_nilpotent
+#print axioms Psc.C4GraphSpectralTransfer.stage_ann_of_shift_ann
+#print axioms Psc.C4GraphSpectralTransfer.transfer_stage_ann
+#print axioms Psc.C4GraphSpectralTransfer.literal_cochain
+#print axioms Psc.C4GraphSpectralTransfer.incidence_charpoly
+#print axioms Psc.C4GraphSpectralTransfer.edge_ann_of_stage
+#print axioms Psc.C4GraphSpectralTransfer.finite_path_ann
+#print axioms Psc.C4GraphSpectralTransfer.finite_path_root
+#print axioms Psc.C4GraphSpectralTransfer.finite_path_tensor_coprime

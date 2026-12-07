@@ -1,0 +1,24 @@
+import C4TensorSpectrum
+#print axioms Psc.C4SpectrumCore.eval_intertwine
+#print axioms Psc.C4SpectrumCore.eval_intertwine_apply
+#print axioms Psc.C4SpectrumCore.ann_of_surj
+#print axioms Psc.C4SpectrumCore.ann_of_inj
+#print axioms Psc.C4SpectrumCore.ann_exact
+#print axioms Psc.C4SpectrumCore.pullFunction_pow
+#print axioms Psc.C4SpectrumCore.finite_function_ann
+#print axioms Psc.C4SpectrumCore.peripheral_root
+#print axioms Psc.C4TensorSpectrum.tensor_mul
+#print axioms Psc.C4TensorSpectrum.tensor_one
+#print axioms Psc.C4TensorSpectrum.tensor_diagonal
+#print axioms Psc.C4TensorSpectrum.tensor_map
+#print axioms Psc.C4TensorSpectrum.normAbs_nonneg
+#print axioms Psc.C4TensorSpectrum.normAbs_zero
+#print axioms Psc.C4TensorSpectrum.normAbs_peripheral
+#print axioms Psc.C4TensorSpectrum.root_norm
+#print axioms Psc.C4TensorSpectrum.weight_norm
+#print axioms Psc.C4TensorSpectrum.weight_not_peripheral_or_incidence
+#print axioms Psc.C4TensorSpectrum.distinct_roots_of_splits
+#print axioms Psc.C4TensorSpectrum.diagonalization_of_roots
+#print axioms Psc.C4TensorSpectrum.tensor_charpoly_split
+#print axioms Psc.C4TensorSpectrum.coprime_of_split_no_common
+#print axioms Psc.C4TensorSpectrum.tensor_coprime
