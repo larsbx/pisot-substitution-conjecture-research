@@ -1,0 +1,13 @@
+C4StrictLeadingDefect.lean:131:0: warning: automatically included section variable(s) unused in theorem `Psc.C4StrictLeadingDefect.leading_columns`:
+  [Fintype C]
+  [DecidableEq C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] [DecidableEq C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+C4StrictLeadingDefect.lean:169:0: warning: automatically included section variable(s) unused in theorem `Psc.C4StrictLeadingDefect.columnMap_basis`:
+  [DecidableEq C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

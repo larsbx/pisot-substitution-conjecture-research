@@ -1,0 +1,7 @@
+'Psc.C4StrictLiteralBinding.children_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLiteralBinding.child_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLiteralBinding.child_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLiteralBinding.child_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLiteralBinding.literal_first_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLiteralBinding.literal_refutes_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLiteralBinding.literal_not_injective_of_TT' depends on axioms: [propext, Classical.choice, Quot.sound]

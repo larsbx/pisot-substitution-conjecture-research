@@ -1,0 +1,6 @@
+'Psc.C4PhysicalPathSelection.translated_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PhysicalPathSelection.triple_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PhysicalPathSelection.left_label_of_seam_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PhysicalPathSelection.raw_seams_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PhysicalPathSelection.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PhysicalPathSelection.select' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'Psc.C4RawCutBinding.grid_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4RawCutBinding.origin_orbit_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4RawCutBinding.orbit_grid_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4RawCutBinding.rawCutBinding_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,13 @@
+C4PeriodicTrackFibre.lean: OK
+C4PoweredStrictTrack.lean: OK
+C4PoweredTrackFibre.lean: OK
+C4StrictPeriodicFork.lean: OK
+C4StrictTrackCounting.lean: OK
+C4StrictTrackRealization.lean: OK
+C4TrackControls.lean: OK
+C4TrackExpansion.lean: OK
+C4TrackPairRecovery.lean: OK
+AuditC4PeriodicTrackGeometry.lean: OK
+AuditC4StrictTrackCounting.lean: OK
+replay.sh: OK
+check_axioms.py: OK
