@@ -1,0 +1,4 @@
+import NonunitRankTwoShortcut
+#print axioms Psc.NonunitRankTwoBridge.wordMatrix_eq_incidence
+#print axioms Psc.NonunitRankTwoBridge.not_of_twin_eventualRange
+#print axioms Psc.NonunitRankTwoShortcut.not_rankTwo_nonunit

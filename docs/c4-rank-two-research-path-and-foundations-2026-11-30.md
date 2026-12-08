@@ -212,6 +212,10 @@ that consumer. Theorem R's even determinant and an irreducible incidence give `|
 (Lemma 7(2) as the left/right projections, injective incidence cochain, cycle⇔dimension) are #702's
 [`C4EventualRangeProjections`](../archive/2026-12-08/c4-rank-two-assembly/C4EventualRangeProjections.lean).
 On this route `Twin` and `EventualRange` remain inputs.
+At #702's scope they are not: #702 constructs both from actual coincidence rank two, and the
+[composition](../archive/2026-12-08/c4-nonunit-rank-two-shortcut/README.md) (`not_rankTwo_nonunit`) excludes
+rank two under #702's nonunit, irreducible, primitive, recognizable hypotheses, for even as well as odd
+determinant. It is a composition of archived candidates; the unit case, higher rank and general C4 are unchanged.
 
 ## 8. Fourth increment: H3 in relative form, the Fibonacci limit
 

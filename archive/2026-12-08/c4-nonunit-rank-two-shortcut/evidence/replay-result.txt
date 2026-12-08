@@ -1,0 +1,3 @@
+VERIFIED_SHORTCUT_RECEIPTS 3 (237 modules); fresh empty output, one process, real 18m04s
+Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+c50cbbfd579531d9070736478aada8911a7d10e3

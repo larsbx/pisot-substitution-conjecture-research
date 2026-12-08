@@ -1,0 +1,11 @@
+--- archive/2026-12-08/c4-trace-cofactor/C4TracePower.lean	2026-12-08 18:31:42.516621120 +0000
++++ archive/2026-12-08/c4-nonunit-rank-two-shortcut/repaired/C4TracePower.lean	2026-12-08 20:39:46.472853063 +0000
+@@ -71,7 +71,7 @@
+         (ker_invariant (quotient_pow h n))] at hn
+       have hg : g.charpoly = X - C a := scalar_charpoly a
+       have hgn : (g^n).charpoly = X - C (a^n) := by
+-        have he : g^n = a^n • (1 : Module.End K K) := by simp [g, smul_pow]
++        have he : g^n = a^n • (1 : Module.End K K) := by simp [g, _root_.smul_pow]
+         rw [he, scalar_charpoly]
+       have he := ih _ hdim (f.restrict (ker_invariant h)) rfl
+       rw [hn, hf, roots_mul (mul_ne_zero (LinearMap.charpoly_monic _).ne_zero
