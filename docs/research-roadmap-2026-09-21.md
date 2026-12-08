@@ -1,5 +1,11 @@
 # PSC research roadmap — 2026-09-21
 
+## 2026-12-08 current priorities: C4 unit branch
+
+**2026-12-08 current C4 decision (supersedes older nonunit debt lists).** At main `91b65d79104e767d679caa5231a8b85536ae06d9` (#703), the [archived direct nonunit rank-two exclusion](../archive/2026-12-08/c4-nonunit-exclusion/README.md) proves `not_rankTwo_of_nonunit` and `rankTwo_absDet_eq_one` at explicit actual ternary PisotData, bijective inflation, expansion, placed primitivity, irreducible literal rational incidence and ordinary-hull rank hypotheses. This is local archived Lean evidence, not governed promotion or universal C4/PSC. Unit rank two, higher rank, general realization and arbitrary-failure extraction remain. See the [full current endpoint audit and continuation](c4-unit-frontier-and-endpoint-audit-2026-12-08.md) and [repository-first preflight policy](research-route-preflight.md). Retain historical failed/pending receipts and dated plans; do not read them as current mathematical debt.
+
+Prioritize the determinant-independent raw leading-defect / swap-odd cofactor binding, then the equal-weight unit obstruction. Reuse Lemma U/NI, the canonical strict-system wrappers and Mod3Sieve before new algebra. The conditional Twin/ER parity route is an independent shortcut to investigate. Full plan and controls are in the linked audit. BH #139, A1′ #138, labelled productivity #84 and general C4 #461 remain separate. Family k≥2 real-flow for its specified measure and all-invariant-measure two-sided shift, and k=1 published small-trace scope, unchanged. Older dated priorities follow as history.
+
 **Status.** Updated 6 December 2026 for the nonunit rank-two/H4 track (below).
 The family status from 23 November remains: Lean proves the measured real
 translation and actual two-sided symbolic-shift theorems for the literal
