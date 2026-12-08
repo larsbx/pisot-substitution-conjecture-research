@@ -1,13 +1,18 @@
 # The residue assembly: EventualRange from its core
 
-Status: archived Lean candidate, outside the governed proof bank. Base: this branch after the
-[rectangle origin](rectangle-origin.md). It reduces the `EventualRange` input of `no_rank_two_residue` to
-its one non-combinatorial field, and binds that field to H3's dimension bound.
+Status: archived Lean candidate, outside the governed proof bank. Base: `main@33852d3`, after #692's
+[rectangle origin](rectangle-origin.md) and #700. It removes the `|det| > 1` premise of #692's
+`no_twin_eventualRange_nonunit`. It then reduces the `EventualRange` input to its one non-combinatorial
+field, and binds that field to H3's dimension bound.
 
 ## Statement
 
 Let `S` be a ternary length substitution, **primitive** in the form `∃ k, ∀ c a, a ∈ σᵏ(c)` (a
 positive power of the incidence), with irreducible incidence characteristic polynomial.
+
+**No rank-two residue** (`no_rank_two_residue`). With `β > 1`, `Twin S` and `EventualRange S` are
+not both inhabited. Theorem R gives an even determinant, irreducibility makes it nonzero, so
+`|det| ≥ 2`, which is #692's nonunit premise.
 
 **Lemma 7(2)** (`left_vertices`, `right_vertices`). The left ends of the eventual edges are exactly
 the last-periodic letters, and the right ends exactly the first-periodic letters.
@@ -25,13 +30,14 @@ Each of `S`'s hypotheses in `no_twin_of_cycle`, other than `β > 1`, is a finite
 
 Lean: [`ResidueAssemblyDraft.lean`](../nonunit-galois-refresh/ResidueAssemblyDraft.lean), audited by
 [`AuditResidueAssembly.lean`](../nonunit-galois-refresh/AuditResidueAssembly.lean). It imports
-`RectangleOriginDraft` and the proof bank's `BargeDiamondConnected`.
+#692's `RectangleOriginDraft` and the proof bank's `BargeDiamondConnected`.
 
 | Name | Content |
 | --- | --- |
 | `cons_of_two`, `getElem_mem_pairs`, `exists_succ_pair`, `exists_pred_pair` | consecutive letters are pairs; a letter of `u` has a successor in `u ++ v` (`v ≠ []`), a letter of `v` a predecessor (`u ≠ []`). |
 | `iterWord_add` | `σ^(k+k)(c)` is the concatenation of the blocks `σᵏ(x)`, `x ∈ σᵏ(c)`. |
 | `exists_succ_seam`, `exists_pred_seam` | under primitivity, every letter has a legal successor and a legal predecessor. |
+| `det_ne_zero_of_irreducible`, `one_lt_norm_det`, `no_rank_two_residue` | an irreducible characteristic polynomial has nonzero determinant; an even nonzero determinant has `\|det\| ≥ 2`; **no rank-two residue**, as stated above. |
 | `flap_iterate_mem` | iterated flaps of a legal seam are legal. |
 | `iterate_six_periodic`, `mem_periodicLetters_iff`, `iterate_mem_periodicLetters` | on three letters, `g⁶` lands on periodic letters (`decide`). |
 | `left_vertices`, `right_vertices` | **Lemma 7(2)**, as stated above. |
@@ -56,9 +62,9 @@ Derivation.
 
 ## Evidence and replay
 
-Local compile with the pinned toolchain and the project's Mathlib, with no `sorry` and no warnings. The 19
+Local compile with the pinned toolchain and the project's Mathlib, with no `sorry` and no warnings. The 22
 endpoints use only `propext`, `Classical.choice` and `Quot.sound`
-(`check_receipts.py`: `VERIFIED_ENDPOINT_RECEIPTS 19`). The spectral candidate workflow builds and audits
+(`check_receipts.py`: `VERIFIED_ENDPOINT_RECEIPTS 22`). The spectral candidate workflow builds and audits
 the module.
 
 [`check_residue_assembly.py`](check_residue_assembly.py) is an independent exact replay in plain Python:

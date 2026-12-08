@@ -1,0 +1,48 @@
+PathSelectionIsolated.lean:403:5: warning: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PathSelectionIsolated.lean:509:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PathSelectionIsolated.lean:521:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PathSelectionIsolated.lean:541:4: warning: Unused tactic linter: `change g ((A + D * x - A) / D) = _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PathSelectionIsolated.lean:547:4: warning: Unused tactic linter: `change g ((A + D * a + (A + D * b - (A + D * a)) * (u : ℝ) - A) / D) = _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PathSelectionIsolated.lean:613:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PathSelectionIsolated.lean:615:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PathSelectionIsolated.lean:617:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PathSelectionIsolated.lean:668:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PathSelectionIsolated.lean:671:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PathSelectionIsolated.lean:694:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PathSelectionIsolated.lean:699:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PathSelectionIsolated.lean:699:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Psc.C4PhysicalPathSelection.translated_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PhysicalPathSelection.triple_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PhysicalPathSelection.left_label_of_seam_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PhysicalPathSelection.raw_seams_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PhysicalPathSelection.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PhysicalPathSelection.select' depends on axioms: [propext, Classical.choice, Quot.sound]

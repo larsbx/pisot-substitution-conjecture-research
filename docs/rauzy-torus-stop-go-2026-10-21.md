@@ -55,3 +55,20 @@ Do not transfer:
   - its fold onto `T²`, coloured by lift count;
   - the same fold on an embedded torus surface;
   - the corpus atlas of rotation vectors `ρ_σ = −(f₀, f₁) mod Z²`.
+
+## Interactive and animated viewer (2026-12-06)
+
+[Download the self-contained viewer HTML](rauzy-torus-leaf.html) and open it in a browser. It uses pinned Three.js 0.170.0 and D3.js 7.9.0 modules, with Canvas/SVG fallbacks when the modules or WebGL cannot load. The [README hero](rauzy-torus-hero.gif) is a 60-frame forward sweep of the Tribonacci return map (960 × 420); it visibly restarts rather than implying that an irrational orbit closes.
+
+The HTML embeds a literal projection of the three named `diagnostic` records and the refused nonunit control (source SHA-256 `ccc25feafbe34333aed11c9e0fbaf83ff95cbe51cf489606d5b845a1b21edc89`). It uses the recorded letter labels; it does not compute substitution frequencies or classify specimens. The first two displayed frequencies are `F_i/2^40`; at integer return time `n` the circular-coordinate error is at most `n/2^40`. The third coordinate in the cube view is the residual to make the sum one, with error less than `2/2^40` before multiplication by time. The ternary line connecting samples in the embedded two-torus is only a display interpolation, while the fully wrapped three-coordinate cube shows the reverse-oriented translation line in T³. Fibonacci is a separate binary continuous-flow calibration with normalized direction `(φ,1)/(φ²+1)`, using the normalization in [geometric realization](c4-geometric-realization-2026-11-19.md). No nonunit solenoid realization is replaced by a two-torus.
+
+Replay, from the repository root:
+
+```sh
+node tests/rauzy_torus_viewer.mjs
+python -m pytest tests/test_rauzy_torus_viewer.py
+# Optional GIF regeneration: Pillow 13.0.0 and DejaVu Sans/Mono fonts
+python docs/render_rauzy_torus_hero.py
+```
+
+The Node check compares the embedded projection to the pinned evidence, replays the integer discrepancy and lift-grid data for all 24,576 ternary points and 12,288 cells, checks the seam splitting, exercised control transitions, and checks the GIF structure (60 frames). It executes the actual viewer offline path using a deterministic DOM/canvas adapter; this does not constitute a live WebGL, CDN-module, or browser certification. All finite data remain diagnostic, and no governed claim, manuscript, exact kernel, evidence packet, or proof layer is modified.

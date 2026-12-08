@@ -1,0 +1,10 @@
+import C4ActualPhysicalWitnesses
+#print axioms Psc.C4RawCutBinding.rawCutBinding_exists
+#print axioms Psc.C4ActualPhysicalWitnesses.flow_congr_of_agree
+#print axioms Psc.C4ActualPhysicalWitnesses.collar_vertices
+#print axioms Psc.C4ActualPhysicalWitnesses.whole_paths
+#print axioms Psc.C4ActualPhysicalWitnesses.grid_witness
+#print axioms Psc.C4ActualPhysicalWitnesses.physical_witnesses
+#print axioms Psc.C4ActualPhysicalWitnesses.rawCutBinding_from_refinement
+#print axioms Psc.C4ActualPhysicalWitnesses.actual_interval_of_noSmall
+#print axioms Psc.C4ActualPhysicalWitnesses.stable_unique_of_construction

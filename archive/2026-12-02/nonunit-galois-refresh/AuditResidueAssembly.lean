@@ -7,6 +7,9 @@ import ResidueAssemblyDraft
 #print axioms Psc.ResidueAssemblyDraft.exists_succ_seam
 #print axioms Psc.ResidueAssemblyDraft.exists_pred_seam
 #print axioms Psc.ResidueAssemblyDraft.flap_iterate_mem
+#print axioms Psc.ResidueAssemblyDraft.det_ne_zero_of_irreducible
+#print axioms Psc.ResidueAssemblyDraft.one_lt_norm_det
+#print axioms Psc.ResidueAssemblyDraft.no_rank_two_residue
 #print axioms Psc.ResidueAssemblyDraft.iterate_six_periodic
 #print axioms Psc.ResidueAssemblyDraft.mem_periodicLetters_iff
 #print axioms Psc.ResidueAssemblyDraft.iterate_mem_periodicLetters

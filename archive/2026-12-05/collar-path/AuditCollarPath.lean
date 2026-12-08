@@ -1,0 +1,32 @@
+import CollarProjectionDraft
+import CellularPathDraft
+#print axioms Psc.CollarProjectionDraft.collar_eq_iff
+#print axioms Psc.CollarProjectionDraft.project_continuous
+#print axioms Psc.CollarProjectionDraft.project_surjective
+#print axioms Psc.CollarProjectionDraft.project_fiber
+#print axioms Psc.CollarProjectionDraft.agree_inflated_collar
+#print axioms Psc.CollarProjectionDraft.inflation_respects_collar
+#print axioms Psc.CollarProjectionDraft.bond_project
+#print axioms Psc.CollarProjectionDraft.bond_continuous
+#print axioms Psc.CollarProjectionDraft.bond_surjective
+#print axioms Psc.CollarProjectionDraft.meets_collar_iff
+#print axioms Psc.CollarProjectionDraft.core_patch
+#print axioms Psc.CollarProjectionDraft.flap_patch
+#print axioms Psc.CollarProjectionDraft.collar_cases
+#print axioms Psc.CollarProjectionDraft.collar_transfer_of_patch_approx
+#print axioms Psc.CollarProjectionDraft.closed_collar_relation
+#print axioms Psc.CollarProjectionDraft.realize_seam
+#print axioms Psc.CollarProjectionDraft.realize_letter
+#print axioms Psc.CollarProjectionDraft.trace_continuous
+#print axioms Psc.CollarProjectionDraft.bond_trace
+#print axioms Psc.CollarProjectionDraft.trace_core_patch
+#print axioms Psc.CollarProjectionDraft.trace_flap_patch
+#print axioms Psc.CollarProjectionDraft.trace_flap_endpoints
+#print axioms Psc.CellularPathDraft.ramp_zero
+#print axioms Psc.CellularPathDraft.ramp_one
+#print axioms Psc.CellularPathDraft.primitive_zero
+#print axioms Psc.CellularPathDraft.primitive_full
+#print axioms Psc.CellularPathDraft.tile_path_sum
+#print axioms Psc.CellularPathDraft.flap_path_sum
+#print axioms Psc.CellularPathDraft.bdMap_tile_path
+#print axioms Psc.CellularPathDraft.bdMap_flap_path

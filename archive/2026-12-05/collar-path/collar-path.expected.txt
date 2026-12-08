@@ -1,0 +1,14 @@
+substitutions 1054
+tile_path_identities 3162
+actual_tile_chart_readouts 42806
+internal_flap_occurrences 3332
+repeated_letter_images 1164
+subinterval_checks 16490
+flap_path_identities 4838
+actual_flap_chart_readouts 43542
+boundary_singletons 9676
+collar_classifications 43542
+same_label_flaps 1458
+transient_input_flap_paths 2016
+one_letter_images 130
+negative_controls PASS boundary-touch repeated-label enlarged-language wrong-delta

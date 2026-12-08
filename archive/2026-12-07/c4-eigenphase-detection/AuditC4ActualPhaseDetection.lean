@@ -1,0 +1,7 @@
+import C4ActualPhaseDetection
+
+#print axioms Psc.C4ActualPhaseDetection.eigenphaseDetectsRP_of_primitive
+#print axioms Psc.C4ActualPhaseDetection.fibre_iff_RP
+#print axioms Psc.C4ActualPhaseDetection.noSmallDenseShift_rankTwo
+#print axioms Psc.C4ActualPhaseDetection.rankTwoStackHistory
+#print axioms Psc.C4ActualPhaseDetection.rankTwo_binding

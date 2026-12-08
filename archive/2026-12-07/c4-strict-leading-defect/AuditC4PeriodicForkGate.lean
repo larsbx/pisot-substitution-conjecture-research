@@ -1,0 +1,7 @@
+import C4PeriodicForkGate
+#print axioms Psc.C4PeriodicForkGate.fixed_count_bounds
+#print axioms Psc.C4PeriodicForkGate.trace_surplus_bound
+#print axioms Psc.C4PeriodicForkGate.noninjective_of_trace_surplus
+#print axioms Psc.C4PeriodicForkGate.fork_of_noninjective_top
+#print axioms Psc.C4PeriodicForkGate.top_injective_of_unique
+#print axioms Psc.C4PeriodicForkGate.redundant_pair_control

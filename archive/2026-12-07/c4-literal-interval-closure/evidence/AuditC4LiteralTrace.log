@@ -1,0 +1,20 @@
+C4LiteralTrace.lean:68:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+C4LiteralTrace.lean:80:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+C4LiteralTrace.lean:100:4: warning: Unused tactic linter: `change g ((A + D * x - A) / D) = _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C4LiteralTrace.lean:106:4: warning: Unused tactic linter: `change g ((A + D * a + (A + D * b - (A + D * a)) * (u : ℝ) - A) / D) = _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C4LiteralTrace.lean:146:8: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Psc.C4LiteralTrace.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4LiteralTrace.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4LiteralTrace.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4LiteralTrace.affine_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4LiteralTrace.bind_inflation' depends on axioms: [propext, Classical.choice, Quot.sound]

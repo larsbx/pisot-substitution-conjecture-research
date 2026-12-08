@@ -1,0 +1,7 @@
+import C4ActualForwardBinding
+#print axioms Psc.C4ActualForwardBinding.shift_stationMap
+#print axioms Psc.C4ActualForwardBinding.actual_flow_bond
+#print axioms Psc.C4ActualForwardBinding.forwardBinding
+#print axioms Psc.C4ActualForwardBinding.actual_stack_flow
+#print axioms Psc.C4ActualForwardBinding.bound_read
+#print axioms Psc.C4ActualForwardBinding.actual_interval_certificate

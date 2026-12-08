@@ -113,3 +113,12 @@ compiled here. No C4, residue exclusion, claim status change or PSC closure.
 Next: construct K_epsilon and the continuous source-bound collar projection.
 Candidate integration into the governed proof bank requires separate
 registration, regenerated audit inventory and successful fresh closure checks.
+
+**December 5 continuation locator (historical baseline above unchanged).**
+See [the actual-hull H4 development](../../2026-12-05/h4-topology/README.md)
+for the now-compiled collar topology, actual inverse histories, Čech
+continuity, homotopy and finite-stage cofinal-star comparison. The new
+candidate consumes these original foundation modules byte-for-byte.
+Its remaining comparison witness is `GeometryPathBinding.edgeSums`;
+recognition remains an explicit Lean premise. No governed H4 or PSC
+promotion follows from the historical or new candidate receipts alone.

@@ -4,12 +4,30 @@ on:
   pull_request:
     paths:
       - 'archive/2026-12-02/even-incidence-rectangle/**'
+      - 'archive/2026-12-02/padded-obstruction/rectangle-origin.expected.txt'
+      - 'archive/2026-12-02/padded-obstruction/check_receipts.py'
+      - 'kernel/psc/rectangle_origin_replay.mojo'
+      - 'kernel/psc/even_incidence_rectangle.mojo'
+      - 'kernel/rectangle_origin_replay.mojo'
+      - 'kernel/tests/test_rectangle_origin_replay.mojo'
+      - 'kernel/pixi.toml'
+      - 'kernel/pixi.lock'
+      - 'oracles/python/rectangle_origin_replay.py'
       - '.github/workflows/c4-rectangle-candidate.yml'
       - 'proof/PscVerif/**'
   push:
     branches: [main]
     paths:
       - 'archive/2026-12-02/even-incidence-rectangle/**'
+      - 'archive/2026-12-02/padded-obstruction/rectangle-origin.expected.txt'
+      - 'archive/2026-12-02/padded-obstruction/check_receipts.py'
+      - 'kernel/psc/rectangle_origin_replay.mojo'
+      - 'kernel/psc/even_incidence_rectangle.mojo'
+      - 'kernel/rectangle_origin_replay.mojo'
+      - 'kernel/tests/test_rectangle_origin_replay.mojo'
+      - 'kernel/pixi.toml'
+      - 'kernel/pixi.lock'
+      - 'oracles/python/rectangle_origin_replay.py'
       - '.github/workflows/c4-rectangle-candidate.yml'
       - 'proof/PscVerif/**'
   workflow_dispatch:
@@ -47,12 +65,14 @@ jobs:
           fresh="$(mktemp -d)"
           trap 'rm -rf "$fresh"' EXIT
           python3 tools/make_proof_bank.py --check --prepare-audit-workspace "$fresh/project"
-          source=archive/2026-12-02/even-incidence-rectangle/RectangleCandidate.lean
-          cp "$source" "$fresh/project/RectangleCandidate.lean"
-          cmp "$source" "$fresh/project/RectangleCandidate.lean"
+          geometry=archive/2026-12-02/even-incidence-rectangle
+          for module in RectangleCandidate RectangleGeometryBridgeDraft AuditRectangleGeometryBridge; do
+            cp "$geometry/$module.lean" "$fresh/project/"
+            cmp "$geometry/$module.lean" "$fresh/project/$module.lean"
+          done
           mkdir -p "$RUNNER_TEMP/rectangle-receipts"
           git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/rectangle-receipts/revision.txt"
-          sha256sum "$source" > "$RUNNER_TEMP/rectangle-receipts/source.sha256"
+          sha256sum "$geometry/"*.lean archive/2026-12-02/padded-obstruction/check_receipts.py > "$RUNNER_TEMP/rectangle-receipts/source.sha256"
           cd "$fresh/project"
           for name in ${!LEAN_@} ${!LAKE_@} ${!MATHLIB_CACHE_@}; do unset "$name"; done
           export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
@@ -63,30 +83,75 @@ jobs:
           elan run "$pin" lake --no-cache env true
           RAYON_NUM_THREADS=2 elan run "$pin" lake --no-cache exe cache get Mathlib.Tactic.NoncommRing Mathlib.Tactic.Group Mathlib.Tactic.Linarith PscVerif.PeriodicPartnerHullTheoremR PscVerif.PeriodicPartnerEvenTails
           elan run "$pin" lake --no-cache build PscVerif.PeriodicPartnerHullTheoremR PscVerif.PeriodicPartnerEvenTails
-          elan run "$pin" lake --no-cache env lean RectangleCandidate.lean 2>&1 | tee "$RUNNER_TEMP/rectangle-receipts/candidate.log"
-          python3 - "$RUNNER_TEMP/rectangle-receipts/candidate.log" <<'PY'
-          import pathlib, re, sys
-          text = pathlib.Path(sys.argv[1]).read_text()
-          if re.search(r"\b(sorryAx|uses 'sorry'|error:)\b", text):
-              raise SystemExit("candidate contains unproved terms or errors")
-          receipts = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text, re.S)
-          no_axioms = re.findall(r"'([^']+)' does not depend on any axioms", text)
-          expected = {"Psc.MatrixRectangleDraft." + n for n in ["prod_first_order", "even_sum_product", "orbit_conjugate", "eq_one_of_separating_iterates", "rectangle_cut"]}
-          expected |= {"Psc.PeriodicPartnerHull.RectangleGeometryDraft." + n for n in ["eq_of_left_positive", "eq_of_right_negative", "separator_zero"]}
-          expected.add("Psc.PeriodicPartnerHull.TwinRectangleEndpointDraft.no_complete_twin_rectangle")
-          if set(n for n, _ in receipts) | set(no_axioms) != expected:
-              raise SystemExit("candidate axiom receipt coverage mismatch")
-          for n, axioms in receipts:
-              if set(a.strip() for a in axioms.split(",") if a.strip()) - {"propext", "Classical.choice", "Quot.sound"}:
-                  raise SystemExit("nonstandard axiom in " + n)
-          print("RECTANGLE_CANDIDATE_ENDPOINTS_VERIFIED", len(expected))
-          PY
-          cmp "$root/$source" RectangleCandidate.lean
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean -o RectangleCandidate.olean RectangleCandidate.lean' 2>&1 | tee "$RUNNER_TEMP/rectangle-receipts/candidate.log"
+          base_receipt=$(python3 "$root/archive/2026-12-02/padded-obstruction/check_receipts.py" RectangleCandidate.lean "$RUNNER_TEMP/rectangle-receipts/candidate.log")
+          test "$base_receipt" = "VERIFIED_ENDPOINT_RECEIPTS 9"
+          echo "$base_receipt"
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean -o RectangleGeometryBridgeDraft.olean RectangleGeometryBridgeDraft.lean' 2>&1 | tee "$RUNNER_TEMP/rectangle-receipts/geometry-build.log"
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean AuditRectangleGeometryBridge.lean' 2>&1 | tee "$RUNNER_TEMP/rectangle-receipts/geometry.log"
+          python3 "$root/archive/2026-12-02/padded-obstruction/check_receipts.py" AuditRectangleGeometryBridge.lean "$RUNNER_TEMP/rectangle-receipts/geometry.log"
+          for module in RectangleCandidate RectangleGeometryBridgeDraft AuditRectangleGeometryBridge; do
+            cmp "$root/$geometry/$module.lean" "$module.lean"
+          done
           cd "$root"
+          sha256sum --check --strict "$RUNNER_TEMP/rectangle-receipts/source.sha256"
           test -z "$(git status --porcelain)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: rectangle-candidate-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/rectangle-receipts
+          if-no-files-found: error
+
+
+  native-rectangle:
+    name: Mojo-first rectangle geometry controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MODULAR_TELEMETRY_ENABLED: 'false'
+      MODULAR_CRASH_REPORTING_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: prefix-dev/setup-pixi@v0.9.1
+        with:
+          pixi-version: v0.81.0
+          manifest-path: kernel/pixi.toml
+          locked: true
+      - name: Replay native controls and independent literal oracle at exact revision
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          out="$RUNNER_TEMP/rectangle-native"
+          mkdir -p "$out"
+          git rev-parse HEAD HEAD^{tree} > "$out/revision.txt"
+          expected=archive/2026-12-02/padded-obstruction/rectangle-origin.expected.txt
+          sha256sum kernel/pixi.toml kernel/pixi.lock kernel/psc/{rectangle_origin_replay,even_incidence_rectangle}.mojo kernel/rectangle_origin_replay.mojo kernel/tests/test_rectangle_origin_replay.mojo oracles/python/rectangle_origin_replay.py "$expected" > "$out/source.sha256"
+          (
+            cd kernel
+            pixi run --locked mojo --version | tee "$out/mojo-version.txt"
+            pixi run --locked mojo run -I . rectangle_origin_replay.mojo | tee "$out/native.txt"
+            pixi run --locked mojo run -I . tests/test_rectangle_origin_replay.mojo | tee "$out/native-test.txt"
+          )
+          diff -u "$expected" "$out/native.txt"
+          grep -q '^contract-receipt: Rectangle-origin finite calibration:' "$out/native-test.txt"
+          python3 oracles/python/rectangle_origin_replay.py | tee "$out/oracle.txt"
+          diff -u "$out/native.txt" "$out/oracle.txt"
+          sha256sum --check --strict "$out/source.sha256"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rectangle-native-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/rectangle-native
           if-no-files-found: error
