@@ -1,0 +1,3 @@
+'Psc.C4StrictTrackCounting.literal_children_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictTrackCounting.literal_incidence_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictTrackCounting.actual_powered_surplus_of_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

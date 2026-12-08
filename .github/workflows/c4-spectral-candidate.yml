@@ -143,6 +143,14 @@ jobs:
           elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean -o RectangleOriginDraft.olean RectangleOriginDraft.lean' 2>&1 | tee "$receipts/origin-build.log"
           elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean AuditRectangleOrigin.lean' 2>&1 | tee "$receipts/origin.log"
           python3 "$padded/check_receipts.py" AuditRectangleOrigin.lean "$receipts/origin.log"
+          # The |det| discharge over #692's consumer: Theorem R's even determinant and irreducibility.
+          for module in ResidueAssemblyDraft AuditResidueAssembly; do
+            cp "$source/$module.lean" .
+            cmp "$source/$module.lean" "$module.lean"
+          done
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean -o ResidueAssemblyDraft.olean ResidueAssemblyDraft.lean' 2>&1 | tee "$receipts/assembly-build.log"
+          elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean AuditResidueAssembly.lean' 2>&1 | tee "$receipts/assembly.log"
+          python3 "$padded/check_receipts.py" AuditResidueAssembly.lean "$receipts/assembly.log"
           for module in RectangleCandidate RectangleGeometryBridgeDraft AuditRectangleGeometryBridge; do
             cmp "$geometry/$module.lean" "$module.lean"
           done

@@ -1,0 +1,18 @@
+import C4EventualRangeProjections
+
+#print axioms Psc.C4EventualRangeProjections.letter_occurs
+#print axioms Psc.C4EventualRangeProjections.incident_legal
+#print axioms Psc.C4EventualRangeProjections.legal_iterated_flap
+#print axioms Psc.C4EventualRangeProjections.periodic_mate
+#print axioms Psc.C4EventualRangeProjections.left_projection
+#print axioms Psc.C4EventualRangeProjections.right_projection
+#print axioms Psc.C4EventualRangeProjections.eventualRange_of_cycle
+#print axioms Psc.C4EventualRangeProjections.primitive_full_word
+#print axioms Psc.C4EventualRangeProjections.incidence_cochain_injective
+#print axioms Psc.C4EventualRangeProjections.cycle_iff_dimension
+#print axioms Psc.C4EventualRangeProjections.eventualRange_of_dimension
+#print axioms Psc.C4EventualRangeProjections.graph_euler
+#print axioms Psc.C4EventualRangeProjections.model_dimension_euler
+#print axioms Psc.C4EventualRangeProjections.cycle_iff_dimension_general
+#print axioms Psc.C4EventualRangeProjections.eventualRange_of_dimension_general
+#print axioms Psc.C4EventualRangeProjections.projection_not_cycle_control

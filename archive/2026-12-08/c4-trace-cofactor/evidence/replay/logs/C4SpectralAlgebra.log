@@ -1,0 +1,16 @@
+C4SpectralAlgebra.lean:117:24: warning: This simp argument is unused:
+  map_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [peripheral, map_pow, aeval_X, map_sub, map_one, mul_sub, mul_one, ← pow_add,
+    Nat.add_sub_of_le hmn.le, hpow, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C4SpectralAlgebra.lean:117:56: warning: This simp argument is unused:
+  map_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [peripheral, map_mul, map_pow, aeval_X, map_sub, mul_sub, mul_one, ← pow_add,
+    Nat.add_sub_of_le hmn.le, hpow, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

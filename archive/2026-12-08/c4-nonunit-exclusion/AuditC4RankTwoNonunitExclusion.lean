@@ -1,0 +1,18 @@
+import C4RankTwoNonunitExclusion
+
+#print axioms Psc.C4TensorSpectrum.root_norm
+#print axioms Psc.C4TensorSpectrum.distinct_roots_of_splits
+#print axioms Psc.C4TensorSpectrum.diagonalization_of_roots
+#print axioms Psc.GaloisTensorDraft.tensor_map_generic
+#print axioms Psc.GaloisTensorDraft.diagValue_norm
+#print axioms Psc.GaloisTensorDraft.fixed_tensor_zero_nonunit
+#print axioms Psc.PeriodicConjugacyDraft.no_periodic_conjugacy
+#print axioms Psc.PaddedRectangleDraft.padded_rectangle_factors
+#print axioms Psc.RectangleOriginDraft.rectangleOrigin_nonunit
+#print axioms Psc.RectangleOriginDraft.no_twin_eventualRange_nonunit
+#print axioms Psc.C4RankTwoNonunitAssembly.twin_rankTwo_nonunit
+#print axioms Psc.C4RankTwoNonunitAssembly.rankTwo_eventualRange
+#print axioms Psc.C4RankTwoNonunitExclusion.incidence_eq_wordMatrix
+#print axioms Psc.C4RankTwoNonunitExclusion.det_wordMatrix_eq_intCast
+#print axioms Psc.C4RankTwoNonunitExclusion.not_rankTwo_of_nonunit
+#print axioms Psc.C4RankTwoNonunitExclusion.rankTwo_absDet_eq_one

@@ -1,0 +1,4 @@
+import C4StrictTrackCounting
+#print axioms Psc.C4StrictTrackCounting.literal_children_eq
+#print axioms Psc.C4StrictTrackCounting.literal_incidence_eq
+#print axioms Psc.C4StrictTrackCounting.actual_powered_surplus_of_unique

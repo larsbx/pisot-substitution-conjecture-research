@@ -1,0 +1,163 @@
+canonical PscVerif.Binomial LEAN_EXIT 0
+canonical PscVerif.Incidence LEAN_EXIT 0
+canonical PscVerif.PerronCore LEAN_EXIT 0
+canonical PscVerif.ConcentrationAlgebra LEAN_EXIT 0
+canonical PscVerif.ParikhIntertwiner LEAN_EXIT 0
+canonical PscVerif.SignedCocycle LEAN_EXIT 0
+canonical PscVerif.Cyclicity LEAN_EXIT 0
+canonical PscVerif.ParikhRank LEAN_EXIT 0
+canonical PscVerif.FixedPointLimit LEAN_EXIT 0
+canonical PscVerif.Reduction LEAN_EXIT 0
+canonical PscVerif.Descendants LEAN_EXIT 0
+canonical PscVerif.StrictSystemCore LEAN_EXIT 0
+canonical PscVerif.PeriodicPartner LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerDynamics LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerCollapse LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerAsymptotic LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerDichotomy LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerHull LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerLiteralDefect LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerEvenTails LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerFixedPointParity LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerMarkerParity LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerFixedPointHull LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerHullNonempty LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerSelection LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerHullSelection LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerReflection LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerRealization LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerHullLeft LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerFixedPointClassification LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerStackWordRigidity LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerGradedLift LEAN_EXIT 0
+slice KernelCofactor LEAN_EXIT 0
+archive C4SpectralAlgebra LEAN_EXIT 0
+archive C4TensorSpectrum LEAN_EXIT 0
+archive C4SpectrumControls LEAN_EXIT 0
+archive C4CollaredSpectrum LEAN_EXIT 0
+archive C4StrictDefectWall LEAN_EXIT 0
+archive C4LiftTower LEAN_EXIT 0
+archive C4TruncatedTop LEAN_EXIT 0
+archive C4TensorAction LEAN_EXIT 0
+archive C4WordOperators LEAN_EXIT 0
+archive C4WordLift LEAN_EXIT 0
+archive C4DegreeOneBinding LEAN_EXIT 0
+archive C4StrictLeadingDefect LEAN_EXIT 0
+archive C4StrictLiteralBinding LEAN_EXIT 0
+archive C4PeriodicForkGate LEAN_EXIT 0
+archive C4PowerSumBound LEAN_EXIT 0
+archive C4ActualPeriodicCounting LEAN_EXIT 0
+archive C4TracePower LEAN_EXIT 0
+archive C4IntegralCofactor LEAN_EXIT 0
+archive C4PoweredStrictCofactor LEAN_EXIT 0
+archive C4PoweredTraceIdentity LEAN_EXIT 0
+archive C4ActualPoweredCounting LEAN_EXIT 0
+archive C4LiteralTrackPlacement LEAN_EXIT 0
+archive C4LiteralTrackLegality LEAN_EXIT 0
+archive C4TraceCofactorControls LEAN_EXIT 0
+audit AuditC4TensorPure LEAN_EXIT 0
+audit AuditC4SpectrumControls LEAN_EXIT 0
+audit AuditC4CollaredSpectrum LEAN_EXIT 0
+audit AuditC4StrictDefectWall LEAN_EXIT 0
+audit AuditC4LiftTower LEAN_EXIT 0
+audit AuditC4TruncatedTop LEAN_EXIT 0
+audit AuditC4TensorAction LEAN_EXIT 0
+audit AuditC4WordOperators LEAN_EXIT 0
+audit AuditC4WordLift LEAN_EXIT 0
+audit AuditC4StrictLeadingDefect LEAN_EXIT 0
+audit AuditC4StrictLiteralBinding LEAN_EXIT 0
+audit AuditC4PeriodicForkGate LEAN_EXIT 0
+audit AuditC4PowerSumBound LEAN_EXIT 0
+audit AuditC4ActualPeriodicCounting LEAN_EXIT 0
+audit AuditC4TraceDependencies LEAN_EXIT 0
+audit AuditC4TracePower LEAN_EXIT 0
+audit AuditC4IntegralCofactor LEAN_EXIT 0
+audit AuditC4PoweredStrictCofactor LEAN_EXIT 0
+audit AuditC4PoweredTraceIdentity LEAN_EXIT 0
+audit AuditC4ActualPoweredCounting LEAN_EXIT 0
+audit AuditC4LiteralTrackPlacement LEAN_EXIT 0
+audit AuditC4LiteralTrackLegality LEAN_EXIT 0
+audit AuditC4TraceCofactorControls LEAN_EXIT 0
+VERIFIED_ENDPOINT_RECEIPTS 23
+VERIFIED_ENDPOINT_RECEIPTS 4
+VERIFIED_ENDPOINT_RECEIPTS 21
+VERIFIED_ENDPOINT_RECEIPTS 4
+VERIFIED_ENDPOINT_RECEIPTS 5
+VERIFIED_ENDPOINT_RECEIPTS 14
+VERIFIED_ENDPOINT_RECEIPTS 8
+VERIFIED_ENDPOINT_RECEIPTS 3
+VERIFIED_ENDPOINT_RECEIPTS 13
+VERIFIED_ENDPOINT_RECEIPTS 17
+VERIFIED_ENDPOINT_RECEIPTS 7
+VERIFIED_ENDPOINT_RECEIPTS 6
+VERIFIED_ENDPOINT_RECEIPTS 9
+VERIFIED_ENDPOINT_RECEIPTS 4
+VERIFIED_ENDPOINT_RECEIPTS 9
+VERIFIED_ENDPOINT_RECEIPTS 4
+VERIFIED_ENDPOINT_RECEIPTS 10
+VERIFIED_ENDPOINT_RECEIPTS 11
+VERIFIED_ENDPOINT_RECEIPTS 1
+VERIFIED_ENDPOINT_RECEIPTS 2
+VERIFIED_ENDPOINT_RECEIPTS 13
+VERIFIED_ENDPOINT_RECEIPTS 8
+VERIFIED_ENDPOINT_RECEIPTS 10
+VERIFIED_PURE_RECEIPTS 95
+VERIFIED_STRICT_RECEIPTS 39
+VERIFIED_ACTUAL_RECEIPTS 4
+VERIFIED_DEPENDENCY_RECEIPTS 9
+VERIFIED_NEW_RECEIPTS 59
+VERIFIED_COMPLETE_CANONICAL_MODULES 32
+canonical PscVerif.PeriodicPartnerTwinEndpoint LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerHullTheoremR LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerHullContinuity LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerEventualCoincidence LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerHullPatches LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerLegalCoincidence LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerProximal LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerOriginContinuity LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerLocalTopology LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerLocalRealization LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerHullComplete LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerHullCompact LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerDesubContinuity LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerRealizationContinuity LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerRealizationOnto LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerOrdinaryProximal LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerLocalHausdorff LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerLocalAction LEAN_EXIT 0
+canonical PscVerif.CoincidenceRankFoundations LEAN_EXIT 0
+archive C4TrackExpansion LEAN_EXIT 0
+archive C4TrackPairRecovery LEAN_EXIT 0
+archive C4StrictTrackRealization LEAN_EXIT 0
+archive C4PeriodicTrackFibre LEAN_EXIT 0
+archive C4StrictPeriodicFork LEAN_EXIT 0
+archive C4PoweredTrackFibre LEAN_EXIT 0
+archive C4PoweredStrictTrack LEAN_EXIT 0
+archive C4TrackControls LEAN_EXIT 0
+archive C4StrictTrackCounting LEAN_EXIT 0
+archive C4ClosedFibre LEAN_EXIT 0
+archive C4RankTwoAnchor LEAN_EXIT 0
+archive C4StrictAssembly LEAN_EXIT 0
+archive C4FinalPeriodicFork LEAN_EXIT 0
+archive C4FinalForkBinding LEAN_EXIT 0
+archive C4PartitionSeams LEAN_EXIT 0
+archive C4LegalStrictRestriction LEAN_EXIT 0
+audit AuditC4PeriodicTrackGeometry LEAN_EXIT 0
+audit AuditC4StrictTrackCounting LEAN_EXIT 0
+audit AuditC4ForkConsumers LEAN_EXIT 0
+audit AuditC4FinalPeriodicFork LEAN_EXIT 0
+audit AuditC4FinalForkBinding LEAN_EXIT 0
+audit AuditC4PartitionSeams LEAN_EXIT 0
+audit AuditC4LegalStrictRestriction LEAN_EXIT 0
+VERIFIED_ENDPOINT_RECEIPTS 63
+VERIFIED_ENDPOINT_RECEIPTS 3
+VERIFIED_ENDPOINT_RECEIPTS 8
+VERIFIED_ENDPOINT_RECEIPTS 22
+VERIFIED_ENDPOINT_RECEIPTS 9
+VERIFIED_ENDPOINT_RECEIPTS 10
+VERIFIED_ENDPOINT_RECEIPTS 17
+VERIFIED_GEOMETRY_RECEIPTS 66
+VERIFIED_CONSUMER_RECEIPTS 8
+VERIFIED_FINAL_RECEIPTS 58
+VERIFIED_ADDITIONAL_COMPLETE_CANONICAL_MODULES 19
+VERIFIED_TOTAL_COMPLETE_CANONICAL_MODULES 51

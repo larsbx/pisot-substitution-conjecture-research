@@ -1,0 +1,3 @@
+C4TracePower.lean:20:8: warning: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`

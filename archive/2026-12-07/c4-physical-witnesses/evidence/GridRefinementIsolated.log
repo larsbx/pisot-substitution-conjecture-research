@@ -1,0 +1,112 @@
+GridRefinementIsolated.lean:127:0: warning: automatically included section variable(s) unused in theorem `Psc.C4AffineSubdivision.seed_valid`:
+  [Finite M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+GridRefinementIsolated.lean:154:0: warning: automatically included section variable(s) unused in theorem `Psc.C4AffineSubdivision.cuts_valid`:
+  [Finite M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+GridRefinementIsolated.lean:162:0: warning: automatically included section variable(s) unused in theorem `Psc.C4AffineSubdivision.cut_saturated`:
+  [Finite M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+GridRefinementIsolated.lean:205:0: warning: automatically included section variable(s) unused in theorem `Psc.C4AffineSubdivision.consecutive_unique`:
+  [Finite M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+GridRefinementIsolated.lean:279:0: warning: automatically included section variable(s) unused in theorem `Psc.C4AffinePieces.Piece.positive`:
+  [Finite M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+GridRefinementIsolated.lean:281:8: warning: automatically included section variable(s) unused in theorem `Psc.C4AffinePieces.Piece.point_zero`:
+  [Finite M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+GridRefinementIsolated.lean:282:8: warning: automatically included section variable(s) unused in theorem `Psc.C4AffinePieces.Piece.point_one`:
+  [Finite M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+GridRefinementIsolated.lean:309:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+GridRefinementIsolated.lean:440:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+GridRefinementIsolated.lean:446:0: warning: automatically included section variable(s) unused in theorem `Psc.C4AffineGraph.representative_mid`:
+  [Finite M]
+  [TopologicalSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite M] [TopologicalSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+GridRefinementIsolated.lean:477:0: warning: automatically included section variable(s) unused in theorem `Psc.C4ForwardRefinement.fibre_finite`:
+  [Finite M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+GridRefinementIsolated.lean:503:0: warning: automatically included section variable(s) unused in theorem `Psc.C4ForwardRefinement.augment_rel`:
+  [Finite M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+GridRefinementIsolated.lean:515:0: warning: Definition `augmentedBinding` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+GridRefinementIsolated.lean:533:0: warning: automatically included section variable(s) unused in theorem `Psc.C4ForwardRefinement.old_cuts_subset`:
+  [Finite M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+GridRefinementIsolated.lean:668:0: warning: automatically included section variable(s) unused in theorem `Psc.C4ForwardRefinement.orbitClosure_finite`:
+  [TopologicalSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+GridRefinementIsolated.lean:672:0: warning: automatically included section variable(s) unused in theorem `Psc.C4ForwardRefinement.subset_orbitClosure`:
+  [TopologicalSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+GridRefinementIsolated.lean:675:0: warning: automatically included section variable(s) unused in theorem `Psc.C4ForwardRefinement.orbitClosure_forward`:
+  [TopologicalSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+GridRefinementIsolated.lean:706:0: warning: automatically included section variable(s) unused in theorem `Psc.C4GridRefinement.all_pullback_grid`:
+  [Finite M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Psc.C4GridRefinement.all_pullback_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4GridRefinement.refine_with_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
