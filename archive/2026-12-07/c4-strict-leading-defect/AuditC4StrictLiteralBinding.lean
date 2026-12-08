@@ -1,0 +1,8 @@
+import C4StrictLiteralBinding
+#print axioms Psc.C4StrictLiteralBinding.children_literal
+#print axioms Psc.C4StrictLiteralBinding.child_top
+#print axioms Psc.C4StrictLiteralBinding.child_bottom
+#print axioms Psc.C4StrictLiteralBinding.child_nonempty
+#print axioms Psc.C4StrictLiteralBinding.literal_first_defect
+#print axioms Psc.C4StrictLiteralBinding.literal_refutes_support
+#print axioms Psc.C4StrictLiteralBinding.literal_not_injective_of_TT

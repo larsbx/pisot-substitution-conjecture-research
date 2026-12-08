@@ -1,0 +1,44 @@
+StrictLeadingDefectIsolated.lean:69:22: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [letterVec, he, Ne.symm he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+StrictLeadingDefectIsolated.lean:69:38: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [letterVec, Pi.single_apply, Ne.symm he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+StrictLeadingDefectIsolated.lean:259:0: warning: automatically included section variable(s) unused in theorem `Psc.C4StrictLeadingDefect.leading_columns`:
+  [Fintype C]
+  [DecidableEq C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] [DecidableEq C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+StrictLeadingDefectIsolated.lean:297:0: warning: automatically included section variable(s) unused in theorem `Psc.C4StrictLeadingDefect.columnMap_basis`:
+  [DecidableEq C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Psc.C4StrictLeadingDefect.rawBase_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLeadingDefect.raw_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLeadingDefect.rawLabels_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLeadingDefect.rawLabels_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLeadingDefect.rawLabels_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLeadingDefect.rawLabels_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLeadingDefect.balanced_degreeOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLeadingDefect.product_map_ring' does not depend on any axioms
+'Psc.C4StrictLeadingDefect.rawProduct_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLeadingDefect.path_top_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLeadingDefect.path_top_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLeadingDefect.leading_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLeadingDefect.columnMap_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLeadingDefect.columnMap_intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLeadingDefect.equal_track_columns_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLeadingDefect.first_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictLeadingDefect.strict_refutes_support' depends on axioms: [propext, Classical.choice, Quot.sound]
