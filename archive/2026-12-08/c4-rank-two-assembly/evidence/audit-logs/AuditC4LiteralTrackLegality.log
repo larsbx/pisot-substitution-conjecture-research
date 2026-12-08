@@ -1,0 +1,8 @@
+'Psc.C4LiteralTrackLegality.seedLegal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4LiteralTrackLegality.inflate_iterate_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4LiteralTrackLegality.inflate_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4LiteralTrackLegality.placedTrack_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4LiteralTrackLegality.top_legal_of_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4LiteralTrackLegality.bottom_legal_of_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4LiteralTrackLegality.literal_collision_of_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4LiteralTrackLegality.literal_fork_of_words' depends on axioms: [propext, Classical.choice, Quot.sound]

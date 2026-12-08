@@ -1,0 +1,8 @@
+'Psc.C4ClosedFibre.Rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4RankTwoAnchor.StableRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4RankTwoAnchor.toHull_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictAssembly.StableFork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictAssembly.no_fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictAssembly.no_strict_of_fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CoincidenceRank.TwinRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CoincidenceRank.UniquePartner' does not depend on any axioms

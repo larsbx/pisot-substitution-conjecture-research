@@ -1,0 +1,14 @@
+import C4LiteralTrackPlacement
+#print axioms Psc.C4LiteralTrackPlacement.placedTrack
+#print axioms Psc.C4LiteralTrackPlacement.place_expand
+#print axioms Psc.C4LiteralTrackPlacement.placedTrack_isTiling
+#print axioms Psc.C4LiteralTrackPlacement.placedTrack_inflate
+#print axioms Psc.C4LiteralTrackPlacement.placedTrack_pow
+#print axioms Psc.C4LiteralTrackPlacement.bottom_length
+#print axioms Psc.C4LiteralTrackPlacement.top_placement_inflate
+#print axioms Psc.C4LiteralTrackPlacement.bottom_placement_inflate
+#print axioms Psc.C4LiteralTrackPlacement.topTrack
+#print axioms Psc.C4LiteralTrackPlacement.bottomTrack
+#print axioms Psc.C4LiteralTrackPlacement.topTrack_semiconj
+#print axioms Psc.C4LiteralTrackPlacement.bottomTrack_semiconj
+#print axioms Psc.C4LiteralTrackPlacement.literal_periodic_collision

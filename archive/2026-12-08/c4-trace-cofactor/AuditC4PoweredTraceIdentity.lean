@@ -1,0 +1,2 @@
+import C4PoweredTraceIdentity
+#print axioms Psc.C4PoweredTraceIdentity.powered_cofactor_trace

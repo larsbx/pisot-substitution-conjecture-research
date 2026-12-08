@@ -1,0 +1,4 @@
+'Psc.C4ActualPeriodicCounting.hull_fixed_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualPeriodicCounting.fixedTrack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualPeriodicCounting.actual_surplus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualPeriodicCounting.actual_collision_of_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]

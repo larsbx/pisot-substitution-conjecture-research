@@ -1,0 +1,205 @@
+archive C4PhaseDetection LEAN_EXIT 0
+canonical PscVerif.PeriodicPartner VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerDynamics VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerCollapse VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerAsymptotic VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerDichotomy VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerHull VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerLiteralDefect VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerEvenTails VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerFixedPointParity VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerMarkerParity VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerFixedPointHull VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerHullNonempty VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerSelection VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerHullSelection VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerReflection VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerRealization VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerHullLeft VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerFixedPointClassification VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerTwinEndpoint VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerHullTheoremR VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerHullContinuity VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerEventualCoincidence VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerHullPatches VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerLegalCoincidence VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerProximal VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerOriginContinuity VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerLocalTopology VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerLocalRealization VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerHullComplete VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerHullCompact VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerDesubContinuity VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerRealizationContinuity VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerRealizationOnto VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerOrdinaryProximal VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerLocalHausdorff VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerLocalAction VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.CoincidenceRankFoundations VERIFIED_PREVIOUS_OUTPUT
+archive C4LiteralHullDetection LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerRealizationFinite LEAN_EXIT 0
+archive C4FibreGap LEAN_EXIT 0
+archive C4ClosedFibre LEAN_EXIT 0
+archive C4PartnerTransport LEAN_EXIT 0
+archive C4RankTwoAnchor LEAN_EXIT 0
+archive C4StableUniqueness LEAN_EXIT 0
+archive C4LiftObstruction LEAN_EXIT 0
+archive C4UniformRecognition LEAN_EXIT 0
+archive C4StackSeparation LEAN_EXIT 0
+archive C4IntervalWords LEAN_EXIT 0
+canonical PscVerif.PeriodicPartnerStackWordRigidity VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PeriodicPartnerGradedLift VERIFIED_PREVIOUS_OUTPUT
+archive C4StackPathBinding LEAN_EXIT 0
+archive C4EigenphaseSaturation LEAN_EXIT 0
+archive C4PhaseClassRank LEAN_EXIT 0
+archive C4HullRankWall LEAN_EXIT 0
+archive C4PhaseGeometry LEAN_EXIT 0
+archive C4BufferedOrientation LEAN_EXIT 0
+archive C4AntiPhase LEAN_EXIT 0
+archive C4ActualEigenphases LEAN_EXIT 0
+archive BargeDiamondInverseLimit LEAN_EXIT 0
+archive H4StationaryTopology LEAN_EXIT 0
+canonical PscVerif.GraphCohomology LEAN_EXIT 0
+canonical PscVerif.BargeDiamondModel LEAN_EXIT 0
+archive H4CechDegreeOne LEAN_EXIT 0
+archive C4CircleCharts LEAN_EXIT 0
+archive C4CircleCocycle LEAN_EXIT 0
+archive C4CircleClass LEAN_EXIT 0
+archive C4CircleKernel LEAN_EXIT 0
+archive C4ActualRankWall LEAN_EXIT 0
+archive C4TwinAsymptotic LEAN_EXIT 0
+archive C4CommonCutRecurrence LEAN_EXIT 0
+canonical PscVerif.Binomial VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.Incidence VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.PerronCore VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.ConcentrationAlgebra VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.ParikhIntertwiner VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.SignedCocycle VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.FixedPointLimit VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.Reduction VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.Descendants VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.StrictSystemCore VERIFIED_PREVIOUS_OUTPUT
+archive C4CommonCutWords LEAN_EXIT 0
+archive C4StrictCarrier LEAN_EXIT 0
+archive C4TwinAssembly LEAN_EXIT 0
+archive C4SpectralAlgebra LEAN_EXIT 0
+archive C4TensorSpectrum LEAN_EXIT 0
+archive C4CollaredSpectrum LEAN_EXIT 0
+archive C4ActualLegalCollars LEAN_EXIT 0
+archive C4ReturnClasses LEAN_EXIT 0
+archive C4EigenphaseFibre LEAN_EXIT 0
+archive C4EigenphaseWall LEAN_EXIT 0
+archive C4StackRelation LEAN_EXIT 0
+archive C4StackCells LEAN_EXIT 0
+archive C4LiteralStackPaths LEAN_EXIT 0
+archive C4StackInflation LEAN_EXIT 0
+archive C4StackSubstitution LEAN_EXIT 0
+archive BargeDiamondCollarSeparation LEAN_EXIT 0
+canonical PscVerif.BargeDiamondRelative LEAN_EXIT 0
+canonical PscVerif.BargeDiamondEventual LEAN_EXIT 0
+canonical PscVerif.BargeDiamondTheoremR LEAN_EXIT 0
+canonical PscVerif.BargeDiamondPresentation LEAN_EXIT 0
+canonical PscVerif.BargeDiamondConnected LEAN_EXIT 0
+archive H4CollarHull LEAN_EXIT 0
+archive C4CollarStackLink LEAN_EXIT 0
+archive C4CollarChainBound LEAN_EXIT 0
+archive C4BoundedChainQuotient LEAN_EXIT 0
+archive C4ChainFibreBinding LEAN_EXIT 0
+archive C4StackInverseLimit LEAN_EXIT 0
+archive C4LocalDensePeriods LEAN_EXIT 0
+archive C4NoSmallDenseShift LEAN_EXIT 0
+archive C4MeyerExactBridge LEAN_EXIT 0
+archive C4PhaseDetectionBinding LEAN_EXIT 0
+archive H4GraphRealization LEAN_EXIT 0
+archive C4AffineCollarCharts LEAN_EXIT 0
+archive C4AffineSegments LEAN_EXIT 0
+archive C4AffineChains LEAN_EXIT 0
+archive C4AffineSubdivision LEAN_EXIT 0
+archive C4AffinePieces LEAN_EXIT 0
+archive C4AffineGraph LEAN_EXIT 0
+archive C4ActualAffineGraph LEAN_EXIT 0
+archive H4Subdivision LEAN_EXIT 0
+archive H4NerveGraph LEAN_EXIT 0
+archive H4StandardGraph LEAN_EXIT 0
+archive H4OpenStars LEAN_EXIT 0
+archive H4StarRefinement LEAN_EXIT 0
+archive H4CechContinuity LEAN_EXIT 0
+archive H4CechHomotopy LEAN_EXIT 0
+archive H4CellularGeometry LEAN_EXIT 0
+archive H4InflatedCells LEAN_EXIT 0
+archive H4Binding LEAN_EXIT 0
+archive H4FiniteStage LEAN_EXIT 0
+archive H4PartitionNaturality LEAN_EXIT 0
+archive H4LiteralWord LEAN_EXIT 0
+archive H4AlignedBinding LEAN_EXIT 0
+archive CollarProjectionDraft LEAN_EXIT 0
+archive CellularPathDraft LEAN_EXIT 0
+archive H4CollarInterop LEAN_EXIT 0
+archive H4LocalTrace LEAN_EXIT 0
+archive H4FlapAlignment LEAN_EXIT 0
+archive H4PartitionAssembly LEAN_EXIT 0
+archive H4TileAlignment LEAN_EXIT 0
+archive C4StackLiftDescent LEAN_EXIT 0
+archive C4CircleNaturality LEAN_EXIT 0
+archive C4CircleRepresentation LEAN_EXIT 0
+archive C4StackCechInjection LEAN_EXIT 0
+archive H4Closure LEAN_EXIT 0
+archive C4StackBondingClosure LEAN_EXIT 0
+archive C4LiteralTrace LEAN_EXIT 0
+archive C4DecoratedTraces LEAN_EXIT 0
+archive C4BDAnnihilator LEAN_EXIT 0
+archive C4GraphSpectralTransfer LEAN_EXIT 0
+archive C4TruncatedTop LEAN_EXIT 0
+archive C4TensorAction LEAN_EXIT 0
+archive C4LiftTower LEAN_EXIT 0
+archive C4WordLift LEAN_EXIT 0
+archive C4WordOperators LEAN_EXIT 0
+archive C4IntervalLabels LEAN_EXIT 0
+archive C4DegreeOneBinding LEAN_EXIT 0
+archive C4SingletonTransience LEAN_EXIT 0
+archive C4HullIntervalTheorem LEAN_EXIT 0
+archive C4RawCutBinding LEAN_EXIT 0
+archive C4ActualForwardBinding LEAN_EXIT 0
+archive C4PhysicalPathSelection LEAN_EXIT 0
+archive C4LengthCoordinates LEAN_EXIT 0
+archive C4GridRefinement LEAN_EXIT 0
+archive C4ActualPhysicalWitnesses LEAN_EXIT 0
+archive C4ActualPhaseDetection LEAN_EXIT 0
+archive C4StrictDefectWall LEAN_EXIT 0
+archive C4StrictAssembly LEAN_EXIT 0
+canonical PscVerif.Cyclicity VERIFIED_PREVIOUS_OUTPUT
+canonical PscVerif.ParikhRank VERIFIED_PREVIOUS_OUTPUT
+slice PscVerif.KernelCofactor VERIFIED_PREVIOUS_OUTPUT
+archive C4TracePower LEAN_EXIT 0
+archive C4PowerSumBound LEAN_EXIT 0
+archive C4IntegralCofactor LEAN_EXIT 0
+archive C4PeriodicForkGate LEAN_EXIT 0
+archive C4StrictLeadingDefect LEAN_EXIT 0
+archive C4StrictLiteralBinding LEAN_EXIT 0
+archive C4ActualPeriodicCounting LEAN_EXIT 0
+archive C4PoweredStrictCofactor LEAN_EXIT 0
+archive C4PoweredTraceIdentity LEAN_EXIT 0
+archive C4ActualPoweredCounting LEAN_EXIT 0
+archive C4LiteralTrackPlacement LEAN_EXIT 0
+archive C4LiteralTrackLegality LEAN_EXIT 0
+archive C4TrackExpansion LEAN_EXIT 0
+archive C4TrackPairRecovery LEAN_EXIT 0
+archive C4StrictTrackRealization LEAN_EXIT 0
+archive C4PeriodicTrackFibre LEAN_EXIT 0
+archive C4StrictPeriodicFork LEAN_EXIT 0
+archive C4PoweredTrackFibre LEAN_EXIT 0
+archive C4PoweredStrictTrack LEAN_EXIT 0
+archive C4TrackControls LEAN_EXIT 0
+archive C4FinalPeriodicFork LEAN_EXIT 0
+archive C4PartitionSeams LEAN_EXIT 0
+archive C4FinalForkBinding LEAN_EXIT 0
+archive C4LegalStrictRestriction LEAN_EXIT 0
+archive C4EventualRangeProjections LEAN_EXIT 0
+archive C4RankTwoNonunitAssembly LEAN_EXIT 0
+archive H4Controls LEAN_EXIT 0
+archive C4TwinControls LEAN_EXIT 0
+archive C4NextControls LEAN_EXIT 0
+archive C4PhaseControls LEAN_EXIT 0
+archive C4SpectrumControls LEAN_EXIT 0
+archive C4TraceCofactorControls LEAN_EXIT 0
+archive C4StrictTrackCounting LEAN_EXIT 0

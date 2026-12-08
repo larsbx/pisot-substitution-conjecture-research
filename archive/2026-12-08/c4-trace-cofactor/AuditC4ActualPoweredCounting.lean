@@ -1,0 +1,3 @@
+import C4ActualPoweredCounting
+#print axioms Psc.C4ActualPoweredCounting.actual_periodic_collision
+#print axioms Psc.C4ActualPoweredCounting.actual_periodic_fork

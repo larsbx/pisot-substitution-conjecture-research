@@ -1,0 +1,4 @@
+combined replay shell exit 0
+all source and generated-input checks passed
+refusal controls exit 0
+tools/verify_all.sh provenance exit 0

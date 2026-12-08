@@ -1,0 +1,11 @@
+import C4FinalForkBinding
+
+#print axioms Psc.C4FinalForkBinding.seedLegal_of_placed_hull
+#print axioms Psc.C4FinalForkBinding.PlacedWord
+#print axioms Psc.C4FinalForkBinding.seedLegal_of_placedWord
+#print axioms Psc.C4FinalForkBinding.rawStable_iff_stableRel
+#print axioms Psc.C4FinalForkBinding.stable_fork_of_literal_words
+#print axioms Psc.C4FinalForkBinding.no_legal_strict_of_stable_unique
+#print axioms Psc.C4FinalForkBinding.stable_fork_of_placed_words
+#print axioms Psc.C4FinalForkBinding.twinRel_of_rawStable
+#print axioms Psc.C4FinalForkBinding.no_legal_strict_of_twin_unique
