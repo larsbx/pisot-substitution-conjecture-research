@@ -1,0 +1,14 @@
+GaloisTensorDraft	@new/GaloisTensorDraft.lean
+CutBandDraft	archive/2026-12-02/padded-obstruction/CutBandDraft.lean
+UpperBandDraft	archive/2026-12-02/padded-obstruction/UpperBandDraft.lean
+SignedRunDetectorDraft	archive/2026-12-02/padded-obstruction/SignedRunDetectorDraft.lean
+LiteralRunBindingDraft	archive/2026-12-02/padded-obstruction/LiteralRunBindingDraft.lean
+FreeGroupBindingDraft	archive/2026-12-02/padded-obstruction/FreeGroupBindingDraft.lean
+LeadingCoefficientDraft	archive/2026-12-02/padded-obstruction/LeadingCoefficientDraft.lean
+RefreshBindingDraft	archive/2026-12-02/padded-obstruction/RefreshBindingDraft.lean
+PeriodicConjugacyDraft	archive/2026-12-02/nonunit-galois-refresh/PeriodicConjugacyDraft.lean
+PaddedRectangleDraft	archive/2026-12-02/nonunit-galois-refresh/PaddedRectangleDraft.lean
+RectangleCandidate	archive/2026-12-02/even-incidence-rectangle/RectangleCandidate.lean
+RectangleGeometryBridgeDraft	archive/2026-12-02/even-incidence-rectangle/RectangleGeometryBridgeDraft.lean
+RectangleOriginDraft	archive/2026-12-02/nonunit-galois-refresh/RectangleOriginDraft.lean
+C4RankTwoNonunitExclusion	@new/C4RankTwoNonunitExclusion.lean
