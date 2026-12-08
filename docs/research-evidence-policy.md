@@ -72,3 +72,7 @@ status.
   review policy.
 - This policy governs **inspectability**: a result used by the project must
   leave enough evidence for another researcher to audit what was done and why.
+
+## Repository-first consultation
+
+The [route preflight](research-route-preflight.md) is an additional source-bound prerequisite before new routes, including archival research. It does not replace any of the five headings, mathematical verification, targeted literature gate or claim-governance policy.

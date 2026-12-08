@@ -188,6 +188,21 @@ It does **not** waive the targeted literature stop/go check below; that check
 is a research-design gate against known prior art and hypothesis mismatch, not
 the independent-human-review phase.
 
+### Repository-first route preflight (required before new research)
+
+Before a new route, material pivot or theorem-facing diagnostic, consult the
+current target across the whole repository: canonical proof bank,
+mathematical-object catalogue, archived proofs and receipts, historical
+controls, kernels and oracles, roadmap, ledger, and open/recent merged PRs.
+Record a pinned-base stop/go receipt under `docs/route-preflights/` before
+implementation. Reuse matching endpoints and coordinate parallel routes.
+Refresh if the target moves. Follow [the consultation policy](docs/research-route-preflight.md)
+for the whole-tree scan, staged Git hook and PR gate; this includes archive
+changes. The machine check verifies source anchors and scope, not mathematical
+correctness or actual consultation thoroughness. It supplements, never
+replaces, the primary-literature check below. Do not edit generated or
+vendored inventories by hand.
+
 ### Targeted literature stop/go check
 
 Before implementing a new theorem-facing diagnostic, testing a proposed

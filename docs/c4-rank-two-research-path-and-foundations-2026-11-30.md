@@ -1,10 +1,31 @@
 # Nonunit rank two: the open research path and the Lean foundations it needs
 
+## December 8 current roadmap: unit frontier after #703
+
+**2026-12-08 current C4 decision (supersedes older nonunit debt lists).** At main `91b65d79104e767d679caa5231a8b85536ae06d9` (#703), the [archived direct nonunit rank-two exclusion](../archive/2026-12-08/c4-nonunit-exclusion/README.md) proves `not_rankTwo_of_nonunit` and `rankTwo_absDet_eq_one` at explicit actual ternary PisotData, bijective inflation, expansion, placed primitivity, irreducible literal rational incidence and ordinary-hull rank hypotheses. This is local archived Lean evidence, not governed promotion or universal C4/PSC. Unit rank two, higher rank, general realization and arbitrary-failure extraction remain. See the [full current endpoint audit and continuation](c4-unit-frontier-and-endpoint-audit-2026-12-08.md) and [repository-first preflight policy](research-route-preflight.md). Retain historical failed/pending receipts and dated plans; do not read them as current mathematical debt.
+
+### Reuse before new algebra
+
+The November 7 reductio register already discharges the normalized strict-system hypotheses for degrees 2–4. Reuse `StrictSystem.deg2_sector`, `StrictSystem.deg23_iii`, `StrictSystem.sieve4`, `StrictComponent.theoremA`, `closed_walk_sign` and `no_strictComponent_deg4_of_hasBothSigns`; see [reductio register](c4-reductio-lemmas-2026-11-07.md). The November 16 [rank-two wall](c4-rank-two-wall-2026-11-16.md) already contains written Lemma U and Theorems TT/NI/W, including the swap-odd strengthening. Reuse [Mod3Sieve](c4-multidegree-spectral-sieve.md), GaloisOrbit, WeightModulus, SectorBridge, Lie3/LieWeights/Lie5, Degree5Transport and Degree5Completion. The weak Perron-bound sieve is not exact torsion resonance; flat and swap-symmetric carriers must remain distinct.
+
+### Ordered next obligations
+
+1. Bind the determinant-independent raw scattered-subword first defect to actual ordered `red` children, with full multiplicity. The raw product of (1+X_a) gives the tensor identity at the first differing degree; #700's nonunit coherent-label lift is not available at unit resonance. Preserve the distinction from refreshed labels.
+2. Kernel-certify existing Lemma U (arbitrary degree, both cubic Galois groups, positive powers) and NI's actual swap-even/odd cofactor transport using #702 trace/cofactor and Kronecker endpoints. Flat periodic injection permits degree 3m or 3m+1 resonance; under actual swap-symmetry the defect quotient is odd, so periodic top-track injectivity leaves only equal weights at degree 3m. Any forbidden spectrum yields a periodic collision only at the stated actual counting/geometry scope.
+3. Degree 3: attack the realizable two-dimensional determinant eigenspace. Degree 4: use existing gauge/anti-gauge cycle restrictions to force an incompatible literal occurrence walk. Degree 5: transport the reciprocal-root quotient to the unsigned cofactor before trace counting. Higher equal-weight sectors remain; no bound r<=5.
+4. In parallel, #701's conditional Twin/ER parity residue is already available. A unit rank-two determinant-parity or independent Twin/ER route suffices; do not assume #702's nonunit interval/fork results extend. Retain H4, actual phase detection and tree-phase tools at their respective scopes.
+5. Independently bind actual stable fork/ordered-pair recovery, arbitrary-failure extraction, #461's labelled newborn Sync_+/Sync_- or stronger strict exclusion, higher rank and general realization. Keep #84, #138, #139 and the family results distinct.
+
+Acceptance: exact-revision Lean standard-axiom receipts, actual repeated/omitted/reordered occurrence controls, unit determinant ±1, nonzero degree-three primitive tensor and degree-four resonance, both Galois types, flat/swap and reducible/non-Pisot controls; no new geometric premise hidden as a lemma. Record stop/go after current-repository and external primary-literature consultation. See the detailed audit for source endpoints and exact replay scope.
+
+### Historical roadmap below
+
+
 **Status:** Planning note. It separates the mathematics that is still open from the
 formalization debt behind the written proofs, and fixes the order in which the Lean
 foundations are built. No governed claim changes. C4 and PSC remain open.
 
-**Current snapshot (2026-12-06):** See §14 for the locally kernel-verified
+**Historical snapshot (2026-12-06):** See §14 for the locally kernel-verified
 end-to-end H4 closure with explicit bijective inflation; the former
 `GeometryPathBinding.edgeSums` formal debt is discharged. Hosted gate
 acceptance and governance are separate. C4's named Twin/ER inputs remain.

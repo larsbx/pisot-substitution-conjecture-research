@@ -1,0 +1,30 @@
+name: Route preflight
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  consultation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Test consultation gate and refusal controls
+        run: python3 tools/test_route_preflight.py
+      - name: Check current-target consultation receipts
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags origin "refs/heads/$BASE_REF"
+          if [ "$(git rev-parse FETCH_HEAD)" != "$BASE_SHA" ]; then
+            echo 'Target moved since this PR event; refresh the branch and consultation.' >&2
+            exit 1
+          fi
+          python3 tools/route_preflight.py check --base "$BASE_SHA" --head "$HEAD_SHA"
