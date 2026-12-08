@@ -1,0 +1,7 @@
+d66c60a46c1655c3e4dd76b1efad440292a2e9f8db2039bc3b064566809f4c2a  archive/2026-12-08/c4-nonunit-exclusion/GaloisTensorDraft.lean
+ea70cb46ef57ca233fc06ab7f30d9f00a6d04253a99fd645c2f5004b6983a898  archive/2026-12-08/c4-nonunit-exclusion/C4RankTwoNonunitExclusion.lean
+9e57d5ab1a32266f413a068b23c50311894087819052336c5caa5ecfb134f14a  archive/2026-12-08/c4-nonunit-exclusion/AuditC4RankTwoNonunitExclusion.lean
+3b9d9b26b1ddbd615e7895af6c7b9eae719b93ac3ceb585be153517ac8fc1b44  archive/2026-12-08/c4-nonunit-exclusion/module-plan.tsv
+e75cfbdf4b9fb13617be542eb1ba57e1dc2d39f7b07c1d3679a7f43b8c78c059  archive/2026-12-08/c4-nonunit-exclusion/replay.sh
+83e95d3852101aca58ff4646bd6ce0ea0556633a46c98cbaf443267c598ebd39  archive/2026-12-08/c4-nonunit-exclusion/verify-predecessor.py
+324569cc67e298ec64c0c60479a925ea2153155f9065fd8849902feb930da7b7  archive/2026-12-08/c4-nonunit-exclusion/check-controls.py
