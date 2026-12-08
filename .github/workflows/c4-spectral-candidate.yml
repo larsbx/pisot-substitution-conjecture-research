@@ -69,7 +69,7 @@ jobs:
           # because the existing GaloisOrbit dependency imports Mathlib.
           # It is not a relaxation of the scoped periodic-partner audit.
           RAYON_NUM_THREADS=2 elan run "$pin" lake --no-cache exe cache get
-          elan run "$pin" lake --no-cache build PscVerif.SectorBridge PscVerif.GaloisOrbit PscVerif.PeriodicPartnerEvenTails PscVerif.BargeDiamondConnected PscVerif.PeriodicPartnerHullTheoremR
+          elan run "$pin" lake --no-cache build PscVerif.SectorBridge PscVerif.GaloisOrbit PscVerif.PeriodicPartnerEvenTails PscVerif.PeriodicPartnerHullTheoremR
           python3 - "$source" <<'PY'
           import pathlib, sys
           source = pathlib.Path(sys.argv[1])
@@ -143,7 +143,7 @@ jobs:
           elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean -o RectangleOriginDraft.olean RectangleOriginDraft.lean' 2>&1 | tee "$receipts/origin-build.log"
           elan run "$pin" lake --no-cache env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; lean AuditRectangleOrigin.lean' 2>&1 | tee "$receipts/origin.log"
           python3 "$padded/check_receipts.py" AuditRectangleOrigin.lean "$receipts/origin.log"
-          # The residue assembly over #692's consumer: Lemma 7(2), injective M^T, the |det| discharge.
+          # The |det| discharge over #692's consumer: Theorem R's even determinant and irreducibility.
           for module in ResidueAssemblyDraft AuditResidueAssembly; do
             cp "$source/$module.lean" .
             cmp "$source/$module.lean" "$module.lean"

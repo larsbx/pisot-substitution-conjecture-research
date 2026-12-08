@@ -1,0 +1,21 @@
+C4TruncatedTop.lean:88:44: warning: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.smul_sum, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C4TruncatedTop.lean:88:54: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.smul_sum, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C4TruncatedTop.lean:114:8: warning: This simp argument is unused:
+  Ne.symm hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

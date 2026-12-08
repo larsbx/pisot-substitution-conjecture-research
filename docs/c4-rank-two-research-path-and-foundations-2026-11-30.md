@@ -206,13 +206,12 @@ binding also passes all eight endpoints in a local dependency-slice kernel repla
 unmodified-source hosted spectral replay remains pending (the local full build was killed in
 the older LieWeights dependency). The original incidence, Twin and EventualRange inputs remain
 explicit. No proof-bank promotion, H4/C4 closure, R(4) derivation or universal PSC result is asserted.
-The [residue assembly](../archive/2026-12-02/padded-obstruction/residue-assembly.md) (2026-12-08) builds on
-that consumer. Theorem R's even determinant discharges `|det| > 1` for an irreducible incidence, so
-`no_rank_two_residue` needs only `Twin` and `EventualRange`. Under primitivity, `EventualRange`'s vertex
-fields (Lemma 7(2)) are proved, and irreducibility makes `Mᵀ` injective. `no_twin_of_cycle` then excludes a twin
-under the finite cycle bound, which holds for 3156 of the 7746 primitive substitutions of the bounded
-domain. `no_twin` excludes it under a connected eventual range and `dim BDH1 ≥ 4`. On this route `Twin`
-remains an input; for `no_twin` so do ER connectivity and the identification of `BDH1` with the hull.
+The [determinant discharge](../archive/2026-12-02/padded-obstruction/residue-assembly.md) (2026-12-08) builds on
+that consumer. Theorem R's even determinant and an irreducible incidence give `|det| ≥ 2`, so
+`no_rank_two_residue` needs only `Twin` and `EventualRange`. The combinatorial fields of `EventualRange`
+(Lemma 7(2) as the left/right projections, injective incidence cochain, cycle⇔dimension) are #702's
+[`C4EventualRangeProjections`](../archive/2026-12-08/c4-rank-two-assembly/C4EventualRangeProjections.lean).
+On this route `Twin` and `EventualRange` remain inputs.
 
 ## 8. Fourth increment: H3 in relative form, the Fibonacci limit
 

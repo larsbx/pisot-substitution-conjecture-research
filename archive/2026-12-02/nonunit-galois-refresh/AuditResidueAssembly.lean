@@ -1,23 +1,4 @@
 import ResidueAssemblyDraft
-#print axioms Psc.ResidueAssemblyDraft.cons_of_two
-#print axioms Psc.ResidueAssemblyDraft.getElem_mem_pairs
-#print axioms Psc.ResidueAssemblyDraft.exists_succ_pair
-#print axioms Psc.ResidueAssemblyDraft.exists_pred_pair
-#print axioms Psc.ResidueAssemblyDraft.iterWord_add
-#print axioms Psc.ResidueAssemblyDraft.exists_succ_seam
-#print axioms Psc.ResidueAssemblyDraft.exists_pred_seam
-#print axioms Psc.ResidueAssemblyDraft.flap_iterate_mem
 #print axioms Psc.ResidueAssemblyDraft.det_ne_zero_of_irreducible
 #print axioms Psc.ResidueAssemblyDraft.one_lt_norm_det
 #print axioms Psc.ResidueAssemblyDraft.no_rank_two_residue
-#print axioms Psc.ResidueAssemblyDraft.iterate_six_periodic
-#print axioms Psc.ResidueAssemblyDraft.mem_periodicLetters_iff
-#print axioms Psc.ResidueAssemblyDraft.iterate_mem_periodicLetters
-#print axioms Psc.ResidueAssemblyDraft.left_vertices
-#print axioms Psc.ResidueAssemblyDraft.right_vertices
-#print axioms Psc.ResidueAssemblyDraft.incT_eq_mulVec
-#print axioms Psc.ResidueAssemblyDraft.incT_injective
-#print axioms Psc.ResidueAssemblyDraft.eventualRange_of_cycle
-#print axioms Psc.ResidueAssemblyDraft.eventualRange_of_finrank
-#print axioms Psc.ResidueAssemblyDraft.no_twin_of_cycle
-#print axioms Psc.ResidueAssemblyDraft.no_twin

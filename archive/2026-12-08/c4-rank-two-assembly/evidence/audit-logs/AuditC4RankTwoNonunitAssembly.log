@@ -1,0 +1,22 @@
+'Psc.C4RankTwoNonunitAssembly.RankTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4RankTwoNonunitAssembly.actual_fibre_iff_RP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4RankTwoNonunitAssembly.noSmall_rankTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4RankTwoNonunitAssembly.interval_certificates_rankTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4RankTwoNonunitAssembly.stable_unique_rankTwo_nonunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4RankTwoNonunitAssembly.no_strict_rankTwo_nonunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4RankTwoNonunitAssembly.twin_rankTwo_nonunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4RankTwoNonunitAssembly.theoremR_rankTwo_nonunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4RankTwoNonunitAssembly.theoremR_rankTwo_nonunit_of_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Psc.C4RankTwoNonunitAssembly.not_rankTwo_of_odd_det_of_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Psc.C4RankTwoNonunitAssembly.actual_hull_dim_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4RankTwoNonunitAssembly.rankTwo_dim_ne_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4RankTwoNonunitAssembly.rankTwo_model_dim_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4RankTwoNonunitAssembly.rankTwo_eventualRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4RankTwoNonunitAssembly.theoremR_rankTwo_nonunit_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Psc.C4RankTwoNonunitAssembly.not_rankTwo_of_odd_det' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'Psc.C4StrictDefectWall.intertwiner_zero_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictDefectWall.defect_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictDefectWall.defect_refutes_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictDefectWall.not_injective_of_neutral_support' depends on axioms: [propext, Classical.choice, Quot.sound]

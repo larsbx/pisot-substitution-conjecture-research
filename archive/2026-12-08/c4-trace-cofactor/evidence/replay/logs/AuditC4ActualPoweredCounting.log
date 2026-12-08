@@ -1,0 +1,2 @@
+'Psc.C4ActualPoweredCounting.actual_periodic_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualPoweredCounting.actual_periodic_fork' depends on axioms: [propext, Classical.choice, Quot.sound]

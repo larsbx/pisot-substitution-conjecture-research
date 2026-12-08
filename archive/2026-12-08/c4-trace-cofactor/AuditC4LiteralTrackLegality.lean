@@ -1,0 +1,9 @@
+import C4LiteralTrackLegality
+#print axioms Psc.C4LiteralTrackLegality.seedLegal
+#print axioms Psc.C4LiteralTrackLegality.inflate_iterate_shift
+#print axioms Psc.C4LiteralTrackLegality.inflate_mono
+#print axioms Psc.C4LiteralTrackLegality.placedTrack_legal
+#print axioms Psc.C4LiteralTrackLegality.top_legal_of_words
+#print axioms Psc.C4LiteralTrackLegality.bottom_legal_of_words
+#print axioms Psc.C4LiteralTrackLegality.literal_collision_of_words
+#print axioms Psc.C4LiteralTrackLegality.literal_fork_of_words

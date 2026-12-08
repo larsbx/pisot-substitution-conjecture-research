@@ -1,0 +1,5 @@
+'Psc.C4LiteralTrace.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4LiteralTrace.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4LiteralTrace.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4LiteralTrace.affine_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4LiteralTrace.bind_inflation' depends on axioms: [propext, Classical.choice, Quot.sound]

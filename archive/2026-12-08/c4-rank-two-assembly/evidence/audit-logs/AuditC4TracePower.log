@@ -1,0 +1,4 @@
+'Psc.C4TracePower.quotient_pow' depends on axioms: [propext, Quot.sound]
+'Psc.C4TracePower.roots_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4TracePower.matrix_roots_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4TracePower.trace_pow_roots' depends on axioms: [propext, Classical.choice, Quot.sound]

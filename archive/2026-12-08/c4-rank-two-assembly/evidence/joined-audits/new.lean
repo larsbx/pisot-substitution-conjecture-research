@@ -1,0 +1,35 @@
+import C4EventualRangeProjections
+import C4RankTwoNonunitAssembly
+
+#print axioms Psc.C4EventualRangeProjections.letter_occurs
+#print axioms Psc.C4EventualRangeProjections.incident_legal
+#print axioms Psc.C4EventualRangeProjections.legal_iterated_flap
+#print axioms Psc.C4EventualRangeProjections.periodic_mate
+#print axioms Psc.C4EventualRangeProjections.left_projection
+#print axioms Psc.C4EventualRangeProjections.right_projection
+#print axioms Psc.C4EventualRangeProjections.eventualRange_of_cycle
+#print axioms Psc.C4EventualRangeProjections.primitive_full_word
+#print axioms Psc.C4EventualRangeProjections.incidence_cochain_injective
+#print axioms Psc.C4EventualRangeProjections.cycle_iff_dimension
+#print axioms Psc.C4EventualRangeProjections.eventualRange_of_dimension
+#print axioms Psc.C4EventualRangeProjections.graph_euler
+#print axioms Psc.C4EventualRangeProjections.model_dimension_euler
+#print axioms Psc.C4EventualRangeProjections.cycle_iff_dimension_general
+#print axioms Psc.C4EventualRangeProjections.eventualRange_of_dimension_general
+#print axioms Psc.C4EventualRangeProjections.projection_not_cycle_control
+#print axioms Psc.C4RankTwoNonunitAssembly.RankTwo
+#print axioms Psc.C4RankTwoNonunitAssembly.actual_fibre_iff_RP
+#print axioms Psc.C4RankTwoNonunitAssembly.noSmall_rankTwo
+#print axioms Psc.C4RankTwoNonunitAssembly.interval_certificates_rankTwo
+#print axioms Psc.C4RankTwoNonunitAssembly.stable_unique_rankTwo_nonunit
+#print axioms Psc.C4RankTwoNonunitAssembly.no_strict_rankTwo_nonunit
+#print axioms Psc.C4RankTwoNonunitAssembly.twin_rankTwo_nonunit
+#print axioms Psc.C4RankTwoNonunitAssembly.theoremR_rankTwo_nonunit
+#print axioms Psc.C4RankTwoNonunitAssembly.theoremR_rankTwo_nonunit_of_cycle
+#print axioms Psc.C4RankTwoNonunitAssembly.not_rankTwo_of_odd_det_of_cycle
+#print axioms Psc.C4RankTwoNonunitAssembly.actual_hull_dim_ge_three
+#print axioms Psc.C4RankTwoNonunitAssembly.rankTwo_dim_ne_three
+#print axioms Psc.C4RankTwoNonunitAssembly.rankTwo_model_dim_ge_four
+#print axioms Psc.C4RankTwoNonunitAssembly.rankTwo_eventualRange
+#print axioms Psc.C4RankTwoNonunitAssembly.theoremR_rankTwo_nonunit_actual
+#print axioms Psc.C4RankTwoNonunitAssembly.not_rankTwo_of_odd_det
