@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "base": "024efa5c20b7d945301574baf183dd3935e9fa13",
+  "disposition": "extend",
+  "target": "First unit rank-two algebraic milestone of #704: raw ordered first defect, literal child and odd-cofactor binding, exact unit resonance at the conditional carrier scope.",
+  "decision": "Replace the coherent nonunit label premise only for the raw polynomial homogeneous layer. Reuse the existing filtration, literal reduction, column-map, signed/parikh, actual fixed-point and Galois endpoints. Do not infer unit geometry from nonunit assemblies.",
+  "reuse": "PeriodicPartnerGradedLift.pathProduct_one_add, coeff_pathProduct, Above.mul, word_separation; C4TruncatedTop, C4TensorAction, C4StrictLeadingDefect.columnMap_intertwines; C4StrictLiteralBinding.children and literal tracks; Reduction.red_swap; SignedCocycle.Normalisation; KernelCofactor and C4IntegralCofactor; GaloisOrbit.exists_conj; C4TensorSpectrum and the #703 similarity_pow.",
+  "missing_lemma": "Substitute X_a by the literal positive-degree image and compare the leading homogeneous layer with the existing tensor. Prove actual ordered child correspondence and transport the odd defect to the actual Parikh kernel. Classify exact cubic unit torsion and powered incidence resonance.",
+  "negative_controls": "Repeats, omitted and reordered children; lower-degree corrections; singular/reducible/non-Pisot; flat without swap closure; determinant +/-1; degree 3/4/5 weights; cyclic and full cubic Galois; productive flat depth-two and finite cap boundaries.",
+  "acceptance": "Primary-literature decision, pinned Lean and named standard-axiom receipts, literal ordered replay and independent bounded controls; Mojo-first reuse for executable counts. Require fresh hosted verification after the executor reset; no invented source-bound receipt.",
+  "status_boundary": "Conditional algebra and actual periodic gate only. Legal strict carrier, positive power, irreducibility, actual injection, pair recovery and geometric relation remain explicit. No C4 closure or governed promotion.",
+  "parallel_review": "Current main 024efa5c checked via Git and connector on initial development and again after reset. #703 and #704 merged; earlier indexed open C4 search #690 verification-only nonunit and #693 H4; open unit PR search on continuation empty. Whole tracked tree scan (9378 files); no competing published unit first-layer implementation found. Historical unpublished routes not assumed absent.",
+  "search_terms": ["leading defect", "scattered", "orbit_exponent_on_beta", "cofactor", "swap-odd", "unit resonance", "LiteralDefect", "cyclic_relations", "coeff_pathProduct", "red_swap", "tensor_charpoly_split"],
+  "scope": ["archive/2026-12-08/c4-unit-leading/", "docs/c4-unit-leading-stop-go-2026-12-08.md", "docs/c4-rank-two-research-path-and-foundations-2026-11-30.md", "docs/side-notes-ledger.md", "kernel/tests/test_c4_unit_leading.mojo", ".github/workflows/c4-unit-leading.yml"],
+  "sources": {
+    "roadmaps": [
+      {"path":"docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md","needle":"The raw scattered-subword identity L0 is determinant independent","finding":"Priority is actual raw all-degree leading defect, not coherent unit labels."},
+      {"path":"docs/c4-rank-two-wall-2026-11-16.md","needle":"Lemma U (monomials that are roots of unity)","finding":"Reuse written Lemma U and exact flat/odd resonance scopes."},
+      {"path":"docs/mathematical-object-catalogue.md","needle":"Alternating tensor invariant","finding":"Defect stratifies rather than extracting a carrier."}
+    ],
+    "canonical": [
+      {"path":"proof/PscVerif/PscVerif/PeriodicPartnerGradedLift.lean","needle":"theorem coeff_pathProduct","finding":"Exact sublist expansion, filtration and word separation."},
+      {"path":"proof/PscVerif/PscVerif/Reduction.lean","needle":"theorem red_swap","finding":"Actual ordered reduction commutes with swap."},
+      {"path":"proof/PscVerif/PscVerif/GaloisOrbit.lean","needle":"theorem exists_conj","finding":"Transitive Galois transport does not assume S3."},
+      {"path":"docs/proof-bank.md","needle":"Psc.KernelCofactor.charpoly_eq_mul_restrict","finding":"Invariant Parikh kernel, with the quotient onto."}
+    ],
+    "archives": [
+      {"path":"archive/2026-12-07/c4-strict-leading-defect/C4StrictLiteralBinding.lean","needle":"theorem children_literal","finding":"Exact ordered red inventory, older first defect needs nonunit."},
+      {"path":"archive/2026-12-08/c4-trace-cofactor/C4PoweredStrictCofactor.lean","needle":"theorem carrier_cofactor","finding":"Integral cofactor and literal powered carrier are determinant independent."},
+      {"path":"archive/2026-12-02/nonunit-galois-refresh/GaloisTensorDraft.lean","needle":"theorem cyclic_relations","finding":"Historical cyclic draft avoids S3; the simpler maximum-exponent proof only needs existing transitivity."},
+      {"path":"archive/2026-12-08/c4-nonunit-exclusion/C4RankTwoNonunitExclusion.lean","needle":"rankTwo_absDet_eq_one","finding":"Actual nonunit exclusion leaves the unit case."}
+    ],
+    "governance": [
+      {"path":"AGENTS.md","needle":"Targeted literature stop/go check","finding":"Independent review and Mojo-first, no generated or vendored changes."},
+      {"path":"docs/research-route-preflight.md","needle":"Before implementation record a version-1 JSON receipt","finding":"Pin exact target and source anchors before theorem implementation."}
+    ],
+    "implementation": [
+      {"path":"kernel/psc/defect_degree.mojo","needle":"DEGREE_FIVE_PLUS","finding":"Streaming degree-through-four classifier, no upper bound or 5+ existence warranty."},
+      {"path":"reference/psc_research/defect_intertwiner.py","needle":"def scattered_counts_sparse","finding":"Independent position-combination oracle."},
+      {"path":"docs/c4-recurrent-flat-exits-2026-11-04.md","needle":"flat depth-two control","finding":"Productive PIP control is not a strict closed carrier."}
+    ]
+  }
+}
