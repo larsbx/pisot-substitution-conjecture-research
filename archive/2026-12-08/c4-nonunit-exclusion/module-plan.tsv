@@ -1,9 +1,9 @@
+GaloisTensorDraft	@new/GaloisTensorDraft.lean
 CutBandDraft	archive/2026-12-02/padded-obstruction/CutBandDraft.lean
 UpperBandDraft	archive/2026-12-02/padded-obstruction/UpperBandDraft.lean
 SignedRunDetectorDraft	archive/2026-12-02/padded-obstruction/SignedRunDetectorDraft.lean
 LiteralRunBindingDraft	archive/2026-12-02/padded-obstruction/LiteralRunBindingDraft.lean
 FreeGroupBindingDraft	archive/2026-12-02/padded-obstruction/FreeGroupBindingDraft.lean
-GaloisTensorDraft	archive/2026-12-02/nonunit-galois-refresh/GaloisTensorDraft.lean
 LeadingCoefficientDraft	archive/2026-12-02/padded-obstruction/LeadingCoefficientDraft.lean
 RefreshBindingDraft	archive/2026-12-02/padded-obstruction/RefreshBindingDraft.lean
 PeriodicConjugacyDraft	archive/2026-12-02/nonunit-galois-refresh/PeriodicConjugacyDraft.lean
@@ -11,6 +11,4 @@ PaddedRectangleDraft	archive/2026-12-02/nonunit-galois-refresh/PaddedRectangleDr
 RectangleCandidate	archive/2026-12-02/even-incidence-rectangle/RectangleCandidate.lean
 RectangleGeometryBridgeDraft	archive/2026-12-02/even-incidence-rectangle/RectangleGeometryBridgeDraft.lean
 RectangleOriginDraft	archive/2026-12-02/nonunit-galois-refresh/RectangleOriginDraft.lean
-ResidueAssemblyDraft	archive/2026-12-02/nonunit-galois-refresh/ResidueAssemblyDraft.lean
-NonunitRankTwoBridge	archive/2026-12-08/c4-nonunit-rank-two-shortcut/NonunitRankTwoBridge.lean
-NonunitRankTwoShortcut	archive/2026-12-08/c4-nonunit-rank-two-shortcut/NonunitRankTwoShortcut.lean
+C4RankTwoNonunitExclusion	@new/C4RankTwoNonunitExclusion.lean

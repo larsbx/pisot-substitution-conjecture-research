@@ -1,3 +1,19 @@
+PSC AGENT PRIORITY ADDENDUM — 2026-12-08 (C4 unit frontier)
+===============================================================
+Reviewed main: 91b65d79104e767d679caa5231a8b85536ae06d9 (#703).
+Read docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md and the current C4
+roadmap before new work. Actual nonunit rank-two exclusion and the unit
+determinant corollary have archived scoped Lean receipts; do not duplicate
+the completed nonunit Twin/ER construction. Reuse StrictSystem sector
+wrappers, Lemma U/NI, Mod3Sieve and actual trace cofactor. Next: raw
+determinant-independent leading defect plus swap-odd binding; then the
+equal-weight unit obstruction or independent Twin/ER parity route.
+Higher rank, arbitrary-failure extraction, general C4/PSC stay open.
+Prior dated priority addenda below are historical where superseded.
+Before new routes consult current repository, open PRs, canonical proof bank,
+archives and controls and record docs/route-preflights/ receipt. See
+docs/research-route-preflight.md and AGENTS.md.
+
 PSC AGENT PRIORITY ADDENDUM — 2026-12-06 (H4 formal closure candidate)
 =======================================================================
 Reviewed main: cc7d866fbff547b2275e598a8a989c65c7191a2d (merged #695).

@@ -1,3 +1,0 @@
-'Psc.NonunitRankTwoBridge.wordMatrix_eq_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Psc.NonunitRankTwoBridge.not_of_twin_eventualRange' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Psc.NonunitRankTwoShortcut.not_rankTwo_nonunit' depends on axioms: [propext, Classical.choice, Quot.sound]
