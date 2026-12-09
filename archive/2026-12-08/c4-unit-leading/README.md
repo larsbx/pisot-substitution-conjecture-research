@@ -28,7 +28,7 @@ The new `C4 unit leading-defect replay` workflow requests these receipts on the 
     pixi run --locked mojo run -I . tests/test_c4_unit_leading.mojo
     pixi run --locked mojo run -I . tests/test_c4_recurrent_flat_exits.mojo
 
-The computation reuses canonical scattered counting, reduction, incidence, first-degree classification and exact checked arithmetic. The local post-reset environment has no pinned Lean or Mojo runtime; the fresh hosted checks are distinct from the earlier lost observations. The proof-bank, vendoring and claim ledger are not changed.
+The computation reuses canonical scattered counting, reduction, incidence, first-degree classification and exact checked arithmetic. The local post-reset environment has no pinned Lean or Mojo runtime; the fresh hosted checks are distinct from the earlier lost observations. The proof-bank generator refreshes a pre-existing stale source-line pointer (342 to 344 in the merged #704 proof ladder), without changing any canonical declarations, source statements or claim statuses. Vendoring and claim-ledger surfaces are unchanged.
 
 ### Negative controls
 
