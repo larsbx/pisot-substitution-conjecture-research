@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "base": "024efa5c20b7d945301574baf183dd3935e9fa13",
+  "disposition": "redirect",
+  "target": "Unit rank two via the independent Twin/ER route (audit decision 4): locate every nonunit premise in #702's actual Twin/EventualRange construction and decide whether a unit hypothesis can replace it.",
+  "decision": "Redirect. Every hn in #702's Twin/ER chain is consumed at two leaves: tensor_coprime (interval certificates, three call sites) and powered_surplus_unbounded (stable fork). The interval route's internal step IsCoprime chi_M chi_{M tensor d} for all d >= 2 is false for every unit at d = 7 (and d = 4 when det = 1), so no extra unit premise rescues it verbatim; archive that refusal as a Lean control and record the exact missing lemma. Do not formalize Lemma U: open PR #705 does.",
+  "reuse": "#701 no_rank_two_residue (Twin and ER already refute irreducible incidence of any determinant), #702 C4TensorSpectrum diagonalization_of_roots / distinct_roots_of_splits / tensor_charpoly_split / weight, #705 unit weight classification (C4UnitTensor, C4UnitResonance) when merged.",
+  "missing_lemma": "A resonance-aware interval certificate for units: same-fibre stack reads agree by an argument at the first differing label degree d that avoids the unit-resonant degrees (d = 3m with det^m torsion, d = 3m+1 with det^m = 1), the interval-label analogue of #705's raw first-defect gate; plus #705's periodic gate in place of powered_surplus_unbounded for the fork.",
+  "negative_controls": "The refusal is the control: for every irreducible rational cubic incidence with |det| = 1, chi_M and chi_{M tensor 7} share the root beta (weight beta^3 alpha^2 gamma^2 = det^2 beta); for det = 1 also at d = 4. Nonunit coprimality (tensor_coprime) is the positive side and is unchanged.",
+  "acceptance": "Standard-axiom Lean receipts for the refusal against the archived C4TensorSpectrum source, a dependency audit citing exact theorem names and source lines, and the route-preflight check on this receipt.",
+  "status_boundary": "A refusal of one proof route plus a dependency map. No unit rank-two exclusion, no interval certificate for units, no change to #702/#703 scope, no governed promotion, no review.",
+  "parallel_review": "Open PRs: #705 (unit first defect, odd cofactor, Lemma U, periodic gate: the algebraic route; no IsCoprime/tensor_coprime/interval content, checked file by file), #690 (CI-only nonunit geometry), #693 (H4 checkpoint). Merged #700-#704. No overlap with the Twin/ER interval dependency.",
+  "search_terms": [
+    "tensor_coprime",
+    "weight_not_peripheral_or_incidence",
+    "powered_surplus_unbounded",
+    "Lemma U",
+    "unit resonance"
+  ],
+  "scope": [
+    "archive/2026-12-09/c4-unit-coprime-refusal/",
+    "docs/c4-unit-twin-er-dependency-audit-2026-12-09.md",
+    "docs/c4-unit-twin-er-stop-go-2026-12-09.md",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md",
+        "needle": "#702 interval/stable-uniqueness/strict-fork endpoints still consume nonunitness",
+        "finding": "The audit names the unit Twin/ER route as decision 4 but does not locate where nonunitness is consumed."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "docs/proof-bank.md",
+        "needle": "Lemma U (monomials that are roots of unity)",
+        "finding": "Lemma U is written only; its unit equal-weight case is the resonance that breaks coprimality."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-07/c4-stack-spectrum/C4TensorSpectrum.lean",
+        "needle": "theorem tensor_coprime",
+        "finding": "Nonunit coprimality of every tensor degree with an edge polynomial; hn enters only via weight_not_peripheral_or_incidence."
+      },
+      {
+        "path": "archive/2026-12-07/c4-literal-interval-closure/C4DegreeOneBinding.lean",
+        "needle": "apply tensor_coprime M hi hn _ ?_ d hd",
+        "finding": "The certificate needs IsCoprime of chi_M itself with every tensor degree, the step that fails for units."
+      },
+      {
+        "path": "archive/2026-12-08/c4-trace-cofactor/C4ActualPoweredCounting.lean",
+        "needle": "powered_surplus_unbounded S P hP strict hi hn",
+        "finding": "The fork branch consumes hn only through unbounded trace surplus, #705's periodic-gate territory for units."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "explicit counter-calibrations for known overstrong variants",
+        "finding": "A refused route is preserved as a counter-calibration rather than silently dropped."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/defect_degree.mojo",
+        "needle": "DEGREE_FIVE_PLUS",
+        "finding": "Executable first-defect kernels exist; the refusal is a symbolic Lean statement and needs no new kernel."
+      }
+    ]
+  }
+}

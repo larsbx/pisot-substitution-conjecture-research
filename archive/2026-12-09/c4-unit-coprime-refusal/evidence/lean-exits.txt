@@ -1,0 +1,3 @@
+C4SpectralAlgebra LEAN_EXIT 0
+C4TensorSpectrum LEAN_EXIT 0
+C4UnitCoprimeRefusal LEAN_EXIT 0
