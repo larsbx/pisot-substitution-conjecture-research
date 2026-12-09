@@ -1,0 +1,16 @@
+f8e87b9e64c2a4eb9664d1fb859afccd36ff7960c5c96178bff0d175fb45fc12  archive/2026-12-08/c4-unit-leading/AuditC4UnitLeading.lean
+b4aa043f6ed01d87cd27ce969083cd6d90c4515282a6333ab9399a409a50f4eb  archive/2026-12-08/c4-unit-leading/C4RawLeadingDefect.lean
+8e33d023d23947ffbecefcecae287d52fc420a5d4a2cf7a7c01341fc562c6178  archive/2026-12-08/c4-unit-leading/C4RawLiteralCarrier.lean
+e75270992d2f01b585d81963e04ee6ca258eb8274d84a1d22488deec9e118f23  archive/2026-12-08/c4-unit-leading/C4SwapOddCofactor.lean
+a5acb24a109617802941518fb94de057ff0248827b26ba404c07c187f7cf8e3d  archive/2026-12-08/c4-unit-leading/C4UnitCoordinateSupport.lean
+6ab202676958b222169900e57aa527d62208c458e0681382bfa49a27b57bc557  archive/2026-12-08/c4-unit-leading/C4UnitLeadingControls.lean
+9d84724bc4278a44f992d301ef628972d977f0b57a8dc19a34dc28888bbbb685  archive/2026-12-08/c4-unit-leading/C4UnitPeriodicGate.lean
+ce5ab6970e5d643db2211f2fd22295b76ad8d6fc54466836d66b839f8055795d  archive/2026-12-08/c4-unit-leading/C4UnitResonance.lean
+70c12443935a5d7e4868034dfe04c0e1833a668630e74d45781cd83ceec9dccf  archive/2026-12-08/c4-unit-leading/C4UnitTensor.lean
+781a376e657b10d2d842cfd644c6593b3266737c54df68cd6cdbcf83329e02e2  archive/2026-12-08/c4-unit-leading/check_controls.py
+48b1f528a24fb8afbef1a30c9d793f6e74d81d9fde27e21ddf082197a35345ce  archive/2026-12-08/c4-unit-leading/prepare-galois.py
+f190c207a5094b81dbe215a3e78adf26fcb1283da82309880f55d294520557ec  archive/2026-12-08/c4-unit-leading/replay.sh
+9b0828c89898e2935db73afb4c829147e40322dcf274a5d696a1a41ab1f9d565  archive/2026-12-08/c4-unit-leading/mathlib-imports.txt
+4d3b5474dbd14205f4bf2d33e98149ebbdd6d7e0fb8fd3a33787b878bcad5f07  proof/PscVerif/PscVerif/GaloisOrbit.lean
+d66c60a46c1655c3e4dd76b1efad440292a2e9f8db2039bc3b064566809f4c2a  archive/2026-12-08/c4-nonunit-exclusion/GaloisTensorDraft.lean
+2eb6c6e00bdb1020bc48c2b1fe71285493ee251de4487770cc389cf692757db4  kernel/tests/test_c4_unit_leading.mojo
