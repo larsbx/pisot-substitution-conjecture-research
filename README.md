@@ -1,5 +1,8 @@
 # Pisot Substitution Conjecture Research
 
+**December 8 C4 update.** [#703's archived actual nonunit rank-two exclusion](archive/2026-12-08/c4-nonunit-exclusion/README.md) reduces the remaining rank-two case to unit determinant at its explicit actual ternary PisotData, recognition, expansion, primitivity, irreducibility and rank hypotheses. The [C4 unit-frontier audit and plan](docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md) reuses existing sector and rank-two-wall results rather than restarting them. Universal C4/PSC and governed promotion remain open. New routes require [repository-first consultation](docs/research-route-preflight.md).
+
+
 This repository studies the Pisot Substitution Conjecture (PSC), with particular attention to exact overlap calculations and the non-unimodular case. It contains mathematical reductions, proofs for particular families, finite computations, and work toward the remaining general arguments. **The conjecture is still open.**
 
 [![Animated Tribonacci return orbit on the Rauzy torus, synchronized with its identified fundamental square](docs/rauzy-torus-hero.gif)](docs/rauzy-torus-leaf.html)
