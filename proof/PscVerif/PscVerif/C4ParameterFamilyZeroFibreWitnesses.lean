@@ -5,7 +5,7 @@ import PscVerif.PeriodicPartnerPeriodicZero
 /-!
 # Exact witness interfaces at the zero solenoid fibre
 
-For the literal family at `k ≥ 2`, the three radius-one witnesses, the
+For the literal family at `k ≥ 1`, the three radius-one witnesses, the
 published three closed-origin witnesses, a common tile, and arbitrary exact
 common-translation windows are equivalent on a zero-fibre pair. These are
 proved equivalences, not a proof that an arbitrary zero-fibre pair satisfies
@@ -82,7 +82,7 @@ theorem realize_zero_iff_periodic_lattice_origin {T : (geometry k hk).Hull} :
 
 /-- The weaker published origin interface suffices, without adding a new
 periodicity premise: both periods are derived from the zero history. -/
-theorem common_tile_of_closedOriginWitnesses (hk₂ : 2 ≤ k)
+theorem common_tile_of_closedOriginWitnesses (hk₂ : 1 ≤ k)
     {T U : (geometry k hk).Hull}
     (hT : realize (pisotData k hk) (inflateH_bijective k hk) T = 0)
     (hU : realize (pisotData k hk) (inflateH_bijective k hk) U = 0)
@@ -105,7 +105,7 @@ theorem exactProximal_iff_common_tile
 
 /-- Any positive radius gives precisely the same unresolved common-tile
 condition on a zero-fibre pair. Radius one is not an additional hypothesis. -/
-theorem windowWitnesses_iff_common_tile (hk₂ : 2 ≤ k) {R : ℝ} (hR : 0 < R)
+theorem windowWitnesses_iff_common_tile (hk₂ : 1 ≤ k) {R : ℝ} (hR : 0 < R)
     {T U : (geometry k hk).Hull}
     (hT : realize (pisotData k hk) (inflateH_bijective k hk) T = 0)
     (hU : realize (pisotData k hk) (inflateH_bijective k hk) U = 0) :
@@ -118,7 +118,7 @@ theorem windowWitnesses_iff_common_tile (hk₂ : 2 ≤ k) {R : ℝ} (hR : 0 < R)
     exact stronglyRegionallyProximal_of_exactProximal _
       ((exactProximal_iff_common_tile k hk hT hU).mpr h) R hR
 
-theorem closedOriginWitnesses_iff_common_tile (hk₂ : 2 ≤ k)
+theorem closedOriginWitnesses_iff_common_tile (hk₂ : 1 ≤ k)
     {T U : (geometry k hk).Hull}
     (hT : realize (pisotData k hk) (inflateH_bijective k hk) T = 0)
     (hU : realize (pisotData k hk) (inflateH_bijective k hk) U = 0) :
@@ -127,7 +127,7 @@ theorem closedOriginWitnesses_iff_common_tile (hk₂ : 2 ≤ k)
   exact closedOriginWitnesses_of_windowWitnesses _ (by norm_num : (0 : ℝ) < 1)
     ((windowWitnesses_iff_common_tile k hk hk₂ (by norm_num) hT hU).mpr h)
 
-theorem stronglyRegionallyProximal_iff_common_tile (hk₂ : 2 ≤ k)
+theorem stronglyRegionallyProximal_iff_common_tile (hk₂ : 1 ≤ k)
     {T U : (geometry k hk).Hull}
     (hT : realize (pisotData k hk) (inflateH_bijective k hk) T = 0)
     (hU : realize (pisotData k hk) (inflateH_bijective k hk) U = 0) :
@@ -142,7 +142,7 @@ theorem stronglyRegionallyProximal_iff_common_tile (hk₂ : 2 ≤ k)
 /-- On the zero fibre, common-tile existence is transitive. The two common
 tiles need not be the same tile or lie at the same position. Legal-patch
 density and transitivity of eventual coincidence supply the bridge. -/
-theorem common_tile_trans (hk₂ : 2 ≤ k)
+theorem common_tile_trans (hk₂ : 1 ≤ k)
     {T V U : (geometry k hk).Hull}
     (hT : realize (pisotData k hk) (inflateH_bijective k hk) T = 0)
     (hU : realize (pisotData k hk) (inflateH_bijective k hk) U = 0)
@@ -171,7 +171,7 @@ theorem common_tile_trans (hk₂ : 2 ≤ k)
 /-- All pairwise radius-one witnesses reduce to witnesses between one
 chosen zero-fibre tiling and every other zero-fibre member. Neither side
 is asserted by this equivalence. -/
-theorem all_pair_witnesses_iff_anchor (hk₂ : 2 ≤ k)
+theorem all_pair_witnesses_iff_anchor (hk₂ : 1 ≤ k)
     {V : (geometry k hk).Hull}
     (hV : realize (pisotData k hk) (inflateH_bijective k hk) V = 0) :
     (∀ T U : (geometry k hk).Hull,
@@ -194,7 +194,7 @@ theorem all_pair_witnesses_iff_anchor (hk₂ : 2 ≤ k)
 /-- An exact arithmetic-geometric form of the remaining obligation. It is
 equivalent to the requested all-pairs witness statement, with no stronger
 geometric premise inserted. The right side is still an existence target. -/
-theorem all_pair_witnesses_iff_periodic_lattice_anchor (hk₂ : 2 ≤ k)
+theorem all_pair_witnesses_iff_periodic_lattice_anchor (hk₂ : 1 ≤ k)
     {V : (geometry k hk).Hull}
     (hV : realize (pisotData k hk) (inflateH_bijective k hk) V = 0) :
     (∀ T U : (geometry k hk).Hull,

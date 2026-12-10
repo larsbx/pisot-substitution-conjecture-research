@@ -206,7 +206,7 @@ theorem anchor_common_tile_of_origin_vertex
       change ((0 : Fin 3), (0 : ℝ)) ∈
         (geometry k hk).place (Psc.ParameterFamilyRows.substitution k 1) ((geometry k hk).β * 0)
       simp [Psc.ParameterFamilyRows.substitution, LengthSubst.place]
-    exact common_tile_trans k hk hk₂ hzV hzU
+    exact common_tile_trans k hk hk hzV hzU
       ⟨_, seam_pair_common_tile k hk hk₂ hV0 hV⟩ ⟨_, hV1, ha⟩
   · exact ⟨_, hV0, ha⟩
 
@@ -232,7 +232,7 @@ theorem anchor_common_tile_of_interior_phase
         (seam_interior_orbit_exactProximal k hk hk₂ hV0 hV htile hT i)
     have hTU : ((inflateH^[i] T).1 ∩ U.1).Nonempty :=
       ⟨origin U, by rw [ho]; exact (tileAt_spec _ 0).1, (tileAt_spec U 0).1⟩
-    exact common_tile_trans k hk hk₂ hzV hzU hVT hTU
+    exact common_tile_trans k hk hk hzV hzU hVT hTU
   rcases horigin with h | h | h
   · exact key 0 hz₀ (h.trans h₀.symm)
   · exact key 1 hz₁ (h.trans h₁.symm)
@@ -276,8 +276,8 @@ theorem all_pair_witnesses_of_classified
   have hVT := anchor_common_tile_of_classified k hk hk₂ hC hright hV hzV hzT
   have hVU := anchor_common_tile_of_classified k hk hk₂ hC hright hV hzV hzU
   have hTV : (T.1 ∩ V.1).Nonempty := by simpa only [inter_comm] using hVT
-  exact (windowWitnesses_iff_common_tile k hk hk₂ (by norm_num) hzT hzU).mpr
-    (common_tile_trans k hk hk₂ hzT hzU hTV hVU)
+  exact (windowWitnesses_iff_common_tile k hk hk (by norm_num) hzT hzU).mpr
+    (common_tile_trans k hk hk hzT hzU hTV hVU)
 
 /-- Every pair over zero is exactly proximal, from the arithmetic premise. -/
 theorem zero_fibre_exactProximal_of_classified
@@ -287,7 +287,7 @@ theorem zero_fibre_exactProximal_of_classified
     (hzU : realize (pisotData k hk) (inflateH_bijective k hk) U = 0) :
     ExactProximal (geometry k hk) T U :=
   (exactProximal_iff_common_tile k hk hzT hzU).mpr
-    ((windowWitnesses_iff_common_tile k hk hk₂ (by norm_num) hzT hzU).mp
+    ((windowWitnesses_iff_common_tile k hk hk (by norm_num) hzT hzU).mp
       (all_pair_witnesses_of_classified k hk hk₂ hC T U hzT hzU))
 
 end Psc.ParameterFamilyZeroFibreAnchor

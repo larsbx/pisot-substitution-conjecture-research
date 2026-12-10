@@ -47,7 +47,7 @@ variable (k : ℕ) (hk : 1 ≤ k)
 
 /-- A replayable finite walk transfers coincidence between any two actual
 hull members carrying its endpoint tiles at the specified displacement. -/
-theorem dense_eventual_of_walk (hk₂ : 2 ≤ k) {a b : Label} {w : List Edge} {v : Vector}
+theorem dense_eventual_of_walk (hk₂ : 1 ≤ k) {a b : Label} {w : List Edge} {v : Vector}
     (hwalk : Walk a w b v) {T U : (geometry k hk).Hull} (x : ℝ)
     (hT : (a, x) ∈ T.1)
     (hU : (b, x + lengthOutput (geometry k hk) v) ∈ U.1) :
@@ -67,7 +67,7 @@ theorem dense_eventual_of_walk (hk₂ : 2 ≤ k) {a b : Label} {w : List Edge} {
 
 /-- The semantic transfer accepts the exact replay endpoint, preserving
 the checked edge word, label and signed integer output. -/
-theorem dense_eventual_of_replay (hk₂ : 2 ≤ k) {a b : Label} {w : List Edge} {v : Vector}
+theorem dense_eventual_of_replay (hk₂ : 1 ≤ k) {a b : Label} {w : List Edge} {v : Vector}
     (h : replay a w = some (b, v)) {T U : (geometry k hk).Hull} (x : ℝ)
     (hT : (a, x) ∈ T.1)
     (hU : (b, x + lengthOutput (geometry k hk) v) ∈ U.1) :
@@ -77,7 +77,7 @@ theorem dense_eventual_of_replay (hk₂ : 2 ≤ k) {a b : Label} {w : List Edge}
 /-- The constructed certificate handles arbitrary start and terminal
 labels: reverse the zero-output terminal word to reach control 1, then
 use the existing integer-output certificate. -/
-theorem dense_eventual_of_integer_displacement (hk₂ : 2 ≤ k) {a b : Label} (v : Vector)
+theorem dense_eventual_of_integer_displacement (hk₂ : 1 ≤ k) {a b : Label} (v : Vector)
     {T U : (geometry k hk).Hull} (x : ℝ)
     (hT : (a, x) ∈ T.1)
     (hU : (b, x + lengthOutput (geometry k hk) v) ∈ U.1) :
@@ -89,7 +89,7 @@ theorem dense_eventual_of_integer_displacement (hk₂ : 2 ≤ k) {a b : Label} (
 /-- Equal actual zeroth torus coordinates already give the integer
 displacement needed by the finite certificate. The endpoints need not be
 periodic, so the conclusion remains dense eventual coincidence. -/
-theorem dense_eventual_of_torusRealize_eq (hk₂ : 2 ≤ k)
+theorem dense_eventual_of_torusRealize_eq (hk₂ : 1 ≤ k)
     {T U : (geometry k hk).Hull}
     (h : torusRealize (pisotData k hk) (inflateH_bijective k hk) T =
       torusRealize (pisotData k hk) (inflateH_bijective k hk) U) :
@@ -114,7 +114,7 @@ theorem dense_eventual_of_torusRealize_eq (hk₂ : 2 ≤ k)
 /-- Every pair in any fibre of the actual full compatible-history map is
 densely eventually coincident. No common tile or proximality conclusion
 for nonperiodic endpoints is inserted here. -/
-theorem same_fibre_dense_eventual (hk₂ : 2 ≤ k)
+theorem same_fibre_dense_eventual (hk₂ : 1 ≤ k)
     {T U : (geometry k hk).Hull}
     (h : realize (pisotData k hk) (inflateH_bijective k hk) T =
       realize (pisotData k hk) (inflateH_bijective k hk) U) :
@@ -138,7 +138,7 @@ theorem integer_origin_of_zero {T : (geometry k hk).Hull}
 /-- All pairs whose selected origin tiles have integer length coordinates
 are densely eventually coincident.  This arithmetic premise is explicit
 and is not inferred for arbitrary hull members. -/
-theorem dense_eventual_of_integer_origins (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull}
+theorem dense_eventual_of_integer_origins (hk₂ : 1 ≤ k) {T U : (geometry k hk).Hull}
     (hT : ∃ z : Vector, (origin T).2 = -lengthOutput (geometry k hk) z)
     (hU : ∃ z : Vector, (origin U).2 = -lengthOutput (geometry k hk) z) :
     Dense (eventual (geometry k hk) T.1 U.1) := by
@@ -156,7 +156,7 @@ theorem dense_eventual_of_integer_origins (hk₂ : 2 ≤ k) {T U : (geometry k h
 
 /-- The finite integer certificate and its actual hull interpretation
 give dense eventual coincidence for every pair over the full zero history. -/
-theorem zero_fibre_dense_eventual (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull}
+theorem zero_fibre_dense_eventual (hk₂ : 1 ≤ k) {T U : (geometry k hk).Hull}
     (hT : realize (pisotData k hk) (inflateH_bijective k hk) T = 0)
     (hU : realize (pisotData k hk) (inflateH_bijective k hk) U = 0) :
     Dense (eventual (geometry k hk) T.1 U.1) :=
@@ -165,7 +165,7 @@ theorem zero_fibre_dense_eventual (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull}
 
 /-- Every pair in the literal family's full zero solenoid fibre shares a
 labelled tile. Only the original endpoints require inflation periods. -/
-theorem zero_fibre_common_tile (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull}
+theorem zero_fibre_common_tile (hk₂ : 1 ≤ k) {T U : (geometry k hk).Hull}
     (hT : realize (pisotData k hk) (inflateH_bijective k hk) T = 0)
     (hU : realize (pisotData k hk) (inflateH_bijective k hk) U = 0) :
     (T.1 ∩ U.1).Nonempty := by
@@ -187,7 +187,7 @@ theorem zero_fibre_common_tile (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull}
 
 /-- Arbitrarily large exact common-translation windows for every pair
 over zero, derived from the now established common tile. -/
-theorem zero_fibre_exactProximal (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull}
+theorem zero_fibre_exactProximal (hk₂ : 1 ≤ k) {T U : (geometry k hk).Hull}
     (hT : realize (pisotData k hk) (inflateH_bijective k hk) T = 0)
     (hU : realize (pisotData k hk) (inflateH_bijective k hk) U = 0) :
     ExactProximal (geometry k hk) T U :=
@@ -196,7 +196,7 @@ theorem zero_fibre_exactProximal (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull}
 
 /-- The three exact common-shift agreements consumed by the zero-fibre
 interface now exist for every positive radius and every zero-fibre pair. -/
-theorem zero_fibre_windowWitnesses (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull}
+theorem zero_fibre_windowWitnesses (hk₂ : 1 ≤ k) {T U : (geometry k hk).Hull}
     (hT : realize (pisotData k hk) (inflateH_bijective k hk) T = 0)
     (hU : realize (pisotData k hk) (inflateH_bijective k hk) U = 0)
     {R : ℝ} (hR : 0 < R) : WindowWitnesses (geometry k hk) R T U :=
@@ -205,7 +205,7 @@ theorem zero_fibre_windowWitnesses (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull
 
 /-- The published closed-origin witnesses, without requiring the two
 original origin patches to agree. -/
-theorem zero_fibre_closedOriginWitnesses (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull}
+theorem zero_fibre_closedOriginWitnesses (hk₂ : 1 ≤ k) {T U : (geometry k hk).Hull}
     (hT : realize (pisotData k hk) (inflateH_bijective k hk) T = 0)
     (hU : realize (pisotData k hk) (inflateH_bijective k hk) U = 0) :
     ClosedOriginWitnesses (geometry k hk) T U :=
@@ -213,7 +213,7 @@ theorem zero_fibre_closedOriginWitnesses (hk₂ : 2 ≤ k) {T U : (geometry k hk
     (zero_fibre_common_tile k hk hk₂ hT hU)
 
 /-- Exact strong regional proximality on the complete zero fibre. -/
-theorem zero_fibre_stronglyRegionallyProximal (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull}
+theorem zero_fibre_stronglyRegionallyProximal (hk₂ : 1 ≤ k) {T U : (geometry k hk).Hull}
     (hT : realize (pisotData k hk) (inflateH_bijective k hk) T = 0)
     (hU : realize (pisotData k hk) (inflateH_bijective k hk) U = 0) :
     StronglyRegionallyProximal (geometry k hk) T U :=

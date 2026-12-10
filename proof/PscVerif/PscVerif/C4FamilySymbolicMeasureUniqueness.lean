@@ -157,7 +157,7 @@ theorem measurePreserving_flow_suspensionFactor (μ : Measure B) [IsProbabilityM
     ∫ T, f (solenoidRealize k hk T) ∂suspensionMeasure k hk μ at ht
   simpa only [solenoidRealize_translate] using ht
 
-variable (hk₂ : 2 ≤ k)
+variable (hk₂ : 1 ≤ k)
 
 /-- An arbitrary invariant return probability suspends to the specified
 hull probability, by the existing conull singleton-fibre theorem. -/
@@ -178,7 +178,7 @@ theorem invariant_probability_eq_symbolicMeasure
   rfl
 
 /-- Any independently supplied invariant Borel probability on the literal
-two-sided legal shift equals the induced `wordMeasure`, for every `k ≥ 2`. -/
+two-sided legal shift equals the induced `wordMeasure`, for every `k ≥ 1`. -/
 theorem invariant_probability_eq_wordMeasure
     (μ : Measure (SymbolicHull k hk)) [IsProbabilityMeasure μ]
     (hμ : MeasurePreserving (shift (k := k) (hk := hk)) μ μ) :
