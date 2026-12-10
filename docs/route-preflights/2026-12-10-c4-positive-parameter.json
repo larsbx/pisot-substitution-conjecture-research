@@ -3,7 +3,7 @@
   "base": "25d3a971170cb02af32b1b82df157fd46a979ce2",
   "disposition": "extend",
   "target": "Extend literal determinant-two family canonical pure discrete spectrum and unique invariant probability to k \u2265 1.",
-  "decision": "Reuse the proved square certificate at k=1, explicitly bind its factors to the literal substitution via injective letter encoding and parity; retain the existing finite tile-chain/solenoid route, not the narrower origin-cycle proof.",
+  "decision": "Reuse the proved square certificate at k=1, explicitly bind its factors to the literal substitution via injective letter encoding and parity; retain the existing finite tile-chain/solenoid route, not the narrower origin-cycle proof. The exact-head archive gate failed on the unchanged December 7 phase source; select the already reviewed December 8 repaired phase source via a new live replay wrapper, retaining the original script and historical digests.",
   "reuse": "BetaFamilyBalancedPairs.K1.certificate1; img_val; split_spec; Descendants.descR_of_isBlock, red_iterate_subst; TerminationFactors; C4ParameterFamilyCarrier; C4FamilyTileAutomatonHull; C4FamilyCanonicalSpectrum.",
   "missing_lemma": "Transport square certificate to actual even factors, odd child union and productivity; actual bigrams at k=1; propagate positive guard through the finite synchronization and measured endpoints. Expose n+4 carrier with boundary replay and inherited symbolic successor case.",
   "negative_controls": "Unproductive identity, delayed k=2 immediate exit, k=0 refused, probability without invariance and invariance without probability, no claim about narrower origin cycles at k=1.",
@@ -20,6 +20,7 @@
     "pureDiscrete_shift_of_invariant_probability"
   ],
   "scope": [
+    ".github/workflows/c4-eigenphase-stack-candidate.yml",
     ".github/workflows/c4-parameter-family.yml",
     "docs/c4-family-positive-parameter-2026-12-10.md",
     "docs/proof-bank.md",
@@ -64,6 +65,7 @@
     "proof/PscVerif/PscVerif/C4ParameterFamilyZeroFibreWitnesses.lean",
     "proof/proof-bank.json",
     "proof/proof-bank.toml",
+    "tools/check_c4_eigenphase_stack.sh",
     "tools/check_c4_parameter_family.sh"
   ],
   "sources": {
