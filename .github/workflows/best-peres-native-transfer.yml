@@ -37,7 +37,6 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - name: Pin exact revision and prepare isolated source
-        if: ${{ hashFiles('archive/2026-12-11/best-peres-native-transfer/BestPeresTransfer.lean') != '' }}
         env:
           EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
@@ -47,7 +46,6 @@ jobs:
           ./tools/setup_lean.sh --toolchain-only
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Replay native adapter from pinned source and audit endpoint axioms
-        if: ${{ hashFiles('archive/2026-12-11/best-peres-native-transfer/BestPeresTransfer.lean') != '' }}
         run: |
           set -euo pipefail
           root="$PWD"
@@ -69,19 +67,25 @@ jobs:
           check_pins(pathlib.Path(sys.argv[2]), require_packages=True)
           PY
           RAYON_NUM_THREADS=2 elan run "$pin" lake --no-cache exe cache get
-          elan run "$pin" lake --no-cache build PscVerif.OccurrenceMass PscVerif.OccurrenceAncestry PscVerif.QuantifierBinding
+          elan run "$pin" lake --no-cache build PscVerif.BHBoundedFactors PscVerif.OccurrenceMass PscVerif.QuantifierBinding
           cp "$root/archive/2026-12-11/best-peres-native-transfer/BestPeresTransfer.lean" BestPeresTransfer.lean
           test -z "$(grep -nE '^\s*(axiom|opaque)\s|\b(sorry|admit|sorryAx|native_decide)\b' BestPeresTransfer.lean || true)"
-          elan run "$pin" lake --no-cache env lean BestPeresTransfer.lean | tee "$RUNNER_TEMP/best-peres-native-transfer.log"
-          python3 - "$RUNNER_TEMP/best-peres-native-transfer.log" <<'PY'
+          elan run "$pin" lake --no-cache env lean BestPeresTransfer.lean 2>&1 | tee "$RUNNER_TEMP/best-peres-native-transfer.log"
+          python3 - "$RUNNER_TEMP/best-peres-native-transfer.log" BestPeresTransfer.lean <<'PY'
           import pathlib, re, sys
           t = pathlib.Path(sys.argv[1]).read_text()
-          expected = {x.strip() for x in pathlib.Path(sys.argv[1]).parent.joinpath("expected").read_text().splitlines() if x.strip()} if pathlib.Path(sys.argv[1]).parent.joinpath("expected").exists() else set()
+          source = pathlib.Path(sys.argv[2]).read_text()
+          expected = set(re.findall(r'^#print axioms ([\w.]+)$', source, re.M))
+          assert len(expected) == 14, expected
           actual = {}
           for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", t, re.S):
+              assert name not in actual, name
               actual[name] = {x.strip() for x in body.split(',') if x.strip()}
-          assert actual and all(v <= {'propext', 'Classical.choice', 'Quot.sound'} for v in actual.values()), actual
-          assert len(actual) >= 4, actual
+          for name in re.findall(r"'([^']+)' does not depend on any axioms", t):
+              assert name not in actual, name
+              actual[name] = set()
+          assert set(actual) == expected, (expected-set(actual), set(actual)-expected)
+          assert all(v <= {'propext', 'Classical.choice', 'Quot.sound'} for v in actual.values()), actual
           print('NATIVE_BEST_PERES_STANDARD_ONLY_RECEIPTS', len(actual))
           PY
           cd "$root"
