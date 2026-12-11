@@ -91,21 +91,7 @@ jobs:
               'Psc.BestPeresTransfer.different_label_tag_control',
               'Psc.BestPeresTransfer.boundary_mass_control',
           }
-          requested = re.findall(r'^#print axioms ([\w.]+)
-          actual = {}
-          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", t, re.S):
-              assert name not in actual, name
-              actual[name] = {x.strip() for x in body.split(',') if x.strip()}
-          for name in re.findall(r"'([^']+)' does not depend on any axioms", t):
-              assert name not in actual, name
-              actual[name] = set()
-          assert set(actual) == expected, (expected-set(actual), set(actual)-expected)
-          assert all(v <= {'propext', 'Classical.choice', 'Quot.sound'} for v in actual.values()), actual
-          print('NATIVE_BEST_PERES_STANDARD_ONLY_RECEIPTS', len(actual))
-          PY
-          cd "$root"
-          test -z "$(git status --porcelain)"
-, source, re.M)
+          requested = re.findall(r'^#print axioms ([\w.]+)$', source, re.M)
           assert len(requested) == len(expected) == 14 and set(requested) == expected, requested
           actual = {}
           for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", t, re.S):
