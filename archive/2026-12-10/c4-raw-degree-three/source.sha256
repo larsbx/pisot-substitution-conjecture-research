@@ -1,0 +1,10 @@
+4e632cff026f6d6419b703fe6115da8e68d3f40c6079202e829f8b9397a7e4cb  archive/2026-12-10/c4-raw-degree-three/C4RawDegreeThree.lean
+a47388955685c0cb706840e56f892d20013ca90fd5dc2b5d6f3fa0e6dc6bc54f  archive/2026-12-10/c4-raw-degree-three/AuditC4RawDegreeThree.lean
+edc9906711feb6215f1156a436150117381b6be08c065e4d99a6fdf19488c8f7  archive/2026-12-10/c4-raw-degree-three/check_controls.py
+00911502c58ead31d9a08588f26795c99124987925dc8917feef8d94c439bebc  archive/2026-12-10/c4-raw-degree-three/canonical-order.py
+aabdd5635537f3c1e05f2fd24497bbdda7bfbc8e16e6c362a364635fe71775a7  archive/2026-12-10/c4-raw-degree-three/replay.sh
+4604ce57c4cc75bb00b22c584bab2d362272e3b5d32b156fdd8e1a0e505c619e  archive/2026-12-10/c4-raw-degree-three/mathlib-imports.txt
+f190c207a5094b81dbe215a3e78adf26fcb1283da82309880f55d294520557ec  archive/2026-12-08/c4-unit-leading/replay.sh
+8e33d023d23947ffbecefcecae287d52fc420a5d4a2cf7a7c01341fc562c6178  archive/2026-12-08/c4-unit-leading/C4RawLiteralCarrier.lean
+8547db7bfa38d91154278a64ea782452d2d285ec05a2dec4fc0bdde7888dfe13  proof/PscVerif/PscVerif/StrictSystem.lean
+02875b90e69cf0089f1cbfa1f2a0de2fabc121cb022cc2a23fb5406d69c9e414  proof/PscVerif/PscVerif/Degree3Sector.lean
