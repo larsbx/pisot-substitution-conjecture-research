@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "base": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+  "disposition": "extend",
+  "target": "Next obligation named by #705: bind the raw literal first layer at degree three to the canonical Lie3/Degree3Sector determinant sector on the actual strict carrier, then test that two-dimensional sector.",
+  "decision": "Reuse StrictSystem.deg23_iii (already valid for every strict system through its swap closure and lexNorm) instead of reproving the sector; prove only the raw-to-canonical coefficient and degree identification, the tensor-to-phi3 coordinate identity and the consequences for the literal occurrence operator. No unit, nonunit, swap-closure, periodic-injectivity or geometric premise is added.",
+  "reuse": "StrictSystem.deg23_iii, defectDegree_eq_iff, nsub_eq_count_sublists', kx_three, k3Vec_swap, repOf_spec, lexNorm, swapSystem_equiv2; SectorBridge.Q3m/k3Lie/Lie3Q; C4RawLeadingDefect.defect; C4RawLiteralCarrier.Lower, rawMap, rawMap_intertwines, ordered_columns; C4StrictLiteralBinding.children, child_top, child_bottom; C4TruncatedTop.indexWord_surj_length; Degree3Sector census controls.",
+  "missing_lemma": "Raw ordered coordinates equal canonical Kx; Lower d plus a nonzero literal column is exactly defectDegree C = d; the full ordered Kronecker cube is Lie3.phi3 in coordinates. Consequences: every literal column is a det M eigenvector, D3 N = det M D3 for the ordered occurrence operator N, integral det-harmonic coordinates, and 1 <= rank D3 <= 2.",
+  "negative_controls": "Census state over 011/2/120 (det +1) is not det-harmonic after one literal inflation; a Parikh-balanced K2-nonzero pair is refused by Lower 3; children that are not ~2 break the literal degree-three L0; unit fixtures with det +1 and -1 and the census substitution each have a two-dimensional Lie3 determinant sector.",
+  "acceptance": "Fresh source-bound replay delegating to #705, rebuilding the canonical StrictSystem import closure from pinned source, standard-axiom receipts for every new endpoint, and the independent exact Python control; hosted CI on the exact head.",
+  "status_boundary": "Adapter and consequences at the stated primitive irreducible Pisot strict-system scope only. No exclusion of the two-dimensional determinant sector, no strict-carrier extraction, no rank-two or higher-rank conclusion, no C4 closure or governed promotion.",
+  "parallel_review": "Main 25d3a971 (#705 merged) pinned via Git. Open PRs: #706 positive-parameter spectrum (different route), #693 historical H4 checkpoint, #690 CI-only nonunit geometry. No open or merged work binds rawMap at degree three to deg23_iii; StrictSystem.deg23_iii already covers flat carriers through swapSystem, so no new sector proof is written.",
+  "search_terms": ["deg23_iii", "k3Vec", "rawMap", "defectDegree", "Lie3Q", "determinant sector", "census_not_mem", "literal_first", "harmonic"],
+  "scope": ["archive/2026-12-10/c4-raw-degree-three/", "docs/c4-raw-degree-three-stop-go-2026-12-10.md", "docs/route-preflights/2026-12-10-c4-raw-degree-three.json", "docs/side-notes-ledger.md", "docs/proof-ladder.md", ".github/workflows/c4-raw-degree-three.yml"],
+  "sources": {
+    "roadmaps": [
+      {"path":"archive/2026-12-08/c4-unit-leading/README.md","needle":"bind Lie3/LieWeights to the actual equal-weight degree-three image","finding":"This is the next named obligation after #705."},
+      {"path":"docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md","needle":"Nonzero primitive tensors exist there: seek realizability obstruction, not a shuffle-only contradiction.","finding":"The sector itself is not refuted by shuffle algebra; only a realizability argument can exclude it."},
+      {"path":"docs/proof-ladder.md","needle":"Unit rank two, higher rank, general realization and arbitrary-failure extraction remain.","finding":"Current C4 frontier statement."}
+    ],
+    "canonical": [
+      {"path":"proof/PscVerif/PscVerif/StrictSystem.lean","needle":"theorem StrictSystem.deg23_iii","finding":"Determinant sector on every state of any strict system of first degree three, via swap closure."},
+      {"path":"proof/PscVerif/PscVerif/StrictSystem.lean","needle":"theorem defectDegree_eq_iff","finding":"Characterises the canonical first defect degree."},
+      {"path":"proof/PscVerif/PscVerif/Degree3Sector.lean","needle":"theorem census_not_mem","finding":"Census state refused; reused as negative control."},
+      {"path":"proof/PscVerif/PscVerif/SectorBridge.lean","needle":"noncomputable def Q3m","finding":"Representative column map whose range bounds rank."}
+    ],
+    "archives": [
+      {"path":"archive/2026-12-08/c4-unit-leading/C4RawLiteralCarrier.lean","needle":"theorem literal_first","finding":"Raw literal first layer and intertwining with the full ordered tensor, determinant independent."},
+      {"path":"archive/2026-12-08/c4-unit-leading/C4UnitPeriodicGate.lean","needle":"theorem unit_NI","finding":"Swap-closed unit case forces 3 | d only under periodic injectivity; degree three is the first case."},
+      {"path":"archive/2026-12-08/c4-unit-leading/replay.sh","needle":"VERIFIED_ENDPOINT_RECEIPTS","finding":"Replay to delegate to."}
+    ],
+    "governance": [
+      {"path":"AGENTS.md","needle":"Targeted literature stop/go check","finding":"Stop/go addendum recorded before the adapter."},
+      {"path":"docs/research-route-preflight.md","needle":"Before implementation record a version-1 JSON receipt","finding":"Pinned JSON receipt recorded before the adapter was written."}
+    ],
+    "implementation": [
+      {"path":"kernel/psc/defect_degree.mojo","needle":"DEGREE_FIVE_PLUS","finding":"Canonical first-degree classifier; unchanged, no new census."},
+      {"path":"archive/2026-12-08/c4-unit-leading/check_controls.py","needle":"ORDERED_FIRST_LAYER_COORDINATES","finding":"Precedent for an independent exact archive oracle."}
+    ]
+  }
+}
