@@ -1,0 +1,17 @@
+C4CollaredSpectrum.lean:74:27: warning: This simp argument is unused:
+  add_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [seams, List.zip]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C4CollaredSpectrum.lean:197:0: warning: automatically included section variable(s) unused in theorem `Psc.C4CollaredSpectrum.aux_ann`:
+  [Nonempty α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty α] [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+C4CollaredSpectrum.lean:220:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

@@ -1,0 +1,20 @@
+C4WordLift.lean:57:0: warning: automatically included section variable(s) unused in theorem `Psc.C4WordLift.product_one`:
+  [Fintype E]
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Psc.C4WordLift.constantOne_of_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4WordLift.constantOne_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4WordLift.constantOne_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4WordLift.evaluation_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4WordLift.degreeOne_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4WordLift.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4WordLift.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4WordLift.labels_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4WordLift.labels_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4WordLift.labels_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4WordLift.toDegreeOne_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4WordLift.labels_degreeOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4WordLift.label_representative_low' depends on axioms: [propext, Classical.choice, Quot.sound]

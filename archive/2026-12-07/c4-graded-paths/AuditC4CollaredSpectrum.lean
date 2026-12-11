@@ -1,0 +1,22 @@
+import C4CollaredSpectrum
+#print axioms Psc.C4CollaredSpectrum.decorate_middle
+#print axioms Psc.C4CollaredSpectrum.rectangle
+#print axioms Psc.C4CollaredSpectrum.decor_left
+#print axioms Psc.C4CollaredSpectrum.decor_right
+#print axioms Psc.C4CollaredSpectrum.collared_raw
+#print axioms Psc.C4CollaredSpectrum.lift_intertwine
+#print axioms Psc.C4CollaredSpectrum.collar_image_lift
+#print axioms Psc.C4CollaredSpectrum.aux_ann
+#print axioms Psc.C4CollaredSpectrum.collar_ann
+#print axioms Psc.C4CollaredSpectrum.restricted_literal
+#print axioms Psc.C4CollaredSpectrum.restrict_surj
+#print axioms Psc.C4CollaredSpectrum.legal_ann
+#print axioms Psc.C4CollaredSpectrum.sum_basis_count
+#print axioms Psc.C4CollaredSpectrum.wordPull_transpose
+#print axioms Psc.C4CollaredSpectrum.wordPull_charpoly
+#print axioms Psc.C4CollaredSpectrum.eigen_polynomial
+#print axioms Psc.C4CollaredSpectrum.matrix_ann_root
+#print axioms Psc.C4CollaredSpectrum.wordMatrix_ann_root
+#print axioms Psc.C4CollaredSpectrum.legal_collar_root
+#print axioms Psc.C4CollaredSpectrum.legal_collar_tensor_coprime
+#print axioms Psc.C4CollaredSpectrum.singleton_rectangle_fails

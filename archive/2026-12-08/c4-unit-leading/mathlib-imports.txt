@@ -1,0 +1,5 @@
+Mathlib.Analysis.Complex.Norm
+Mathlib.Analysis.Complex.Polynomial.Basic
+Mathlib.FieldTheory.Normal.Basic
+Mathlib.FieldTheory.PolynomialGaloisGroup
+Mathlib.Tactic.Ring

@@ -1,0 +1,8 @@
+'Psc.C4TensorAction.subst_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4TensorAction.subst_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4TensorAction.subst_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4TensorAction.above_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4TensorAction.subst_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4TensorAction.truncSubst_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4TensorAction.truncSubst_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4TensorAction.truncSubst_top' depends on axioms: [propext, Classical.choice, Quot.sound]

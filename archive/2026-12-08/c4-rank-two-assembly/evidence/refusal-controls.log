@@ -1,0 +1,8 @@
+POSITIVE VERIFIED_ENDPOINT_RECEIPTS 16
+REFUSED omitted_final_theorem endpoint coverage mismatch
+REFUSED duplicated_final_theorem endpoint coverage mismatch
+REFUSED substituted_name endpoint coverage mismatch
+REFUSED unexpected_axiom nonstandard axioms in Psc.C4RankTwoNonunitAssembly.theoremR_rankTwo_nonunit_actual
+REFUSED sorry_receipt unproved or failed declaration
+REFUSED substituted_source C4RankTwoNonunitAssembly.lean: FAILED
+VERIFIED_NEW_REFUSAL_CONTROLS 6

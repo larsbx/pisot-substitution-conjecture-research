@@ -1,0 +1,18 @@
+import C4RankTwoNonunitAssembly
+
+#print axioms Psc.C4RankTwoNonunitAssembly.RankTwo
+#print axioms Psc.C4RankTwoNonunitAssembly.actual_fibre_iff_RP
+#print axioms Psc.C4RankTwoNonunitAssembly.noSmall_rankTwo
+#print axioms Psc.C4RankTwoNonunitAssembly.interval_certificates_rankTwo
+#print axioms Psc.C4RankTwoNonunitAssembly.stable_unique_rankTwo_nonunit
+#print axioms Psc.C4RankTwoNonunitAssembly.no_strict_rankTwo_nonunit
+#print axioms Psc.C4RankTwoNonunitAssembly.twin_rankTwo_nonunit
+#print axioms Psc.C4RankTwoNonunitAssembly.theoremR_rankTwo_nonunit
+#print axioms Psc.C4RankTwoNonunitAssembly.theoremR_rankTwo_nonunit_of_cycle
+#print axioms Psc.C4RankTwoNonunitAssembly.not_rankTwo_of_odd_det_of_cycle
+#print axioms Psc.C4RankTwoNonunitAssembly.actual_hull_dim_ge_three
+#print axioms Psc.C4RankTwoNonunitAssembly.rankTwo_dim_ne_three
+#print axioms Psc.C4RankTwoNonunitAssembly.rankTwo_model_dim_ge_four
+#print axioms Psc.C4RankTwoNonunitAssembly.rankTwo_eventualRange
+#print axioms Psc.C4RankTwoNonunitAssembly.theoremR_rankTwo_nonunit_actual
+#print axioms Psc.C4RankTwoNonunitAssembly.not_rankTwo_of_odd_det

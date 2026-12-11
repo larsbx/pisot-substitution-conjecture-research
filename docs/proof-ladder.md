@@ -1,5 +1,7 @@
 # Proof ladder
 
+**2026-12-08 current C4 decision (supersedes older nonunit debt lists).** At main `91b65d79104e767d679caa5231a8b85536ae06d9` (#703), the [archived direct nonunit rank-two exclusion](../archive/2026-12-08/c4-nonunit-exclusion/README.md) proves `not_rankTwo_of_nonunit` and `rankTwo_absDet_eq_one` at explicit actual ternary PisotData, bijective inflation, expansion, placed primitivity, irreducible literal rational incidence and ordinary-hull rank hypotheses. This is local archived Lean evidence, not governed promotion or universal C4/PSC. Unit rank two, higher rank, general realization and arbitrary-failure extraction remain. See the [full current endpoint audit and continuation](c4-unit-frontier-and-endpoint-audit-2026-12-08.md) and [repository-first preflight policy](research-route-preflight.md). Retain historical failed/pending receipts and dated plans; do not read them as current mathematical debt.
+
 ## November 14 priority: existence of a BH escape
 
 The [BH escape roadmap](bh-escape-roadmap-2026-11-14.md) records the current
@@ -565,3 +567,28 @@ Every proposed completion proof must preserve:
 7. **P4 — realization bridge.** Discharge G0–G6 only if pursuing the coincidence-rank/collar certification route.
 
 No additional fixed-size SCC sieve, collar depth, coincidence-depth census, or determinant-restricted argument should displace P1a/P1b unless it supplies a credible uniform theorem feeding #84.
+
+## December 5 nonunit rank-two / H4 scope reconciliation
+
+The direct #689/#692 [padded rectangle route](../archive/2026-12-02/padded-obstruction/rectangle-origin.md)
+proves exclusion with irreducible nonunit incidence and the named
+`Twin`/`EventualRange` hull inputs. The general coincidence-rank-two
+construction of those inputs is still required for C4; this route bypasses
+R(4) and H4 rather than proving either. On the cohomological route the
+[H4 actual hull candidate](../archive/2026-12-05/h4-topology/README.md)
+establishes inverse histories, Čech continuity and the actual finite-stage
+comparison in Lean. Its inflation-equivariant final consumer still needs
+`GeometryPathBinding.edgeSums` (the written geometric cochain computation)
+and explicit recognizability. No unconditional H4, R(4), C4, BH, A1′ or PSC
+closure or governed status change follows. Follow the
+[rank-two research path](c4-rank-two-research-path-and-foundations-2026-11-30.md)
+for the exact next obligation and verification gates.
+
+
+### December 6 H4 formal closure candidate
+
+The [end-to-end local Lean closure](../archive/2026-12-05/h4-edge-sums/README.md) supplies the literal `GeometryPathBinding.edgeSums` field using actual placed-word geometry and strictly ordered path partitions for every tile and legal flap. At the explicit primitive expanding recognizable scope, `H4Closure.h4` and `H4Closure.h4_equivariant` require no remaining path certificate. Explicit bijective inflation is retained. The previous paragraph records the historical December 5 checkpoint; fresh hosted acceptance and governed registration are not conflated with local kernel closure. No general C4, rank-two, R(4), BH, A1′ or PSC promotion.
+
+### December 10 raw degree-three binding
+
+The [raw degree-three archive](../archive/2026-12-10/c4-raw-degree-three/README.md) identifies #705's literal first layer with the canonical defect degree and `K₃`, and derives from `StrictSystem.deg23_iii` that the actual ordered occurrence operator satisfies `D₃ N = det M · D₃` with `1 ≤ rank D₃ ≤ 2`, for any determinant and without swap closure or periodic injectivity. The two-dimensional determinant sector is nonempty for unit fixtures and is not excluded; a realizability input is the next degree-three obligation, alongside the degree-four sign and degree-five cofactor routes. No C4, rank-two or PSC promotion.

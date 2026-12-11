@@ -1,0 +1,15 @@
+substitutions 1728
+connected_tree 687
+forest_disconnected 729
+cyclic 312
+basis_normalizations 9033
+edge_identities 60639
+cyclic_refusals 312
+transient_cases 1188
+transient_nonzero 2238
+negative_controls cyclic unit cochain and nonzero transient pullback PASS
+phase_colour_words 114
+phase_segments 486
+phase_endpoint_checks 972
+phase_swap_checks 4374
+phase_same_colour_control PASS

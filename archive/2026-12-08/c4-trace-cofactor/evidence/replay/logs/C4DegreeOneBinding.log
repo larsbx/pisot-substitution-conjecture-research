@@ -1,0 +1,14 @@
+C4DegreeOneBinding.lean:69:22: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [letterVec, he, Ne.symm he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C4DegreeOneBinding.lean:69:38: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [letterVec, Pi.single_apply, Ne.symm he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

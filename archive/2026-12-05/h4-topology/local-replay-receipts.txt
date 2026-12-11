@@ -1,0 +1,271 @@
+H4 local exact-source replay (December 5, 2026)
+Scope: archived candidate; no governed promotion, no final path-sum witness, no hosted acceptance.
+Base main: 6727b0e8d132e03b316cdc3e245089e41f90c7b5
+Local compiled source commit: 4351a36bda7ec57bf3fa241141863a1b9418cd27
+Local compiled source tree: 4d550ac5c956d820684827bfb69cc11ce01dfbd7
+Source status: clean. This receipt is added after the compiled source commit; it does not change any compiled source.
+
+Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+Build completed successfully (2240 jobs).
+Pinned Lake manifest and checkout bytes checked with make_proof_bank.check_pins(require_packages=True).
+
+Exact source SHA-256 (repository-relative):
+722a6877616f7a82a1f6ad900af20d85ad098453ac3b3d66f64771e815538fd3  archive/2026-12-02/h4-foundation/BargeDiamondInverseLimit.lean
+41346b202c473685aa3e45dc93449bff0d0bb5f826fac06dd107378260910f63  archive/2026-12-02/h4-foundation/BargeDiamondCollarSeparation.lean
+2deb1c086d2ff7cc6be478491abdeb6d965e6d84f523f5246354856363556824  archive/2026-12-05/collar-path/CollarProjectionDraft.lean
+b611636dd3e93191eccec0726d58b0a94b5e1189f287e54a7f52216eda3b7945  archive/2026-12-05/collar-path/CellularPathDraft.lean
+b487f8be2c165cc3368296336a76ff4ebcbad703e61b9fbefb9f00f744ea1069  archive/2026-12-05/collar-path/AuditCollarPath.lean
+353af69f532d87b651bc4a810020c592ce7a0b5e9c9e5de14bffcfc4b995f764  archive/2026-12-05/h4-topology/AuditH4.lean
+160b2341e15f4586bde23e2b6cbd36635e10e0a1da55aded204ebf792face4c7  archive/2026-12-05/h4-topology/H4Binding.lean
+b7738abdf96c82e38f82380ff8226f650fa201969a222b77ca8884aa081426f3  archive/2026-12-05/h4-topology/H4CechContinuity.lean
+4def165c42fe9edccfea380122a9dda8f0a081bb10a0031d81cc15ebda76d79d  archive/2026-12-05/h4-topology/H4CechDegreeOne.lean
+aa070a7b17e8b3b3996d3eddcf0ba9eb0194d38f9efd9de98a81b20d2c7b45c3  archive/2026-12-05/h4-topology/H4CechHomotopy.lean
+667b6e0e9f3ecbb4190326fbc1fdda408f639b55a5d52ad11ba78032020224d3  archive/2026-12-05/h4-topology/H4CellularGeometry.lean
+c929116cce30848edf1d1ffd9e2d10cbd6cd0ce772a76bdd743f8578887543f0  archive/2026-12-05/h4-topology/H4CollarHull.lean
+8281de2015a9af3748af5873392f3544f00a10808c88ebd72034826e6567cce5  archive/2026-12-05/h4-topology/H4CollarInterop.lean
+51ec973cd13fa0e2debc5960ab96ef319524f2729de86a79f55c6cb077c5981b  archive/2026-12-05/h4-topology/H4Controls.lean
+99fbe263398daf25334fa1412d6fe5fff2e442ba9515a189e9f34b5b9aa876b9  archive/2026-12-05/h4-topology/H4FiniteStage.lean
+b7c18e7fb1aad41df57869ecd3b49ef30add19e141f6261cfdf2e2af813b6559  archive/2026-12-05/h4-topology/H4GraphRealization.lean
+5b5183b7eaf848c9145b91d8187138ad7611120e78e549f0a911d11c0bc172a8  archive/2026-12-05/h4-topology/H4InflatedCells.lean
+3ebf0d99340fec73bbf0a6a0e9f1f9befe2c126cec0521d3b8d1a868011872cd  archive/2026-12-05/h4-topology/H4NerveGraph.lean
+92867fb68cd236f322c6e4d8451696bcbfc37b9f8677e788e76c08c17df64b72  archive/2026-12-05/h4-topology/H4OpenStars.lean
+b91aa98f6e8ed02a0ec682f6d92a53d8c3d22008c9e7d006da6d94630b05ffb5  archive/2026-12-05/h4-topology/H4StandardGraph.lean
+1d93ada2b49781c4a11ea482fa858c63bb0e3da60acb56d11dd739fe82ad736e  archive/2026-12-05/h4-topology/H4StarRefinement.lean
+5fafa6b08dab3bb684a7f1ecb80c72fe8175857b5b7fea791ceb2e326bdda708  archive/2026-12-05/h4-topology/H4StationaryTopology.lean
+dc79a1eede96f8d1f21a2cd8050563a204d9e20753d673d4736b31eb169b6501  archive/2026-12-05/h4-topology/H4Subdivision.lean
+4a8e228db3b1d1c171639be28b3fff9917682f42870105285a64afb7a3a00a9b  archive/2026-12-05/h4-topology/replay_lean.sh
+4a1940220ccd05c79a6e8869a970be588429d00186f27258afc8b02509674484  archive/2026-12-02/padded-obstruction/check_receipts.py
+8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88  proof/PscVerif/lean-toolchain
+7089f781dcbac1c268efbdb6af6822c1c46bf6a03230dd47168bcdbb75718fc2  proof/PscVerif/lake-manifest.json
+5e22e5315f69d70adebd40fe6a7fa486e73050d89ee3ab1e52c96c31c6565e9e  archive/2026-12-05/collar-path/replay.sh
+87d0a0391decdaa4e423bd5c0607d65e9d787509e2d6529decbbec09da0a0007  archive/2026-12-05/collar-path/check_collar_path.py
+350f37aae6f8ea3e5858dead0119e0ebacdce238b20aa3c06e93ad5af014d826  archive/2026-12-05/collar-path/collar-path.expected.txt
+3e784cadf1af0190733ab6f0ec24f82967961df8d1ab662aa6f9ed4fe72c502e  archive/2026-12-05/tree-phase/TreePhaseDraft.lean
+ec0856160e86aa7062c5fbdc49de9f5277488188d183e1d35440a026c30108b0  archive/2026-12-05/tree-phase/AuditTreePhase.lean
+1515f7300f49ad6b5e263a9bc02a8ec041123ce455b28fd24c440022824b2ff8  kernel/pixi.lock
+13c6ebda308f1a6f993e2f8f90a8dedfaea500c5bf312ff1ed8ad0061ff577d7  kernel/tests/test_h1_census.mojo
+e5f6a018e623d53aeabd6a58045204ccf2083d17be0eaabb84889459f5925728  tests/test_h1_census_oracle.py
+
+H4 exact compiled endpoint receipts:
+'Psc.BDInverseLimit.quotient_closedMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDInverseLimit.quotient_t2Space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDInverseLimit.stage_succ' depends on axioms: [propext, Quot.sound]
+'Psc.BDInverseLimit.stage_compare' depends on axioms: [propext, Quot.sound]
+'Psc.BDInverseLimit.coordinates_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDInverseLimit.coordinates_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDInverseLimit.historyHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDInverseLimit.historyHomeomorph_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDInverseLimit.fibre_inside_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDInverseLimit.cylinder_inside_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDInverseLimit.finite_stage_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDInverseLimit.pullback_intersection_nonempty' depends on axioms: [propext, Quot.sound]
+'Psc.H4CollarHull.mem_of_agree_approximations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CollarHull.agree_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CollarHull.project_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CollarHull.collarT2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CollarHull.bond_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CollarHull.bond_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CollarHull.hull_stages_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CollarHull.hullHistoryHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CollarHull.hullHistoryHomeomorph_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CollarHull.all_supertile_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CollarHull.tile_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CollarHull.seam_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CollarHull.legalSeam_iff_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4GraphRealization.project_eq_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4GraphRealization.patch_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4GraphRealization.tile_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4GraphRealization.seam_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4GraphRealization.keyPatch_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4GraphRealization.cellProject_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4GraphRealization.cell_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4GraphRealization.cell_fibre_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4GraphRealization.cellProject_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4GraphRealization.graphHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4StandardGraph.exact_gluing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.Cover.Z1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.Cover.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.Cover.pullH1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.Cover.pullZ1_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.Cover.pullH1_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.Cover.pullH1_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.Cover.pullH1_sameIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.Cover.pullH1_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.Cover.CechH1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.Cover.include_refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.Cover.pullCech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.Cover.pullCech_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.Cover.pullCech_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.Cover.pullCech_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.Cover.preimageEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.stage_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.stagePull_compat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.stationaryToHull_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.stationaryToHull_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.cechContinuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.pullback_locally_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.pullCech_homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CellularGeometry.normalKey_deform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CellularGeometry.deformCell_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CellularGeometry.deform_on_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CellularGeometry.deform_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CellularGeometry.deform_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CellularGeometry.cellularBond_cech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4InflatedCells.exists_small_collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4InflatedCells.inflated_tile_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4InflatedCells.inflated_seam_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Subdivision.sum_coboundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Subdivision.sum_zero_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Subdivision.subdivisionEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4NerveGraph.evalEdge_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4NerveGraph.evalEdge_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4NerveGraph.nerveCellEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.Cover.include_bijective_of_cofinal_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4OpenStars.near_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4OpenStars.star_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4OpenStars.star_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4OpenStars.stars_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4OpenStars.stars_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4OpenStars.subedges_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4OpenStars.starCellEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4OpenStars.common_cover_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4OpenStars.star_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4OpenStars.meshOver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4OpenStars.stutter_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4OpenStars.integrate_refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4OpenStars.mesh_step_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4OpenStars.include_star_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4OpenStars.finiteGraphCech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4OpenStars.finiteGraphCech_include_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4OpenStars.finiteGraphCech_natural_of_edgeSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Binding.collarPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Binding.actualStageIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Binding.compressedBond_mesh_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Binding.GeometryPathBinding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Binding.comparisonOfGeometryPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Binding.h4OfGeometryPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Binding.h4OfGeometryPaths_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CollarInterop.sameCollar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CollarInterop.sameCollar_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CollarInterop.sameCollar_bond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CollarInterop.tileRamp_eq_compressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4CollarInterop.flapRamp_eq_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.stationaryEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.stationMap_intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.stationaryToHull_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Binding.hullCechLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Binding.FiniteStageComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Binding.h4OfStageComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Binding.h4OfStageComparison_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Binding.cycle_iff_actual_cech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Controls.zero_collar_indiscrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Controls.constant_history_subsingleton' depends on axioms: [Quot.sound]
+'Psc.H4Controls.no_equiv_identity_constant' depends on axioms: [Quot.sound]
+'Psc.H4Controls.representative_choice_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.PeriodicPartnerLocalTopology.doubling_not_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+VERIFIED_ENDPOINT_RECEIPTS 116
+
+Repaired #694 collar path exact compiled endpoint receipts:
+'Psc.CollarProjectionDraft.collar_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.project_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.project_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.project_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.agree_inflated_collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.inflation_respects_collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.bond_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.bond_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.bond_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.meets_collar_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.core_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.flap_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.collar_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.collar_transfer_of_patch_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.closed_collar_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.realize_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.realize_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.trace_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.bond_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.trace_core_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.trace_flap_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CollarProjectionDraft.trace_flap_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CellularPathDraft.ramp_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CellularPathDraft.ramp_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CellularPathDraft.primitive_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CellularPathDraft.primitive_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CellularPathDraft.tile_path_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CellularPathDraft.flap_path_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CellularPathDraft.bdMap_tile_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.CellularPathDraft.bdMap_flap_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+VERIFIED_ENDPOINT_RECEIPTS 30
+
+Unchanged #691 five named endpoint receipts (separate scope):
+'Psc.TreePhaseDraft.gradient_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.TreePhaseDraft.eventual_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.TreePhaseDraft.pullIter_flap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.TreePhaseDraft.normalize_after_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.TreePhaseDraft.involution_constant_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+VERIFIED_ENDPOINT_RECEIPTS 5
+
+Unchanged #694 exploratory exact replay (matched expected output):
+substitutions 1054
+tile_path_identities 3162
+actual_tile_chart_readouts 42806
+internal_flap_occurrences 3332
+repeated_letter_images 1164
+subinterval_checks 16490
+flap_path_identities 4838
+actual_flap_chart_readouts 43542
+boundary_singletons 9676
+collar_classifications 43542
+same_label_flaps 1458
+transient_input_flap_paths 2016
+one_letter_images 130
+negative_controls PASS boundary-touch repeated-label enlarged-language wrong-delta
+
+Independent H1/AP tests (not native substitution for proof):
+PASS test_corpus_census_tables
+PASS test_corpus_specimens_across_the_strata
+PASS test_published_calibration_values
+PASS test_refusals
+H1_ORACLE_TESTS_PASSED 4
+H4 foundation replay exact byte match
+Unchanged H4 foundation, tree-phase and collar-path expected stdout matched byte for byte.
+
+Local locked Pixi installation: NOT ACCEPTED. Last error:
+Error:   × failed to fetch pathspec-1.1.1-pyhd8ed1ab_0.conda
+  ├─▶ failed to interact with the package cache layer.
+  ├─▶ Request failed after 3 retries
+  ├─▶ error sending request for url (https://conda.anaconda.org/conda-forge/
+  │   noarch/pathspec-1.1.1-pyhd8ed1ab_0.conda)
+  ├─▶ client error (Connect)
+  ╰─▶ tunnel error: unexpected end of file
+
+pixi_install_exit=1
+
+Provenance:
+== Source provenance ==
+sources/issue-45/p1a-concentration-aux-b-program.md: OK
+sources/issue-45/p1a-v34-concentration-audit.md: OK
+archive/2026-09-08/manuscripts/PSC_PROOF_v15.tex: OK
+archive/2026-09-08/certificates_patched/PROOF_CERTIFICATE.md: OK
+  PASS  Issue #45 snapshots match preserved source commits
+sources/minimal-bad-scc/MINIMAL_BAD_SCC_SETUP_NOTE.pdf: OK
+  PASS  minimal-bad-SCC historical proposal snapshot is intact
+OK: vendored packages match their pins (finite_exact, substitution_dynamics, finite_linear_algebra, claim_governance, proof_records, oracle_refinement, parallel_fold, proof_architecture, finite_graph, finite_automata, mojo_smoke, vendoring, polyglot_envelope).
+  PASS  vendored Mojo packages match the commits pinned in vendored.toml
+  PASS  generated ledger surfaces are current (tools/make_ledger.py --check)
+  PASS  generated mathematical-object catalogue is current
+Proof bank: 136 claims, 8424 named Lean proofs, 546 source openings
+  PASS  complete proof-bank inventory and Lean pins are current
+  PASS  the polyglot envelope is the rendering of its vendored template
+OK manuscript sources: 6 required files present, 3 .tex/.pdf checked
+  PASS  manuscript sources are intact LaTeX and PDF
+OK Markdown source integrity: 736 file(s) checked
+  PASS  theorem/research Markdown contains no unexpected C0 controls
+OK standing: 97224 labelled failures in 360 specimens
+OK total8-first1000: 21390 labelled failures in 64 specimens
+OK len4-first1000: 31768 labelled failures in 47 specimens
+  PASS  committed finite-box hit-witness exports match their digests and stable labels
+  PASS  status surfaces agree with the claim ledger (claim_governance.toml)
+
+Hosted gates remain necessary: fresh exact-head Lean and pinned Mojo-first H1; the separate #694 first hosted run 47574947619/job 145846021661 failed and is not credited.

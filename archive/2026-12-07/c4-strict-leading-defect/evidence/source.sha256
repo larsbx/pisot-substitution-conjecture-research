@@ -1,0 +1,14 @@
+0357282c5500224b9334c186f94da801441bc01f43edb4bf9bac7056f35bd66d  archive/2026-12-07/c4-strict-leading-defect/AuditC4ActualPeriodicCounting.lean
+f28710fd3892acd3be0eb61930900b5a17fa0fcbc859489309e5e65393a1f984  archive/2026-12-07/c4-strict-leading-defect/AuditC4PeriodicForkGate.lean
+eb51e31016df9063d142f44817165f9122ede2cb3e1c51ec401e80a0cd7acb9c  archive/2026-12-07/c4-strict-leading-defect/AuditC4PowerSumBound.lean
+2d0c9facd84a32276c7059f683ce7bbd5184806daedf92958876d896f33f61f8  archive/2026-12-07/c4-strict-leading-defect/AuditC4StrictLeadingDefect.lean
+ad877b6187c1f404aeb9ac184c2eb80bef53cbbfc76e55288dd8040e7d73be7b  archive/2026-12-07/c4-strict-leading-defect/AuditC4StrictLiteralBinding.lean
+47d5e117dc5fee5f2f0913d8f37ac7fcbab30cfc5571b19a05717767d8c41eff  archive/2026-12-07/c4-strict-leading-defect/C4ActualPeriodicCounting.lean
+6ec3432925ad02af4a316a81fc05e2136e9ed6a57effca2392be1ed4616e61d0  archive/2026-12-07/c4-strict-leading-defect/C4PeriodicForkGate.lean
+16e9c705994fb4a3258c40d1bfa24e37a1e6e384f17e4d625a7f895996455ff5  archive/2026-12-07/c4-strict-leading-defect/C4PowerSumBound.lean
+6267bd417005eccdfd81ad3db3b9cfff8e68071dd1e81a8591192ee5d942bbf2  archive/2026-12-07/c4-strict-leading-defect/C4StrictLeadingDefect.lean
+12bfe9b03ace9c1d4fef9782829799b7d3a1d6d5af7075c48ea9c18d2c6edc7e  archive/2026-12-07/c4-strict-leading-defect/C4StrictLiteralBinding.lean
+3f8eafbd090985e56ae93433e684f0d8569128793a778a6a5a8f6c2e36cbda41  archive/2026-12-07/c4-strict-leading-defect/make-leading.py
+4d3a3f25633588ea3062e7359f70f517dd4b86fc1b474458765877a7d0001792  archive/2026-12-07/c4-strict-leading-defect/make-literal.py
+65867e031ec95ad0b7fae363a5605cc90f6cc504dc120a1d57cf7beb74964585  archive/2026-12-07/c4-strict-leading-defect/replay-full.sh
+d0eb678674d191b4bc49d906574d756b46f4b0f89e6c1da98db62969c6fc5e06  archive/2026-12-07/c4-strict-leading-defect/replay-isolated.sh

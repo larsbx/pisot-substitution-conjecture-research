@@ -1,0 +1,19 @@
+import C4LegalStrictRestriction
+
+#print axioms Psc.C4LegalStrictRestriction.WordLegal
+#print axioms Psc.C4LegalStrictRestriction.wordLegal_infix
+#print axioms Psc.C4LegalStrictRestriction.wordLegal_subst
+#print axioms Psc.C4LegalStrictRestriction.wordLegal_seed
+#print axioms Psc.C4LegalStrictRestriction.seed_of_power_wordLegal
+#print axioms Psc.C4LegalStrictRestriction.legal_child
+#print axioms Psc.C4LegalStrictRestriction.flatMap_semiconj
+#print axioms Psc.C4LegalStrictRestriction.descendant_top
+#print axioms Psc.C4LegalStrictRestriction.descendant_bottom
+#print axioms Psc.C4LegalStrictRestriction.descendants_long
+#print axioms Psc.C4LegalStrictRestriction.exists_legal_state
+#print axioms Psc.C4LegalStrictRestriction.legal_strict_subsystem
+#print axioms Psc.C4LegalStrictRestriction.periodic_fork_of_strict
+#print axioms Psc.C4LegalStrictRestriction.stable_fork_of_strict
+#print axioms Psc.C4LegalStrictRestriction.pow_one_words
+#print axioms Psc.C4LegalStrictRestriction.base_stable_fork
+#print axioms Psc.C4LegalStrictRestriction.no_strict_of_stable_unique

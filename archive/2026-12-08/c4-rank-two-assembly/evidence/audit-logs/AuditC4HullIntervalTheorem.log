@@ -1,0 +1,5 @@
+'Psc.C4HullIntervalTheorem.path_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4HullIntervalTheorem.stack_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4HullIntervalTheorem.actual_read_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4HullIntervalTheorem.interval_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4HullIntervalTheorem.interval_word_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

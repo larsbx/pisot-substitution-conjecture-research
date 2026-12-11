@@ -9019,7 +9019,7 @@ These are apparent statement openings, including open targets, imported results 
 | [docs/pds-certificate-from-the-box-automaton-2026-10-07.md:74](../docs/pds-certificate-from-the-box-automaton-2026-10-07.md#L74) | ## 3. Lemma Ω1 (finite descent, and cycles in the box) |
 | [docs/pds-certificate-from-the-box-automaton-2026-10-07.md:112](../docs/pds-certificate-from-the-box-automaton-2026-10-07.md#L112) | ## 4. Theorem Ω (formal productivity is one automaton property) |
 | [docs/prefix-translation-normal-form-2026-09-18.md:47](../docs/prefix-translation-normal-form-2026-09-18.md#L47) | **Proposition 2.1 (characteristic-recurrence normal form).** For every |
-| [docs/proof-ladder.md:342](../docs/proof-ladder.md#L342) | **Imported theorem:** Barge–Štimac–Williams supplies the dense-eventual-coincidence-to-PDS implication in the precise one-dimensional Pisot-family setting checked in manuscript Imported Theorem 5.37. Hence Theorem 5.38 has no G1 hypothesis. |
+| [docs/proof-ladder.md:344](../docs/proof-ladder.md#L344) | **Imported theorem:** Barge–Štimac–Williams supplies the dense-eventual-coincidence-to-PDS implication in the precise one-dimensional Pisot-family setting checked in manuscript Imported Theorem 5.37. Hence Theorem 5.38 has no G1 hypothesis. |
 | [docs/sink-scc-reduction.md:19](../docs/sink-scc-reduction.md#L19) | ### Lemma 1 |
 | [docs/sink-scc-reduction.md:29](../docs/sink-scc-reduction.md#L29) | ### Lemma 2 |
 | [docs/sink-scc-reduction.md:37](../docs/sink-scc-reduction.md#L37) | ### Lemma 3 |

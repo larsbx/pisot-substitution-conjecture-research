@@ -1,0 +1,17 @@
+archive/2026-12-08/c4-trace-cofactor/AuditC4ActualPoweredCounting.lean
+archive/2026-12-08/c4-trace-cofactor/AuditC4IntegralCofactor.lean
+archive/2026-12-08/c4-trace-cofactor/AuditC4LiteralTrackLegality.lean
+archive/2026-12-08/c4-trace-cofactor/AuditC4LiteralTrackPlacement.lean
+archive/2026-12-08/c4-trace-cofactor/AuditC4PoweredStrictCofactor.lean
+archive/2026-12-08/c4-trace-cofactor/AuditC4PoweredTraceIdentity.lean
+archive/2026-12-08/c4-trace-cofactor/AuditC4TraceCofactorControls.lean
+archive/2026-12-08/c4-trace-cofactor/AuditC4TraceDependencies.lean
+archive/2026-12-08/c4-trace-cofactor/AuditC4TracePower.lean
+archive/2026-12-08/c4-trace-cofactor/C4ActualPoweredCounting.lean
+archive/2026-12-08/c4-trace-cofactor/C4IntegralCofactor.lean
+archive/2026-12-08/c4-trace-cofactor/C4LiteralTrackLegality.lean
+archive/2026-12-08/c4-trace-cofactor/C4LiteralTrackPlacement.lean
+archive/2026-12-08/c4-trace-cofactor/C4PoweredStrictCofactor.lean
+archive/2026-12-08/c4-trace-cofactor/C4PoweredTraceIdentity.lean
+archive/2026-12-08/c4-trace-cofactor/C4TraceCofactorControls.lean
+archive/2026-12-08/c4-trace-cofactor/C4TracePower.lean
