@@ -1,3 +1,21 @@
+PSC AGENT PRIORITY ADDENDUM — 2026-12-11 (Best–Peres external proof audit)
+======================================================================
+Pinned main 24ff9f83aaca0f163a50e3f2dbad264e741d058f. Read
+ docs/best-peres-2026-12-11-audit.md before continuing any general PSC route.
+Best–Peres v1, slakov/pisot@84f475a9b5fa8d0163fb2604c584fbd2ad70ce65,
+passed independent clean Lean 4.24.0 replay, exact expanded endpoint types
+and exact five/four literature-axiom receipts (run 48860772376). Treat it as
+a credible external closure candidate for progression; human validation
+and standard-only native proof/import are separate. Do not add external
+axioms to PscVerif or silently reclassify the governed PSC/BH/A1′/C4 gates.
+The quantitative endpoint implies coincidence density one from every
+literal swap seed by the existing occurrence and density equivalence;
+prioritize a source-bound native conditional adapter and actual witness
+extraction. Retain positive-family #706, effective uniform source/parameter
+certificates, independent finite-place and ordered C4/H4 structure, and
+nonstationary S-adic uniformity. Do not restart the classical spectral race
+as if no external candidate exists. Older priority addenda remain history.
+
 PSC AGENT PRIORITY ADDENDUM — 2026-12-08 (C4 unit frontier)
 ===============================================================
 Reviewed main: 91b65d79104e767d679caa5231a8b85536ae06d9 (#703).
@@ -255,7 +273,7 @@ extension to every finite alphabet is a further goal. In particular:
   - Perron eigenvalue beta is Pisot;
   - NON-unimodular examples are included, |det M|=1 is not assumed.
 
-Do not claim general PSC is proved. It is OPEN.
+Do not claim native general PSC is proved: its governed status is OPEN. The external Best–Peres closure candidate has a separate December 11 audit and acceptance boundary.
 
 The direct sufficient implication chain is:
   primitive irreducible Pisot

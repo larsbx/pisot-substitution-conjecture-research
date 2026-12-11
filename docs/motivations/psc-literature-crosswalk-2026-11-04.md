@@ -1,5 +1,7 @@
 # PSC literature-to-proof crosswalk — 2026-11-04
 
+**Later status, 2026-12-11.** Best–Peres v1 is a new external claimed general resolution; our [independent replay and correspondence audit](../best-peres-2026-12-11-audit.md) records its exact trust boundary and conditional transfer into the repository's constructive graph. The original November wording below is historical. No native governed status is changed by this literature note.
+
 **Status:** literature orientation only. This is not a new mathematical theorem, exhaustive 2026 survey, independent validation of any manuscript, or change to governed claim statuses. **The general Pisot Substitution Conjecture (PSC) remains open.** The [earlier ternary comparison](ternary-literature-context-2026-10-07.md), [proof ladder](../proof-ladder.md), [claim/source map](../claim-status-and-source-map-2026-09-13.md), and [issue #461](https://github.com/larsbx/pisot-substitution-conjecture-research/issues/461) remain authoritative for their respective scopes.
 
 ## Definition and three distinctions
