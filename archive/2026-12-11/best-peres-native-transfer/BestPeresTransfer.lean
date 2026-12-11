@@ -298,11 +298,10 @@ theorem seed_hereditarily_productive_of_estimate (s : Fin 3 → Word) (ℓ : Fin
     (hp : p ∈ seedPackets s ℓ T) :
     (packetGraph s ℓ).HereditarilyProductive p := by
   intro q hreach
-  have hreach' : Relation.ReflTransGen (InteriorStep s ℓ) p q := hreach
-  have hq : q ∈ seedPackets s ℓ T := by
-    induction hreach' with
-    | refl => exact hp
-    | tail _ hstep ih => exact seedPackets_closed ih hstep
+  have hclosed : (packetGraph s ℓ).Closed (seedPackets s ℓ T) := by
+    intro a b ha hab
+    exact seedPackets_closed ha hab
+  have hq : q ∈ seedPackets s ℓ T := hclosed.reach hp hreach
   exact seed_packets_diagonal_of_estimate s ℓ β hpos hβ hscale hM hℓ T h q hq
 
 /-- A supplied finite actual seed carrier yields finite balanced-pair

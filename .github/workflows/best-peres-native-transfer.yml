@@ -75,8 +75,38 @@ jobs:
           import pathlib, re, sys
           t = pathlib.Path(sys.argv[1]).read_text()
           source = pathlib.Path(sys.argv[2]).read_text()
-          expected = set(re.findall(r'^#print axioms ([\w.]+)$', source, re.M))
-          assert len(expected) == 14, expected
+          expected = {
+              'Psc.BestPeresTransfer.estimate_rate',
+              'Psc.BestPeresTransfer.window_mass_le_unmatched',
+              'Psc.BestPeresTransfer.matched_point',
+              'Psc.BestPeresTransfer.tag_diagonal',
+              'Psc.BestPeresTransfer.whole_diagonal_of_window',
+              'Psc.BestPeresTransfer.late_window_bound',
+              'Psc.BestPeresTransfer.whole_target_of_estimate',
+              'Psc.BestPeresTransfer.prefixes_of_incidence',
+              'Psc.BestPeresTransfer.seed_packets_diagonal_of_estimate',
+              'Psc.BestPeresTransfer.seed_hereditarily_productive_of_estimate',
+              'Psc.BestPeresTransfer.terminates_of_finite_seed_of_estimate',
+              'Psc.BestPeresTransfer.repeated_label_tag_control',
+              'Psc.BestPeresTransfer.different_label_tag_control',
+              'Psc.BestPeresTransfer.boundary_mass_control',
+          }
+          requested = re.findall(r'^#print axioms ([\w.]+)
+          actual = {}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", t, re.S):
+              assert name not in actual, name
+              actual[name] = {x.strip() for x in body.split(',') if x.strip()}
+          for name in re.findall(r"'([^']+)' does not depend on any axioms", t):
+              assert name not in actual, name
+              actual[name] = set()
+          assert set(actual) == expected, (expected-set(actual), set(actual)-expected)
+          assert all(v <= {'propext', 'Classical.choice', 'Quot.sound'} for v in actual.values()), actual
+          print('NATIVE_BEST_PERES_STANDARD_ONLY_RECEIPTS', len(actual))
+          PY
+          cd "$root"
+          test -z "$(git status --porcelain)"
+, source, re.M)
+          assert len(requested) == len(expected) == 14 and set(requested) == expected, requested
           actual = {}
           for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", t, re.S):
               assert name not in actual, name
