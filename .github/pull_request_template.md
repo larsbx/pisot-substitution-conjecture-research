@@ -37,3 +37,7 @@ imported/universal distinctions and name the next open quantifier or bridge. -->
 
 <!-- Tests, formal checks, governance, CI. A green workflow is validation of the
 stated contract, not a substitute for the Work shown section. -->
+
+## Repository route preflight
+
+<!-- Link the current-base receipt under docs/route-preflights/; record reused endpoints, parallel work, disposition and exact missing lemma. The separate route-preflight check covers research changes including archives. -->

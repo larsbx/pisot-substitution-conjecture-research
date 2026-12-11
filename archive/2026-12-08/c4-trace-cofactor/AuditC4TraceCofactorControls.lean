@@ -1,0 +1,11 @@
+import C4TraceCofactorControls
+#print axioms Psc.C4TraceCofactorControls.jordan_charpoly
+#print axioms Psc.C4TraceCofactorControls.jordan_pow_roots
+#print axioms Psc.C4TraceCofactorControls.jordan_trace_pow
+#print axioms Psc.C4TraceCofactorControls.repeated_root_control
+#print axioms Psc.C4TraceCofactorControls.empty_cofactor_control
+#print axioms Psc.C4TraceCofactorControls.zero_root_control
+#print axioms Psc.C4TraceCofactorControls.nonmonic_half_control
+#print axioms Psc.C4TraceCofactorControls.shared_root_factor
+#print axioms Psc.C4TraceCofactorControls.shared_root_trace
+#print axioms Psc.C4TraceCofactorControls.shared_root_unbounded

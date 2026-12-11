@@ -1,0 +1,12 @@
+import C4PoweredStrictCofactor
+#print axioms Psc.C4PoweredStrictCofactor.powered_incidence
+#print axioms Psc.C4PoweredStrictCofactor.powered_words
+#print axioms Psc.C4PoweredStrictCofactor.powered_wordMatrix
+#print axioms Psc.C4PoweredStrictCofactor.powered_nonunit
+#print axioms Psc.C4PoweredStrictCofactor.carrier
+#print axioms Psc.C4PoweredStrictCofactor.carrier_nonempty
+#print axioms Psc.C4PoweredStrictCofactor.carrier_incidence
+#print axioms Psc.C4PoweredStrictCofactor.carrier_edge_charpoly
+#print axioms Psc.C4PoweredStrictCofactor.carrier_cofactor
+#print axioms Psc.C4PoweredStrictCofactor.carrier_surplus_unbounded
+#print axioms Psc.C4PoweredStrictCofactor.powered_surplus_unbounded

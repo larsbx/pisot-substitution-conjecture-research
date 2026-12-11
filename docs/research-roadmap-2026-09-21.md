@@ -1,12 +1,64 @@
 # PSC research roadmap — 2026-09-21
 
-**Status.** Updated 23 November 2026. Lean proves the measured real
+## 2026-12-08 current priorities: C4 unit branch
+
+**2026-12-08 current C4 decision (supersedes older nonunit debt lists).** At main `91b65d79104e767d679caa5231a8b85536ae06d9` (#703), the [archived direct nonunit rank-two exclusion](../archive/2026-12-08/c4-nonunit-exclusion/README.md) proves `not_rankTwo_of_nonunit` and `rankTwo_absDet_eq_one` at explicit actual ternary PisotData, bijective inflation, expansion, placed primitivity, irreducible literal rational incidence and ordinary-hull rank hypotheses. This is local archived Lean evidence, not governed promotion or universal C4/PSC. Unit rank two, higher rank, general realization and arbitrary-failure extraction remain. See the [full current endpoint audit and continuation](c4-unit-frontier-and-endpoint-audit-2026-12-08.md) and [repository-first preflight policy](research-route-preflight.md). Retain historical failed/pending receipts and dated plans; do not read them as current mathematical debt.
+
+Prioritize the determinant-independent raw leading-defect / swap-odd cofactor binding, then the equal-weight unit obstruction. Reuse Lemma U/NI, the canonical strict-system wrappers and Mod3Sieve before new algebra. The conditional Twin/ER parity route is an independent shortcut to investigate. Full plan and controls are in the linked audit. BH #139, A1′ #138, labelled productivity #84 and general C4 #461 remain separate. Family k≥2 real-flow for its specified measure and all-invariant-measure two-sided shift, and k=1 published small-trace scope, unchanged. Older dated priorities follow as history.
+
+**Status.** Updated 6 December 2026 for the nonunit rank-two/H4 track (below).
+The family status from 23 November remains: Lean proves the measured real
 translation and actual two-sided symbolic-shift theorems for the literal
 family at `k ≥ 2`, together with uniqueness of its invariant symbolic
 probability and explicit measure transport of the spectral conclusion.
 Universal BH, residual A1′, general C4 and PSC remain open. Independent
 human review is pending; current integration acceptance is tracked separately
 from the recorded local proof acceptance.
+
+## 2026-12-06 current priorities: formally closed H4, remaining C4 inputs
+
+The [full H4 Lean closure](../archive/2026-12-05/h4-edge-sums/README.md)
+discharges the remaining literal `GeometryPathBinding.edgeSums` witness.
+`H4Closure.h4` and `H4Closure.h4_equivariant` identify actual ordinary-hull
+rational Čech H¹ and the Barge–Diamond model, with explicit bijective
+inflation, expanding lengths and actual placed primitivity. No external
+path-sum premise remains. Fresh local pinned Lean replay: 209 audited
+endpoints (63 new, 116 H4 predecessor, 30 collar path). Native H1/AP and
+fresh hosted acceptance remain distinct; no governed proof-bank row is
+changed by this archive. Next bind the H3 dimension formula to the hull
+at its own incidence and ER hypotheses, and derive actual Twin/ER inputs
+from rank two. General recognition, C4, R(4), universal BH, residual A1′
+and PSC remain separate. Keep the prior dated priorities as history.
+
+## 2026-12-05 current priorities (historical): nonunit rank-two and H4
+
+Reviewed base `main@6727b0e8d132e03b316cdc3e245089e41f90c7b5` after #692,
+#691 and #694. The [nonunit rank-two research path](c4-rank-two-research-path-and-foundations-2026-11-30.md) is the detailed dependency surface.
+The literal padded-rectangle factorization (#689) and geometry-to-origin
+binding (#692) exclude the direct nonunit residue **under the named hull
+Twin and EventualRange contracts**. They do not depend on H4 or R(4), and
+do not independently construct the contracts from rank two. Unit cases,
+other coincidence ranks and arbitrary finite-carrier extraction remain separate.
+
+H4's [actual ordinary hull and rational Čech comparison](../archive/2026-12-05/h4-topology/README.md)
+has a complete written argument with primitive expanding recognizable
+substitutions as its scope. The archived Lean development constructs the
+quotient and finite graph of the actual hull, inverse-limit homeomorphism,
+finite-cover Čech theory and its continuity, homotopy and finite-stage
+cellular isomorphism. The one remaining comparison witness is the literal
+path-sum identity of compressed inflation, `GeometryPathBinding.edgeSums`;
+the geometric refinement already exists. Do not assert a kernel-closed H4
+or promote the governed H3-to-hull dimension implication before its proof
+and replay. Recognizability remains an explicit Lean premise. The
+[collar-path repair](../archive/2026-12-05/collar-path/README.md) records
+#694's failed hosted gate and the source-bound local repairs rather than
+equating merge with proof acceptance. #691's tree-phase circle-lift and
+bounded-discrepancy steps retain their separate hypotheses.
+
+Continue universal BH (#139), residual A1′ (#138), and their #84 assembly in
+parallel at the existing scopes. General C4 (#461), Theorem R(4), PSC and
+final independent human validation remain open. No generated claim status
+or proof-bank entry changes on the strength of an archived candidate.
 
 <a id="2026-11-21-current-priorities-family-spectral-endpoint-and-universal-coincidence"></a>
 

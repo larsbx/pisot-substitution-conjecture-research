@@ -1,0 +1,5 @@
+actual selected source build final exit 0 (from empty output, resumed)
+grouped actual audit and final receipt checker exit 0
+six refusal controls exit 0
+tools/verify_all.sh provenance exit 0
+uninterrupted new wrapper not independently rerun

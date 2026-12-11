@@ -1,0 +1,87 @@
+Local fresh H4 replay (2026-12-06 UTC)
+Base cc7d866fbff547b2275e598a8a989c65c7191a2d; source hashes below.
+Lean 4.34.0-rc2 (6a10ac8c22beadecabdbb0919c2b50214762f91d)
+Mathlib 4edb0dbaa3b3cf729d86d1e2f035474d5ae2ac09
+Fresh isolated dependency build: 2240 jobs, success.
+Predecessor: 116 H4 and 30 collar-path standard-axiom endpoint receipts.
+New: 63 named endpoints, standard axioms only, no sorryAx.
+Exact source copies and independent bounded replay checked.
+Local locked native gate blocked by conda package tunnel; not credited.
+Hosted exact-head evidence must be obtained separately.
+
+e3fe2d88a197c01bceac42fa0c39cf17863ebf140cecb4c2fc83aee608aac5f9  AuditEdgeSums.lean
+801f268e4da7f746a520feccd6e211b857904b18f15e64232d6924dd045c7aec  H4AlignedBinding.lean
+b54fc87ec9fdb826d488f2e28b2f845a1d453bbfc2c3b863df3b705020422e8e  H4Closure.lean
+0a13641ca8b2c04454205f942cc6537c08f40b261ccd484d260841a82c0f0e74  H4FlapAlignment.lean
+de47b91c0a76f6ea42d554aa5c8f27cb10a900258386209a26a2aea68656a3f7  H4LiteralWord.lean
+0eb8cd63aa490c39a6ac3e4c176efee8d8dd986cd2ac6cd2e32fa45707ef07bc  H4LocalTrace.lean
+20e50b772b789fc404461b0c2b330d41c7426592c7dc4757330c1185501a5523  H4PartitionAssembly.lean
+edffa09a1f07cc30820d783dc7fa27baa9bce5fff6d4601045b5d36236996661  H4PartitionNaturality.lean
+5469daa9344ef6fab02d3f9ba4a3827dccc71c40bbc68a9d1e89439c9f205f1a  H4TileAlignment.lean
+d73d8ced7793383c72d6e7474deee3fbbb73404da3414727d7c58af2c8e6cd86  replay.sh
+c84095d6fd981e27eeef412bd9603321d77780360f595a12030c2fae0c694967  check_alignment.py
+a4976474138dcc5b2e6eb107c0ff9db7ab968524b871902d9ec6024f4c231200  alignment.expected.txt
+
+'Psc.H4PartitionNaturality.walkSum_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4PartitionNaturality.four_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4PartitionNaturality.overlap_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4PartitionNaturality.partition_walk_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4PartitionNaturality.fourOverlap_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4PartitionNaturality.trace_partition_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4PartitionNaturality.source_vertex_star_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4PartitionNaturality.target_vertex_star_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4PartitionNaturality.uniform_trace_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4PartitionNaturality.uniform_walk_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4PartitionNaturality.uniform_to_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4LiteralWord.word_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4LiteralWord.flap_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4LiteralWord.image_flap_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4LiteralWord.image_sum_eq_bdMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4AlignedBinding.walkSteps_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4AlignedBinding.erasePauses_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4AlignedBinding.literal_subedges_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4AlignedBinding.bindingOfAligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4LocalTrace.project_tile_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4LocalTrace.project_flap_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4LocalTrace.inflated_tile_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4LocalTrace.deform_project_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4LocalTrace.compressed_tile_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4LocalTrace.compressed_tile_flap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4LocalTrace.inflated_flap_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4LocalTrace.compressed_flap_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4LocalTrace.compressed_flap_left_pause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4LocalTrace.compressed_flap_right_pause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4FlapAlignment.mem_starLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4FlapAlignment.times_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4FlapAlignment.label_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4FlapAlignment.flap_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4FlapAlignment.flap_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4FlapAlignment.flap_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4FlapAlignment.alignedFlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4PartitionAssembly.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4PartitionAssembly.erasePauses_append' depends on axioms: [propext]
+'Psc.H4PartitionAssembly.walkSteps_shift' depends on axioms: [propext, Quot.sound]
+'Psc.H4PartitionAssembly.append_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4PartitionAssembly.certAppend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4PartitionAssembly.certPause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4TileAlignment.physical_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4TileAlignment.affineChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4TileAlignment.block_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4TileAlignment.block_no_pauses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4TileAlignment.childChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4TileAlignment.child_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4TileAlignment.left_pause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4TileAlignment.right_pause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4TileAlignment.internalFlapChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4TileAlignment.seamCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4TileAlignment.wordCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4TileAlignment.fullWordCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4TileAlignment.tile_start_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4TileAlignment.tile_end_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4TileAlignment.alignedTile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Closure.geometryBinding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Closure.ordinaryHullH1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Closure.ordinaryHullH1_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Closure.chosenCollar_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Closure.h4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Closure.h4_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]

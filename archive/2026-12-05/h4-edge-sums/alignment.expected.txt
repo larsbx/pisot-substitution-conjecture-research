@@ -1,0 +1,9 @@
+substitutions 1054
+tile_paths 3162
+oriented_target_subedges 43992
+overlapping_interval_prefix_checks 722622
+uniform_assignment_checks 24000
+max_uniform_segments 96
+flap_paths 4838
+distinct_geometric_profiles 45
+negative_controls PASS repeated-occurrence reorder reverse omitted-flap strict-star-boundary

@@ -1,0 +1,14 @@
+Base main 69baf6795ab0dc3bd77e342820bc142b4f38522f; tree e05b838223f7346e139a7f807b7500cafb9e3f53.
+Lean 4.34.0-rc2 commit 6a10ac8c22beadecabdbb0919c2b50214762f91d.
+Mathlib 4edb0dbaa3b3cf729d86d1e2f035474d5ae2ac09.
+StrictLeadingDefectIsolated: exit 0, 17 complete endpoint receipts.
+StrictLiteralBindingIsolated: exit 0, 7 complete endpoint receipts.
+PeriodicForkGateIsolated: exit 0, 6 complete endpoint receipts.
+PowerSumIsolated: exit 0, 9 complete endpoint receipts.
+All four exact generated source inputs byte-compared with the successful local inputs.
+The receipt checker accepts 39 endpoints; only standard Lean axioms.
+Earlier failed power-sum elaboration attempts had missing Archimedean/FloorRing
+and finite-function instances, ambiguous sum inference, and cast/sum rewrites.
+These were repaired; the final exact source and full successful log are archived.
+No full actual-hull build or new hosted verification credited.
+C4ActualPeriodicCounting is source-bound candidate code, not an audited endpoint.

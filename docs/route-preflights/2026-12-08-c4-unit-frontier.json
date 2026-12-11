@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "base": "91b65d79104e767d679caa5231a8b85536ae06d9",
+  "disposition": "redirect",
+  "target": "Reconcile the scoped actual nonunit rank-two exclusion and recover existing unit C4 dependencies; institute repository-first consultation governance.",
+  "decision": "Reuse existing strict-system sector wrappers and written Lemma U/NI/Mod3Sieve before new algebra. Prioritize the raw scattered-count odd-sector adapter and document the independent Twin/ER parity route.",
+  "reuse": "Strict-system reductio register, determinant-independent raw L0, Theorem NI, #702 trace cofactor, #703 exclusion, #701 conditional residue, canonical Galois/Lie/sector endpoints and Mojo occurrence tools.",
+  "missing_lemma": "Determinant-independent arbitrary-degree literal first defect with exact swap-odd cofactor transport and source-bound unit resonance. The realizable equal-weight obstruction remains separate.",
+  "negative_controls": "Unit determinant tensor and incidence resonances, nonzero cubic primitive Lie sector, flat versus swap carriers, reducible/non-Pisot controls, repeated/omitted/reordered children, finite-cap boundaries and historical failed hosted receipts.",
+  "acceptance": "Source-bound standard-axiom Lean receipts and independent ordered-occurrence replay for future mathematical work; for this audit/policy change run synthetic Git tests and the current-base PR gate.",
+  "status_boundary": "No new mathematical theorem or governed promotion, no universal C4 or PSC. Selected source and archived local receipts reviewed; no new Lean build or exhaustive local tree/import audit.",
+  "parallel_review": "Reviewed current main and indexed open C4 PR search (#690 verification-only geometry and #693 historical H4 checkpoint); merged #700–#703. Do not duplicate nonunit Twin/ER; capped indexed search is not exhaustive.",
+  "search_terms": [
+    "unit resonance",
+    "gal_monomial_relation",
+    "strict leading defect",
+    "Degree4Floor",
+    "Theorem NI",
+    "Mod3Sieve"
+  ],
+  "scope": [
+    "docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md",
+    "docs/research-route-preflight.md",
+    "tools/route_preflight.py",
+    "tools/test_route_preflight.py",
+    ".githooks/pre-commit",
+    ".github/workflows/route-preflight.yml",
+    "docs/c4-rank-two-research-path-and-foundations-2026-11-30.md",
+    "docs/research-roadmap-2026-09-21.md",
+    "docs/proof-ladder.md",
+    "docs/claim-status-and-source-map-2026-09-13.md",
+    "README.md",
+    "README.llm.txt",
+    "AGENTS.md",
+    "docs/research-evidence-policy.md",
+    ".github/pull_request_template.md",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/c4-rank-two-wall-2026-11-16.md",
+        "needle": "Theorem NI",
+        "finding": "Existing written swap-odd resonance route is stronger than the flat-carrier criterion."
+      },
+      {
+        "path": "docs/c4-reductio-lemmas-2026-11-07.md",
+        "needle": "StrictComponent.closed_walk_sign",
+        "finding": "Existing strict-system wrappers discharge the appropriate low-degree structural premises."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "docs/proof-bank.md",
+        "needle": "Psc.Degree4Floor.theoremA_of_primitive",
+        "finding": "Canonical sector inventory identifies the quartic gauge restriction and reuse dependencies."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-08/c4-nonunit-exclusion/C4RankTwoNonunitExclusion.lean",
+        "needle": "rankTwo_absDet_eq_one",
+        "finding": "Rank two implies integral determinant absolute one at exact retained actual-hull scope."
+      },
+      {
+        "path": "archive/2026-12-07/c4-strict-leading-defect/README.md",
+        "needle": "nonunit norm separation",
+        "finding": "The refreshed coherent-label route uses nonunit coprimality and cannot simply transfer to units."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Targeted literature stop/go check",
+        "finding": "Retain the external literature gate; add an internal current repository consultation prerequisite."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/defect_degree.mojo",
+        "needle": "DEGREE_FIVE_PLUS",
+        "finding": "Canonical streaming counts cover through four; five-plus is not a degree bound or existence certificate."
+      }
+    ]
+  }
+}

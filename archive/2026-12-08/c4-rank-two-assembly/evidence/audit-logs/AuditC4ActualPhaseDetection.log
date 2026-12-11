@@ -1,0 +1,5 @@
+'Psc.C4ActualPhaseDetection.eigenphaseDetectsRP_of_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualPhaseDetection.fibre_iff_RP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualPhaseDetection.noSmallDenseShift_rankTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualPhaseDetection.rankTwoStackHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4ActualPhaseDetection.rankTwo_binding' depends on axioms: [propext, Classical.choice, Quot.sound]

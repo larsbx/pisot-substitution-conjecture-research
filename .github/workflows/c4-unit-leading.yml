@@ -1,0 +1,101 @@
+name: C4 unit leading-defect replay
+
+on:
+  pull_request:
+    paths:
+      - 'archive/2026-12-08/c4-unit-leading/**'
+      - 'kernel/tests/test_c4_unit_leading.mojo'
+      - '.github/workflows/c4-unit-leading.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: Pinned unit L0 and odd cofactor kernel audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pin exact revision and Lean
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          ./tools/setup_lean.sh --toolchain-only
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build upstream import closure, then fresh source-bound replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          fresh="$(mktemp -d)"
+          trap 'rm -rf "$fresh"' EXIT
+          project="$fresh/proof/PscVerif"
+          python3 tools/make_proof_bank.py --check --prepare-audit-workspace "$project"
+          cd "$project"
+          for name in ${!LEAN_@} ${!LAKE_@} ${!MATHLIB_CACHE_@}; do unset "$name"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          export MATHLIB_CACHE_DIR="$fresh/cache"
+          export MATHLIB_CACHE_GET_URL="https://cache.mathlib.org/mathlib4-master"
+          pin="$(cat lean-toolchain)"
+          elan run "$pin" lake --no-cache env true
+          python3 - "$root" "$fresh" <<'PY'
+          import pathlib, sys
+          sys.path.insert(0, str(pathlib.Path(sys.argv[1]) / "tools"))
+          from make_proof_bank import check_pins
+          check_pins(pathlib.Path(sys.argv[2]), require_packages=True)
+          PY
+          mapfile -t imports < <(sort -u "$root/archive/2026-12-08/c4-trace-cofactor/mathlib-imports.txt" "$root/archive/2026-12-08/c4-unit-leading/mathlib-imports.txt")
+          RAYON_NUM_THREADS=2 elan run "$pin" lake --no-cache exe cache get "${imports[@]}"
+          cd "$root"
+          bash archive/2026-12-08/c4-unit-leading/replay.sh "$project" "$RUNNER_TEMP/c4-unit-leading-receipts"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c4-unit-leading-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/c4-unit-leading-receipts
+          if-no-files-found: error
+  literal:
+    name: Mojo literal occurrence and independent exact controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: prefix-dev/setup-pixi@v0.9.1
+        with:
+          manifest-path: kernel/pixi.toml
+      - name: Execute canonical bounded regressions, then independent oracle
+        shell: bash
+        run: |
+          set -euo pipefail
+          receipts="$RUNNER_TEMP/c4-unit-literal-receipts"
+          mkdir -p "$receipts"
+          git rev-parse HEAD HEAD^{tree} > "$receipts/revision.txt"
+          sha256sum kernel/tests/test_c4_unit_leading.mojo archive/2026-12-08/c4-unit-leading/check_controls.py > "$receipts/source.sha256"
+          (cd kernel && pixi run --locked mojo --version && pixi run --locked mojo run -I . tests/test_c4_unit_leading.mojo) | tee "$receipts/mojo.log"
+          (cd kernel && pixi run --locked mojo run -I . tests/test_c4_recurrent_flat_exits.mojo) | tee "$receipts/flat.log"
+          python3 archive/2026-12-08/c4-unit-leading/check_controls.py | tee "$receipts/oracle.log"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c4-unit-literal-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/c4-unit-literal-receipts
+          if-no-files-found: error

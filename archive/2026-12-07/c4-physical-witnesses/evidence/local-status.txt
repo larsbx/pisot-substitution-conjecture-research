@@ -1,0 +1,12 @@
+PathSelectionIsolated: recorded exit 0, complete exact endpoints.
+LengthCoordinatesIsolated and GridRefinementIsolated: complete successful
+named axiom outputs; no errors or sorry declarations; fail-closed checker
+accepted all 15 and 2 endpoints after environment restart. The prior
+command session's final exit lines were not retained by the restart.
+Fresh one-command isolated replay is supplied separately.
+Full real stack/strict assembly: not locally certified.
+Continuation: both formerly interrupted exit-status observations were
+replayed from the same generated SHA-256 inputs, with explicit exit 0
+for LengthCoordinatesIsolated and GridRefinementIsolated. Both complete
+fresh stdout/stderr logs are byte-identical to the archived logs. Thus
+all three isolated compilation groups have recorded exit 0.

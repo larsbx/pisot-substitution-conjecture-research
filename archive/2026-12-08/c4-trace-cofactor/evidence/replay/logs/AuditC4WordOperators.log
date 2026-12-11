@@ -1,0 +1,3 @@
+'Psc.C4WordOperators.edgeOp_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4WordOperators.edgeOp_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4WordOperators.collar_corrector_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,4 +1,59 @@
-PSC AGENT PRIORITY ADDENDUM — 2026-11-23 (current source reconciliation)
+PSC AGENT PRIORITY ADDENDUM — 2026-12-08 (C4 unit frontier)
+===============================================================
+Reviewed main: 91b65d79104e767d679caa5231a8b85536ae06d9 (#703).
+Read docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md and the current C4
+roadmap before new work. Actual nonunit rank-two exclusion and the unit
+determinant corollary have archived scoped Lean receipts; do not duplicate
+the completed nonunit Twin/ER construction. Reuse StrictSystem sector
+wrappers, Lemma U/NI, Mod3Sieve and actual trace cofactor. Next: raw
+determinant-independent leading defect plus swap-odd binding; then the
+equal-weight unit obstruction or independent Twin/ER parity route.
+Higher rank, arbitrary-failure extraction, general C4/PSC stay open.
+Prior dated priority addenda below are historical where superseded.
+Before new routes consult current repository, open PRs, canonical proof bank,
+archives and controls and record docs/route-preflights/ receipt. See
+docs/research-route-preflight.md and AGENTS.md.
+
+PSC AGENT PRIORITY ADDENDUM — 2026-12-06 (H4 formal closure candidate)
+=======================================================================
+Reviewed main: cc7d866fbff547b2275e598a8a989c65c7191a2d (merged #695).
+Read archive/2026-12-05/h4-edge-sums/README.md and roadmap December 6.
+H4Closure.geometryBinding supplies GeometryPathBinding.edgeSums on every
+literal source edge; H4Closure.h4 and H4Closure.h4_equivariant give the
+actual ordinary-hull rational Cech identification without a path witness.
+Explicit bijective inflation, finite alphabet, expansion and actual placed
+primitivity remain. Fresh pinned local Lean: 63 + 116 + 30 audited
+endpoints, standard axioms only. Retain the unchanged native H1/AP job and
+fresh hosted acceptance; no proof-bank/governance promotion by this archive.
+Proceed on C4's actual rank-two Twin/ER construction and H3-to-hull
+consumer under their own assumptions; no universal C4, R(4), BH, A1-prime
+or PSC result follows. Earlier dated H4 debt statements below are historical.
+
+PSC AGENT PRIORITY ADDENDUM — 2026-12-05 (nonunit rank-two / H4)
+=======================================================================
+Reconciled base: main@6727b0e8d132e03b316cdc3e245089e41f90c7b5, after
+#692, #691 and #694. Read the new December 5 roadmap section and
+docs/c4-rank-two-research-path-and-foundations-2026-11-30.md section 13.
+The direct nonunit padded-rectangle exclusion now composes literal
+factorization with actual rectangle-origin geometry under named Twin and
+EventualRange inputs. Do not require R(4) or H4 for that route, and do not
+derive Twin/ER or general C4 from the conditional exclusion.
+The archived H4 topology continuation constructs actualStageIso and the
+stationary hull Cech limit; use the named GeometryPathBinding.edgeSums as
+the remaining geometric cochain obligation, not an assumed hull/model
+isomorphism. General recognizability is a written published import, still
+an explicit bijective-inflation premise in Lean. Reuse exact positive open
+collars, legal-flap endpoints and the literal compressed paths. The #694
+collar and H4 collar commute via H4CollarInterop.sameCollar_bond; the tile
+and flap ramps agree with the H4 parameter charts. Repair and replay the
+#694 archived declarations rather than treating its merge as a green gate.
+Read archive/2026-12-05/h4-topology/README.md for exact candidate evidence
+and replay, archive/2026-12-05/collar-path/README.md for the hosted failure
+and local repair, and the dated ledger for the status boundary. No H4
+proof-bank promotion, unconditional C4, R(4), universal BH/A1-prime or PSC
+claim; all older dated paragraphs below are historical where superseded.
+
+PSC AGENT PRIORITY ADDENDUM — 2026-11-23 (historical source reconciliation)
 =======================================================================
 Reconciled base: main@b479faf1677e891d658ba24fd2aa654ddc5948ce, including
 #650 and #652. This integration adds #653's literal symbolic spectrum and

@@ -1,0 +1,10 @@
+'Psc.C4PartitionSeams.cut' does not depend on any axioms
+'Psc.C4PartitionSeams.cut_end' depends on axioms: [propext]
+'Psc.C4PartitionSeams.cut_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PartitionSeams.cut_succ' depends on axioms: [propext]
+'Psc.C4PartitionSeams.slice_block' depends on axioms: [propext, Quot.sound]
+'Psc.C4PartitionSeams.slice_in_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PartitionSeams.bad_piece_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PartitionSeams.exists_two_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PartitionSeams.crossing_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PartitionSeams.boundary_touch_control' depends on axioms: [propext]

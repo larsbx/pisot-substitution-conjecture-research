@@ -1,8 +1,47 @@
 # Nonunit rank two: the open research path and the Lean foundations it needs
 
+## December 8 current roadmap: unit frontier after #703
+
+**2026-12-08 current C4 decision (supersedes older nonunit debt lists).** At main `91b65d79104e767d679caa5231a8b85536ae06d9` (#703), the [archived direct nonunit rank-two exclusion](../archive/2026-12-08/c4-nonunit-exclusion/README.md) proves `not_rankTwo_of_nonunit` and `rankTwo_absDet_eq_one` at explicit actual ternary PisotData, bijective inflation, expansion, placed primitivity, irreducible literal rational incidence and ordinary-hull rank hypotheses. This is local archived Lean evidence, not governed promotion or universal C4/PSC. Unit rank two, higher rank, general realization and arbitrary-failure extraction remain. See the [full current endpoint audit and continuation](c4-unit-frontier-and-endpoint-audit-2026-12-08.md) and [repository-first preflight policy](research-route-preflight.md). Retain historical failed/pending receipts and dated plans; do not read them as current mathematical debt.
+
+### December 9 archived unit first-layer candidate
+
+The [unit leading-defect archive](../archive/2026-12-08/c4-unit-leading/README.md) supplies the determinant-independent raw ordered first-layer identity and literal occurrence binding; actual swap-odd transport through the unsigned Parikh kernel; and exact arbitrary-degree cubic unit torsion and powered incidence resonance (including determinant sign). It composes the existing actual periodic-count and cofactor results conditionally on both legal tracks, positive power and periodic top-track injection. The remaining unit spectral sectors are 3m and 3m+1 for flat carriers with the stated sign test, and 3m for swap-closed carriers. The [fresh exact-revision replay](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/48278392033) at `9826ee534dc925c21c99de7669055717b846c35d` passed the named kernel receipts (119 in the new audit, 206 predecessors) and canonical Mojo plus independent exact controls. It supersedes the lost earlier local objects; see the archive for the original failed proof-bank-index attempt and repaired evidence. No governed promotion. Next use the existing degree-three Lie/determinant sector, degree-four gauge restrictions, degree-five reciprocal-root cofactor and actual geometry/fork endpoints; do not infer that rank two gives these strict carrier/injectivity hypotheses. See also the [primary-source stop/go](c4-unit-leading-stop-go-2026-12-08.md).
+
+### Reuse before new algebra
+
+The November 7 reductio register already discharges the normalized strict-system hypotheses for degrees 2–4. Reuse `StrictSystem.deg2_sector`, `StrictSystem.deg23_iii`, `StrictSystem.sieve4`, `StrictComponent.theoremA`, `closed_walk_sign` and `no_strictComponent_deg4_of_hasBothSigns`; see [reductio register](c4-reductio-lemmas-2026-11-07.md). The November 16 [rank-two wall](c4-rank-two-wall-2026-11-16.md) already contains written Lemma U and Theorems TT/NI/W, including the swap-odd strengthening. Reuse [Mod3Sieve](c4-multidegree-spectral-sieve.md), GaloisOrbit, WeightModulus, SectorBridge, Lie3/LieWeights/Lie5, Degree5Transport and Degree5Completion. The weak Perron-bound sieve is not exact torsion resonance; flat and swap-symmetric carriers must remain distinct.
+
+### Ordered next obligations
+
+1. Bind the determinant-independent raw scattered-subword first defect to actual ordered `red` children, with full multiplicity. The raw product of (1+X_a) gives the tensor identity at the first differing degree; #700's nonunit coherent-label lift is not available at unit resonance. Preserve the distinction from refreshed labels.
+2. Kernel-certify existing Lemma U (arbitrary degree, both cubic Galois groups, positive powers) and NI's actual swap-even/odd cofactor transport using #702 trace/cofactor and Kronecker endpoints. Flat periodic injection permits degree 3m or 3m+1 resonance; under actual swap-symmetry the defect quotient is odd, so periodic top-track injectivity leaves only equal weights at degree 3m. Any forbidden spectrum yields a periodic collision only at the stated actual counting/geometry scope.
+3. Degree 3: attack the realizable two-dimensional determinant eigenspace. Degree 4: use existing gauge/anti-gauge cycle restrictions to force an incompatible literal occurrence walk. Degree 5: transport the reciprocal-root quotient to the unsigned cofactor before trace counting. Higher equal-weight sectors remain; no bound r<=5.
+4. In parallel, #701's conditional Twin/ER parity residue is already available. A unit rank-two determinant-parity or independent Twin/ER route suffices; do not assume #702's nonunit interval/fork results extend. Retain H4, actual phase detection and tree-phase tools at their respective scopes.
+5. Independently bind actual stable fork/ordered-pair recovery, arbitrary-failure extraction, #461's labelled newborn Sync_+/Sync_- or stronger strict exclusion, higher rank and general realization. Keep #84, #138, #139 and the family results distinct.
+
+Acceptance: exact-revision Lean standard-axiom receipts, actual repeated/omitted/reordered occurrence controls, unit determinant ±1, nonzero degree-three primitive tensor and degree-four resonance, both Galois types, flat/swap and reducible/non-Pisot controls; no new geometric premise hidden as a lemma. Record stop/go after current-repository and external primary-literature consultation. See the detailed audit for source endpoints and exact replay scope.
+
+### Historical roadmap below
+
+
 **Status:** Planning note. It separates the mathematics that is still open from the
 formalization debt behind the written proofs, and fixes the order in which the Lean
 foundations are built. No governed claim changes. C4 and PSC remain open.
+
+**Historical snapshot (2026-12-06):** See §14 for the locally kernel-verified
+end-to-end H4 closure with explicit bijective inflation; the former
+`GeometryPathBinding.edgeSums` formal debt is discharged. Hosted gate
+acceptance and governance are separate. C4's named Twin/ER inputs remain.
+
+**Historical snapshot (2026-12-05):** §§1–12 record the earlier research
+increments. The direct nonunit padded-rectangle route is now conditionally
+excluded by #689/#692, without H4 or R(4), retaining the named Twin and
+EventualRange inputs. H4 has a written argument and a compiled actual-hull
+and cofinal finite-stage comparison; its last Lean path-sum witness remains
+open. See §13 for the exact current dependencies, #694 replay repair, and
+status. Do not read the older "not started" and model-only statements as
+current evidence of absence of these archived candidate components.
 
 Starting revision: `main@b81eb03c`, with the classification and hull Theorem R of this
 branch.
@@ -154,15 +193,19 @@ endpoint and what it does not settle.
 4. **Connect H3 to Theorem R's dimension input.** *Done in the model (§10); the presentation of `S` is built (§11), and primitivity gives connectivity of the complex (§12).* State the §2 debt row
    (`dim H¹ = 3 + β₁(ER)`, behind `EventualRange.cycle`) for `BDH1`, and derive the `cycle`
    field from it in the model. The hull statement still waits on H4.
-5. **H4** (research-scale). Anderson–Putnam: the hull as an inverse limit of the
-   Barge–Diamond complexes, and continuity of Čech cohomology. Needs an inverse-limit
-   presentation of the existing hull and Čech cohomology over `ℚ`, neither of which exists
-   in Mathlib; scope a feasibility note before any Lean.
+5. **H4.** *Advanced in §13.* The actual ordinary hull inverse-limit homeomorphism,
+   finite-cover rational Čech theory and continuity, exact finite graph comparison and
+   geometric refinement exist in the archived Lean candidate. Construct the remaining
+   `GeometryPathBinding.edgeSums` from the literal compressed paths and bind the
+   inflation-equivariant consumer; retain explicit recognition and replay before promotion.
 6. **C4** (research-scale). Lemma 13's existence and uniqueness from coincidence rank two,
    through Barge's structure theory (Theorem 12, the stack relation, Theorem T). Scope a
    feasibility note first, as for H4.
-7. **The research problem of §1.** Unchanged. Steps 1–4 make direction 2 (the cohomological
-   obstruction) statable in Lean against the model; they do not advance it.
+7. **The research problem of §1.** Steps 1–4 make the cohomological obstruction statable in
+   the model. The direct #689/#692 route now excludes the original nonunit rectangle
+   under its named inputs. Derive the actual Twin/EventualRange contracts from rank two
+   for the unconditional target; the independent cohomological route retains its
+   signed-action, phase and R(4) obligations.
 
 Non-claims: none of these steps is started; no claim status, proof-bank entry or PSC status
 changes with this section.
@@ -188,6 +231,12 @@ binding also passes all eight endpoints in a local dependency-slice kernel repla
 unmodified-source hosted spectral replay remains pending (the local full build was killed in
 the older LieWeights dependency). The original incidence, Twin and EventualRange inputs remain
 explicit. No proof-bank promotion, H4/C4 closure, R(4) derivation or universal PSC result is asserted.
+The [determinant discharge](../archive/2026-12-02/padded-obstruction/residue-assembly.md) (2026-12-08) builds on
+that consumer. Theorem R's even determinant and an irreducible incidence give `|det| ≥ 2`, so
+`no_rank_two_residue` needs only `Twin` and `EventualRange`. The combinatorial fields of `EventualRange`
+(Lemma 7(2) as the left/right projections, injective incidence cochain, cycle⇔dimension) are #702's
+[`C4EventualRangeProjections`](../archive/2026-12-08/c4-rank-two-assembly/C4EventualRangeProjections.lean).
+On this route `Twin` and `EventualRange` remain inputs.
 
 ## 8. Fourth increment: H3 in relative form, the Fibonacci limit
 
@@ -300,3 +349,77 @@ Not done, and not claimed:
 - **H4.** The Čech identification follows the archived plan and is not formalized.
 - **C4 and the residue** are unchanged.
 
+## 13. December 5 continuation: the H4 hull–Čech comparison
+
+Starting revision: `main@ee096d1dc5621d94254790148fea129173d55afe`.
+Reconciled revision: `main@6727b0e8d132e03b316cdc3e245089e41f90c7b5`
+(#691 and #694 merged without changes to the governed H4 dependencies).
+The earlier geometry entry's hosted-pending qualification is historical:
+#692 was merged after all 33 pull-request workflows succeeded, including
+the unmodified spectral candidate replay and Mojo-first rectangle control.
+It excludes the direct nonunit residue only under its explicit Twin and
+EventualRange inputs; it does not supply H4.
+
+The [H4 comparison note](../archive/2026-12-05/h4-topology/README.md) gives
+the written source-bound identification for primitive expanding length
+substitutions with bijective inflation, including the complete finite-graph
+star-cover and oriented-path argument. It applies the published
+Barge–Diamond comparison, rather than asserting a novel theorem. The
+archived Lean continuation now constructs the compact Hausdorff collar
+quotient; its ordinary-hull inverse-limit homeomorphism; exact legal
+tile/flap graph realization and endpoint gluing; rational Čech H¹ from
+finite-cover nerve cocycles; stationary continuity, homotopy invariance,
+actual inflated-cell image formulas, and the cellular subdivision and
+nerve algebras. The concrete cofinal star covers and their exact
+refinement cochain sums now give `actualStageIso`: the cellular H¹ of the
+finite graph really is the Čech H¹ of the geometric approximant. It also
+transports the actual inflation pullback and Theorem R's cycle threshold
+via `FiniteStageComparison`.
+
+The #694 [collar projection and clipped-path candidate](../archive/2026-12-05/collar-path/README.md)
+had a failed hosted replay (run 47574947619, job 145846021661) after
+2,230 prerequisite jobs. The repair separates the candidate load path
+from the governed source tree, uses explicit quotient construction,
+noncomputable real ramps and the existing rational list-sum cast. All 30
+named collar-path receipts and 116 H4 receipts pass the pinned local replay.
+`H4CollarInterop.sameCollar_bond` identifies the two actual quotient maps
+and their geometric inflation; `tileRamp_eq_compressed` and
+`flapRamp_eq_seam` bind the two path parameterizations. Exact hosted
+verification of the resulting head remains distinct from local acceptance.
+
+The remaining **formal** H4 requirement is the elementary edgewise sum
+identity `GeometryPathBinding.edgeSums` for the literal oriented paths
+of compressed inflation. The existence of a suitable uniform geometric
+refinement and the finite-stage isomorphism are already constructed;
+`comparisonOfGeometryPaths` and `h4OfGeometryPaths_equivariant` bind the
+remaining identity to H4. The mathematical argument, using a common
+nonuniform path-aligned refinement, is recorded in the note. Until that
+Lean witness is compiled
+and the package passes its fresh hosted replay, the governed H4 status
+is unchanged. General recognition is still a written published import;
+the Lean hull inverse-limit endpoint retains bijective inflation. H3's
+nonsingularity and ER connectivity, the named Twin/EventualRange inputs,
+R(4), C4 and PSC remain distinct obligations. No proof-bank entry or
+governed claim is changed.
+
+
+
+## 14. December 6: end-to-end formal H4 closure
+
+[Complete source and replay](../archive/2026-12-05/h4-edge-sums/README.md)
+discharges step 5's `GeometryPathBinding.edgeSums` for all source edges
+using actual placed-child and legal seam traces, with ordered partitions
+and exact cochain sums. `H4Closure.h4` and `H4Closure.h4_equivariant`
+choose the small collar internally; their only substitution premises are
+the finite nonempty alphabet, positive length data, expanding inflation,
+placed primitivity and bijective inflation. The proof passes pinned local
+Lean with 63 new standard-axiom receipts and the unchanged 116 + 30
+predecessor receipts. Earlier statements of pending H4 are historical.
+Fresh hosted replay and native H1/AP acceptance remain separate from local
+kernel acceptance and governed registration.
+
+Step 4's actual-hull dimension transport can now use H4 under its exact
+recognition premise together with H3's incidence and ER hypotheses.
+Step 6 (actual rank-two Twin/ER construction), other coincidence ranks,
+unit cases, general C4, R(4) and PSC remain open. No general recognition
+theorem or proof-bank promotion is asserted.

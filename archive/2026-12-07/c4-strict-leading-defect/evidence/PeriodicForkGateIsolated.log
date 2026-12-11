@@ -1,0 +1,12 @@
+/workspace/scratch/4eba2cc76531/strict-replay/fork-final/PeriodicForkGateIsolated.lean:65:8: warning: Variable name `T` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _T
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Psc.C4PeriodicForkGate.fixed_count_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PeriodicForkGate.trace_surplus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PeriodicForkGate.noninjective_of_trace_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PeriodicForkGate.fork_of_noninjective_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4PeriodicForkGate.top_injective_of_unique' does not depend on any axioms
+'Psc.C4PeriodicForkGate.redundant_pair_control' depends on axioms: [propext, Classical.choice, Quot.sound]
