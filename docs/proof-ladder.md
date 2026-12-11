@@ -588,3 +588,7 @@ for the exact next obligation and verification gates.
 ### December 6 H4 formal closure candidate
 
 The [end-to-end local Lean closure](../archive/2026-12-05/h4-edge-sums/README.md) supplies the literal `GeometryPathBinding.edgeSums` field using actual placed-word geometry and strictly ordered path partitions for every tile and legal flap. At the explicit primitive expanding recognizable scope, `H4Closure.h4` and `H4Closure.h4_equivariant` require no remaining path certificate. Explicit bijective inflation is retained. The previous paragraph records the historical December 5 checkpoint; fresh hosted acceptance and governed registration are not conflated with local kernel closure. No general C4, rank-two, R(4), BH, A1′ or PSC promotion.
+
+### December 10 raw degree-three binding
+
+The [raw degree-three archive](../archive/2026-12-10/c4-raw-degree-three/README.md) identifies #705's literal first layer with the canonical defect degree and `K₃`, and derives from `StrictSystem.deg23_iii` that the actual ordered occurrence operator satisfies `D₃ N = det M · D₃` with `1 ≤ rank D₃ ≤ 2`, for any determinant and without swap closure or periodic injectivity. The two-dimensional determinant sector is nonempty for unit fixtures and is not excluded; a realizability input is the next degree-three obligation, alongside the degree-four sign and degree-five cofactor routes. No C4, rank-two or PSC promotion.

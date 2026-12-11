@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+  "base": "e5c0b59dd231dad9740a49978acd610ef7084f3d",
   "disposition": "extend",
   "target": "Extend literal determinant-two family canonical pure discrete spectrum and unique invariant probability to k \u2265 1.",
   "decision": "Reuse the proved square certificate at k=1, explicitly bind its factors to the literal substitution via injective letter encoding and parity; retain the existing finite tile-chain/solenoid route, not the narrower origin-cycle proof. The exact-head archive gate failed on the unchanged December 7 phase source; select the already reviewed December 8 repaired phase source via a new live replay wrapper, retaining the original script and historical digests.",
@@ -9,7 +9,7 @@
   "negative_controls": "Unproductive identity, delayed k=2 immediate exit, k=0 refused, probability without invariance and invariance without probability, no claim about narrower origin cycles at k=1.",
   "acceptance": "Exact pinned Lean clean build and both endpoint types plus recursive axiom report; do not declare closure on uncompiled evidence.",
   "status_boundary": "Family only; no general PSC claim; historical receipts remain unchanged; no k=1 classification of shifted radix cycles. Primary literature: BSW arXiv 1107.3598 Cor 3.3; Sirvent\u2013Solomyak Cor 5.2; KLOSW arXiv 2405.05279 Lemma 8 provides context only; no external theorem axiom.",
-  "parallel_review": "Fetched exact main 25d3a971; searched open PRs for parameter family, no matches returned. Whole tracked tree searched for literal balanced family, existing k=1 certificates and endpoint guards; existing square-certificate route is reusable rather than a new computation.",
+  "parallel_review": "Refreshed against exact main e5c0b59 after merged PR #707. That change adds an independent raw degree-three archive and four proof-ladder lines; it does not alter the parameter-family Lean sources, canonical endpoints, indexed square certificate, or family workflows. The only textual overlap was the additive side-notes ledger, resolved by retaining both entries. Whole tracked tree was rescanned for the literal balanced family, existing k=1 certificates and endpoint guards; the existing square-certificate route remains reusable rather than a new computation.",
   "search_terms": [
     "C4ParameterFamilyCarrier",
     "full_factor_termination",
