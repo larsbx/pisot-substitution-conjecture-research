@@ -1,0 +1,88 @@
+name: Native Best-Peres constructive transfer replay
+
+on:
+  push:
+    branches: [research/best-peres-native-transfer-20261211]
+  pull_request:
+    paths:
+      - 'archive/2026-12-11/best-peres-native-transfer/**'
+      - '.github/workflows/best-peres-native-transfer.yml'
+      - 'docs/route-preflights/best-peres-native-transfer-2026-12-11.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  consultation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Whole tracked-tree consultation
+        env:
+          BASE: 24ff9f83aaca0f163a50e3f2dbad264e741d058f
+        run: |
+          set -euo pipefail
+          python3 tools/route_preflight.py scan --base "$BASE" 'Best–Peres' 'Best-Peres' 'tagged' 'sum_digitPacket_mass' 'sum_intervalMass_word' 'mark_uninflate' 'overlapping_parent' 'inflate_interval_bounds' 'packet_path_lift' 'HereditarilyProductive' 'density one' 'noncommon' 'physicalLength_take' 'PhysicalLength' 'strict overlap'
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Pin exact revision and prepare isolated source
+        if: ${{ hashFiles('archive/2026-12-11/best-peres-native-transfer/BestPeresTransfer.lean') != '' }}
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          ./tools/setup_lean.sh --toolchain-only
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Replay native adapter from pinned source and audit endpoint axioms
+        if: ${{ hashFiles('archive/2026-12-11/best-peres-native-transfer/BestPeresTransfer.lean') != '' }}
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          fresh="$(mktemp -d)"
+          trap 'rm -rf "$fresh"' EXIT
+          project="$fresh/proof/PscVerif"
+          python3 tools/make_proof_bank.py --check --prepare-audit-workspace "$project"
+          cd "$project"
+          for name in ${!LEAN_@} ${!LAKE_@} ${!MATHLIB_CACHE_@}; do unset "$name"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          export MATHLIB_CACHE_DIR="$fresh/cache"
+          export MATHLIB_CACHE_GET_URL="https://cache.mathlib.org/mathlib4-master"
+          pin="$(cat lean-toolchain)"
+          elan run "$pin" lake --no-cache env true
+          python3 - "$root" "$fresh" <<'PY'
+          import pathlib, sys
+          sys.path.insert(0, str(pathlib.Path(sys.argv[1]) / "tools"))
+          from make_proof_bank import check_pins
+          check_pins(pathlib.Path(sys.argv[2]), require_packages=True)
+          PY
+          RAYON_NUM_THREADS=2 elan run "$pin" lake --no-cache exe cache get
+          elan run "$pin" lake --no-cache build PscVerif.OccurrenceMass PscVerif.OccurrenceAncestry PscVerif.QuantifierBinding
+          cp "$root/archive/2026-12-11/best-peres-native-transfer/BestPeresTransfer.lean" BestPeresTransfer.lean
+          test -z "$(grep -nE '^\s*(axiom|opaque)\s|\b(sorry|admit|sorryAx|native_decide)\b' BestPeresTransfer.lean || true)"
+          elan run "$pin" lake --no-cache env lean BestPeresTransfer.lean | tee "$RUNNER_TEMP/best-peres-native-transfer.log"
+          python3 - "$RUNNER_TEMP/best-peres-native-transfer.log" <<'PY'
+          import pathlib, re, sys
+          t = pathlib.Path(sys.argv[1]).read_text()
+          expected = {x.strip() for x in pathlib.Path(sys.argv[1]).parent.joinpath("expected").read_text().splitlines() if x.strip()} if pathlib.Path(sys.argv[1]).parent.joinpath("expected").exists() else set()
+          actual = {}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", t, re.S):
+              actual[name] = {x.strip() for x in body.split(',') if x.strip()}
+          assert actual and all(v <= {'propext', 'Classical.choice', 'Quot.sound'} for v in actual.values()), actual
+          assert len(actual) >= 4, actual
+          print('NATIVE_BEST_PERES_STANDARD_ONLY_RECEIPTS', len(actual))
+          PY
+          cd "$root"
+          test -z "$(git status --porcelain)"
