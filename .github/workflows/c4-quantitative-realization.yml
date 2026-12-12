@@ -1,0 +1,202 @@
+name: C4 quantitative realization replay
+
+on:
+  pull_request:
+    paths:
+      - 'archive/2026-12-12/c4-quantitative-realization/**'
+      - 'archive/2026-12-11/best-peres-native-transfer/**'
+      - 'archive/2026-12-11/best-peres-reverse-quantitative/**'
+      - 'docs/c4-quantitative-realization-2026-12-12.md'
+      - 'proof/PscVerif/**'
+      - 'tools/setup_lean.sh'
+      - 'tools/make_proof_bank.py'
+      - '.github/workflows/c4-quantitative-realization.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'archive/2026-12-12/c4-quantitative-realization/**'
+      - 'archive/2026-12-11/best-peres-native-transfer/**'
+      - 'archive/2026-12-11/best-peres-reverse-quantitative/**'
+      - 'docs/c4-quantitative-realization-2026-12-12.md'
+      - 'proof/PscVerif/**'
+      - 'tools/setup_lean.sh'
+      - 'tools/make_proof_bank.py'
+      - '.github/workflows/c4-quantitative-realization.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  BASE: 5c0212065a09741529cd8c1d6b4d6f6e497bbf83
+  EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+  ARCHIVE: archive/2026-12-12/c4-quantitative-realization
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  source-bound:
+    name: Fresh Lean quantitative realization and recursive axiom replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bind exact revision and provision Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          git merge-base --is-ancestor "$BASE" HEAD
+          test -z "$(git status --porcelain)"
+          git diff --exit-code "$BASE" HEAD -- proof/PscVerif/lean-toolchain proof/PscVerif/lakefile.toml proof/PscVerif/lake-manifest.json
+          ./tools/setup_lean.sh --toolchain-only
+          echo "${ELAN_HOME:-$HOME/.elan}/bin" >> "$GITHUB_PATH"
+      - name: Plan exact source dependency closure and retrieve only external Mathlib artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          src="$root/$ARCHIVE"
+          out="$RUNNER_TEMP/c4-quantitative-realization-lean"
+          fresh="$(mktemp -d)"
+          trap 'rm -rf "$fresh"' EXIT
+          mkdir -p "$out"
+          git rev-parse HEAD HEAD^{tree} > "$out/revision.txt"
+          project="$fresh/proof/PscVerif"
+          python3 tools/make_proof_bank.py --check --prepare-audit-workspace "$project"
+          cd "$project"
+          for name in ${!LEAN_@} ${!LAKE_@} ${!MATHLIB_CACHE_@}; do unset "$name"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          export MATHLIB_CACHE_DIR="$fresh/cache"
+          export MATHLIB_CACHE_GET_URL="https://cache.mathlib.org/mathlib4-master"
+          pin="$(cat lean-toolchain)"
+          elan run "$pin" lake --no-cache env true
+          lean_bin="$(elan which lean)"
+          packages="$project/.lake/packages"
+          python3 - "$root" "$fresh" <<'PY'
+          import pathlib, sys
+          sys.path.insert(0, str(pathlib.Path(sys.argv[1]) / "tools"))
+          from make_proof_bank import check_pins
+          check_pins(pathlib.Path(sys.argv[2]), require_packages=True)
+          PY
+          # The plan reads actual pinned source imports, including every
+          # archived quantitative and newly authored candidate/audit file. No native
+          # project build is performed to discover or obtain the cache.
+          python3 "$src/replay_lean.py" --repo "$root" --candidate "$src" \
+            --lean "$lean_bin" --packages "$packages" --out "$fresh/plan" --plan-only \
+            | tee "$out/plan.log"
+          python3 - "$src" "$fresh/plan" "$root" "$BASE" > "$out/mathlib-targets.txt" <<'PY'
+          import json, pathlib, subprocess, sys
+          src, plan, root = map(pathlib.Path, sys.argv[1:4])
+          base = sys.argv[4]
+          sys.path.insert(0, str(src))
+          from replay_lean import imports
+          provenance = json.loads((plan / "provenance.json").read_text())
+          assert provenance["base"] == base
+          internal = {row["module"] for row in provenance["modules"]}
+          # Refuse stale pinned project dependencies at the exact candidate
+          # revision: archival replay may not conceal drift of reached bytes.
+          for row in provenance["modules"]:
+              if row["origin"].startswith("git:"):
+                  _, pinned, path = row["origin"].split(":", 2)
+                  assert pinned == base
+                  current = subprocess.check_output(
+                      ["git", "--no-replace-objects", "-C", str(root), "rev-parse", "HEAD:" + path],
+                      text=True).strip()
+                  assert current == row["git_blob_sha"], ("pinned source changed", path, current)
+          reached = set()
+          for p in (plan / "src").rglob("*.lean"):
+              reached.update(imports(p.read_bytes()))
+          external = reached - internal
+          external -= {m for m in external if m.split(".")[0] in {"Init", "Lean", "Std"}}
+          # The pinned closure imports Mathlib and the pinned Batteries helper directly. Refuse any unhandled
+          # external package root rather than silently fetch a partial cache.
+          assert external and all(m == "Mathlib" or m.startswith("Mathlib.") or m == "Batteries.Tactic.OpenPrivate" for m in external), external
+          for module in sorted(external):
+              print(module)
+          PY
+          mapfile -t targets < "$out/mathlib-targets.txt"
+          test "${#targets[@]}" -gt 0
+          RAYON_NUM_THREADS=2 elan run "$pin" lake --no-cache exe cache get "${targets[@]}" \
+            2>&1 | tee "$out/cache.log"
+          # Cache only the external package artifacts: do not build PscVerif,
+          # restore a project cache, or expose any project .olean to replay.
+          if [[ -d "$project/.lake/build/lib/lean" ]]; then
+            test -z "$(find "$project/.lake/build/lib/lean" -type f -name '*.olean' -print -quit)"
+          fi
+          cd "$root"
+          python3 "$src/replay_lean.py" --repo "$root" --candidate "$src" \
+            --lean "$lean_bin" --packages "$packages" --out "$out/fresh" --jobs 2 \
+            2>&1 | tee "$out/fresh-source-replay.log"
+          python3 - "$src" "$out/fresh" <<'PY'
+          import json, pathlib, sys
+          src, fresh = map(pathlib.Path, sys.argv[1:])
+          actual = json.loads((fresh / "receipts.json").read_text())
+          expected = json.loads((src / "receipts/expected-axioms.json").read_text())
+          assert actual == expected, "exact audited endpoint receipts differ"
+          assert actual["compiled_modules"] == 85
+          assert actual["candidate_modules"] == 13
+          assert actual["audit_receipts"] == actual["unique_audited_endpoints"] == 102
+          assert any(r["name"] == "Psc.BestPeresBalancedExtension.all_balanced_estimate"
+                     for rs in actual["audits"].values() for r in rs), "final endpoint missing"
+          print("EXACT_SOURCE_MODULES 85 CANDIDATE_MODULES 13 STANDARD_ONLY_AXIOM_RECEIPTS 102")
+          PY
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c4-quantitative-realization-lean-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/c4-quantitative-realization-lean/*.log
+            ${{ runner.temp }}/c4-quantitative-realization-lean/*.txt
+            ${{ runner.temp }}/c4-quantitative-realization-lean/fresh/*.json
+            ${{ runner.temp }}/c4-quantitative-realization-lean/fresh/logs/*.log
+          if-no-files-found: error
+
+  independent:
+    name: Exact integral packets, permutation transport, hull controls and receipt refusals
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay independent controls at exact revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          git merge-base --is-ancestor "$BASE" HEAD
+          test -z "$(git status --porcelain)"
+          out="$RUNNER_TEMP/c4-quantitative-realization-independent"
+          mkdir -p "$out"
+          git rev-parse HEAD HEAD^{tree} > "$out/revision.txt"
+          sha256sum --check --strict "$ARCHIVE/SHA256SUMS"
+          sha256sum "$ARCHIVE/check_c4_quantitative.py" "$ARCHIVE/check_c4_native_pisot_examples.py" "$ARCHIVE/check_hull_completion.py" "$ARCHIVE/test_replay_lean.py" "$ARCHIVE/replay_lean.py" > "$out/source.sha256"
+          python3 "$ARCHIVE/check_c4_quantitative.py" | tee "$out/quantitative.log"
+          diff -u "$ARCHIVE/c4-quantitative.expected.txt" "$out/quantitative.log"
+          python3 "$ARCHIVE/check_c4_native_pisot_examples.py" | tee "$out/cubic.log"
+          diff -u "$ARCHIVE/c4-native-pisot.expected.txt" "$out/cubic.log"
+          python3 "$ARCHIVE/check_hull_completion.py" | tee "$out/hull.log"
+          diff -u "$ARCHIVE/hull-completion.expected.txt" "$out/hull.log"
+          python3 "$ARCHIVE/test_replay_lean.py" 2>&1 | tee "$out/receipt-controls.log"
+          sha256sum --check --strict "$out/source.sha256"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c4-quantitative-realization-independent-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/c4-quantitative-realization-independent
+          if-no-files-found: error
