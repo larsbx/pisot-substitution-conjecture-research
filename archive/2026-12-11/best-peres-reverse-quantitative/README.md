@@ -1,6 +1,6 @@
 # Reverse quantitative bridge — first candidate (2026-12-11)
 
-**Status:** isolated source candidate, not yet compiled. Exact reviewed baseline `ea7f090ae56a0c6437a8fb2735475e8a7aca186a`. The [pinned consultation](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/48916965035/job/150446248939) passed before implementation. This is distinct from [#709](https://github.com/larsbx/pisot-substitution-conjecture-research/pull/709), whose verified forward implication is pending integration.
+**Status:** isolated source candidate, initial candidate replay found elaboration errors in the filtered-list cardinality and finite-maximum interface; repair is under focused verification, not yet accepted. [Initial failed push replay](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/48917678008/job/150448783478). Exact reviewed baseline `ea7f090ae56a0c6437a8fb2735475e8a7aca186a`. The [pinned consultation](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/48916965035/job/150446248939) passed before implementation. This is distinct from [#709](https://github.com/larsbx/pisot-substitution-conjecture-research/pull/709), whose verified forward implication is pending integration.
 
 ## Derivation
 

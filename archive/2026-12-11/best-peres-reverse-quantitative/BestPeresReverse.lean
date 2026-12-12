@@ -40,8 +40,8 @@ theorem common_eq_swap (key : α → ℝ) (u v : List α)
     (hv : v.Pairwise (fun a b => key a < key b)) :
     common u v = common v u := by
   classical
-  letI : Std.Irrefl (fun a b : α => key a < key b) := ⟨fun a => lt_irrefl _⟩
-  letI : Std.Antisymm (fun a b : α => key a < key b) :=
+  let _ : Std.Irrefl (fun a b : α => key a < key b) := ⟨fun a => lt_irrefl _⟩
+  let _ : Std.Antisymm (fun a b : α => key a < key b) :=
     ⟨fun a b hab hba => False.elim (lt_asymm hab hba)⟩
   have h1 : (common u v).Pairwise (fun a b => key a < key b) :=
     hu.sublist List.filter_sublist
@@ -58,7 +58,7 @@ theorem lcs_eq_common_length (key : α → ℝ) (u v : List α)
     (hv : v.Pairwise (fun a b => key a < key b)) :
     lcs u v = (common u v).length := by
   classical
-  letI : Std.Irrefl (fun a b : α => key a < key b) := ⟨fun a => lt_irrefl _⟩
+  let _ : Std.Irrefl (fun a b : α => key a < key b) := ⟨fun a => lt_irrefl _⟩
   have hc : (common u v).Sublist u := List.filter_sublist
   have hcv : (common u v).Sublist v := by
     rw [common_eq_swap key u v hu hv]
@@ -82,9 +82,10 @@ theorem lcs_eq_common_length (key : α → ℝ) (u v : List α)
     · exact Nat.zero_le _
   · have h := Finset.le_sup (f := fun n =>
       if ∃ t : List α, t.length = n ∧ t.Sublist u ∧ t.Sublist v then n else 0) hlen
-    simpa only [if_pos (show ∃ t : List α,
-      t.length = (common u v).length ∧ t.Sublist u ∧ t.Sublist v from
-      ⟨common u v, rfl, hc, hcv⟩)] using h
+    have hex : ∃ t : List α,
+        t.length = (common u v).length ∧ t.Sublist u ∧ t.Sublist v :=
+      ⟨common u v, rfl, hc, hcv⟩
+    simpa [hex] using h
 
 /-- Count complementary top occurrences (positions, not deduplicated
 letters). The definition uses the original finite index of the list. -/
@@ -105,9 +106,11 @@ theorem common_length_add_unmatched (u v : List α) :
   let f : Fin u.length → Bool := fun i => decide (u[i.val] ∈ v)
   have hmap : common u v = ((List.finRange u.length).filter f).map
       (fun i => u[i.val]) := by
-    simp only [common, f]
-    rw [← List.filter_map]
-    rw [hm]
+    calc
+      common u v = ((List.finRange u.length).map (fun i => u[i.val])).filter
+          (fun a => decide (a ∈ v)) :=
+        congrArg (fun w : List α => w.filter (fun a => decide (a ∈ v))) hm.symm
+      _ = _ := List.filter_map
   rw [hmap, List.length_map]
   have hnd : ((List.finRange u.length).filter f).Nodup :=
     List.filter_sublist.nodup (List.nodup_finRange _)
@@ -118,7 +121,7 @@ theorem common_length_add_unmatched (u v : List α) :
   rw [← List.toFinset_card_of_nodup hnd, hfin]
   unfold unmatchedIndices
   simpa only [Finset.card_univ, Fintype.card_fin] using
-    Finset.card_filter_add_card_filter_not (Finset.univ : Finset (Fin u.length))
+    Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset (Fin u.length)))
       (fun i => u[i.val] ∈ v)
 
 /-- Exact source metric identity for two equal-size ordered tagged tracks. -/
@@ -194,9 +197,29 @@ theorem native_unmatched_card (ℓ : Fin 3 → ℝ) (u v : Word) :
   refine Finset.card_bij' (fun i _ => Fin.cast hlen i)
     (fun i _ => Fin.cast hlen.symm i) ?_ ?_ ?_ ?_
   · intro i hi
-    simpa [unmatchedIndices, nativeUnmatched, nativeTags, List.mem_ofFn, eq_comm] using hi
+    unfold unmatchedIndices at hi
+    unfold nativeUnmatched
+    have hi' := (Finset.mem_filter.mp hi).2
+    apply Finset.mem_filter.mpr
+    constructor
+    · exact Finset.mem_univ _
+    · rintro ⟨j, hj⟩
+      apply hi'
+      apply List.mem_ofFn.mpr
+      refine ⟨j, ?_⟩
+      exact hj.symm.trans (by simp [nativeTags])
   · intro i hi
-    simpa [unmatchedIndices, nativeUnmatched, nativeTags, List.mem_ofFn, eq_comm] using hi
+    unfold nativeUnmatched at hi
+    unfold unmatchedIndices
+    have hi' := (Finset.mem_filter.mp hi).2
+    apply Finset.mem_filter.mpr
+    constructor
+    · exact Finset.mem_univ _
+    · intro hmem
+      obtain ⟨j, hj⟩ := List.mem_ofFn.mp hmem
+      apply hi'
+      refine ⟨j, ?_⟩
+      exact (by simpa [nativeTags] using hj.symm)
   · intros
     apply Fin.ext
     rfl
@@ -357,19 +380,21 @@ theorem rational_block_certificate [Nonempty S] (A : S → S → ℝ) (h : S →
   obtain ⟨D, hd, hstrict⟩ := uniform_loss_depth A h hn hb reach
   let r := Finset.univ.sup' Finset.univ_nonempty (fun i => evolve A h D i / h i)
   have hr : r < 1 := by
-    apply Finset.sup'_lt_iff.mpr
+    dsimp [r]
+    rw [Finset.sup'_lt_iff]
     intro i _
     exact (div_lt_iff₀ (hp i)).mpr (by simpa using hstrict i)
   have hr0 : 0 ≤ r := by
     obtain ⟨i⟩ := ‹Nonempty S›
     exact (div_nonneg (evolve_nonneg A h hn (fun i => (hp i).le) D i)
-      (hp i).le).trans (Finset.le_sup' _ (Finset.mem_univ i))
+      (hp i).le).trans (Finset.le_sup' (fun j : S => evolve A h D j / h j) (Finset.mem_univ i))
   obtain ⟨q, hqr, hq1⟩ := exists_rat_btwn hr
   have hq0 : (0 : ℝ) < q := hr0.trans_lt hqr
   refine ⟨D, q, hd, by exact_mod_cast hq0, by exact_mod_cast hq1, ?_⟩
   apply block_decay A h hn hb (q : ℝ) hq0.le D
   intro i
-  have hi : evolve A h D i / h i ≤ r := Finset.le_sup' _ (Finset.mem_univ i)
+  have hi : evolve A h D i / h i ≤ r :=
+    Finset.le_sup' (fun j : S => evolve A h D j / h j) (Finset.mem_univ i)
   exact (div_le_iff₀ (hp i)).mp (hi.trans hqr.le)
 
 end Mass
