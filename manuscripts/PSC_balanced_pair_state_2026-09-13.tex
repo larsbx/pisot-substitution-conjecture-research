@@ -54,8 +54,8 @@
 \begin{document}
 
 \begin{abstract}
-We isolate the remaining universal mathematics in the ternary Pisot
-substitution conjecture.  Let $\sigma$ be primitive with irreducible
+We develop independent constructive reductions for the ternary Pisot
+substitution problem.  Let $\sigma$ be primitive with irreducible
 characteristic polynomial and Pisot dilation; no unimodularity hypothesis is
 made.  We prove unconditionally that the exact seed-patch overlap graph is
 finite, that productivity of the overlaps reachable from one swap seed implies
@@ -87,9 +87,11 @@ Unique decodability is derived from nonsingularity and is not an extra
 hypothesis; bounded discrepancy does not imply finite balanced-pair closure;
 and no step below assumes rational/integer independence independently of
 irreducibility or replaces the non-unit representation by a unimodular one.
-The general conjecture is not declared proved here: its completion is reduced
-to the two stated universal lemmas, and all finite or family-level
-certificates retain their exact scope.
+The classical stationary spectral assertion now has an external
+machine-verified proof by Liu and Liu~\cite{LiuLiu2026}, including non-unit
+determinants. The two stated universal lemmas concern the independent
+constructive route developed here; all finite and family-level certificates
+retain their exact scope.
 \end{abstract}
 
 \maketitle
@@ -100,7 +102,12 @@ certificates retain their exact scope.
 \subsection{The conjecture}
 Let $\sigma$ be a primitive substitution on a finite alphabet $\A$ with $|\A|=d\ge 2$, with incidence matrix $M_\sigma$. Suppose the characteristic polynomial $\chi_{M_\sigma}$ is irreducible over $\Q$ and its Perron--Frobenius eigenvalue $\beta>1$ is a Pisot number. The \emph{Pisot substitution conjecture} asserts that the substitution tiling flow $(\Omega_\sigma,\R)$, with tile lengths given by a left Perron eigenvector, has \PDS; equivalently (for irreducible Pisot substitutions) that the subshift $(X_\sigma,S)$ has \PDS{}. We refer to the survey of Akiyama, Barge, Berth\'e, Lee and Siegel~\cite{ABBLS} for the history, the equivalent formulations, and the state of the conjecture up to 2015.
 
-The conjecture originates in Rauzy's construction of the Rauzy fractal~\cite{Rauzy} and the work of Arnoux and Ito~\cite{AI} on strong coincidence. For two letters it is a theorem: Barge and Diamond~\cite{BD} proved the strong coincidence condition, and Hollander and Solomyak~\cite{HS} derived \PDS{}, with Sirvent and Solomyak~\cite{SS} relating the balanced-pair and overlap algorithms for the symbolic and the tiling actions. For larger alphabets the conjecture is known for several families: $\beta$-substitutions~\cite{Barge2018}, families treated by Ito--Rao~\cite{IR}, Barge--Kwapisz~\cite{BK}, Akiyama--Lee~\cite{AL}, and Mercat--Akiyama~\cite{MA}; large computer searches~\cite{BalchinRust} have found no counterexample. A claimed general proof by Nakaishi~\cite{Nakaishi2024} has not, to our knowledge, appeared in refereed form, and an earlier preprint by the same author was withdrawn~\cite{Nakaishi2016}; we do not rely on either. Non-unimodular (``non-unit'') Pisot substitutions require an internal space with a non-Archimedean factor~\cite{MT,BBK}; nothing below assumes $|\det M_\sigma|=1$.
+The conjecture originates in Rauzy's construction of the Rauzy fractal~\cite{Rauzy} and the work of Arnoux and Ito~\cite{AI} on strong coincidence. For two letters it is a theorem: Barge and Diamond~\cite{BD} proved the strong coincidence condition, and Hollander and Solomyak~\cite{HS} derived \PDS{}, with Sirvent and Solomyak~\cite{SS} relating the balanced-pair and overlap algorithms for the symbolic and the tiling actions. Prior to the general external result, the conjecture was known for several larger-alphabet families: $\beta$-substitutions~\cite{Barge2018}, families treated by Ito--Rao~\cite{IR}, Barge--Kwapisz~\cite{BK}, Akiyama--Lee~\cite{AL}, and Mercat--Akiyama~\cite{MA}; large computer searches~\cite{BalchinRust} have found no counterexample. A claimed general proof by Nakaishi~\cite{Nakaishi2024} has not, to our knowledge, appeared in refereed form, and an earlier preprint by the same author was withdrawn~\cite{Nakaishi2016}; we do not rely on either. The subsequent Liu--Liu formalization~\cite{LiuLiu2026}
+was independently verified and integrated into PaperLib on 9 December 2026;
+it establishes the symbolic and Perron-length suspension spectral assertions
+for finite irreducible Pisot substitutions under standard Lean axioms only.
+This is an external theorem, not a completed native constructive proof here.
+Non-unimodular (``non-unit'') Pisot substitutions require an internal space with a non-Archimedean factor~\cite{MT,BBK}; nothing below assumes $|\det M_\sigma|=1$.
 
 \subsection{Balanced pairs}
 The balanced-pair algorithm goes back to Livshits~\cite{Livshits} and was developed for Pisot substitutions by Sirvent and Solomyak~\cite{SS}; see also Martensen~\cite{Martensen} and~\cite[\S5]{ABBLS}. Starting from a pair of words with equal abelianization, one applies $\sigma$ and cuts the inflated pair at every position where the two prefix abelianizations agree, producing a finite set of irreducible balanced pairs; the algorithm \emph{terminates with coincidence} if the process generates only finitely many irreducible pairs and eventually produces a coincidence. For irreducible Pisot substitutions, termination with coincidence is equivalent to \PDS{}~\cite[Thm.~5.3]{ABBLS}, and Barge, \v{S}timac and Williams~\cite{BSW} give a form of the bridge that we use verbatim (Imported Theorem~\ref{thm:bridge}).
@@ -1287,12 +1294,14 @@ The balanced-pair route converts the Pisot substitution conjecture into two stat
 
 On the coincidence side the reductions are substantial but do not close: a strict component must be a no-leakage block substitution at the Perron rate, with full Parikh rank and at least $|\A|$ states, with both endpoint maps non-synchronizing and (for three letters) not $3$-cycles, with a signed derived incidence of spectral radius at most $\beta$, with a first defect lying in a free Lie component subject to the sieves of Theorems~\ref{thm:deg23}--\ref{thm:sieve}, and with locally recognizable hierarchies on both sides. Two independent-looking routes, the spectral one and the boundary one, funnel into the same question: the spectral route splits it by first defect degree into Open Problems~\ref{prob:concentration} and~\ref{prob:wedge-productivity}, the boundary route poses it as Open Problem~\ref{prob:C4}; we regard the identification of the concentration step with the higher-degree case as a clarification, not as progress, and we keep it in the list of unresolved statements. What is missing is an argument that uses the actual ordered factorization of inflated states, not an invariant of it; the synthetic template of Section~\ref{sec:synthetic} shows how much a hypothetical component can satisfy before it fails, and it fails only at the factorization itself.
 
-We end by restating the status. The Pisot substitution conjecture is open. Hypothesis G1 is open for $|\A|\ge3$, and its remaining content is Open Problem~\ref{prob:G1b2}, which is open. Conjecture~\ref{conj:producer} is open, and so is Open Problem~\ref{prob:overlap-productivity}, which by Theorem~\ref{thm:main-density} is by itself sufficient for \PDS{}. Every computation reported here is finite and is labelled as such. Theorems~\ref{thm:main-conditional} and~\ref{thm:main-density} are conditional statements, and the conditions are the whole difficulty.
+We end by restating the status. Liu--Liu's external stationary spectral theorem is available~\cite{LiuLiu2026}; the following are the independent constructive gates of this manuscript, not claims about the absence of an external theorem. Hypothesis G1 retains its native constructive gate for $|\A|\ge3$, and its remaining content is Open Problem~\ref{prob:G1b2}, which is open. Conjecture~\ref{conj:producer} is open, and so is Open Problem~\ref{prob:overlap-productivity}, which by Theorem~\ref{thm:main-density} is by itself sufficient for \PDS{}. Every computation reported here is finite and is labelled as such. Theorems~\ref{thm:main-conditional} and~\ref{thm:main-density} are conditional statements, and their explicit conditions remain the focus of the independent constructive route.
 
 \section*{Acknowledgements}
 The exact computations of Section~\ref{sec:finite} were carried out with independently written implementations and cross-checked against each other; the author thanks the reviewers of earlier versions of this program for insisting on the withdrawal recorded in Remark~\ref{rem:UD-not-finiteness}.
 
 \begin{thebibliography}{99}
+
+\bibitem{LiuLiu2026} C.~Liu and C.~Liu, \emph{Pure discrete spectrum for irreducible Pisot substitutions}, 2026, final English manuscript, 8 December 2026, \texttt{smilexiaoyu/pisot-substitution-paper}, revision \texttt{df590834239dcfa8c9e170946674a1c7f51c48e6}; PaperLib formalization and verification record, 9 December 2026, \texttt{google-deepmind/formal-papers}, revision \texttt{c563da3cfb34c6d5f92a43ef54308b0029b3ff4e}.
 
 \bibitem{Adam} B.~Adamczewski, \emph{Balances for fixed points of primitive substitutions}, Theoret.\ Comput.\ Sci.\ \textbf{307} (2003), 47--75.
 

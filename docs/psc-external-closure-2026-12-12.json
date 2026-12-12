@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "claim": "PSC",
+  "status": "imported",
+  "scope": "classical stationary finite irreducible Pisot substitutions; two-sided shift and real Perron-length suspension; unit and nonunit",
+  "authors": [
+    "Chunqing Liu",
+    "Chuyu Liu"
+  ],
+  "manuscript": {
+    "repository": "smilexiaoyu/pisot-substitution-paper",
+    "revision": "df590834239dcfa8c9e170946674a1c7f51c48e6",
+    "release_date": "2026-12-08"
+  },
+  "paperlib": {
+    "repository": "google-deepmind/formal-papers",
+    "revision": "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e",
+    "date": "2026-12-09",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest_blob": "e479ef2b019d18bfda3b7efaea7d97f769c189a6",
+    "source_blobs": {
+      "Basic": "956e56d9dbbd043e61ed773681c84038f11cd9b1",
+      "PureDiscreteSpectrum": "c3d189891f6296b4471dbbde624af84b22674f46",
+      "Target": "f4b238bcc96955838a53f77f812714b3fd819590"
+    },
+    "theorems": [
+      "PaperLib.SymbolicDynamics.Substitution.pisotSubstitutionConjecture",
+      "PaperLib.SymbolicDynamics.Substitution.pisotSubstitutionConjectureFor",
+      "PaperLib.SymbolicDynamics.Substitution.hasPureDiscreteSpectrum_of_isIrreduciblePisot",
+      "PaperLib.SymbolicDynamics.Substitution.pisotSubstitution_shift_and_suspension",
+      "PaperLib.Pisot.Native.native_irreducible_pisot"
+    ],
+    "maintainer_verification": {
+      "source": "https://github.com/google-deepmind/formal-papers/commit/c563da3cfb34c6d5f92a43ef54308b0029b3ff4e",
+      "submission": "https://github.com/google-deepmind/formal-papers-2026/pull/25",
+      "standard_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audited_declarations": 1711,
+      "kernels_passed": 6,
+      "reported": true
+    }
+  },
+  "psc": {
+    "baseline": "94dc02f32a1268225918cd297a7c5c969485b237",
+    "source_pin_evidence": {
+      "run": 48949827871,
+      "job": 150554144732,
+      "status": "success"
+    },
+    "consultation": {
+      "run": 48949827871,
+      "job": 150554144580,
+      "status": "success"
+    },
+    "native_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "adapter": "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean",
+    "adapter_replay_status": "passed_at_pinned_head",
+    "native_proof_bank_promoted": false,
+    "human_validation": "pending",
+    "nonstationary_promoted": false,
+    "adapter_replay_evidence": {
+      "head": "f09108afa55295b4c7337c7e4733fd50f66df693",
+      "pr": {
+        "run": 48968528476,
+        "job": 150614893583
+      },
+      "push": {
+        "run": 48968524549,
+        "job": 150613959438
+      },
+      "named_receipts": 15,
+      "standard_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "full_integration_ci_required": true
+    }
+  }
+}

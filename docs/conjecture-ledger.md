@@ -1,12 +1,16 @@
 # Conjecture ledger
 
+**Live obligations:** [Post-stationary obligation register](psc-post-stationary-obligations-2026-12-12.md) — prioritized P0 native correspondence/backward transfer, P1 constructive certificates and effective bounds, P2 independent structure and nonstationary generalization.
+
+**2026-12-12 — External stationary PSC theorem.** [Liu–Liu / PaperLib closure and source correspondence](psc-external-closure-2026-12-12.md) records the December 9 standard-axiom-only theorem for arbitrary finite irreducible Pisot substitutions (symbolic shift and positive Perron-length suspension, including nonunits). The classical spectral assertion is accepted as an external theorem for project progression; the separate native constructive obligations and independent human validation retain their exact statuses. The December 11 Best–Peres audit and older priority snapshots are historical where superseded. No assertion of native proof-bank closure, arbitrary-source witnesses, C4, or nonstationary generalization.
+
 The machine-checked dependency form is `proof/tla/Ledger.tla`. This prose ledger distinguishes repository proofs, imported theorems, finite-domain theorems, open gates, open bridges, empirical evidence, and retired claims. The concise status/source index is `docs/claim-status-and-source-map-2026-09-13.md`; the current architecture is `docs/current-proof-architecture-2026-09-14.md`; the live completion priorities are `docs/research-roadmap-2026-09-21.md`. The [November 2 completion ledger](completion-ledger-2026-11-02.md) records the family frontier; the [November 11 reconciliation](current-state-reconciliation-2026-11-11.md) updates implementation and verification status through main `2848e5f67b605669a550f362a1de4bf1c1529f7c` without promoting governed claims.
 
-## Executive status — one shortest-path gate, several stronger parallel programmes
+## Executive status — external stationary theorem; independent constructive gates
 
-The Pisot Substitution Conjecture remains open.
+The classical stationary spectral conclusion is an imported theorem (Liu–Liu / PaperLib); the following are our independent native proof and certificate programmes.
 
-The **shortest current PDS sufficiency route** has one open premise:
+The **shortest independent native PDS sufficiency route** has one open premise:
 
 | Route item | Status | Load-bearing statement |
 | --- | --- | --- |
@@ -108,7 +112,7 @@ their distinct written, imported, finite and Lean scopes. The
 translation and forward inflation, while concrete-realization continuity,
 normalized BBK correspondence, recognizability and finite fibres retain their
 stated obligations. Universal strict-system exclusion, higher-rank cases,
-global extraction where required, C4, A1′, BH, G1 and PSC remain open.
+global extraction where required, C4, A1′, BH and G1 retain their native open gates.
 
 ## A. Stable base
 

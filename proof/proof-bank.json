@@ -1468,8 +1468,8 @@
     },
     {
       "name": "PSC",
-      "status": "open",
-      "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex, abstract and unresolved statements; open",
+      "status": "imported",
+      "source": "docs/psc-external-closure-2026-12-12.md, external Liu–Liu/PaperLib stationary theorem at c563da3cfb34c6d5f92a43ef54308b0029b3ff4e; reported standard-only maintainer verification; native coverage remains none",
       "dependencies": [],
       "ledger_node": false,
       "lean_support": {
@@ -71632,7 +71632,7 @@
     },
     {
       "source": "docs/proof-ladder.md",
-      "line": 344,
+      "line": 346,
       "statement_heading": "**Imported theorem:** Barge–Štimac–Williams supplies the dense-eventual-coincidence-to-PDS implication in the precise one-dimensional Pisot-family setting checked in manuscript Imported Theorem 5.37. Hence Theorem 5.38 has no G1 hypothesis."
     },
     {
@@ -71812,392 +71812,392 @@
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 147,
+      "line": 154,
       "statement_heading": "\\begin{theorem}[Two-obstruction completion theorem; \\Status{Conditional} on A and B]\\label{thm:two-obstruction-completion}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 168,
+      "line": 175,
       "statement_heading": "\\begin{corollary}[Universal completion criterion; \\Status{Conditional}]\\label{cor:universal-completion}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 227,
+      "line": 234,
       "statement_heading": "\\begin{lemma}[\\Status{Theorem}]\\label{lem:det}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 236,
+      "line": 243,
       "statement_heading": "\\begin{lemma}[$\\Z$-independence of tile lengths; \\Status{Theorem}]\\label{lem:Zindep}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 245,
+      "line": 252,
       "statement_heading": "\\begin{lemma}[Aperiodicity; \\Status{Theorem}]\\label{lem:aperiodic}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 268,
+      "line": 275,
       "statement_heading": "\\begin{theorem}[Unique decodability; \\Status{Theorem}]\\label{thm:UD}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 283,
+      "line": 290,
       "statement_heading": "\\begin{lemma}[\\Status{Theorem}]\\label{lem:inherited}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 294,
+      "line": 301,
       "statement_heading": "\\begin{lemma}[Depth-$n$ descendants; \\Status{Theorem}]\\label{lem:descendants}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 305,
+      "line": 312,
       "statement_heading": "\\begin{hypothesis}[G1, finiteness; \\Status{Open}]\\label{hyp:G1}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 309,
+      "line": 316,
       "statement_heading": "\\begin{conjecture}[SCC Producer; \\Status{Open}]\\label{conj:producer}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 332,
+      "line": 339,
       "statement_heading": "\\begin{theorem}[Conditional finite-BPA route; \\Status{Conditional}]\\label{thm:main-conditional}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 346,
+      "line": 353,
       "statement_heading": "\\begin{theorem}[Sink reduction; \\Status{Conditional} on G1]\\label{thm:sink-summary}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 350,
+      "line": 357,
       "statement_heading": "\\begin{theorem}[Structure of a finite closed nonproductive component; \\Status{Theorem}]\\label{thm:structure-summary}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 354,
+      "line": 361,
       "statement_heading": "\\begin{theorem}[Signed defect intertwiners; \\Status{Theorem}]\\label{thm:defect-summary}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 358,
+      "line": 365,
       "statement_heading": "\\begin{theorem}[Uniform return and ancestry finiteness; \\Status{Theorem}]\\label{thm:return-summary}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 362,
+      "line": 369,
       "statement_heading": "\\begin{proposition}[Wedge dichotomy, $d=3$; \\Status{Theorem}]\\label{prop:wedge-summary}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 370,
+      "line": 377,
       "statement_heading": "\\begin{lemma}[Unique hierarchy inside supertiles; \\Status{Theorem}]\\label{lem:unique-hierarchy}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 387,
+      "line": 394,
       "statement_heading": "\\begin{theorem}[G1b-1, bounded discrepancy; \\Status{Theorem}]\\label{thm:G1b1}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 393,
+      "line": 400,
       "statement_heading": "\\begin{lemma}[Summable decay]\\label{lem:decay}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 400,
+      "line": 407,
       "statement_heading": "\\begin{lemma}[Prefix decomposition]\\label{lem:prefix-decomp}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 408,
+      "line": 415,
       "statement_heading": "\\begin{lemma}[Bounded contracting component]\\label{lem:rauzy-bounded}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 421,
+      "line": 428,
       "statement_heading": "\\begin{lemma}[Zero symbolic length controls the Perron component]\\label{lem:zero-length}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 442,
+      "line": 449,
       "statement_heading": "\\begin{proposition}[\\Status{Theorem}]\\label{lem:G1-assembly}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 469,
+      "line": 476,
       "statement_heading": "\\begin{proposition}[A regular family of zero returns; \\Status{Theorem}]\\label{prop:regular-family}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 476,
+      "line": 483,
       "statement_heading": "\\begin{corollary}[\\Status{Theorem}]\\label{cor:windows-not-injective}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 486,
+      "line": 493,
       "statement_heading": "\\begin{lemma}[Prefix-difference inflation; \\Status{Theorem}]\\label{lem:inflation}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 495,
+      "line": 502,
       "statement_heading": "\\begin{corollary}[Finite one-step ancestry; \\Status{Theorem}]\\label{cor:one-step}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 501,
+      "line": 508,
       "statement_heading": "\\begin{theorem}[Pisot ancestry finiteness; \\Status{Theorem}]\\label{thm:ancestry}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 530,
+      "line": 537,
       "statement_heading": "\\begin{conjecture}[Relative density of simultaneous boundaries; \\Status{Conjectural bridge}]\\label{conj:density}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 538,
+      "line": 545,
       "statement_heading": "\\begin{theorem}[Finiteness of the seed-patch overlap graph; \\Status{Theorem}]\\label{thm:overlap-finite}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 551,
+      "line": 558,
       "statement_heading": "\\begin{proposition}[Seed union; \\Status{Theorem}]\\label{prop:seed-union}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 558,
+      "line": 565,
       "statement_heading": "\\begin{theorem}[Seedwise bridge; \\Status{Theorem}]\\label{thm:seedwise}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 566,
+      "line": 573,
       "statement_heading": "\\begin{proposition}[\\PDS{} implies G1; \\Status{Theorem}]\\label{prop:PDS-implies-G1}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 588,
+      "line": 595,
       "statement_heading": "\\begin{theorem}[\\Status{Conditional} on G1; Theorem~\\ref{thm:sink-summary}]\\label{thm:sink}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 601,
+      "line": 608,
       "statement_heading": "\\begin{theorem}[\\Status{Theorem}; part of Theorem~\\ref{thm:structure-summary}]\\label{thm:parikh}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 616,
+      "line": 623,
       "statement_heading": "\\begin{lemma}[Boundary synchronization; \\Status{Theorem}]\\label{lem:boundary-sync}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 623,
+      "line": 630,
       "statement_heading": "\\begin{theorem}[Global endpoint synchronization; \\Status{Theorem}, no PIP hypothesis]\\label{thm:global-sync}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 630,
+      "line": 637,
       "statement_heading": "\\begin{lemma}[Newborn locality; \\Status{Theorem}]\\label{lem:locality}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 645,
+      "line": 652,
       "statement_heading": "\\begin{proposition}[One-way chain; \\Status{Theorem}]\\label{prop:chain}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 674,
+      "line": 681,
       "statement_heading": "\\begin{proposition}[\\Status{Theorem}]\\label{prop:endpoint-types}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 681,
+      "line": 688,
       "statement_heading": "\\begin{corollary}[Signature bound; \\Status{Theorem}]\\label{cor:signature}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 692,
+      "line": 699,
       "statement_heading": "\\begin{theorem}[Barge--Diamond eliminator; \\Status{Theorem}, $d=3$]\\label{thm:BD-eliminator}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 705,
+      "line": 712,
       "statement_heading": "\\begin{proposition}[Orientation cocycle; \\Status{Theorem}]\\label{prop:cocycle}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 714,
+      "line": 721,
       "statement_heading": "\\begin{lemma}[Concatenation and substitution; \\Status{Theorem}]\\label{lem:conc-subst}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 721,
+      "line": 728,
       "statement_heading": "\\begin{theorem}[First-defect intertwiner; \\Status{Theorem}; part of Theorem~\\ref{thm:defect-summary}]\\label{thm:defect-intertwiner}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 728,
+      "line": 735,
       "statement_heading": "\\begin{theorem}[Degrees two and three, $d=3$; \\Status{Theorem}]\\label{thm:deg23}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 740,
+      "line": 747,
       "statement_heading": "\\begin{theorem}[Higher degrees, $d=3$; \\Status{Theorem}]\\label{thm:sieve}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 755,
+      "line": 762,
       "statement_heading": "\\begin{proposition}[\\Status{Theorem}]\\label{prop:midarea}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 771,
+      "line": 778,
       "statement_heading": "\\begin{proposition}[Wedge dichotomy; \\Status{Theorem}; Proposition~\\ref{prop:wedge-summary}]\\label{prop:wedge-dichotomy}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 778,
+      "line": 785,
       "statement_heading": "\\begin{proposition}[Wedge growth in a finite closed component; \\Status{Conditional} on finiteness of $\\cC$]\\label{prop:v34}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 801,
+      "line": 808,
       "statement_heading": "\\begin{lemma}[Uniform return gaps; \\Status{Theorem}, no Pisot hypothesis]\\label{lem:return-gap}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 808,
+      "line": 815,
       "statement_heading": "\\begin{theorem}[Legal ancestry towers; \\Status{Theorem}]\\label{thm:towers}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 815,
+      "line": 822,
       "statement_heading": "\\begin{theorem}[Derived recognizability; \\Status{Theorem}]\\label{thm:derived-recog}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 826,
+      "line": 833,
       "statement_heading": "\\begin{proposition}[Finite relative hierarchy-offset state; \\Status{Theorem}]\\label{prop:offset}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 843,
+      "line": 850,
       "statement_heading": "\\begin{lemma}[Zero returns are common vertices; \\Status{Theorem}]\\label{lem:common-vertex}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 850,
+      "line": 857,
       "statement_heading": "\\begin{lemma}[Common tiles are coincidence blocks; \\Status{Theorem}]\\label{lem:common-tile}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 859,
+      "line": 866,
       "statement_heading": "\\begin{theorem}[Coincidence density; \\Status{Theorem}]\\label{thm:density}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 881,
+      "line": 888,
       "statement_heading": "\\begin{corollary}[Mass balance on overlaps; \\Status{Theorem}]\\label{cor:overlap-mass}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 888,
+      "line": 895,
       "statement_heading": "\\begin{corollary}[Full rank on closed overlap sets; \\Status{Theorem}]\\label{cor:overlap-rank}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 907,
+      "line": 914,
       "statement_heading": "\\begin{lemma}[Three forms of the density condition; \\Status{Theorem}]\\label{lem:three-forms}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 922,
+      "line": 929,
       "statement_heading": "\\begin{theorem}[Main theorem without finiteness; \\Status{Conditional} on one-seed overlap productivity]\\label{thm:main-density}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 935,
+      "line": 942,
       "statement_heading": "\\begin{proposition}[Endpoint-aligned overlaps; \\Status{Theorem}]\\label{prop:aligned-overlaps}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 955,
+      "line": 962,
       "statement_heading": "\\begin{proposition}[Boundary coincidences; \\Status{Theorem}]\\label{prop:boundary-coincidence}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 969,
+      "line": 976,
       "statement_heading": "\\begin{corollary}[Reduction under strong coincidence; \\Status{Theorem}]\\label{cor:scc-reduction}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 983,
+      "line": 990,
       "statement_heading": "\\begin{proposition}[Contracting lower bound; \\Status{Theorem}]\\label{prop:contracting-bound}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 1006,
+      "line": 1013,
       "statement_heading": "\\begin{proposition}[Closed irreducible obstruction; \\Status{Theorem}]\\label{prop:obstruction-normal-form}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 1017,
+      "line": 1024,
       "statement_heading": "\\begin{proposition}[Aligned obstruction or strict zipper; \\Status{Theorem}]\\label{prop:zipper-dichotomy}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 1038,
+      "line": 1045,
       "statement_heading": "\\begin{lemma}[Ordered cycle equation; \\Status{Theorem}]\\label{lem:ordered-cycle}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 1069,
+      "line": 1076,
       "statement_heading": "\\begin{proposition}[Finiteness from overlap depth; \\Status{Conditional} on all-vertex overlap productivity]\\label{prop:G1-from-overlaps}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 1080,
+      "line": 1087,
       "statement_heading": "\\begin{proposition}[Finiteness from half-coincidences; \\Status{Conditional} on strict-zipper exclusion]\\label{prop:G1-from-half-coincidences}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 1105,
+      "line": 1112,
       "statement_heading": "\\begin{proposition}[Parity normal form; \\Status{Theorem}]\\label{prop:parity-form}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 1112,
+      "line": 1119,
       "statement_heading": "\\begin{lemma}[Prefix transfer; \\Status{Theorem}]\\label{lem:prefix-transfer}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 1121,
+      "line": 1128,
       "statement_heading": "\\begin{theorem}[A1$'$ on the class; \\Status{Theorem}]\\label{thm:A1-class}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 1134,
+      "line": 1141,
       "statement_heading": "\\begin{lemma}[Witness paths; \\Status{Theorem}]\\label{lem:witness-path}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 1143,
+      "line": 1150,
       "statement_heading": "\\begin{theorem}[The swap family; \\Status{Theorem}]\\label{thm:swap-family}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 1150,
+      "line": 1157,
       "statement_heading": "\\begin{theorem}[The catch-up-free determinant-two class; \\Status{Theorem}]\\label{thm:K}"
     },
     {
       "source": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
-      "line": 1163,
+      "line": 1170,
       "statement_heading": "\\begin{theorem}[Closed parts of $\\mathcal F$; \\Status{Theorem}, computer-assisted]\\label{thm:K-cells}"
     }
   ],
   "input_digests": {
-    "claim_governance.toml": "4bf8c4e4520b9d9887c4029b4838538e314b15b17c3782194e45c74f120fc1fe",
+    "claim_governance.toml": "b5675333ef08439f1f0aa881a285ae58dabfa3283d0892b81fcbcf239823a577",
     "proof/PscVerif/A1PrimeTailAudit.lean": "eee41a524a6a114716a7704f169726b6484ab56c2398431dcd297fe6809a0b23",
     "proof/PscVerif/BHBoundedFactorsAudit.lean": "a46b4035a1213e116db881d3ba4707de47ef112592162faa494728fcb2e01888",
     "proof/PscVerif/BHDiagonalClosureAudit.lean": "b94c34a2bf9b67fa43d9e067967c0631744da282ccca05f801ba192d12c355f4",
@@ -72647,7 +72647,7 @@
     "proof/PscVerif/lake-manifest.json": "7089f781dcbac1c268efbdb6af6822c1c46bf6a03230dd47168bcdbb75718fc2",
     "proof/PscVerif/lakefile.toml": "6e29b8d31552dad97a477c6ce60b016c3370d856886a4498a85e78a712e3489a",
     "proof/PscVerif/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88",
-    "proof/proof-bank.toml": "c102d5dc18f104f6fd02bd0d19ae3147a56b3b1c776fbe20c275bbb9d8964ea9",
+    "proof/proof-bank.toml": "4a36a98263a8094939c0815a0f4f36d264f1e28050389654594e597b3ef5381c",
     "tools/check_c4_parameter_family.sh": "ec1821b92dadecb79d8e5171bad4851bfe118c55f399a03b488d42d6eb0f39c7",
     "tools/check_lean.sh": "eb63ce6fb0b837eee1208b3d47e759bcf8b3617b1374685a8850e48f283cba8d",
     "tools/make_ledger.py": "868610723f22cf08feb373c931d96a10bfdb152571757ee93ea73b0de3c96c0d",
