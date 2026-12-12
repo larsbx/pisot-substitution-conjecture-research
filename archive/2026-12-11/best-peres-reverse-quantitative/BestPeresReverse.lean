@@ -715,8 +715,11 @@ theorem sum_inflated_marks (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ) (β : ℝ)
     (f : Mark (subst s w) → ℝ) :
     (∑ m : Mark (subst s w), f m) =
       ∑ p : Mark w, ∑ d : Mark (s p.letter), f (p.inflate s d) := by
-  rw [← Fintype.sum_sigma]
-  exact ((inflateMarkEquiv s ℓ β hp hb hscale w).sum_comp f).symm
+  calc
+    _ = ∑ x : (Σ p : Mark w, Mark (s p.letter)), f (x.1.inflate s x.2) :=
+      ((inflateMarkEquiv s ℓ β hp hb hscale w).sum_comp f).symm
+    _ = _ := Fintype.sum_sigma (fun x : (Σ p : Mark w, Mark (s p.letter)) =>
+      f (x.1.inflate s x.2))
 
 noncomputable def wordMoment (u v : Word) (f : Packet → ℝ) : ℝ :=
   ∑ a : Mark u, ∑ b : Mark v, f (MarkedPair.mk (u,v) a b).packet
@@ -762,7 +765,7 @@ theorem wordMoment_subst (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ) (β : ℝ)
   change f ((MarkedPair.mk (u,v) a b).inflate s d e).packet =
     f (digitPacket s (MarkedPair.mk (u,v) a b).packet (markIndex d) (markIndex e))
   rw [he]
-  simp only [digitPacket, markAt_markIndex]
+  simp only [digitPacket, MarkedPair.packet, markAt_markIndex]
 
 /-- Positive strict states (the complete actual carrier) are the only
 retained values; boundary and aligned states are zero. -/
@@ -933,8 +936,170 @@ theorem seed_word_mass_block_bound (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ) (�
   apply Finset.sum_le_sum
   intro b _
   by_cases hin : (MarkedPair.mk (T.1,T.2) a b).packet ∈ S
-  · simpa only [extendZero, dif_pos hin] using hbound ⟨_,hin⟩
+  · simpa [extendZero, hin] using hbound ⟨_,hin⟩
   · simp [extendZero, hin]
+
+
+/-- For an actual finite seed domain, all-seed productivity gives an
+exact rational-block decay bound on the literal unmatched count.
+The empty strict carrier is handled without a nonempty assumption. -/
+theorem productivity_implies_block_estimate (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ) (β : ℝ)
+    (hp : ∀ a, 0 < ℓ a) (hb : 0 < β)
+    (hscale : ∀ a, physicalLength ℓ (s a) = β * ℓ a) (T : WordPair)
+    (hbal : Equiv1 T.1 T.2)
+    (hprefix : ∀ x y : Word, physicalLength ℓ x = physicalLength ℓ y → Equiv1 x y)
+    (hfin : (seedPackets s ℓ T).Finite)
+    (hprod : ∀ p ∈ seedPackets s ℓ T, ∃ q,
+      Relation.ReflTransGen (InteriorStep s ℓ) p q ∧ q.Diagonal)
+    (L : ℝ) (hL : ∀ a, L ≤ ℓ a) :
+    ∃ (D : ℕ) (q : ℚ), 0 < D ∧ 0 < q ∧ q < 1 ∧ ∀ k : ℕ,
+      L * (unmatchedCount ℓ ((subst s)^[k] T.1) ((subst s)^[k] T.2) : ℝ) ≤
+        β^k * ((q : ℝ)^(k/D) * wordStrictMass ℓ T.1 T.2) := by
+  classical
+  let S := hfin.toFinset.filter (fun p => ¬p.Diagonal)
+  have hS : ∀ p, p ∈ S ↔ p ∈ seedPackets s ℓ T ∧ ¬p.Diagonal := by
+    intro p
+    simp [S]
+  have cert : ∃ (D : ℕ) (q : ℚ), 0 < D ∧ 0 < q ∧ q < 1 ∧
+      ∀ k (p : PacketState S),
+        evolve (normalizedCounts s S β) (fun r => packetMass ℓ r.val) k p ≤
+          (q : ℝ)^(k/D) * packetMass ℓ p.val := by
+    by_cases he : Nonempty (PacketState S)
+    · letI := he
+      apply literal_strict_block_certificate s ℓ β S (fun a => (hp a).le) hb hscale
+      · intro p hmem
+        exact ((hS p).mp hmem).2
+      · intro p
+        exact (packetMass_pos_iff_interior ℓ p.val).mpr
+          (seedPacket_interior s ℓ T ((hS p.val).mp p.property).1)
+      · intro p
+        obtain ⟨q,hq,hd⟩ := hprod p.val ((hS p.val).mp p.property).1
+        exact first_hit_strict_escape s ℓ β hb T S hS hq hd p.property
+    · refine ⟨1,1/2,by decide,by norm_num,by norm_num,?_⟩
+      intro k p
+      exact False.elim (he ⟨p⟩)
+  obtain ⟨D,q,hD,hq,hq1,hbound⟩ := cert
+  refine ⟨D,q,hD,hq,hq1,fun k => ?_⟩
+  have hlen := physicalLength_of_equiv1 ℓ (equiv1_iterate_subst s k hbal)
+  exact (unmatched_count_le_word_mass ℓ (fun a => (hp a).le) _ _ hlen hprefix L hL).trans
+    (seed_word_mass_block_bound s ℓ β hp hb hscale T S hS D q k (hbound k))
+
+/-- The rational block coefficient gives a genuine exponent strictly between
+zero and one, without requiring a spectral-radius estimate. -/
+theorem block_geometric_rate (β q : ℝ) (hβ : 1 < β)
+    (hq : 0 < q) (hq1 : q < 1) (D : ℕ) (hD : 0 < D) :
+    ∃ ε : ℝ, 0 < ε ∧ ε < 1 ∧ ∀ k : ℕ,
+      q * (β^k * q^(k/D)) ≤ β^((1-ε)*(k:ℝ)) := by
+  have hb : 0 < β := zero_lt_one.trans hβ
+  have hd : 0 < (D : ℝ) := by exact_mod_cast hD
+  have hlb : 0 < Real.log β := Real.log_pos hβ
+  have hlq : Real.log q < 0 := Real.log_neg hq hq1
+  let ε₀ := -Real.log q / ((D:ℝ) * Real.log β)
+  have he₀ : 0 < ε₀ := div_pos (neg_pos.mpr hlq) (mul_pos hd hlb)
+  let ε : ℝ := min (1/2) ε₀
+  have he : 0 < ε := lt_min (by norm_num) he₀
+  have he' : ε < 1 := (min_le_left _ _).trans_lt (by norm_num)
+  have he₀' : ε ≤ ε₀ := min_le_right _ _
+  refine ⟨ε,he,he',fun k => ?_⟩
+  have hk : 0 ≤ (k:ℝ) := by positivity
+  have hdiv : (D:ℝ) * ((k/D : ℕ):ℝ) + ((k%D : ℕ):ℝ) = (k:ℝ) := by
+    exact_mod_cast Nat.div_add_mod k D
+  have hmod : ((k%D : ℕ):ℝ) < (D:ℝ) := by
+    exact_mod_cast Nat.mod_lt k hD
+  have hround : (k:ℝ)/(D:ℝ) ≤ ((k/D+1 : ℕ):ℝ) := by
+    apply (div_le_iff₀ hd).mpr
+    push_cast
+    nlinarith
+  have hbase : q * q^(k/D) ≤ q^((k:ℝ)/(D:ℝ)) := by
+    calc
+      q * q^(k/D) = q^(k/D+1) := by rw [pow_succ, mul_comm]
+      _ = q^((k/D+1 : ℕ):ℝ) := (Real.rpow_natCast _ _).symm
+      _ ≤ _ := Real.rpow_le_rpow_of_exponent_ge hq hq1.le hround
+  have hrate : q^((k:ℝ)/(D:ℝ)) = β^(-ε₀*(k:ℝ)) := by
+    rw [Real.rpow_def_of_pos hq, Real.rpow_def_of_pos hb]
+    congr 1
+    dsimp [ε₀]
+    field_simp [hd.ne', hlb.ne']
+    <;> ring
+  calc
+    q * (β^k * q^(k/D)) = β^k * (q * q^(k/D)) := by ring
+    _ ≤ β^k * q^((k:ℝ)/(D:ℝ)) := mul_le_mul_of_nonneg_left hbase (pow_nonneg hb.le _)
+    _ = β^((k:ℝ) + -ε₀*(k:ℝ)) := by
+      rw [hrate, Real.rpow_add hb, Real.rpow_natCast]
+    _ ≤ β^((1-ε)*(k:ℝ)) := by
+      apply Real.rpow_le_rpow_of_exponent_le hβ.le
+      nlinarith [mul_nonneg (sub_nonneg.mpr he₀') hk]
+
+/-- The exact native estimate from finite actual seed productivity.
+All constants are fixed before the depth, including the factor two. -/
+theorem estimate_of_finite_productivity (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ) (β : ℝ)
+    (hp : ∀ a, 0 < ℓ a) (hβ : 1 < β)
+    (hscale : ∀ a, physicalLength ℓ (s a) = β * ℓ a) (T : WordPair)
+    (hbal : Equiv1 T.1 T.2)
+    (hprefix : ∀ x y : Word, physicalLength ℓ x = physicalLength ℓ y → Equiv1 x y)
+    (hfin : (seedPackets s ℓ T).Finite)
+    (hprod : ∀ p ∈ seedPackets s ℓ T, ∃ q,
+      Relation.ReflTransGen (InteriorStep s ℓ) p q ∧ q.Diagonal) :
+    Psc.BestPeresTransfer.BestPeresEstimate s ℓ β T := by
+  let L := min (ℓ 0) (min (ℓ 1) (ℓ 2))
+  have hL : ∀ a, L ≤ ℓ a := by
+    intro a
+    fin_cases a
+    · exact min_le_left _ _
+    · exact (min_le_right _ _).trans (min_le_left _ _)
+    · exact (min_le_right _ _).trans (min_le_right _ _)
+  have hLpos : 0 < L := lt_min (hp _) (lt_min (hp _) (hp _))
+  obtain ⟨D,q,hD,hq,hq1,hbound⟩ := productivity_implies_block_estimate
+    s ℓ β hp (zero_lt_one.trans hβ) hscale T hbal hprefix hfin hprod L hL
+  have hqr : 0 < (q:ℝ) := by exact_mod_cast hq
+  have hqr1 : (q:ℝ) < 1 := by exact_mod_cast hq1
+  obtain ⟨ε,he,he1,hrate⟩ := block_geometric_rate β (q:ℝ) hβ hqr hqr1 D hD
+  let mass := wordStrictMass ℓ T.1 T.2
+  have hm0 : 0 ≤ mass := by
+    dsimp [mass, wordStrictMass]
+    apply Finset.sum_nonneg
+    intro i _
+    apply Finset.sum_nonneg
+    intro j _
+    unfold strictWeight
+    split_ifs
+    · exact le_rfl
+    · exact packetMass_nonneg ℓ _
+  have hden : 0 < (q:ℝ)*L := mul_pos hqr hLpos
+  refine ⟨2*mass/((q:ℝ)*L),ε,div_nonneg (mul_nonneg (by norm_num) hm0) hden.le,he,he1,fun k => ?_⟩
+  have h1 := mul_le_mul_of_nonneg_left (hbound k) hqr.le
+  have h2 := mul_le_mul_of_nonneg_right (hrate k) hm0
+  let n : ℝ := (unmatchedCount ℓ ((subst s)^[k] T.1) ((subst s)^[k] T.2) : ℝ)
+  let r := β^((1-ε)*(k:ℝ))
+  have h3 : (q:ℝ)*L*n ≤ r*mass := by
+    calc
+      (q:ℝ)*L*n = (q:ℝ)*(L*n) := by ring
+      _ ≤ (q:ℝ)*(β^k*((q:ℝ)^(k/D)*mass)) := h1
+      _ = ((q:ℝ)*(β^k*(q:ℝ)^(k/D)))*mass := by ring
+      _ ≤ _ := h2
+  change 2*n ≤ 2*mass/((q:ℝ)*L)*r
+  calc
+    2*n ≤ (2*mass*r)/((q:ℝ)*L) := by
+      apply (le_div_iff₀ hden).mpr
+      nlinarith [mul_le_mul_of_nonneg_left h3 (show (0:ℝ) ≤ 2 by norm_num)]
+    _ = _ := by ring
+
+/-- On the finite actual native seed domain, the tagged estimate and
+all-seed productivity are equivalent under the native irreducible
+incidence length dictionary, not merely under an arbitrary row model. -/
+theorem finite_seed_productivity_iff_estimate (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ) (β : ℝ)
+    (hp : ∀ a, 0 < ℓ a) (hβ : 1 < β)
+    (hscale : ∀ a, physicalLength ℓ (s a) = β * ℓ a)
+    (hM : Irreducible ((Psc.Incidence.inc s).map (Nat.castRingHom ℚ)).charpoly)
+    (hℓ : ℓ ᵥ* (((Psc.Incidence.inc s).map (Nat.castRingHom ℚ)).map (algebraMap ℚ ℝ)) = β • ℓ)
+    (T : WordPair) (hbal : Equiv1 T.1 T.2) (hfin : (seedPackets s ℓ T).Finite) :
+    Psc.BestPeresTransfer.BestPeresEstimate s ℓ β T ↔
+      (∀ p ∈ seedPackets s ℓ T, ∃ q,
+        Relation.ReflTransGen (InteriorStep s ℓ) p q ∧ q.Diagonal) := by
+  constructor
+  · exact Psc.BestPeresTransfer.seed_packets_diagonal_of_estimate s ℓ β hp hβ hscale hM hℓ T
+  · exact estimate_of_finite_productivity s ℓ β hp hβ hscale T hbal
+      (Psc.BestPeresTransfer.prefixes_of_incidence s ℓ β hp hM hℓ) hfin
 
 end GlobalFold
 
@@ -996,3 +1161,7 @@ end Psc.BestPeresReverse
 #print axioms Psc.BestPeresReverse.seedMoment_mass_eq
 #print axioms Psc.BestPeresReverse.seedMoment_iterate
 #print axioms Psc.BestPeresReverse.seed_word_mass_block_bound
+#print axioms Psc.BestPeresReverse.productivity_implies_block_estimate
+#print axioms Psc.BestPeresReverse.block_geometric_rate
+#print axioms Psc.BestPeresReverse.estimate_of_finite_productivity
+#print axioms Psc.BestPeresReverse.finite_seed_productivity_iff_estimate

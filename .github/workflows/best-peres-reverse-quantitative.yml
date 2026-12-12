@@ -116,9 +116,13 @@ jobs:
               'Psc.BestPeresReverse.seedMoment_mass_eq',
               'Psc.BestPeresReverse.seedMoment_iterate',
               'Psc.BestPeresReverse.seed_word_mass_block_bound',
+              'Psc.BestPeresReverse.productivity_implies_block_estimate',
+              'Psc.BestPeresReverse.block_geometric_rate',
+              'Psc.BestPeresReverse.estimate_of_finite_productivity',
+              'Psc.BestPeresReverse.finite_seed_productivity_iff_estimate',
           }
           requested = re.findall(r'^#print axioms ([\w.]+)$', source, re.M)
-          assert len(requested) == len(expected) == 37 and set(requested) == expected, requested
+          assert len(requested) == len(expected) == 41 and set(requested) == expected, requested
           actual = {}
           for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", t, re.S):
               assert name not in actual, name
