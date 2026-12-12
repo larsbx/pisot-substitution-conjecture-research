@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "base": "eef0f08d1beaa096356ecb8c69f4ecb3b5b89603",
+  "target": "Executable literal finite support contraction certificates and explicit native block consumer",
+  "disposition": "extend",
+  "decision": "Extend the reviewed #710 finite quantitative archive, reuse #435 reverse BFS and bounds checker; #711 has merged and preserves independent constructive certificate obligations.",
+  "search_terms": [
+    "tagged",
+    "lcs",
+    "unmatched",
+    "noncommon",
+    "strictMass",
+    "sum_digitPacket_mass",
+    "packetMass_pos_iff_interior",
+    "seedPackets_closed",
+    "HereditarilyProductive",
+    "exponential",
+    "overlap-depth",
+    "mass conservation",
+    "finite carrier",
+    "reverse reachability",
+    "BestPeresEstimate",
+    "unmatchedCount",
+    "mark_uninflate",
+    "markEquiv",
+    "marks_eq_of_overlap",
+    "seed_packets_diagonal_of_estimate",
+    "verify_shortest_distance_bounds",
+    "selected_overlap_child",
+    "contraction"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/proof-ladder.md",
+        "needle": "Overlap productivity \u2014 the current critical gate",
+        "finding": "Productivity and finite graph scope are separate. The new estimate is the converse with supplied loss-reachability, not a proof of universal productivity."
+      },
+      {
+        "path": "docs/research-roadmap-2026-09-21.md",
+        "needle": "P1: explicit exact certificate extraction",
+        "finding": "Use finite exact block rates rather than try to reprove the stationary spectral endpoint."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceMass.lean",
+        "needle": "theorem sum_digitPacket_mass",
+        "finding": "Conserved actual ordered digit positions including multiplicity."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceMassStrict.lean",
+        "needle": "noncomputable def forwardCounts",
+        "finding": "Use existing complete retained row matrix."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrencePhysicalBudget.lean",
+        "needle": "theorem deficit_pos_iff",
+        "finding": "Exact positive omitted digit occurrence gives genuine mass deficit; do not infer loss from arbitrary truncation."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/QuantifierInterface.lean",
+        "needle": "theorem hereditarilyProductive_of_nullStrict",
+        "finding": "Existing null strict mass implication is forward; new finite rate converse has explicit reachability and positive mass."
+      }
+    ],
+    "archives": [
+      {
+        "path": "docs/best-peres-2026-12-11-audit.md",
+        "needle": "Native formal correspondence backlog",
+        "finding": "External pinned tagged metric uses ordered common sublists of letter and physical start tags; no imported axiom or shared-toolchain proof asserted."
+      },
+      {
+        "path": "docs/side-notes-ledger.md",
+        "needle": "Raw literal degree-three layer bound to the canonical determinant sector",
+        "finding": "Independent ordered leading-defect scope is not closed by this overlap rate."
+      },
+      {
+        "path": "archive/2026-12-11/best-peres-native-transfer/BestPeresTransfer.lean",
+        "needle": "def unmatchedCount",
+        "finding": "Exact merged #709 native count definition and conditional forward transfer are available for direct composition; preserve source-LCS boundary."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Independent human review is a final validation gate, not a research-progress gate.",
+        "finding": "Archived source replay is separate from canonical claim promotion."
+      },
+      {
+        "path": "docs/ledger-index.md",
+        "needle": "| AllSeedOverlapProductivity | Open conjectural gate",
+        "finding": "Do not promote universal claim with a conditional certificate."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "proof/PscVerif/PscVerif/PhysicalMass.lean",
+        "needle": "def action",
+        "finding": "Use row-parent/column-child action, keep positive-edge reachability direction exact."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/BHBoundedFactors.lean",
+        "needle": "theorem seedPackets_closed",
+        "finding": "Future global literal seed mass composition uses actual packet closure; not inferred from arbitrary finite subset."
+      },
+      {
+        "path": "docs/p1-overlap-seed-growth-bridge-2026-09-17.md",
+        "needle": "Path\u2013occurrence multiplicity lemma",
+        "finding": "Existing native whole-word growth dictionary is the next binding after row-level rate."
+      },
+      {
+        "path": "kernel/psc/class_a_reversal_certificate.mojo",
+        "needle": "def verify_shortest_distance_bounds",
+        "finding": "Reuse independent all-edge shortest distance bounds rather than trusting BFS."
+      },
+      {
+        "path": "kernel/psc/class_a_x_productivity.mojo",
+        "needle": "def backwards",
+        "finding": "Existing indexed reverse BFS yields distances to verified loss rows."
+      }
+    ]
+  },
+  "reuse": "Use exact cubic overlap tables, selected_overlap_child, backwards, verify_shortest_distance_bounds, normalizedCounts and block_decay.",
+  "missing_lemma": "Executable physical cubic labels must still be reflected in native Parikh packets and the native block inequality verified. The adapter takes this premise explicitly.",
+  "negative_controls": "Reject incomplete positive support, duplicated multiplicity, nonproductive closed cycles, boundary-only intersections and insufficient q; empty support vacuous.",
+  "acceptance": "Exact-head native Mojo test and Lean standard-only adapter receipt, independent Python replay, and all applicable repository checks.",
+  "status_boundary": "Conditional finite carrier certificate only; no proof-bank promotion or universal productivity or seed completeness.",
+  "parallel_review": "Main includes merged #711 external stationary status; this work is confined to independent finite certificate implementation.",
+  "scope": [
+    "archive/2026-12-11/best-peres-reverse-quantitative/BestPeresExecutableBlock.lean",
+    "docs/best-peres-executable-contraction-2026-12-12.md",
+    "docs/side-notes-ledger.md",
+    "kernel/psc/best_peres_contraction.mojo",
+    "kernel/tests/test_best_peres_contraction.mojo",
+    "oracles/python/best_peres_contraction.py",
+    "tests/test_best_peres_contraction_oracle.py"
+  ]
+}
