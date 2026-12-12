@@ -1,9 +1,11 @@
 # Pisot Substitution Conjecture Research
 
+**December 11 — Best–Peres external proof candidate, independent replay and research pivot.** [Our pinned audit](docs/best-peres-2026-12-11-audit.md) independently replays their Lean 4.24.0 source and checks the two actual expanded endpoint types and the five explicit literature inputs (four for the quantitative estimate). The estimate on tagged transpositions conditionally feeds our existing all-seed coincidence-density/productivity equivalence, including nonunits. Treat the classical stationary spectral result as a credible external closure candidate for research progression, not a standard-axiom-only native proof or independent human validation. The native universal claim gates remain open until source-bound transfer and governed registration. Prioritize that transfer, explicit constructive certificates and effective bounds, independent family and C4/H4 results, and the genuinely nonstationary S-adic frontier.
+
 **December 8 C4 update.** [#703's archived actual nonunit rank-two exclusion](archive/2026-12-08/c4-nonunit-exclusion/README.md) reduces the remaining rank-two case to unit determinant at its explicit actual ternary PisotData, recognition, expansion, primitivity, irreducibility and rank hypotheses. The [C4 unit-frontier audit and plan](docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md) reuses existing sector and rank-two-wall results rather than restarting them. Universal C4/PSC and governed promotion remain open. New routes require [repository-first consultation](docs/research-route-preflight.md).
 
 
-This repository studies the Pisot Substitution Conjecture (PSC), with particular attention to exact overlap calculations and the non-unimodular case. It contains mathematical reductions, proofs for particular families, finite computations, and work toward the remaining general arguments. **The conjecture is still open.**
+This repository studies the Pisot Substitution Conjecture (PSC), with particular attention to exact overlap calculations and the non-unimodular case. It contains mathematical reductions, proofs for particular families, finite computations, and work toward the remaining general arguments. **The classical conjecture now has a credible, independently source-replayed external closure candidate; our native universal closure remains open in the claim registry.**
 
 [![Animated Tribonacci return orbit on the Rauzy torus, synchronized with its identified fundamental square](docs/rauzy-torus-hero.gif)](docs/rauzy-torus-leaf.html)
 
@@ -33,7 +35,7 @@ The main method studies overlaps between substituted tiles. An overlap is called
 
 ## The programme in the literature
 
-The **two-letter** Pisot conjecture is proved. For three or more letters, the general problem—including the unimodular case—remains open, even though special families such as Arnoux–Rauzy systems and Pisot β-substitutions are settled. A Rauzy fractal, a domain exchange, or the existence of many eigenvalues does **not automatically** establish pure discrete spectrum.
+The **two-letter** Pisot conjecture and many special families have established literature proofs. For three or more letters, the December 6 Best–Peres preprint claims the full classical result, including both unit and nonunit cases; [our December 11 audit](docs/best-peres-2026-12-11-audit.md) records a successful independent source replay, the literature-input correspondence and the remaining native formal-transfer and human-review boundaries. A Rauzy fractal, a domain exchange, or the existence of many eigenvalues does **not automatically** establish pure discrete spectrum.
 
 The [literature-to-proof crosswalk](docs/motivations/psc-literature-crosswalk-2026-11-04.md) explains the published results, distinguishes **strong coincidence** from **overlap coincidence**, and shows why non-unimodular substitutions need additional care. In particular, Barge–Kwapisz gave geometric criteria, **not** a proof of the whole unimodular conjecture. A claimed 2024 general proof is **not imported** here; see the [Nakaishi source-level audit](docs/nakaishi-2024-first-entry-audit-2026-10-13.md).
 
@@ -50,7 +52,7 @@ The [research review through 20 November 2026](docs/psc-sigma-k-research-review-
 
 The **14–20 November 2026** search found a material correction in Creutz–Pavlov. The checked publications left universal BH/A1′ and general C4 extraction open. The Lean measured translation theorem for `σₖ` was subsequently proved in the repository. [Current research roadmap](docs/research-roadmap-2026-09-21.md#2026-11-22-current-priorities-family-spectral-endpoint-and-universal-coincidence)
 
-The open problems in this project are [one-seed productivity #84](https://github.com/larsbx/pisot-substitution-conjecture-research/issues/84), its [aligned #138](https://github.com/larsbx/pisot-substitution-conjecture-research/issues/138) and [strict-zipper #139](https://github.com/larsbx/pisot-substitution-conjecture-research/issues/139) obstructions, and the separate [ordered-child C4 target #461](https://github.com/larsbx/pisot-substitution-conjecture-research/issues/461). Finite-domain certificates and infinite-family theorems are real progress, not a proof for every substitution.
+The native constructive proof and formal-transfer obligations in this project are [one-seed productivity #84](https://github.com/larsbx/pisot-substitution-conjecture-research/issues/84), its [aligned #138](https://github.com/larsbx/pisot-substitution-conjecture-research/issues/138) and [strict-zipper #139](https://github.com/larsbx/pisot-substitution-conjecture-research/issues/139) obstructions, and the separate [ordered-child C4 target #461](https://github.com/larsbx/pisot-substitution-conjecture-research/issues/461). Finite-domain certificates and infinite-family theorems are real progress, not a proof for every substitution.
 
 ## The route to a proof
 
