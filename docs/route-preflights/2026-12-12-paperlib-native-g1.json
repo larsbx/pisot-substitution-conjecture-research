@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "base": "ce761cb9b32f8fd6905454a1efb5386447e1e75e",
+  "disposition": "extend",
+  "target": "Discharge the native ternary common-positioned-descendant premise and derive the actual ordered finite BPA and discrepancy-restricted renewal carrier, including nonunits.",
+  "decision": "Extract the actual positive-rank small-cycle construction from the Liu–Liu/PaperLib proof; compose the existing native source-bound literal overlap and finite-carrier endpoints, not a new spectral proof or abstract rank assertion.",
+  "reuse": "Reuse #711 actual incidence/word correspondence and #716 conditional overlap analysis; GeometricF.EdgeCoincident, actual literal strict overlap ancestry, BHPisotFiniteBPA and Descendants terminal/full finiteness.",
+  "missing_lemma": "Unconditional literal positive-parent coincidence from the actual PaperLib history construction; bridge complete occurrence lists, sign and positions to native paths and derive finite native BPA at actual ternary PIP data.",
+  "negative_controls": "No return-prefix megatheorem, no rank-greater-than-one assumption in the small-cycle extraction, no nonunit exclusion, no boundary-only or scalar-equality substitute, no arbitrary initial-word union, and no finite-but-nonproductive control misclassified.",
+  "acceptance": "Exact upstream and actual native source rebuild in one pinned toolchain, exact named recursive standard-only axiom receipts, independent source extraction and geometry controls, route preflight and applicable exact-head CI. Only then assess mathematical issue closure and transfer executable work.",
+  "status_boundary": "Research candidate until exact proof replay; native ternary mathematical statement only, no full general hull conjugacy, nonstationary theorem or executable serializer produced by mere finiteness. Canonical proof-bank status not hand-promoted.",
+  "parallel_review": "Inspected current main after #716, its passed dedicated fresh replay and explicit SwapBound premise; #715 documentation branch is independent and currently stale, #690 closed without merge. #44 mathematical and #46 constructive obligations remain separate; no competing source proof on main.",
+  "search_terms": [
+    "terminates_of_pisot_all_source_exit", "native PDS", "finite_bpaStates_iff",
+    "PDSImpliesRepoG1", "renewal finiteness", "SwapBound", "EdgeCoincident"
+  ],
+  "scope": [
+    "archive/2026-12-12/paperlib-native-g1/",
+    "docs/psc-native-g1-correspondence-2026-12-12.md",
+    "docs/side-notes-ledger.md",
+    ".github/workflows/psc-paperlib-native-g1.yml"
+  ],
+  "sources": {
+    "roadmaps": [
+      {"path": "docs/psc-post-stationary-obligations-2026-12-12.md", "needle": "| P0.3 |", "finding": "Native literal finite BPA transfer remains distinct from the external stationary theorem."},
+      {"path": "docs/psc-post-stationary-obligations-2026-12-12.md", "needle": "| P1.2 |", "finding": "Executable renewal enumeration, bounds and long-witness provenance remain constructive obligations."}
+    ],
+    "canonical": [
+      {"path": "proof/PscVerif/PscVerif/BHPisotFiniteBPA.lean", "needle": "theorem terminates_of_pisot_all_source_exit", "finding": "Native finite packet support and termination already proved under all-source labelled exits; discharge only that premise."},
+      {"path": "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean", "needle": "theorem edgeCoincident_iff_overlap_productive", "finding": "Use native literal source-occurrence ancestry instead of guessed coordinate sequences."},
+      {"path": "proof/PscVerif/PscVerif/Descendants.lean", "needle": "theorem finite_bpaStates_iff", "finding": "Use actual ordered full versus terminal carrier equivalence; side-normalization does not spoil finite images."}
+    ],
+    "archives": [
+      {"path": "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean", "needle": "theorem iterate_agrees", "finding": "Bind upstream actual iterated words to native substitution, not proxies."},
+      {"path": "archive/2026-12-12/c4-quantitative-realization/README.md", "needle": "takes the native uniform", "finding": "Preserve the conditional Best–Peres path; new direct PaperLib extraction has a distinct proof source."}
+    ],
+    "governance": [
+      {"path": "AGENTS.md", "needle": "Never add a project-specific axiom", "finding": "Keep external proof, native source compilation, and human mathematical review separate."},
+      {"path": "docs/research-route-preflight.md", "needle": "Source anchors must occur in files at the pinned base", "finding": "Use fresh current-base provenance, not old approval or compiled proof artifacts."}
+    ],
+    "implementation": [
+      {"path": "kernel/psc/overlap_seed_patch.mojo", "needle": "Exact one-dimensional seed-patch overlap graph", "finding": "Keep the canonical exact executable graph as later certificate producer; do not claim it has been completed by proof existence."},
+      {"path": "docs/best-peres-field-binding-2026-12-12.md", "needle": "A JSON checker in Python is not a Lean reflection proof", "finding": "The serialized renewal and reflection deliverables remain independent of mathematical finiteness."}
+    ]
+  }
+}
