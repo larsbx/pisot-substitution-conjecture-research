@@ -25,7 +25,8 @@
     "archive/2026-12-12/c4-quantitative-realization/",
     "docs/c4-quantitative-realization-2026-12-12.md",
     "docs/proof-ladder.md",
-    ".github/workflows/c4-quantitative-realization.yml"
+    ".github/workflows/c4-quantitative-realization.yml",
+    "docs/side-notes-ledger.md"
   ],
   "sources": {
     "roadmaps": [
@@ -94,6 +95,11 @@
         "path": "docs/research-route-preflight.md",
         "needle": "Source anchors must occur in files at the pinned base",
         "finding": "Preserve exact current base consultation and claim boundaries."
+      },
+      {
+        "path": "AGENTS.md",
+        "needle": "## Record side findings",
+        "finding": "Record the aligned-swap private-definition elaboration workaround as a dated append-only side-note with the exact evidence locator; no proof, receipt, or premise change."
       }
     ],
     "implementation": [
