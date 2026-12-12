@@ -1,0 +1,30 @@
+name: Best-Peres reverse quantitative replay
+
+on:
+  push:
+    branches: [research/best-peres-reverse-quantitative-20261211]
+  pull_request:
+    paths:
+      - 'archive/2026-12-11/best-peres-reverse-quantitative/**'
+      - '.github/workflows/best-peres-reverse-quantitative.yml'
+      - 'docs/route-preflights/best-peres-reverse-quantitative-2026-12-11.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  consultation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Whole tracked-tree consultation
+        env:
+          BASE: ea7f090ae56a0c6437a8fb2735475e8a7aca186a
+        run: |
+          set -euo pipefail
+          python3 tools/route_preflight.py scan --base "$BASE" 'tagged' 'lcs' 'unmatched' 'noncommon' 'strictMass' 'sum_digitPacket_mass' 'packetMass_pos_iff_interior' 'seedPackets_closed' 'HereditarilyProductive' 'exponential' 'overlap-depth' 'mass conservation' 'finite carrier' 'reverse reachability'
