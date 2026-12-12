@@ -57,12 +57,12 @@ def FixedConstantType : Prop :=
     f = ⟪characterLp k hk 0, f⟫_ℂ • characterLp k hk 0
 
 def ConullType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∃ A : Set (Solenoid (geometry k hk)),
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∃ A : Set (Solenoid (geometry k hk)),
     IsGδ A ∧ (∀ᵐ z ∂haar (geometry k hk), z ∈ A) ∧
     ∀ z ∈ A, ∃! T : LocalHull (geometry k hk), solenoidRealize k hk T = z
 
 def SingletonType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k →
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k →
     ∀ᵐ z ∂haar (geometry k hk), ∃! T : LocalHull (geometry k hk), solenoidRealize k hk T = z
 
 def NonzeroCertificateType : Prop :=
@@ -75,7 +75,7 @@ def MissingGeometryType : Prop :=
     ∀ᵐ z ∂haar (geometry k hk), ∃! T : LocalHull (geometry k hk), solenoidRealize k hk T = z
 
 def EveryFibreType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k →
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k →
     ∀ z : Solenoid (geometry k hk), ∃! T : LocalHull (geometry k hk), solenoidRealize k hk T = z
 
 example (k : ℕ) (hk : 1 ≤ k) :

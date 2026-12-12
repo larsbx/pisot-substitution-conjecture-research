@@ -105,7 +105,7 @@ def FamilyCommonTileAnchorTransportType : Prop :=
     OrdinaryProximal (Psc.PeriodicPartnerLocalTopology.translate (geometry k hk)) T U
 
 def FamilyWindowAnchorTransportType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {V : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {V : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) V = 0 →
     (∀ W : (geometry k hk).Hull,
       realize (pisotData k hk) (inflateH_bijective k hk) W = 0 →
@@ -115,7 +115,7 @@ def FamilyWindowAnchorTransportType : Prop :=
     OrdinaryProximal (Psc.PeriodicPartnerLocalTopology.translate (geometry k hk)) T U
 
 def FamilyAllWindowsTransportType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k →
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k →
     (∀ A B : (geometry k hk).Hull,
       realize (pisotData k hk) (inflateH_bijective k hk) A = 0 →
       realize (pisotData k hk) (inflateH_bijective k hk) B = 0 →
@@ -125,7 +125,7 @@ def FamilyAllWindowsTransportType : Prop :=
     OrdinaryProximal (Psc.PeriodicPartnerLocalTopology.translate (geometry k hk)) T U
 
 def SameFibreOrdinaryType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T U : LocalHull (geometry k hk)},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : LocalHull (geometry k hk)},
     solenoidRealize k hk T = solenoidRealize k hk U →
     OrdinaryProximal (Psc.PeriodicPartnerLocalTopology.translate (geometry k hk)) T U
 
@@ -239,22 +239,22 @@ def FamilyConditionalDescentType : Prop :=
         ∀ t z, d (flow (pisotData k hk) t z) = ρ t + d z
 
 def FamilyUnconditionalFibreIffType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ T U : LocalHull (geometry k hk),
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ T U : LocalHull (geometry k hk),
     solenoidRealize k hk T = solenoidRealize k hk U ↔
       OrdinaryProximal (Psc.PeriodicPartnerLocalTopology.translate (geometry k hk)) T U
 
 def FamilyProximalClosedType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k →
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k →
     IsClosed {p : LocalHull (geometry k hk) × LocalHull (geometry k hk) |
       OrdinaryProximal (Psc.PeriodicPartnerLocalTopology.translate (geometry k hk)) p.1 p.2}
 
 def FamilyUnconditionalRankType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ z : Solenoid (geometry k hk),
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ z : Solenoid (geometry k hk),
     NonproximalRank (Psc.PeriodicPartnerLocalTopology.translate (geometry k hk))
       (solenoidRealize k hk) z = 1
 
 def FamilyUnconditionalDescentType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k →
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k →
     ∀ {G : Type u} [TopologicalSpace G] [AddGroup G] [IsTopologicalAddGroup G]
       [T2Space G] (ρ : ℝ → G) (f : LocalHull (geometry k hk) → G), Continuous f →
     (∀ t T, f (Psc.PeriodicPartnerLocalTopology.translate (geometry k hk) t T) =
@@ -322,7 +322,7 @@ def FamilyConditionalEquicontinuousDescentType : Prop :=
         ∀ t z, d (flow (pisotData k hk) t z) = act t (d z)
 
 def FamilyUnconditionalEquicontinuousDescentType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k →
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k →
     ∀ {Z : Type u} [UniformSpace Z] [T2Space Z] (act : ℝ → Z → Z),
     (∀ z, act 0 z = z) → (∀ s t z, act s (act t z) = act (s + t) z) →
     Equicontinuous act → ∀ f : LocalHull (geometry k hk) → Z, Continuous f →
@@ -356,27 +356,27 @@ def AlmostEverywhereFibreDistalType : Prop :=
     (∀ᵐ z ∂ν, FibreDistal act g z) ↔ (∀ᵐ z ∂ν, ∃! x : X, g x = z)
 
 def FamilyFibreDistalUniqueType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ z : Solenoid (geometry k hk),
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ z : Solenoid (geometry k hk),
     FibreDistal (Psc.PeriodicPartnerLocalTopology.translate (geometry k hk))
       (solenoidRealize k hk) z ↔
       ∃! T : LocalHull (geometry k hk), solenoidRealize k hk T = z
 
 def FamilyAlmostEverywhereFibreDistalIffType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k →
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k →
     ∀ [MeasurableSpace (Solenoid (geometry k hk))] (ν : Measure (Solenoid (geometry k hk))),
     (∀ᵐ z ∂ν, FibreDistal (Psc.PeriodicPartnerLocalTopology.translate (geometry k hk))
       (solenoidRealize k hk) z) ↔
       (∀ᵐ z ∂ν, ∃! T : LocalHull (geometry k hk), solenoidRealize k hk T = z)
 
 def FamilyAlmostEverywhereUniqueType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k →
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k →
     ∀ [MeasurableSpace (Solenoid (geometry k hk))] (ν : Measure (Solenoid (geometry k hk))),
     (∀ᵐ z ∂ν, FibreDistal (Psc.PeriodicPartnerLocalTopology.translate (geometry k hk))
       (solenoidRealize k hk) z) →
       (∀ᵐ z ∂ν, ∃! T : LocalHull (geometry k hk), solenoidRealize k hk T = z)
 
 def FamilyZeroNotDistalType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k →
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k →
     ¬ FibreDistal (Psc.PeriodicPartnerLocalTopology.translate (geometry k hk))
       (solenoidRealize k hk) 0
 

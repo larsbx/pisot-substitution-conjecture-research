@@ -7,7 +7,7 @@ the solenoid marginal to be normalized Haar, and the existing conull
 singleton-fibre theorem then determines the hull measure.
 
 Source decision: `docs/c4-family-canonical-measure-2026-11-23.md`.
-This specialization retains `k ≥ 2` and makes no universal PSC claim. -/
+This specialization retains `k ≥ 1` and makes no universal PSC claim. -/
 
 namespace Psc.C4FamilyInvariantMeasureUniqueness
 
@@ -72,8 +72,8 @@ theorem solenoidMeasure_eq_haar_of_flow_invariant
     congrArg (fun m : Measure G => m s) heq
 
 /-- Translation invariance determines the actual hull probability for
-every literal family parameter `k ≥ 2`. -/
-theorem hullMeasure_eq_of_invariant (hk₂ : 2 ≤ k)
+every literal family parameter `k ≥ 1`. -/
+theorem hullMeasure_eq_of_invariant (hk₂ : 1 ≤ k)
     (ν : Measure X) [IsProbabilityMeasure ν]
     (hν : ∀ t : ℝ, MeasurePreserving (translate (geometry k hk) t) ν ν) :
     ν = hullMeasure k hk hk₂ := by

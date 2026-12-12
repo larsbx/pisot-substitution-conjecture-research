@@ -387,7 +387,7 @@ theorem zero_fibre_common_tile (T U : (geometry k hk).Hull)
     (hzT : realize (pisotData k hk) (inflateH_bijective k hk) T = 0)
     (hzU : realize (pisotData k hk) (inflateH_bijective k hk) U = 0) :
     (T.1 ∩ U.1).Nonempty :=
-  (Psc.ParameterFamilyZeroFibreWitnesses.windowWitnesses_iff_common_tile k hk hk₂
+  (Psc.ParameterFamilyZeroFibreWitnesses.windowWitnesses_iff_common_tile k hk hk
       (by norm_num) hzT hzU).mp
     (all_pair_witnesses_of_classified k hk hk₂
       (periodicLatticeOriginsClassified k hk hk₂) T U hzT hzU)
