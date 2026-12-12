@@ -19,11 +19,13 @@
     {
       "id": "P0.1",
       "kind": "source_replay_and_word_incidence_correspondence",
-      "status": "candidate_pending_ci",
+      "status": "source_replay_passed_integration_pending",
       "depends": [
         "P0.0"
       ],
-      "pr": 711
+      "pr": 711,
+      "evidence": "docs/psc-external-closure-2026-12-12.json",
+      "replayed_head": "f09108afa55295b4c7337c7e4733fd50f66df693"
     },
     {
       "id": "P0.2",

@@ -53,7 +53,14 @@ def test_exact_family_has_complete_dependency_closure_and_full_lean_binding():
               json.loads((ROOT / "proof/proof-bank.json").read_text())["claims"]}
     assert claims[FAMILY]["status"] == "proved"
     assert claims[FAMILY]["lean_support"]["coverage"] == "full"
-    assert claims["PSC"]["status"] == "open"
+    # The independent stationary import is not a native family proof or an
+    # automatic discharge of the universal gates tested below.
+    assert claims["PSC"]["status"] == "imported"
+    assert claims["PSC"]["lean_support"]["coverage"] == "none"
+    assert not claims["PSC"]["ledger_node"]
+    assert "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e" in claims["PSC"]["source"]
+    assert claims["C4"]["status"] == "conditional"
+    assert claims["FormalProductivity"]["status"] == "open"
 
 
 def test_only_the_three_checked_applications_change_the_default_scope_rule():

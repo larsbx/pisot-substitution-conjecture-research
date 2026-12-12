@@ -58,9 +58,27 @@
     },
     "native_toolchain": "leanprover/lean4:v4.34.0-rc2",
     "adapter": "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean",
-    "adapter_replay_status": "pending",
+    "adapter_replay_status": "passed_at_pinned_head",
     "native_proof_bank_promoted": false,
     "human_validation": "pending",
-    "nonstationary_promoted": false
+    "nonstationary_promoted": false,
+    "adapter_replay_evidence": {
+      "head": "f09108afa55295b4c7337c7e4733fd50f66df693",
+      "pr": {
+        "run": 48968528476,
+        "job": 150614893583
+      },
+      "push": {
+        "run": 48968524549,
+        "job": 150613959438
+      },
+      "named_receipts": 15,
+      "standard_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "full_integration_ci_required": true
+    }
   }
 }
