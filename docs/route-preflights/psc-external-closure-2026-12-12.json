@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "94dc02f32a1268225918cd297a7c5c969485b237",
+  "base": "7d1e867fcd70700fef17ae6bf9724292074406be",
   "target": "Register the externally machine-verified Liu–Liu stationary spectral theorem and import its exact pinned source in an isolated toolchain, with actual PSC literal word and incidence correspondence.",
   "disposition": "redirect",
   "decision": "Full pinned tracked-tree consultation and PaperLib source pin checks passed in run 48949827871 jobs 150554144580 and 150554144732 before implementation. No prior tracked PaperLib or Liu occurrence was found. The primary theorem source, exact target predicates and maintainer six-kernel report were reviewed. Redirect stationary spectral novelty work to source-bound import and constructive/independent structure; do not alter canonical native proof gates.",
@@ -83,7 +83,7 @@
       }
     ]
   },
-  "parallel_review": "Main at 94dc02f32a1268225918cd297a7c5c969485b237 includes #708 and #709. PR #710 reverse quantitative proof accepted at the 41-receipt source revision, separate integration; #706 and #690 remain independent. This update does not merge those PRs or alter their proof sources; reconcile when main changes. The live post-stationary obligations register preserves the #84 closed issue and native open gates, and updates dependent research priorities. Regenerate both proof bank outputs from the canonical generator after the manual PSC literature-status change; no Lean source or generated ledger modification.",
+  "parallel_review": "Main at 94dc02f32a1268225918cd297a7c5c969485b237 includes #708 and #709. PR #710 reverse quantitative proof accepted at the 41-receipt source revision, separate integration; #706 and #690 remain independent. This update does not merge those PRs or alter their proof sources; reconcile when main changes. The live post-stationary obligations register preserves the #84 closed issue and native open gates, and updates dependent research priorities. Regenerate both proof bank outputs from the canonical generator after the manual PSC literature-status change; no Lean source or generated ledger modification. Reconciliation on 7d1e867: #710 merged; comparison shows only its four new archive/workflow/preflight paths, no overlap or native source changes. Repair the stale imported-status tests and replace unsupported TeX link commands with explicit repository and revision bibliographic identifiers. Original independent consultation remains historical evidence, not a new run.",
   "reuse": "Reuse actual PSC Binomial/Incidence and the PaperLib exact symbolic and suspension theorem declarations; no native proof-bank or binary cross-toolchain object import. Existing Best–Peres, PDS-to-G1 and seedwise termination remain separately scoped.",
   "missing_lemma": "Prove literal source incidence and word/iterate/length dictionaries at the external toolchain. Native geometric hull, shift, invariant measure and constructive witness correspondence remain later obligations.",
   "negative_controls": "Asymmetric incidence distinguishes row and column conventions; exact pins and exact named standard-only axiom checks; no blanket promotion, no arbitrary-source or nonstationary transfer and no interpretation of bounded refusals as mathematical negations.",
@@ -114,6 +114,8 @@
     "docs/psc-post-stationary-obligations-2026-12-12.json",
     "proof/proof-bank.toml",
     "proof/proof-bank.json",
-    "docs/proof-bank.md"
+    "docs/proof-bank.md",
+    "tests/test_proof_bank.py",
+    "tests/test_review_policy.py"
   ]
 }
