@@ -93,6 +93,11 @@ noncomputable def unmatchedIndices (u v : List α) : Finset (Fin u.length) := by
   classical
   exact Finset.univ.filter fun i => u[i.val] ∉ v
 
+theorem mem_unmatchedIndices (u v : List α) (i : Fin u.length) :
+    i ∈ unmatchedIndices u v ↔ u[i.val] ∉ v := by
+  classical
+  simp [unmatchedIndices]
+
 /-- The length of the filtered common tags plus the indexed unmatched
 count equals the original top length. -/
 theorem common_length_add_unmatched (u v : List α) :
@@ -189,37 +194,41 @@ noncomputable def nativeUnmatched (ℓ : Fin 3 → ℝ) (u v : Word) : Finset (F
     (u[i.val], physicalLength ℓ (u.take i.val)) =
       (v[j.val], physicalLength ℓ (v.take j.val))
 
+theorem mem_nativeUnmatched (ℓ : Fin 3 → ℝ) (u v : Word) (i : Fin u.length) :
+    i ∈ nativeUnmatched ℓ u v ↔ ¬ ∃ j : Fin v.length,
+      (u[i.val], physicalLength ℓ (u.take i.val)) =
+        (v[j.val], physicalLength ℓ (v.take j.val)) := by
+  classical
+  simp only [nativeUnmatched, Finset.mem_filter, Finset.mem_univ, true_and]
+
 theorem native_unmatched_card (ℓ : Fin 3 → ℝ) (u v : Word) :
     (unmatchedIndices (nativeTags ℓ u) (nativeTags ℓ v)).card =
       (nativeUnmatched ℓ u v).card := by
   classical
-  have hlen : (nativeTags ℓ u).length = u.length := by simp [nativeTags]
-  refine Finset.card_bij' (fun i _ => Fin.cast hlen i)
-    (fun i _ => Fin.cast hlen.symm i) ?_ ?_ ?_ ?_
+  let toWord (i : Fin (nativeTags ℓ u).length) : Fin u.length :=
+    ⟨i.val, by simpa only [nativeTags, List.length_ofFn] using i.isLt⟩
+  let toTags (i : Fin u.length) : Fin (nativeTags ℓ u).length :=
+    ⟨i.val, by simpa only [nativeTags, List.length_ofFn] using i.isLt⟩
+  have hget (i : Fin (nativeTags ℓ u).length) :
+      (nativeTags ℓ u)[i.val] =
+        (u[(toWord i).val], physicalLength ℓ (u.take (toWord i).val)) := by
+    simp only [nativeTags, List.getElem_ofFn, toWord]
+  refine Finset.card_bij' (fun i _ => toWord i) (fun i _ => toTags i) ?_ ?_ ?_ ?_
   · intro i hi
-    unfold unmatchedIndices at hi
-    unfold nativeUnmatched
-    have hi' := (Finset.mem_filter.mp hi).2
-    apply Finset.mem_filter.mpr
-    constructor
-    · exact Finset.mem_univ _
-    · rintro ⟨j, hj⟩
-      apply hi'
-      apply List.mem_ofFn.mpr
-      refine ⟨j, ?_⟩
-      exact hj.symm.trans (by simp [nativeTags])
+    apply (mem_nativeUnmatched ℓ u v (toWord i)).mpr
+    intro hex
+    obtain ⟨j, hj⟩ := hex
+    apply (mem_unmatchedIndices _ _ i).mp hi
+    apply List.mem_ofFn.mpr
+    exact ⟨j, hj.symm.trans (hget i).symm⟩
   · intro i hi
-    unfold nativeUnmatched at hi
-    unfold unmatchedIndices
-    have hi' := (Finset.mem_filter.mp hi).2
-    apply Finset.mem_filter.mpr
-    constructor
-    · exact Finset.mem_univ _
-    · intro hmem
-      obtain ⟨j, hj⟩ := List.mem_ofFn.mp hmem
-      apply hi'
-      refine ⟨j, ?_⟩
-      exact (by simpa [nativeTags] using hj.symm)
+    apply (mem_unmatchedIndices _ _ (toTags i)).mpr
+    intro hmem
+    obtain ⟨j, hj⟩ := List.mem_ofFn.mp hmem
+    apply (mem_nativeUnmatched ℓ u v i).mp hi
+    refine ⟨j, ?_⟩
+    rw [hget] at hj
+    exact hj.symm
   · intros
     apply Fin.ext
     rfl
