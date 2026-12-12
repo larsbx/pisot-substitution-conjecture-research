@@ -150,7 +150,7 @@ theorem common_tile_of_zero_fibre_witnesses (hk₂ : 2 ≤ k)
     (T.1 ∩ U.1).Nonempty := by
   obtain ⟨m, hm, hTm⟩ := periodic_of_realize_zero k hk hT
   obtain ⟨n, hn, hUn⟩ := periodic_of_realize_zero k hk hU
-  exact periodic_common_tile_of_origin_witnesses k hk₂ hm hn hTm hUn
+  exact periodic_common_tile_of_origin_witnesses k hk hm hn hTm hUn
     (originPatch_eq_of_agree (by norm_num) h₁)
     (originPatch_eq_of_agree (by norm_num) h₂)
     (originPatch_eq_of_agree (by norm_num) h₃)

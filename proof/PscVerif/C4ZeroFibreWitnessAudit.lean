@@ -116,7 +116,7 @@ def PeriodicZeroCharacterizationType : Prop :=
       ∃ v : α → ℝ, v ∈ lattice α ∧ (origin T).2 = -(S.ℓ ⬝ᵥ v))
 
 def FamilyOriginToCommonTileType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) T = 0 →
     realize (pisotData k hk) (inflateH_bijective k hk) U = 0 →
     ThreeOrigins (geometry k hk) T U → (T.1 ∩ U.1).Nonempty
@@ -135,32 +135,32 @@ def FamilyShiftsIffCommonTileType : Prop :=
     (ExactShifts (geometry k hk) T U ↔ (T.1 ∩ U.1).Nonempty)
 
 def FamilyWindowsIffCommonTileType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {R : ℝ}, 0 < R →
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {R : ℝ}, 0 < R →
     ∀ {T U : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) T = 0 →
     realize (pisotData k hk) (inflateH_bijective k hk) U = 0 →
     (ThreeWindows (geometry k hk) R T U ↔ (T.1 ∩ U.1).Nonempty)
 
 def FamilyOriginsIffCommonTileType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) T = 0 →
     realize (pisotData k hk) (inflateH_bijective k hk) U = 0 →
     (ThreeOrigins (geometry k hk) T U ↔ (T.1 ∩ U.1).Nonempty)
 
 def FamilyRegionalIffCommonTileType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) T = 0 →
     realize (pisotData k hk) (inflateH_bijective k hk) U = 0 →
     (AllThreeWindows (geometry k hk) T U ↔ (T.1 ∩ U.1).Nonempty)
 
 def FamilyCommonTileTransType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T V U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T V U : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) T = 0 →
     realize (pisotData k hk) (inflateH_bijective k hk) U = 0 →
     (T.1 ∩ V.1).Nonempty → (V.1 ∩ U.1).Nonempty → (T.1 ∩ U.1).Nonempty
 
 def FamilyAnchorReductionType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {V : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {V : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) V = 0 →
     ((∀ T U : (geometry k hk).Hull,
       realize (pisotData k hk) (inflateH_bijective k hk) T = 0 →
@@ -171,7 +171,7 @@ def FamilyAnchorReductionType : Prop :=
       ThreeWindows (geometry k hk) 1 V U))
 
 def FamilyPeriodicLatticeAnchorType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {V : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {V : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) V = 0 →
     ((∀ T U : (geometry k hk).Hull,
       realize (pisotData k hk) (inflateH_bijective k hk) T = 0 →

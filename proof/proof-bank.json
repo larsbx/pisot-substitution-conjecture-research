@@ -15076,7 +15076,7 @@
       "module": "PscVerif.C4FamilyCanonicalSpectrum",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean",
-      "line": 30,
+      "line": 28,
       "declaration": "theorem pureDiscrete_shift_of_measure_eq"
     },
     {
@@ -15084,7 +15084,7 @@
       "module": "PscVerif.C4FamilyCanonicalSpectrum",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean",
-      "line": 45,
+      "line": 43,
       "declaration": "theorem pureDiscrete_shift_of_invariant_probability"
     },
     {
@@ -15092,7 +15092,7 @@
       "module": "PscVerif.C4FamilyCanonicalSpectrum",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean",
-      "line": 57,
+      "line": 55,
       "declaration": "theorem existsUnique_invariant_probability :"
     },
     {
@@ -15237,7 +15237,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteFibreSynchronization.lean",
       "line": 37,
-      "declaration": "theorem fibre_common_tile_after_inflation (hk₂ : 2 ≤ k)"
+      "declaration": "theorem fibre_common_tile_after_inflation (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.C4FamilyFiniteFibreSynchronization.fibre_common_window_after_inflation",
@@ -15245,7 +15245,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteFibreSynchronization.lean",
       "line": 56,
-      "declaration": "theorem fibre_common_window_after_inflation (hk₂ : 2 ≤ k)"
+      "declaration": "theorem fibre_common_window_after_inflation (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.C4FamilyFiniteFibreSynchronization.fibre_common_window_at_shifted_base",
@@ -15253,7 +15253,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteFibreSynchronization.lean",
       "line": 77,
-      "declaration": "theorem fibre_common_window_at_shifted_base (hk₂ : 2 ≤ k)"
+      "declaration": "theorem fibre_common_window_at_shifted_base (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.C4FamilyFiniteFibreSynchronization.exists_fibre_common_window",
@@ -15261,7 +15261,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteFibreSynchronization.lean",
       "line": 110,
-      "declaration": "theorem exists_fibre_common_window (hk₂ : 2 ≤ k) {R : ℝ} (hR : 0 < R) :"
+      "declaration": "theorem exists_fibre_common_window (hk₂ : 1 ≤ k) {R : ℝ} (hR : 0 < R) :"
     },
     {
       "name": "Psc.C4FamilyFiniteProximal.same_fibre_topologicallyProximal",
@@ -15269,7 +15269,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteProximal.lean",
       "line": 36,
-      "declaration": "theorem same_fibre_topologicallyProximal (hk₂ : 2 ≤ k)"
+      "declaration": "theorem same_fibre_topologicallyProximal (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.C4FamilyFiniteProximal.same_fibre_iff_topologicallyProximal",
@@ -15277,7 +15277,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteProximal.lean",
       "line": 46,
-      "declaration": "theorem same_fibre_iff_topologicallyProximal (hk₂ : 2 ≤ k)"
+      "declaration": "theorem same_fibre_iff_topologicallyProximal (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.C4FamilyFiniteProximal.isClosed_topologicallyProximal",
@@ -15285,7 +15285,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteProximal.lean",
       "line": 56,
-      "declaration": "theorem isClosed_topologicallyProximal (hk₂ : 2 ≤ k) :"
+      "declaration": "theorem isClosed_topologicallyProximal (hk₂ : 1 ≤ k) :"
     },
     {
       "name": "Psc.C4FamilyFiniteProximal.concreteFibreRank_eq_one",
@@ -15293,7 +15293,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteProximal.lean",
       "line": 75,
-      "declaration": "theorem concreteFibreRank_eq_one (hk₂ : 2 ≤ k)"
+      "declaration": "theorem concreteFibreRank_eq_one (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.C4FamilyFiniteProximal.rotation_factor_descent",
@@ -15301,7 +15301,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteProximal.lean",
       "line": 87,
-      "declaration": "theorem rotation_factor_descent (hk₂ : 2 ≤ k)"
+      "declaration": "theorem rotation_factor_descent (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.C4FamilyFiniteProximal.equicontinuous_factor_descent",
@@ -15309,7 +15309,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteProximal.lean",
       "line": 103,
-      "declaration": "theorem equicontinuous_factor_descent (hk₂ : 2 ≤ k)"
+      "declaration": "theorem equicontinuous_factor_descent (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.PeriodicPartnerEventualCoincidence.dense_eventual_trans",
@@ -15325,7 +15325,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteZeroFibre.lean",
       "line": 50,
-      "declaration": "theorem dense_eventual_of_walk (hk₂ : 2 ≤ k) {a b : Label} {w : List Edge} {v : Vector}"
+      "declaration": "theorem dense_eventual_of_walk (hk₂ : 1 ≤ k) {a b : Label} {w : List Edge} {v : Vector}"
     },
     {
       "name": "Psc.C4FamilyFiniteZeroFibre.dense_eventual_of_replay",
@@ -15333,7 +15333,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteZeroFibre.lean",
       "line": 70,
-      "declaration": "theorem dense_eventual_of_replay (hk₂ : 2 ≤ k) {a b : Label} {w : List Edge} {v : Vector}"
+      "declaration": "theorem dense_eventual_of_replay (hk₂ : 1 ≤ k) {a b : Label} {w : List Edge} {v : Vector}"
     },
     {
       "name": "Psc.C4FamilyFiniteZeroFibre.dense_eventual_of_integer_displacement",
@@ -15341,7 +15341,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteZeroFibre.lean",
       "line": 80,
-      "declaration": "theorem dense_eventual_of_integer_displacement (hk₂ : 2 ≤ k) {a b : Label} (v : Vector)"
+      "declaration": "theorem dense_eventual_of_integer_displacement (hk₂ : 1 ≤ k) {a b : Label} (v : Vector)"
     },
     {
       "name": "Psc.C4FamilyFiniteZeroFibre.dense_eventual_of_torusRealize_eq",
@@ -15349,7 +15349,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteZeroFibre.lean",
       "line": 92,
-      "declaration": "theorem dense_eventual_of_torusRealize_eq (hk₂ : 2 ≤ k)"
+      "declaration": "theorem dense_eventual_of_torusRealize_eq (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.C4FamilyFiniteZeroFibre.same_fibre_dense_eventual",
@@ -15357,7 +15357,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteZeroFibre.lean",
       "line": 117,
-      "declaration": "theorem same_fibre_dense_eventual (hk₂ : 2 ≤ k)"
+      "declaration": "theorem same_fibre_dense_eventual (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.C4FamilyFiniteZeroFibre.integer_origin_of_zero",
@@ -15373,7 +15373,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteZeroFibre.lean",
       "line": 141,
-      "declaration": "theorem dense_eventual_of_integer_origins (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull}"
+      "declaration": "theorem dense_eventual_of_integer_origins (hk₂ : 1 ≤ k) {T U : (geometry k hk).Hull}"
     },
     {
       "name": "Psc.C4FamilyFiniteZeroFibre.zero_fibre_dense_eventual",
@@ -15381,7 +15381,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteZeroFibre.lean",
       "line": 159,
-      "declaration": "theorem zero_fibre_dense_eventual (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull}"
+      "declaration": "theorem zero_fibre_dense_eventual (hk₂ : 1 ≤ k) {T U : (geometry k hk).Hull}"
     },
     {
       "name": "Psc.C4FamilyFiniteZeroFibre.zero_fibre_common_tile",
@@ -15389,7 +15389,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteZeroFibre.lean",
       "line": 168,
-      "declaration": "theorem zero_fibre_common_tile (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull}"
+      "declaration": "theorem zero_fibre_common_tile (hk₂ : 1 ≤ k) {T U : (geometry k hk).Hull}"
     },
     {
       "name": "Psc.C4FamilyFiniteZeroFibre.zero_fibre_exactProximal",
@@ -15397,7 +15397,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteZeroFibre.lean",
       "line": 190,
-      "declaration": "theorem zero_fibre_exactProximal (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull}"
+      "declaration": "theorem zero_fibre_exactProximal (hk₂ : 1 ≤ k) {T U : (geometry k hk).Hull}"
     },
     {
       "name": "Psc.C4FamilyFiniteZeroFibre.zero_fibre_windowWitnesses",
@@ -15405,7 +15405,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteZeroFibre.lean",
       "line": 199,
-      "declaration": "theorem zero_fibre_windowWitnesses (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull}"
+      "declaration": "theorem zero_fibre_windowWitnesses (hk₂ : 1 ≤ k) {T U : (geometry k hk).Hull}"
     },
     {
       "name": "Psc.C4FamilyFiniteZeroFibre.zero_fibre_closedOriginWitnesses",
@@ -15413,7 +15413,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteZeroFibre.lean",
       "line": 208,
-      "declaration": "theorem zero_fibre_closedOriginWitnesses (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull}"
+      "declaration": "theorem zero_fibre_closedOriginWitnesses (hk₂ : 1 ≤ k) {T U : (geometry k hk).Hull}"
     },
     {
       "name": "Psc.C4FamilyFiniteZeroFibre.zero_fibre_stronglyRegionallyProximal",
@@ -15421,7 +15421,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyFiniteZeroFibre.lean",
       "line": 216,
-      "declaration": "theorem zero_fibre_stronglyRegionallyProximal (hk₂ : 2 ≤ k) {T U : (geometry k hk).Hull}"
+      "declaration": "theorem zero_fibre_stronglyRegionallyProximal (hk₂ : 1 ≤ k) {T U : (geometry k hk).Hull}"
     },
     {
       "name": "Psc.ParameterFamilyFixedWord.tau_zero",
@@ -16029,7 +16029,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyHaarSingletonFibres.lean",
       "line": 88,
-      "declaration": "theorem exists_conull_singleton_fibres (hk₂ : 2 ≤ k) :"
+      "declaration": "theorem exists_conull_singleton_fibres (hk₂ : 1 ≤ k) :"
     },
     {
       "name": "Psc.C4FamilyHaarSingletonFibres.ae_singleton_fibre",
@@ -16037,7 +16037,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyHaarSingletonFibres.lean",
       "line": 108,
-      "declaration": "theorem ae_singleton_fibre (hk₂ : 2 ≤ k) :"
+      "declaration": "theorem ae_singleton_fibre (hk₂ : 1 ≤ k) :"
     },
     {
       "name": "Psc.C4FamilyInvariantMeasureUniqueness.integral_add_eq_of_flow_invariant",
@@ -16061,7 +16061,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyInvariantMeasureUniqueness.lean",
       "line": 76,
-      "declaration": "theorem hullMeasure_eq_of_invariant (hk₂ : 2 ≤ k)"
+      "declaration": "theorem hullMeasure_eq_of_invariant (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.C4FamilyMeasuredRealization.singletonSet_spec",
@@ -16245,7 +16245,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyOpenSynchronization.lean",
       "line": 34,
-      "declaration": "theorem exists_centered_tile_fibre (hk₂ : 2 ≤ k) :"
+      "declaration": "theorem exists_centered_tile_fibre (hk₂ : 1 ≤ k) :"
     },
     {
       "name": "Psc.C4FamilyOpenSynchronization.origin_of_centered_patch",
@@ -16269,7 +16269,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyOpenSynchronization.lean",
       "line": 167,
-      "declaration": "theorem exists_open_common_window (hk₂ : 2 ≤ k) :"
+      "declaration": "theorem exists_open_common_window (hk₂ : 1 ≤ k) :"
     },
     {
       "name": "Psc.C4FamilySolenoidCharacters.eigenfunction_apply",
@@ -17077,7 +17077,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyTileAutomatonHull.lean",
       "line": 95,
-      "declaration": "theorem forward_edge_hull_bridge (k : ℕ) (hk : 1 ≤ k) (hk₂ : 2 ≤ k)"
+      "declaration": "theorem forward_edge_hull_bridge (k : ℕ) (hk : 1 ≤ k) (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.C4FamilyTileAutomatonHull.signed_edge_hull_bridge",
@@ -17085,7 +17085,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyTileAutomatonHull.lean",
       "line": 108,
-      "declaration": "theorem signed_edge_hull_bridge (k : ℕ) (hk : 1 ≤ k) (hk₂ : 2 ≤ k)"
+      "declaration": "theorem signed_edge_hull_bridge (k : ℕ) (hk : 1 ≤ k) (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.C4FamilyTileAutomatonWords.subst_singleton",
@@ -17136,36 +17136,44 @@
       "declaration": "theorem one_one (k : ℕ) (hk : 2 ≤ k) : OccursInIterate k 1 1 1 := by"
     },
     {
+      "name": "Psc.C4FamilyTileAutomatonWords.one_one_depth_two",
+      "module": "PscVerif.C4FamilyTileAutomatonWords",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4FamilyTileAutomatonWords.lean",
+      "line": 63,
+      "declaration": "theorem one_one_depth_two (k : ℕ) : OccursInIterate k 2 1 1 := by"
+    },
+    {
       "name": "Psc.C4FamilyTileAutomatonWords.one_two",
       "module": "PscVerif.C4FamilyTileAutomatonWords",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyTileAutomatonWords.lean",
-      "line": 62,
-      "declaration": "theorem one_two (k : ℕ) (hk : 2 ≤ k) : OccursInIterate k 1 1 2 := by"
+      "line": 69,
+      "declaration": "theorem one_two (k : ℕ) (hk : 1 ≤ k) : OccursInIterate k 1 1 2 := by"
     },
     {
       "name": "Psc.C4FamilyTileAutomatonWords.two_zero",
       "module": "PscVerif.C4FamilyTileAutomatonWords",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyTileAutomatonWords.lean",
-      "line": 76,
-      "declaration": "theorem two_zero (k : ℕ) (hk : 2 ≤ k) : OccursInIterate k 2 2 0 := by"
+      "line": 83,
+      "declaration": "theorem two_zero (k : ℕ) (hk : 1 ≤ k) : OccursInIterate k 2 2 0 := by"
     },
     {
       "name": "Psc.C4FamilyTileAutomatonWords.all_forward_edges_have_literal_witness",
       "module": "PscVerif.C4FamilyTileAutomatonWords",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyTileAutomatonWords.lean",
-      "line": 84,
-      "declaration": "theorem all_forward_edges_have_literal_witness (k : ℕ) (hk : 2 ≤ k)"
+      "line": 95,
+      "declaration": "theorem all_forward_edges_have_literal_witness (k : ℕ) (hk : 1 ≤ k)"
     },
     {
       "name": "Psc.C4FamilyTileAutomatonWords.all_signed_edges_have_literal_witness",
       "module": "PscVerif.C4FamilyTileAutomatonWords",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FamilyTileAutomatonWords.lean",
-      "line": 97,
-      "declaration": "theorem all_signed_edges_have_literal_witness (k : ℕ) (hk : 2 ≤ k)"
+      "line": 108,
+      "declaration": "theorem all_signed_edges_have_literal_witness (k : ℕ) (hk : 1 ≤ k)"
     },
     {
       "name": "Psc.C4FiniteTileAutomaton.inverse_source",
@@ -17453,7 +17461,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FullFactorCriterion.lean",
       "line": 46,
-      "declaration": "theorem family_fullFactorCriterion (k : ℕ) (hk : 2 ≤ k) :"
+      "declaration": "theorem family_fullFactorCriterion (k : ℕ) (hk : 1 ≤ k) :"
     },
     {
       "name": "Psc.FullFactorCriterion.spectral_criterion_inputs_bundled",
@@ -17461,7 +17469,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4FullFactorCriterion.lean",
       "line": 52,
-      "declaration": "theorem spectral_criterion_inputs_bundled (k : ℕ) (hk : 2 ≤ k) :"
+      "declaration": "theorem spectral_criterion_inputs_bundled (k : ℕ) (hk : 1 ≤ k) :"
     },
     {
       "name": "Psc.FullFactorCriterion.identity_not_fullFactorCriterion",
@@ -17477,7 +17485,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyBridge.lean",
       "line": 22,
-      "declaration": "theorem full_factor_termination (k : Nat) (hk : 2 ≤ k) :"
+      "declaration": "theorem full_factor_termination (k : Nat) (hk : 1 ≤ k) :"
     },
     {
       "name": "Psc.ParameterFamilyBridge.spectral_criterion_inputs",
@@ -17485,14 +17493,14 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyBridge.lean",
       "line": 37,
-      "declaration": "theorem spectral_criterion_inputs (k : Nat) (hk : 2 ≤ k) :"
+      "declaration": "theorem spectral_criterion_inputs (k : Nat) (hk : 1 ≤ k) :"
     },
     {
       "name": "Psc.ParameterFamilyCarrier.ones_slide",
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 33,
+      "line": 105,
       "declaration": "private theorem ones_slide (n : Nat) (w : Word) :"
     },
     {
@@ -17500,7 +17508,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 39,
+      "line": 111,
       "declaration": "private theorem ones_offset (n m : Nat) : ones (n + m) = ones n ++ ones m :="
     },
     {
@@ -17508,7 +17516,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 43,
+      "line": 115,
       "declaration": "private theorem baseState_eq_aligned (n : Nat) (i : Fin 25) :"
     },
     {
@@ -17516,7 +17524,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 49,
+      "line": 121,
       "declaration": "private theorem scan_ones (d : Counter) (h : d ≠ Counter.zero)"
     },
     {
@@ -17524,7 +17532,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 61,
+      "line": 133,
       "declaration": "private theorem scan_pos_ones (n : Nat) (u v : Word) :"
     },
     {
@@ -17532,7 +17540,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 65,
+      "line": 137,
       "declaration": "private theorem scan_neg_ones (n : Nat) (u v : Word) :"
     },
     {
@@ -17540,7 +17548,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 70,
+      "line": 142,
       "declaration": "private theorem aligned_block (n : Nat) (i : Fin 25) :"
     },
     {
@@ -17548,7 +17556,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 78,
+      "line": 150,
       "declaration": "private theorem state_block (n i : Nat) (hi : i < 50) : IsBlock (state n i) := by"
     },
     {
@@ -17556,7 +17564,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 97,
+      "line": 169,
       "declaration": "private theorem base_row_red (n : Nat) (i : Fin 25)"
     },
     {
@@ -17564,7 +17572,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 113,
+      "line": 185,
       "declaration": "theorem children_eq_red (n i : Nat) (hi : i < 50) (h : (state n i).1 ≠ (state n i).2) :"
     },
     {
@@ -17572,7 +17580,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 131,
+      "line": 203,
       "declaration": "theorem closed (n i : Nat) (hi : i < 50) {T : Pair}"
     },
     {
@@ -17580,7 +17588,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 146,
+      "line": 218,
       "declaration": "private theorem reached_in_carrier (n : Nat) {T : Pair}"
     },
     {
@@ -17588,7 +17596,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 157,
+      "line": 229,
       "declaration": "theorem finite_reachable (n : Nat) :"
     },
     {
@@ -17596,7 +17604,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 163,
+      "line": 235,
       "declaration": "theorem coincidence_child (n i : Nat) (hi : i < 50)"
     },
     {
@@ -17604,7 +17612,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 189,
+      "line": 261,
       "declaration": "theorem reached_coincidence_child (n : Nat) {T : Pair}"
     },
     {
@@ -17612,15 +17620,31 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 197,
+      "line": 269,
       "declaration": "theorem finite_and_productive (n : Nat) :"
+    },
+    {
+      "name": "Psc.ParameterFamilyCarrier.children_eq_red_from_four",
+      "module": "PscVerif.C4ParameterFamilyCarrier",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
+      "line": 285,
+      "declaration": "theorem children_eq_red_from_four (n i : Nat) (hi : i < 50)"
+    },
+    {
+      "name": "Psc.ParameterFamilyCarrier.state_block_from_four",
+      "module": "PscVerif.C4ParameterFamilyCarrier",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
+      "line": 297,
+      "declaration": "theorem state_block_from_four (n i : Nat) (hi : i < 50) :"
     },
     {
       "name": "Psc.ParameterFamilyBoundary.joinRanges",
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 249,
+      "line": 345,
       "declaration": "private theorem joinRanges {d : LiteralData} {k start left right : Nat}"
     },
     {
@@ -17628,7 +17652,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 260,
+      "line": 356,
       "declaration": "private theorem checked_range {d : LiteralData} {k count : Nat}"
     },
     {
@@ -17636,7 +17660,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 266,
+      "line": 362,
       "declaration": "private theorem checked_row {d : LiteralData} {k : Nat}"
     },
     {
@@ -17644,7 +17668,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 284,
+      "line": 380,
       "declaration": "private theorem checked_child {d : LiteralData} {k i : Nat}"
     },
     {
@@ -17652,7 +17676,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 296,
+      "line": 392,
       "declaration": "private theorem checked_reachable {d : LiteralData} {k : Nat}"
     },
     {
@@ -17660,7 +17684,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 307,
+      "line": 403,
       "declaration": "private theorem checked_productive {d : LiteralData} {k : Nat}"
     },
     {
@@ -17668,7 +17692,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 324,
+      "line": 420,
       "declaration": "private theorem checked_termination {d : LiteralData} {k : Nat}"
     },
     {
@@ -17676,7 +17700,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 528,
+      "line": 624,
       "declaration": "private theorem range2_0 : checkRange data2 2 0 8 = true := by decide +kernel"
     },
     {
@@ -17684,7 +17708,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 529,
+      "line": 625,
       "declaration": "private theorem range2_8 : checkRange data2 2 8 8 = true := by decide +kernel"
     },
     {
@@ -17692,7 +17716,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 530,
+      "line": 626,
       "declaration": "private theorem range2_16 : checkRange data2 2 16 8 = true := by decide +kernel"
     },
     {
@@ -17700,7 +17724,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 531,
+      "line": 627,
       "declaration": "private theorem range2_24 : checkRange data2 2 24 8 = true := by decide +kernel"
     },
     {
@@ -17708,7 +17732,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 532,
+      "line": 628,
       "declaration": "private theorem range2_32 : checkRange data2 2 32 8 = true := by decide +kernel"
     },
     {
@@ -17716,7 +17740,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 533,
+      "line": 629,
       "declaration": "private theorem range2_40 : checkRange data2 2 40 8 = true := by decide +kernel"
     },
     {
@@ -17724,7 +17748,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 534,
+      "line": 630,
       "declaration": "private theorem range2_48 : checkRange data2 2 48 8 = true := by decide +kernel"
     },
     {
@@ -17732,7 +17756,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 535,
+      "line": 631,
       "declaration": "private theorem range2_56 : checkRange data2 2 56 8 = true := by decide +kernel"
     },
     {
@@ -17740,7 +17764,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 536,
+      "line": 632,
       "declaration": "private theorem range2_64 : checkRange data2 2 64 8 = true := by decide +kernel"
     },
     {
@@ -17748,7 +17772,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 537,
+      "line": 633,
       "declaration": "private theorem range2_72 : checkRange data2 2 72 8 = true := by decide +kernel"
     },
     {
@@ -17756,7 +17780,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 538,
+      "line": 634,
       "declaration": "private theorem range2_80 : checkRange data2 2 80 8 = true := by decide +kernel"
     },
     {
@@ -17764,7 +17788,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 539,
+      "line": 635,
       "declaration": "private theorem range2_88 : checkRange data2 2 88 8 = true := by decide +kernel"
     },
     {
@@ -17772,7 +17796,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 540,
+      "line": 636,
       "declaration": "private theorem range2_96 : checkRange data2 2 96 8 = true := by decide +kernel"
     },
     {
@@ -17780,7 +17804,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 541,
+      "line": 637,
       "declaration": "private theorem range2_104 : checkRange data2 2 104 8 = true := by decide +kernel"
     },
     {
@@ -17788,7 +17812,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 542,
+      "line": 638,
       "declaration": "private theorem range2_112 : checkRange data2 2 112 8 = true := by decide +kernel"
     },
     {
@@ -17796,7 +17820,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 543,
+      "line": 639,
       "declaration": "private theorem range2_120 : checkRange data2 2 120 8 = true := by decide +kernel"
     },
     {
@@ -17804,7 +17828,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 545,
+      "line": 641,
       "declaration": "private theorem checks2 : ∀ i < data2.words.size, rowCheck data2 2 i = true :="
     },
     {
@@ -17812,7 +17836,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 548,
+      "line": 644,
       "declaration": "theorem finite_and_productive_2 :"
     },
     {
@@ -17820,7 +17844,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 558,
+      "line": 654,
       "declaration": "private theorem range3_0 : checkRange data3 3 0 8 = true := by decide +kernel"
     },
     {
@@ -17828,7 +17852,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 559,
+      "line": 655,
       "declaration": "private theorem range3_8 : checkRange data3 3 8 8 = true := by decide +kernel"
     },
     {
@@ -17836,7 +17860,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 560,
+      "line": 656,
       "declaration": "private theorem range3_16 : checkRange data3 3 16 8 = true := by decide +kernel"
     },
     {
@@ -17844,7 +17868,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 561,
+      "line": 657,
       "declaration": "private theorem range3_24 : checkRange data3 3 24 8 = true := by decide +kernel"
     },
     {
@@ -17852,7 +17876,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 562,
+      "line": 658,
       "declaration": "private theorem range3_32 : checkRange data3 3 32 8 = true := by decide +kernel"
     },
     {
@@ -17860,7 +17884,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 563,
+      "line": 659,
       "declaration": "private theorem range3_40 : checkRange data3 3 40 8 = true := by decide +kernel"
     },
     {
@@ -17868,7 +17892,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 564,
+      "line": 660,
       "declaration": "private theorem range3_48 : checkRange data3 3 48 8 = true := by decide +kernel"
     },
     {
@@ -17876,7 +17900,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 565,
+      "line": 661,
       "declaration": "private theorem range3_56 : checkRange data3 3 56 4 = true := by decide +kernel"
     },
     {
@@ -17884,7 +17908,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 567,
+      "line": 663,
       "declaration": "private theorem checks3 : ∀ i < data3.words.size, rowCheck data3 3 i = true :="
     },
     {
@@ -17892,7 +17916,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 570,
+      "line": 666,
       "declaration": "theorem finite_and_productive_3 :"
     },
     {
@@ -17900,7 +17924,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 576,
+      "line": 672,
       "declaration": "theorem reached_coincidence_child_3 {T : Pair}"
     },
     {
@@ -17908,7 +17932,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 591,
+      "line": 687,
       "declaration": "private theorem range4_0 : checkRange data4 4 0 8 = true := by decide +kernel"
     },
     {
@@ -17916,7 +17940,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 592,
+      "line": 688,
       "declaration": "private theorem range4_8 : checkRange data4 4 8 8 = true := by decide +kernel"
     },
     {
@@ -17924,7 +17948,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 593,
+      "line": 689,
       "declaration": "private theorem range4_16 : checkRange data4 4 16 8 = true := by decide +kernel"
     },
     {
@@ -17932,7 +17956,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 594,
+      "line": 690,
       "declaration": "private theorem range4_24 : checkRange data4 4 24 8 = true := by decide +kernel"
     },
     {
@@ -17940,7 +17964,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 595,
+      "line": 691,
       "declaration": "private theorem range4_32 : checkRange data4 4 32 8 = true := by decide +kernel"
     },
     {
@@ -17948,7 +17972,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 596,
+      "line": 692,
       "declaration": "private theorem range4_40 : checkRange data4 4 40 8 = true := by decide +kernel"
     },
     {
@@ -17956,7 +17980,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": true,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 598,
+      "line": 694,
       "declaration": "private theorem checks4 : ∀ i < data4.words.size, rowCheck data4 4 i = true :="
     },
     {
@@ -17964,7 +17988,7 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 601,
+      "line": 697,
       "declaration": "theorem finite_and_productive_4 :"
     },
     {
@@ -17972,23 +17996,39 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 607,
+      "line": 703,
       "declaration": "theorem reached_coincidence_child_4 {T : Pair}"
+    },
+    {
+      "name": "Psc.ParameterFamilyCarrier.finite_and_productive_from_four",
+      "module": "PscVerif.C4ParameterFamilyCarrier",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
+      "line": 721,
+      "declaration": "theorem finite_and_productive_from_four (n : Nat) :"
+    },
+    {
+      "name": "Psc.ParameterFamilyCarrier.reached_coincidence_child_from_four",
+      "module": "PscVerif.C4ParameterFamilyCarrier",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
+      "line": 729,
+      "declaration": "theorem reached_coincidence_child_from_four (n : Nat) {T : Pair}"
     },
     {
       "name": "Psc.ParameterFamily.finite_and_productive",
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 628,
-      "declaration": "theorem finite_and_productive (k : Nat) (hk : 2 ≤ k) :"
+      "line": 746,
+      "declaration": "theorem finite_and_productive (k : Nat) (hk : 1 ≤ k) :"
     },
     {
       "name": "Psc.ParameterFamily.coincidence_child",
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 643,
+      "line": 763,
       "declaration": "theorem coincidence_child (k : Nat) (hk : 3 ≤ k) {T : Pair}"
     },
     {
@@ -17996,8 +18036,8 @@
       "module": "PscVerif.C4ParameterFamilyCarrier",
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
-      "line": 655,
-      "declaration": "theorem terminates_with_coincidence (k : Nat) (hk : 2 ≤ k) :"
+      "line": 774,
+      "declaration": "theorem terminates_with_coincidence (k : Nat) (hk : 1 ≤ k) :"
     },
     {
       "name": "Psc.ParameterFamilyControls.checked_row",
@@ -18085,7 +18125,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyFibreDistal.lean",
       "line": 32,
-      "declaration": "theorem fibreDistal_iff_unique_preimage (hk₂ : 2 ≤ k) (z : Solenoid (geometry k hk)) :"
+      "declaration": "theorem fibreDistal_iff_unique_preimage (hk₂ : 1 ≤ k) (z : Solenoid (geometry k hk)) :"
     },
     {
       "name": "Psc.ParameterFamilyFibreDistal.ae_fibreDistal_iff_ae_unique_preimage",
@@ -18093,7 +18133,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyFibreDistal.lean",
       "line": 41,
-      "declaration": "theorem ae_fibreDistal_iff_ae_unique_preimage (hk₂ : 2 ≤ k)"
+      "declaration": "theorem ae_fibreDistal_iff_ae_unique_preimage (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.ParameterFamilyFibreDistal.ae_unique_preimage_of_ae_fibreDistal",
@@ -18101,7 +18141,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyFibreDistal.lean",
       "line": 49,
-      "declaration": "theorem ae_unique_preimage_of_ae_fibreDistal (hk₂ : 2 ≤ k)"
+      "declaration": "theorem ae_unique_preimage_of_ae_fibreDistal (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.ParameterFamilyFibreDistal.zero_not_fibreDistal",
@@ -18109,7 +18149,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyFibreDistal.lean",
       "line": 57,
-      "declaration": "theorem zero_not_fibreDistal (hk₂ : 2 ≤ k) :"
+      "declaration": "theorem zero_not_fibreDistal (hk₂ : 1 ≤ k) :"
     },
     {
       "name": "Psc.ParameterFamilyFlow.inflate_isHomeomorph",
@@ -18208,6 +18248,70 @@
       "declaration": "theorem seam_and_interior_zero_witnesses :"
     },
     {
+      "name": "Psc.ParameterFamilyKOne.encode_injective",
+      "module": "PscVerif.C4ParameterFamilyKOne",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/C4ParameterFamilyKOne.lean",
+      "line": 19,
+      "declaration": "private theorem encode_injective : Function.Injective encode := by"
+    },
+    {
+      "name": "Psc.ParameterFamilyKOne.encoded_bal",
+      "module": "PscVerif.C4ParameterFamilyKOne",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/C4ParameterFamilyKOne.lean",
+      "line": 24,
+      "declaration": "private theorem encoded_bal (u v : Word) :"
+    },
+    {
+      "name": "Psc.ParameterFamilyKOne.splitAux_encode",
+      "module": "PscVerif.C4ParameterFamilyKOne",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/C4ParameterFamilyKOne.lean",
+      "line": 41,
+      "declaration": "private theorem splitAux_encode (u v pu pv : Word)"
+    },
+    {
+      "name": "Psc.ParameterFamilyKOne.split_encode",
+      "module": "PscVerif.C4ParameterFamilyKOne",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4ParameterFamilyKOne.lean",
+      "line": 72,
+      "declaration": "theorem split_encode {u v : Word} (hb : Equiv1 u v) :"
+    },
+    {
+      "name": "Psc.ParameterFamilyKOne.children_two_encode",
+      "module": "PscVerif.C4ParameterFamilyKOne",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4ParameterFamilyKOne.lean",
+      "line": 78,
+      "declaration": "theorem children_two_encode (k : Nat) {T : Pair} (hT : IsBlock T) :"
+    },
+    {
+      "name": "Psc.ParameterFamilyKOne.descendant_block",
+      "module": "PscVerif.C4ParameterFamilyKOne",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/C4ParameterFamilyKOne.lean",
+      "line": 86,
+      "declaration": "private theorem descendant_block (k n : Nat) {T U : Pair} (hT : IsBlock T)"
+    },
+    {
+      "name": "Psc.ParameterFamilyKOne.productive_of_encoded_reach",
+      "module": "PscVerif.C4ParameterFamilyKOne",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/C4ParameterFamilyKOne.lean",
+      "line": 91,
+      "declaration": "private theorem productive_of_encoded_reach (k : Nat) {q : List Nat × List Nat}"
+    },
+    {
+      "name": "Psc.ParameterFamilyKOne.terminates_of_square_certificate",
+      "module": "PscVerif.C4ParameterFamilyKOne",
+      "private": false,
+      "source": "proof/PscVerif/PscVerif/C4ParameterFamilyKOne.lean",
+      "line": 111,
+      "declaration": "theorem terminates_of_square_certificate (k : Nat)"
+    },
+    {
       "name": "Psc.ParameterFamilyOrdinaryProximal.same_fibre_proximal_of_zero_anchor",
       "module": "PscVerif.C4ParameterFamilyOrdinaryProximal",
       "private": false,
@@ -18229,7 +18333,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyOrdinaryProximal.lean",
       "line": 68,
-      "declaration": "theorem same_fibre_proximal_of_zero_anchor_witnesses (hk₂ : 2 ≤ k)"
+      "declaration": "theorem same_fibre_proximal_of_zero_anchor_witnesses (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.ParameterFamilyOrdinaryProximal.same_fibre_proximal_of_zero_fibre_witnesses",
@@ -18237,7 +18341,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyOrdinaryProximal.lean",
       "line": 83,
-      "declaration": "theorem same_fibre_proximal_of_zero_fibre_witnesses (hk₂ : 2 ≤ k)"
+      "declaration": "theorem same_fibre_proximal_of_zero_fibre_witnesses (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.ParameterFamilyOriginCycle.expansion_mul_len",
@@ -18917,7 +19021,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyTiling.lean",
       "line": 233,
-      "declaration": "theorem dense_swap_coincidences (k : ℕ) (hk : 2 ≤ k) :"
+      "declaration": "theorem dense_swap_coincidences (k : ℕ) (hk : 1 ≤ k) :"
     },
     {
       "name": "Psc.ParameterFamilyTiling.shift_swap_periodic_patch",
@@ -18933,7 +19037,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyTiling.lean",
       "line": 269,
-      "declaration": "theorem periodic_swap_geometry (k : ℕ) (hk : 2 ≤ k) :"
+      "declaration": "theorem periodic_swap_geometry (k : ℕ) (hk : 1 ≤ k) :"
     },
     {
       "name": "Psc.ParameterFamilyTiling.legal_patches_dense_eventual",
@@ -18941,7 +19045,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyTiling.lean",
       "line": 290,
-      "declaration": "theorem legal_patches_dense_eventual (k : ℕ) (hk : 2 ≤ k) :"
+      "declaration": "theorem legal_patches_dense_eventual (k : ℕ) (hk : 1 ≤ k) :"
     },
     {
       "name": "Psc.ParameterFamilyTiling.hull_dense_eventual",
@@ -18949,7 +19053,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyTiling.lean",
       "line": 308,
-      "declaration": "theorem hull_dense_eventual (k : ℕ) (hk : 2 ≤ k) :"
+      "declaration": "theorem hull_dense_eventual (k : ℕ) (hk : 1 ≤ k) :"
     },
     {
       "name": "Psc.ParameterFamilyTiling.periodic_common_tile_of_origin_witnesses",
@@ -18957,7 +19061,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyTiling.lean",
       "line": 315,
-      "declaration": "theorem periodic_common_tile_of_origin_witnesses (k : ℕ) (hk : 2 ≤ k) :"
+      "declaration": "theorem periodic_common_tile_of_origin_witnesses (k : ℕ) (hk : 1 ≤ k) :"
     },
     {
       "name": "Psc.ParameterFamilyTiling.periodic_fibre_common_tiles",
@@ -18965,7 +19069,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyTiling.lean",
       "line": 326,
-      "declaration": "theorem periodic_fibre_common_tiles {Y : Type*} (k : ℕ) (hk : 2 ≤ k) :"
+      "declaration": "theorem periodic_fibre_common_tiles {Y : Type*} (k : ℕ) (hk : 1 ≤ k) :"
     },
     {
       "name": "Psc.ParameterFamilyWords.rotate_repeat",
@@ -20005,7 +20109,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyZeroFibreWitnesses.lean",
       "line": 85,
-      "declaration": "theorem common_tile_of_closedOriginWitnesses (hk₂ : 2 ≤ k)"
+      "declaration": "theorem common_tile_of_closedOriginWitnesses (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.ParameterFamilyZeroFibreWitnesses.exactProximal_iff_common_tile",
@@ -20021,7 +20125,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyZeroFibreWitnesses.lean",
       "line": 108,
-      "declaration": "theorem windowWitnesses_iff_common_tile (hk₂ : 2 ≤ k) {R : ℝ} (hR : 0 < R)"
+      "declaration": "theorem windowWitnesses_iff_common_tile (hk₂ : 1 ≤ k) {R : ℝ} (hR : 0 < R)"
     },
     {
       "name": "Psc.ParameterFamilyZeroFibreWitnesses.closedOriginWitnesses_iff_common_tile",
@@ -20029,7 +20133,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyZeroFibreWitnesses.lean",
       "line": 121,
-      "declaration": "theorem closedOriginWitnesses_iff_common_tile (hk₂ : 2 ≤ k)"
+      "declaration": "theorem closedOriginWitnesses_iff_common_tile (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.ParameterFamilyZeroFibreWitnesses.stronglyRegionallyProximal_iff_common_tile",
@@ -20037,7 +20141,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyZeroFibreWitnesses.lean",
       "line": 130,
-      "declaration": "theorem stronglyRegionallyProximal_iff_common_tile (hk₂ : 2 ≤ k)"
+      "declaration": "theorem stronglyRegionallyProximal_iff_common_tile (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.ParameterFamilyZeroFibreWitnesses.common_tile_trans",
@@ -20045,7 +20149,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyZeroFibreWitnesses.lean",
       "line": 145,
-      "declaration": "theorem common_tile_trans (hk₂ : 2 ≤ k)"
+      "declaration": "theorem common_tile_trans (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.ParameterFamilyZeroFibreWitnesses.all_pair_witnesses_iff_anchor",
@@ -20053,7 +20157,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyZeroFibreWitnesses.lean",
       "line": 174,
-      "declaration": "theorem all_pair_witnesses_iff_anchor (hk₂ : 2 ≤ k)"
+      "declaration": "theorem all_pair_witnesses_iff_anchor (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.ParameterFamilyZeroFibreWitnesses.all_pair_witnesses_iff_periodic_lattice_anchor",
@@ -20061,7 +20165,7 @@
       "private": false,
       "source": "proof/PscVerif/PscVerif/C4ParameterFamilyZeroFibreWitnesses.lean",
       "line": 197,
-      "declaration": "theorem all_pair_witnesses_iff_periodic_lattice_anchor (hk₂ : 2 ≤ k)"
+      "declaration": "theorem all_pair_witnesses_iff_periodic_lattice_anchor (hk₂ : 1 ≤ k)"
     },
     {
       "name": "Psc.no_commuting_of_no_eigenvalue",
@@ -72210,17 +72314,17 @@
     "proof/PscVerif/BetaNumerationAudit.lean": "cdc11decd69225e381a8271f2b4be639f998654dce13b01bb17e953869bb3f66",
     "proof/PscVerif/BetaNumerationObligationsAudit.lean": "196cf4beef96780498e358d133dfec38d43af9312491cf65243239aab72872c1",
     "proof/PscVerif/C4CharacterOrbitsAudit.lean": "23c1dae1939fe054375bb8de0fa9add025b21728f38b98a98956cb0d8f50191f",
-    "proof/PscVerif/C4FamilyCanonicalMeasureAudit.lean": "ec64b73d643eea4b815ece6a110cbe5637edfe9c377ec921bdf3746c6b55bab4",
-    "proof/PscVerif/C4FamilyHaarAudit.lean": "ce2e947f905a7da206827c6c7c6fa97943eae3823dffd4bf3881da385f3f0607",
-    "proof/PscVerif/C4FamilyMeasuredSpectrumAudit.lean": "cea480792090c92694eab6d32219d52f03439a963d919b41868257b08fdca5ff",
-    "proof/PscVerif/C4FamilySymbolicSpectrumAudit.lean": "e3f3e0172a5a36fdf5117d2dc44e6c4de3829fd99c5ae9574385efd197af5085",
-    "proof/PscVerif/C4FiniteHullWitnessAudit.lean": "58d7293dcc4baf9066599bf8349963512855a654ab680e357e7bd38e35d38f47",
-    "proof/PscVerif/C4FiniteProximalAudit.lean": "9d75e8645c7eebbe0f8479d267ad66f6ff4b1976f759f8b472f510f29909c851",
-    "proof/PscVerif/C4FiniteSynchronizationAudit.lean": "a04634c4d67258b9de1dd8bcb1554b8174f59336a144bd5e2cb402ac861029c9",
-    "proof/PscVerif/C4FiniteTileAutomatonAudit.lean": "03ae6c9467da09b705a6ddf5c51403797a17e559bbf81175d5544e34c1eb8b08",
-    "proof/PscVerif/C4ParameterFamilyAudit.lean": "a6b2561676e603fefd27380180e32ae7174f58ff795462f2ec4e83a1b12cb868",
+    "proof/PscVerif/C4FamilyCanonicalMeasureAudit.lean": "b940361b60f2a0e0faab9ad019c2184b68d9becf774adc93bf1f804a602f69bf",
+    "proof/PscVerif/C4FamilyHaarAudit.lean": "c50538729838b6c808f35d83ad6ae9380c10962d5f610bf7505b82aea9a6d123",
+    "proof/PscVerif/C4FamilyMeasuredSpectrumAudit.lean": "3a052a1f96de62b231a5c4b503d9c6dc1106db907bbdc9964434cf58c393d5da",
+    "proof/PscVerif/C4FamilySymbolicSpectrumAudit.lean": "a6a5e38a48fe508655706b81b74cf1b5c5e68c01aa2deffc8cba3723701cc990",
+    "proof/PscVerif/C4FiniteHullWitnessAudit.lean": "b12f67e1689cea22ffe217fb8d6d425f98fa5dffb41b459b6772a551181a0b16",
+    "proof/PscVerif/C4FiniteProximalAudit.lean": "0623d2f63ec15d485e431e87a148fa184ce6f938d68f6008ba8f30397384109a",
+    "proof/PscVerif/C4FiniteSynchronizationAudit.lean": "c0b9b555916f42428f1af77be7b56495572597b59af798718af52f2ea560bc04",
+    "proof/PscVerif/C4FiniteTileAutomatonAudit.lean": "2f7fcd0c70efd4bbbb1af8f1870c6af3bcf87b97e06703dbc633b9f92c96bf1c",
+    "proof/PscVerif/C4ParameterFamilyAudit.lean": "94b1fe2775676c9328530c80c9abc981e6b59402e35366491e4045acbb1271ee",
     "proof/PscVerif/C4SolenoidCharactersAudit.lean": "a58b05f8e660fb239f6fbb90b8c5dace255481b3818ad0c7dfcb11cdb5405dbe",
-    "proof/PscVerif/C4ZeroFibreWitnessAudit.lean": "fa9d4d6d34b745d9e485b723a242685175cb747d9146f13a979b25c25517312d",
+    "proof/PscVerif/C4ZeroFibreWitnessAudit.lean": "28c3b5ce77019e8bca033f9a1682b03dde89c18f473045385e258eb23ef345c4",
     "proof/PscVerif/ClassABoundaryEscapeAudit.lean": "f5b5147990567d0ca653e6f96336d3e44e00087dc6a577c101b840592495abdb",
     "proof/PscVerif/ClassACentralRecurrenceAudit.lean": "c312940fe33a565e0031cf0c87e303a291755da0db9080f65222b1ffa6a4519b",
     "proof/PscVerif/ClassAMinusConstantRecurrenceAudit.lean": "6e90eee52630956763ce1bca0525ecc0fd20b02b956ac09a5007863e8c930ecc",
@@ -72330,48 +72434,49 @@
     "proof/PscVerif/PscVerif/BoundaryRounding.lean": "bbdcd56f2803ebdc4a84a2befb0e0c5299a4c072b0e9044f5a6e0857174308ff",
     "proof/PscVerif/PscVerif/BoundarySeedPath.lean": "bea69cb93d5bcd15b1b88c48062b4404a721908092af1b5f5b42e6184f7abae3",
     "proof/PscVerif/PscVerif/C4FamilyBetaTranscendence.lean": "c1d5c8fdc7deac91a0d18fb188b679fb84f8cba484dcb5d7332b0071411b0333",
-    "proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean": "0739f8f55f80fa92abf0865ed90e8bece467d6889f494085cb6d71fa0c70cda1",
+    "proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean": "6f645b95967bf769745f5305d4306c524327638391d3a666e3bade50fc5b0d9e",
     "proof/PscVerif/PscVerif/C4FamilyCharacterOrbits.lean": "a8604253adf021654c5b0cb572c54b7a7b9aad7fc255648c5460a6e53de2ebd6",
-    "proof/PscVerif/PscVerif/C4FamilyFiniteFibreSynchronization.lean": "9dd07cf862829b61a18e82409893ebd9fba6855a3d0bda2543d786c92355f390",
-    "proof/PscVerif/PscVerif/C4FamilyFiniteProximal.lean": "f0626913d31535e076e6afd0ce495ad5d4c49b1214d81c9b3b3f5b533244dc1c",
-    "proof/PscVerif/PscVerif/C4FamilyFiniteZeroFibre.lean": "47832e3754b2cf087dced965641afc954537b94949d990f264f9bd91835221b8",
+    "proof/PscVerif/PscVerif/C4FamilyFiniteFibreSynchronization.lean": "ecf05103a0005a5ec150c3b22763ea8890bc1d981e85c1a125a9abc53023fd0f",
+    "proof/PscVerif/PscVerif/C4FamilyFiniteProximal.lean": "3902e677f809446a51a6197219c287abcdce62a58157588599b44b27e8277dee",
+    "proof/PscVerif/PscVerif/C4FamilyFiniteZeroFibre.lean": "3695f29a2cd5162d0b3327c0b2231b06b59ef40d9425127a42f3eb31bb9b3713",
     "proof/PscVerif/PscVerif/C4FamilyFixedWord.lean": "efdd2c5996fbf7f8d0a066f5edeced006957c6416888a4a62b61c0e5a5b52a78",
     "proof/PscVerif/PscVerif/C4FamilyGoldenCoding.lean": "2ec6280c6d0386b84f3e4220c43a07ea361d970128f6bf88c8f3eabcd1f95ed1",
     "proof/PscVerif/PscVerif/C4FamilyHaarErgodicity.lean": "81cf9efa86e64520927307c305696ea4692c339f974daee94f87e1a37b5538ef",
-    "proof/PscVerif/PscVerif/C4FamilyHaarSingletonFibres.lean": "66323188238cb1bcbe99c98e20cfdacd5e9adedcd60b3ff3e7f93ae125fb10e1",
-    "proof/PscVerif/PscVerif/C4FamilyInvariantMeasureUniqueness.lean": "3256efcd2cc96ac7ca214850944dd5361d0b4dfeefc6b0dcdd0ec0371ed53133",
-    "proof/PscVerif/PscVerif/C4FamilyMeasuredRealization.lean": "4dafec9bb5ec030c5bbcb1375216afa5e9e080a3ceabccf8de244005ed6ffaf0",
-    "proof/PscVerif/PscVerif/C4FamilyMeasuredSpectrum.lean": "be362e24a8b3ad083213a06f6c8c09f5065fc7639d3ed015c83b73a92a556617",
-    "proof/PscVerif/PscVerif/C4FamilyOpenSynchronization.lean": "d67995845d97872e01484eca0e3eb8d78dafb7c25c29dedbce2668c8e47ab923",
+    "proof/PscVerif/PscVerif/C4FamilyHaarSingletonFibres.lean": "911a951e896e318a0a69edf34a4097db99b2bc8064d34e8d2c97ae16f73e7b69",
+    "proof/PscVerif/PscVerif/C4FamilyInvariantMeasureUniqueness.lean": "155c413cf63a50dda66297bf92583bcfdcc43b36d91d28cf711193f61b1ab79f",
+    "proof/PscVerif/PscVerif/C4FamilyMeasuredRealization.lean": "523079a900fcb0226c989b46e28d8463190aadadaf73014393ac07e4e1ffa2ae",
+    "proof/PscVerif/PscVerif/C4FamilyMeasuredSpectrum.lean": "f2cbbe3ccfc9aa6d4e80c17400d3cb6199aada3e72ec0c211ce867a79276551d",
+    "proof/PscVerif/PscVerif/C4FamilyOpenSynchronization.lean": "3a6214e4586af683d259f1a1776de1690d1a160e1bd25e684294480a2583a744",
     "proof/PscVerif/PscVerif/C4FamilySolenoidCharacters.lean": "4309de68886bf368e18470e0d903877ec46fe47cd553e9dac37de95fda6e4903",
     "proof/PscVerif/PscVerif/C4FamilySymbolicLanguage.lean": "34d152bf93332d8724e62fc18ddda174a681a76f8d495265d2e1c117fce57fb1",
-    "proof/PscVerif/PscVerif/C4FamilySymbolicMeasureUniqueness.lean": "fca1abba45f0a05aa3d6d2f82b81519db3076dd5822590b739989fe8946c3ed2",
+    "proof/PscVerif/PscVerif/C4FamilySymbolicMeasureUniqueness.lean": "07e809dc411f4e16469b679501efaba0b9b8c0272ad146572b4b4c232064886e",
     "proof/PscVerif/PscVerif/C4FamilySymbolicSection.lean": "de081c66d749e4ed78b8fdd3313e22d631d308b0530b3ce33b325b6daf929cfd",
-    "proof/PscVerif/PscVerif/C4FamilySymbolicSpectrum.lean": "74dec3c3c57d8a36ebc5b89f10dff790c696b96921b4c5eb06d76bcb4eddc2a3",
-    "proof/PscVerif/PscVerif/C4FamilyTileAutomatonHull.lean": "02d57375d81d07073d12dc864a8632abfd6068808c051500ac1895d0f99d737c",
-    "proof/PscVerif/PscVerif/C4FamilyTileAutomatonWords.lean": "9b97606079e367b743a2f863403dff677a58c096068ad1715160eeef5a8b9559",
+    "proof/PscVerif/PscVerif/C4FamilySymbolicSpectrum.lean": "e56c5ce1b22522b4199774415817da318cb1e683eacf5dde11dd81410c35b249",
+    "proof/PscVerif/PscVerif/C4FamilyTileAutomatonHull.lean": "4577e80a647a8a0648ee5e24a1875ff26c5312c37e6df406f1b7add9e8e3bd1b",
+    "proof/PscVerif/PscVerif/C4FamilyTileAutomatonWords.lean": "48afe19875c92c9d55b26277b953c5c3e6e1b2dd7f3d1f0aa1acd6e257bc9627",
     "proof/PscVerif/PscVerif/C4FiniteTileAutomaton.lean": "b8123aec4c0e1c2a9a1b5937a17cd0c9c26189e0d884c8a27bf1465e3b8b5b24",
-    "proof/PscVerif/PscVerif/C4FullFactorCriterion.lean": "235e00a0a60244fbb86ad96d7b21586ffdadd60524183f186cc88a1236b86e60",
-    "proof/PscVerif/PscVerif/C4ParameterFamilyBridge.lean": "eb29f8b3bf9c325163a1e932dcfc324bd094f0b754ed28a2789daadb45e0354a",
-    "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean": "fba5f9b5a2a20c08107aa3e7714c20f2e92a4aeacd28e816e1a4e331e5e03208",
+    "proof/PscVerif/PscVerif/C4FullFactorCriterion.lean": "e39aebe2b8395aa2b77d991add9ce51d8adad37e3128331d83d57e19d2804efb",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyBridge.lean": "0a9c24717e014f6af9581f6bbc702c57d2b8a5feecb04b30d9dbed72bd0739ee",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean": "f83825198a7d5904aa085cb0a96f1637f447237be0fe633266c0b4f8ca929865",
     "proof/PscVerif/PscVerif/C4ParameterFamilyControls.lean": "98b75297c14f75b6a2c87c651d06b3da13131616cf1b53c2630d7b498a1b5540",
     "proof/PscVerif/PscVerif/C4ParameterFamilyEquicontinuousFactor.lean": "d581184210ba15a673591078d0050b3be8a3f58c13878e39814818b6d414268f",
-    "proof/PscVerif/PscVerif/C4ParameterFamilyFibreDistal.lean": "556923495164687e8b52258cc00ccf52b0411f348cdaf0031674a369090be9fc",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyFibreDistal.lean": "36bb6835a5c250aaa5a1a31d07e6e2391153628dcd6db9fef0bc1a6f0ebbf68d",
     "proof/PscVerif/PscVerif/C4ParameterFamilyFlow.lean": "bd8e7bc6f74977387ff9696a8c06519e09a2ea0d494db75fb94e0361a2c4cf42",
     "proof/PscVerif/PscVerif/C4ParameterFamilyInteriorProximal.lean": "68ce95f9f0cdf53603f79cff4d3a6b38c1e6e51ae4750b4fc68108b30fa4a9b2",
     "proof/PscVerif/PscVerif/C4ParameterFamilyInteriorSeed.lean": "6cc2b07ef323a93901d647b211fa0621566bf93b1c980a4fa6e8a530c12e2ad0",
     "proof/PscVerif/PscVerif/C4ParameterFamilyInteriorZero.lean": "a84c06f8694a66eaa0b488ba8b2673c9dcc062bec9996d3dc5443cf97ce8b52e",
-    "proof/PscVerif/PscVerif/C4ParameterFamilyOrdinaryProximal.lean": "7636d2c4c641deb791407072755958df0c8e3e26b4d3b753439a868f20829c6a",
-    "proof/PscVerif/PscVerif/C4ParameterFamilyOriginCycle.lean": "5372fee98158493f577de849504c752cc0a99c9507705263cb13103a56de2e78",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyKOne.lean": "ee601ab271e2359b871709696989b6fa2bfeabb1d0c083a9d0b68c49cd4a06c9",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyOrdinaryProximal.lean": "ec601a3268f408853f5e4f4acca95064f12edd144297226c6b42e0874d11cc78",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyOriginCycle.lean": "5a89faee553ae79abce14a2864caf59c9b57ec436dadd29d25401aeb9c490e7f",
     "proof/PscVerif/PscVerif/C4ParameterFamilyPisot.lean": "17c1a41e6726dfef7f04f3ccc0594f0cbfc5eb90fd61325114179541c763423c",
     "proof/PscVerif/PscVerif/C4ParameterFamilyRecognizability.lean": "b6889e7a4bf84e33cb154b36229be3f8c7992ce0d6afb1b241ff6e3d89ca2532",
     "proof/PscVerif/PscVerif/C4ParameterFamilyRotationFactor.lean": "dda99b8395b96881a2078a3f5e296c7bf296d3523fef779c5298640ec1dd0bed",
-    "proof/PscVerif/PscVerif/C4ParameterFamilySolenoid.lean": "9b3b06d944c2b531ab6d3649144f5361244dc89a554ba9354e564dae26f52917",
-    "proof/PscVerif/PscVerif/C4ParameterFamilyTiling.lean": "421b9833f2d132206d0a34ee9ff9dcf511594cb5c7e14540f4c5a1fb9a83ba1c",
+    "proof/PscVerif/PscVerif/C4ParameterFamilySolenoid.lean": "46cd99082f4b35648b9ae8241296fe7622ee239c60a0563041c804fbd94b4f35",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyTiling.lean": "555db04db636e64e0a0be15d557eba8503c31909b327315ca89bb451b05d04b5",
     "proof/PscVerif/PscVerif/C4ParameterFamilyWords.lean": "e49cc02bc7b82b8f44101ce153d93982f02e31684501ffe7499cfb53d55c86d7",
-    "proof/PscVerif/PscVerif/C4ParameterFamilyZeroFibreAnchor.lean": "f3bf88fd143cd7287c550cf2305138c47c4df1074d00c441b174bc079dc181b7",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyZeroFibreAnchor.lean": "1837c9368a7416d51a4c7b10e48dd380ae4e86b155d98e29677cbc9b3bbc028a",
     "proof/PscVerif/PscVerif/C4ParameterFamilyZeroFibreControls.lean": "dd990353621f404c2adb759c5cf207b7dd95ac2639b09e2450921bbfa8939427",
-    "proof/PscVerif/PscVerif/C4ParameterFamilyZeroFibreWitnesses.lean": "3510a37f7bc609c962a88ab184f3b7591479abdcae0de0abfb6490fb90a6fb3d",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyZeroFibreWitnesses.lean": "284a631d51f72d4887d95175c7dfbf1be429c0f46231a8306d26adb0a735b2d1",
     "proof/PscVerif/PscVerif/Centralizer.lean": "a8098bb7a13d292c7480ec73a0b48a0867604a40106a2c211744e3ced52b0b3f",
     "proof/PscVerif/PscVerif/ClassABoundaryEscape.lean": "3f4fd5237cbd01f356a0f12bb2c2dcb1684a338166e7c8ca17505654a8dc5476",
     "proof/PscVerif/PscVerif/ClassACentralRecurrence.lean": "f7e27955fe4238bf0a74bf31f6afe618c6d4769f047ad8ce5ffbdb4d39484a5b",
@@ -72643,12 +72748,12 @@
     "proof/PscVerif/PscVerif/Wielandt.lean": "9ce9994e540f660f451ee6a364fb665d25c7422d3f0b1c7ffdf66fb8cd71f6d6",
     "proof/PscVerif/PscVerif/WordComplexity.lean": "f9cdd56ece62dc3b004e42cbbc2a38b28c4522de98a6066d7a77db797704f649",
     "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean": "16b97726f11014e8f3086e1471858c8ea23d77a703c7680173b4dfd817af35f8",
-    "proof/PscVerif/PscVerif.lean": "f8abd5851710adc31df861555566bcbd34264525ebab192b881f635deeeca5ff",
+    "proof/PscVerif/PscVerif.lean": "a04ac57df224a7781ad3d7654fd498c916ed56d3ff2383f8be339ea40a24e1e4",
     "proof/PscVerif/lake-manifest.json": "7089f781dcbac1c268efbdb6af6822c1c46bf6a03230dd47168bcdbb75718fc2",
     "proof/PscVerif/lakefile.toml": "6e29b8d31552dad97a477c6ce60b016c3370d856886a4498a85e78a712e3489a",
     "proof/PscVerif/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88",
     "proof/proof-bank.toml": "c102d5dc18f104f6fd02bd0d19ae3147a56b3b1c776fbe20c275bbb9d8964ea9",
-    "tools/check_c4_parameter_family.sh": "ec1821b92dadecb79d8e5171bad4851bfe118c55f399a03b488d42d6eb0f39c7",
+    "tools/check_c4_parameter_family.sh": "a277cc79b7ee70f2cabee7d15821dbdaa662be8e3a50a8145ea0ba872e425f4c",
     "tools/check_lean.sh": "eb63ce6fb0b837eee1208b3d47e759bcf8b3617b1374685a8850e48f283cba8d",
     "tools/make_ledger.py": "868610723f22cf08feb373c931d96a10bfdb152571757ee93ea73b0de3c96c0d",
     "tools/make_proof_bank.py": "41a6c38cc97404cc8ee9451f0b8b9953275cabc5a022dbf484accba7d59ac09a",

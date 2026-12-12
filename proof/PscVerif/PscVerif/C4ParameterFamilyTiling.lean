@@ -230,7 +230,7 @@ theorem swap_rotation_dense (k : ℕ) (hk : 1 ≤ k) :
 
 /-- The full finite certificate produces geometric coincidences on the two
 actual swap tracks densely throughout the fundamental cell. -/
-theorem dense_swap_coincidences (k : ℕ) (hk : 2 ≤ k) :
+theorem dense_swap_coincidences (k : ℕ) (hk : 1 ≤ k) :
     let S := geometry k (show 1 ≤ k by omega)
     ∀ t ∈ Ioo 0 (S.ℓ 0 + S.ℓ 1), ∀ ε > 0,
       ∃ y ∈ Ioo 0 (S.ℓ 0 + S.ℓ 1), |y - t| < ε ∧
@@ -266,7 +266,7 @@ theorem shift_swap_periodic_patch (S : LengthSubst (Fin 3)) :
 
 /-- The periodically repeated `01` seed tiles the line. Its translate by
 the length of `0` is densely eventually coincident with it on the line. -/
-theorem periodic_swap_geometry (k : ℕ) (hk : 2 ≤ k) :
+theorem periodic_swap_geometry (k : ℕ) (hk : 1 ≤ k) :
     let S := geometry k (show 1 ≤ k by omega)
     let Q := repeatWord S [0, 1]
     S.IsTiling Q ∧ Dense {y : ℝ | ∃ (j : ℕ) (q : Fin 3 × ℝ),
@@ -287,7 +287,7 @@ open Psc.PeriodicPartnerLegalCoincidence (LegalPatch openOverlap originPatch)
 
 /-- Every two legal patches sharing a tile have dense eventual coincidence
 on their open overlap for the literal family. -/
-theorem legal_patches_dense_eventual (k : ℕ) (hk : 2 ≤ k) :
+theorem legal_patches_dense_eventual (k : ℕ) (hk : 1 ≤ k) :
     let S := geometry k (show 1 ≤ k by omega)
     ∀ {A B}, LegalPatch S A → LegalPatch S B → (A ∩ B).Nonempty →
       openOverlap S A B ⊆ closure (eventual S A B ∩ openOverlap S A B) := by
@@ -305,14 +305,14 @@ theorem legal_patches_dense_eventual (k : ℕ) (hk : 2 ≤ k) :
 
 /-- Two legal hull tilings sharing a tile are densely eventually coincident
 on the whole line. -/
-theorem hull_dense_eventual (k : ℕ) (hk : 2 ≤ k) :
+theorem hull_dense_eventual (k : ℕ) (hk : 1 ≤ k) :
     let S := geometry k (show 1 ≤ k by omega)
     ∀ {T U : S.Hull}, (T.1 ∩ U.1).Nonempty → Dense (eventual S T.1 U.1) :=
   Psc.PeriodicPartnerLegalCoincidence.dense_hull_of_common_tile _ (legal_patches_dense_eventual k hk)
 
 /-- The literal family excludes disjoint inflation-periodic partners with
 the published closed-origin witnesses. -/
-theorem periodic_common_tile_of_origin_witnesses (k : ℕ) (hk : 2 ≤ k) :
+theorem periodic_common_tile_of_origin_witnesses (k : ℕ) (hk : 1 ≤ k) :
     let S := geometry k (show 1 ≤ k by omega)
     ∀ {T U T' U' : S.Hull} {m n : ℕ}, 0 < m → 0 < n → inflateH^[m] T = T → inflateH^[n] U = U →
       ∀ {v : ℝ}, originPatch S T.1 = originPatch S T'.1 → originPatch S U.1 = originPatch S U'.1 →
@@ -323,7 +323,7 @@ theorem periodic_common_tile_of_origin_witnesses (k : ℕ) (hk : 2 ≤ k) :
 /-- With injective inflation and the finite-fibre and two-point witness
 properties of the published factor, the fibre of the constructed periodic
 tiling contains no disjoint pair. -/
-theorem periodic_fibre_common_tiles {Y : Type*} (k : ℕ) (hk : 2 ≤ k) :
+theorem periodic_fibre_common_tiles {Y : Type*} (k : ℕ) (hk : 1 ≤ k) :
     let S := geometry k (show 1 ≤ k by omega)
     ∀ (g : S.Hull → Y) (f : Y → Y), Injective (inflateH (S := S)) → Semiconj g inflateH f →
       (∀ y, {T | g T = y}.Finite) →

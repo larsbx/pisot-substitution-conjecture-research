@@ -8,7 +8,7 @@ import PscVerif.TerminationFactors
 The endpoints below prove the actual incidence hypotheses and the exact
 single-seed full-iterate factor condition. They do not introduce a spectral
 axiom or a formal tiling-space conclusion. The external implication is
-Barge--Stimac--Williams, Corollary 2, with its standing hypotheses retained.
+Barge--Stimac--Williams, Corollary 3.3 (arXiv:1107.3598), with its standing hypotheses retained.
 -/
 
 namespace Psc.ParameterFamilyBridge
@@ -19,7 +19,7 @@ open Psc.ParameterFamilyRows (substitution)
 /-- Every irreducible factor in every actual iterate belongs to a finite set,
 and each such factor has a singleton coincidence in some actual later iterate.
 This is the full-factor condition for the one literal seed `01/10`. -/
-theorem full_factor_termination (k : Nat) (hk : 2 ≤ k) :
+theorem full_factor_termination (k : Nat) (hk : 1 ≤ k) :
     {U | ∃ n, U ∈ red ((subst (substitution k))^[n] [0, 1])
       ((subst (substitution k))^[n] [1, 0])}.Finite ∧
       ∀ U, (∃ n, U ∈ red ((subst (substitution k))^[n] [0, 1])
@@ -34,7 +34,7 @@ theorem full_factor_termination (k : Nat) (hk : 2 ≤ k) :
 characteristic polynomial, irrational expanding root, positive left length
 vector, contracting other roots, and full-factor termination hypotheses.
 No finiteness, root, coincidence or spectral premise is supplied by the caller. -/
-theorem spectral_criterion_inputs (k : Nat) (hk : 2 ≤ k) :
+theorem spectral_criterion_inputs (k : Nat) (hk : 1 ≤ k) :
     (∃ n ≥ 1, ∀ a c, 0 < (inc (substitution k) ^ n) a c) ∧
     Irreducible ((inc (substitution k)).map (Nat.cast : Nat → Rat)).charpoly ∧
     (∃ b : Real, 2 < b ∧ Irrational b ∧

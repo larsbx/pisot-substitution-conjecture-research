@@ -43,12 +43,12 @@ def FiniteWindowType : Prop :=
         (translate t (inflateH^[n] (T j)))
 
 def FibreTileType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ z : Solenoid (geometry k hk),
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ z : Solenoid (geometry k hk),
     ∃ n : ℕ, ∃ q : Fin 3 × ℝ, ∀ T : LocalHull (geometry k hk),
       solenoidRealize k hk T = z → q ∈ (inflateH^[n] T.toHull).1
 
 def FibreWindowType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ z : Solenoid (geometry k hk),
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ z : Solenoid (geometry k hk),
     ∀ {R : ℝ}, 0 < R → ∃ n : ℕ, ∃ t : ℝ,
       ∀ T U : LocalHull (geometry k hk),
       solenoidRealize k hk T = z → solenoidRealize k hk U = z →
@@ -63,7 +63,7 @@ def FiniteOriginsType : Prop :=
       (origin T).2 - (origin U).2 ∈ D
 
 def ShiftedFibreWindowType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ z : Solenoid (geometry k hk),
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ z : Solenoid (geometry k hk),
     ∀ {R : ℝ}, 0 < R → ∃ n : ℕ, ∃ t : ℝ,
       ∀ T U : LocalHull (geometry k hk),
       solenoidRealize k hk T = flow (pisotData k hk) t ((shiftS (geometry k hk))^[n] z) →
@@ -71,7 +71,7 @@ def ShiftedFibreWindowType : Prop :=
       Agree R T.toHull U.toHull
 
 def SomeFibreWindowType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {R : ℝ}, 0 < R →
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {R : ℝ}, 0 < R →
     ∃ z : Solenoid (geometry k hk),
       (∃ T : LocalHull (geometry k hk), solenoidRealize k hk T = z) ∧
       ∀ T U : LocalHull (geometry k hk),
@@ -90,7 +90,7 @@ def OriginSeparationType : Prop :=
       |(origin T).2 - (origin U).2| < ε → (origin T).2 = (origin U).2
 
 def CenteredFibreType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k →
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k →
     ∃ z : Solenoid (geometry k hk), ∃ a : Fin 3,
       ∀ T : LocalHull (geometry k hk), solenoidRealize k hk T = z →
         (a, -((geometry k hk).ℓ a / 2)) ∈ T.toHull.1
@@ -113,7 +113,7 @@ def OpenWindowFromSeedType : Prop :=
         Agree ((geometry k hk).ℓ a / 4) T.toHull U.toHull
 
 def OpenWindowType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k →
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k →
     ∃ r : ℝ, 0 < r ∧ ∃ W : Set (Solenoid (geometry k hk)),
       IsOpen W ∧ W.Nonempty ∧
       ∀ w ∈ W, ∀ T U : LocalHull (geometry k hk),
@@ -126,12 +126,12 @@ def MissingFamilyGuardType : Prop :=
       solenoidRealize k hk T = z → q ∈ (inflateH^[n] T.toHull).1
 
 def UninflatedFibreTileType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ z : Solenoid (geometry k hk),
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ z : Solenoid (geometry k hk),
     ∃ q : Fin 3 × ℝ, ∀ T : LocalHull (geometry k hk),
       solenoidRealize k hk T = z → q ∈ T.toHull.1
 
 def UniformAllRadiiType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ z : Solenoid (geometry k hk),
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ z : Solenoid (geometry k hk),
     ∃ n : ℕ, ∃ t : ℝ, ∀ R : ℝ, 0 < R →
       ∀ T U : LocalHull (geometry k hk),
       solenoidRealize k hk T = z → solenoidRealize k hk U = z →
@@ -148,7 +148,7 @@ def MissingFiniteSetType : Prop :=
   ∀ {D : Set ℝ}, ∃ ε : ℝ, 0 < ε ∧ ∀ d ∈ D, d ≠ 0 → ε ≤ |d|
 
 def OpenAgreementWithoutFibreType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k →
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k →
     ∃ r : ℝ, 0 < r ∧ ∃ W : Set (Solenoid (geometry k hk)),
       IsOpen W ∧ W.Nonempty ∧
       ∀ (_w : Solenoid (geometry k hk)), _w ∈ W →

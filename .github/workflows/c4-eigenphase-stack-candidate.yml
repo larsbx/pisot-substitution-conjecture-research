@@ -6,6 +6,8 @@ on:
       - 'archive/2026-12-06/c4-twin-transport/**'
       - 'archive/2026-12-07/c4-stack-bonding/**'
       - 'archive/2026-12-07/c4-eigenphase-detection/**'
+      - 'archive/2026-12-08/c4-rank-two-assembly/repaired/C4ActualPhaseDetection.lean'
+      - 'tools/check_c4_eigenphase_stack.sh'
       - 'archive/2026-12-05/h4-topology/**'
       - 'archive/2026-12-05/h4-edge-sums/**'
       - 'archive/2026-12-02/h4-foundation/**'
@@ -18,6 +20,8 @@ on:
       - 'archive/2026-12-06/c4-twin-transport/**'
       - 'archive/2026-12-07/c4-stack-bonding/**'
       - 'archive/2026-12-07/c4-eigenphase-detection/**'
+      - 'archive/2026-12-08/c4-rank-two-assembly/repaired/C4ActualPhaseDetection.lean'
+      - 'tools/check_c4_eigenphase_stack.sh'
       - 'archive/2026-12-05/h4-topology/**'
       - 'archive/2026-12-05/h4-edge-sums/**'
       - 'archive/2026-12-02/h4-foundation/**'
@@ -129,7 +133,7 @@ jobs:
           RAYON_NUM_THREADS=2 elan run "$pin" lake --no-cache exe cache get "${targets[@]}" 2>&1 | tee "$out/cache.log"
           elan run "$pin" lake --no-cache build "${targets[@]}" 2>&1 | tee "$out/prerequisites.log"
           cd "$root"
-          bash archive/2026-12-07/c4-eigenphase-detection/replay.sh "$fresh/proof/PscVerif" "$out/full" 2>&1 | tee "$out/full.log"
+          bash tools/check_c4_eigenphase_stack.sh "$fresh/proof/PscVerif" "$out/full" 2>&1 | tee "$out/full.log"
           grep -Fqx 'VERIFIED_ENDPOINT_RECEIPTS 32' "$out/full/literal/generic/receipt-count.txt"
           grep -Fqx 'VERIFIED_ENDPOINT_RECEIPTS 2' "$out/full/literal/receipt-count.txt"
           grep -Fqx 'VERIFIED_ENDPOINT_RECEIPTS 395' "$out/full/stack/c4/receipt-count.txt"

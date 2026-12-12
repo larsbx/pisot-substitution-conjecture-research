@@ -29,7 +29,7 @@ variable (k : ℕ) (hk : 1 ≤ k)
 
 /-- Surjectivity and the proved proximal-fibre relation identify the
 fibre-distal base points with the points having exactly one preimage. -/
-theorem fibreDistal_iff_unique_preimage (hk₂ : 2 ≤ k) (z : Solenoid (geometry k hk)) :
+theorem fibreDistal_iff_unique_preimage (hk₂ : 1 ≤ k) (z : Solenoid (geometry k hk)) :
     IsFibreDistal (translate (geometry k hk)) (solenoidRealize k hk) z ↔
       ∃! T : LocalHull (geometry k hk), solenoidRealize k hk T = z :=
   fibreDistal_iff_existsUnique (translate (geometry k hk)) (solenoidRealize k hk)
@@ -38,7 +38,7 @@ theorem fibreDistal_iff_unique_preimage (hk₂ : 2 ≤ k) (z : Solenoid (geometr
 /-- For any explicitly supplied measure, the remaining fibre-distality
 input is exactly the almost-everywhere unique-preimage input. This does
 not assert that either predicate holds almost everywhere. -/
-theorem ae_fibreDistal_iff_ae_unique_preimage (hk₂ : 2 ≤ k)
+theorem ae_fibreDistal_iff_ae_unique_preimage (hk₂ : 1 ≤ k)
     [MeasurableSpace (Solenoid (geometry k hk))] (ν : Measure (Solenoid (geometry k hk))) :
     (∀ᵐ z ∂ν, IsFibreDistal (translate (geometry k hk)) (solenoidRealize k hk) z) ↔
       (∀ᵐ z ∂ν, ∃! T : LocalHull (geometry k hk), solenoidRealize k hk T = z) :=
@@ -46,7 +46,7 @@ theorem ae_fibreDistal_iff_ae_unique_preimage (hk₂ : 2 ≤ k)
     (solenoidRealize_surjective k hk) (same_fibre_iff_topologicallyProximal k hk hk₂) ν
 
 /-- The one-way consumer keeps almost-everywhere fibre-distality explicit. -/
-theorem ae_unique_preimage_of_ae_fibreDistal (hk₂ : 2 ≤ k)
+theorem ae_unique_preimage_of_ae_fibreDistal (hk₂ : 1 ≤ k)
     [MeasurableSpace (Solenoid (geometry k hk))] (ν : Measure (Solenoid (geometry k hk)))
     (hd : ∀ᵐ z ∂ν, IsFibreDistal (translate (geometry k hk)) (solenoidRealize k hk) z) :
     ∀ᵐ z ∂ν, ∃! T : LocalHull (geometry k hk), solenoidRealize k hk T = z :=
@@ -54,7 +54,7 @@ theorem ae_unique_preimage_of_ae_fibreDistal (hk₂ : 2 ≤ k)
 
 /-- The actual exceptional zero fibre is not fibre-distal. A full-measure
 claim must allow this multiple proximal fibre. -/
-theorem zero_not_fibreDistal (hk₂ : 2 ≤ k) :
+theorem zero_not_fibreDistal (hk₂ : 1 ≤ k) :
     ¬ IsFibreDistal (translate (geometry k hk)) (solenoidRealize k hk) 0 := by
   let S := geometry k hk
   obtain ⟨T, U, _, _, hzT, hzU, _, _, hne, _, _⟩ := zero_fibre_seam_control k hk
