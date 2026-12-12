@@ -1,0 +1,49 @@
+name: External stationary PSC source audit
+on:
+  push:
+    branches: [research/psc-external-closure-status-20261212]
+  pull_request:
+    paths:
+      - '.github/workflows/psc-external-closure-source-audit.yml'
+      - 'docs/psc-external-closure-2026-12-12.md'
+      - 'docs/psc-external-closure-2026-12-12.json'
+      - 'docs/route-preflights/psc-external-closure-2026-12-12.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  consultation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Full pinned tree consultation
+        env:
+          BASE: 94dc02f32a1268225918cd297a7c5c969485b237
+        run: |
+          set -euo pipefail
+          python3 tools/route_preflight.py scan --base "$BASE" 'Pisot substitution conjecture' 'pure discrete spectrum' 'Best–Peres' 'BestPeresEstimate' 'PDSImpliesG1' 'PDSImpliesSeedwiseTermination' 'FormalProductivity' 'PSC' 'PaperLib' 'Liu'
+  source-pins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-papers
+          ref: c563da3cfb34c6d5f92a43ef54308b0029b3ff4e
+          persist-credentials: false
+      - name: Verify source object pins (not a Lean replay)
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = c563da3cfb34c6d5f92a43ef54308b0029b3ff4e
+          test -z "$(git status --porcelain)"
+          test "$(git rev-parse HEAD:lean-toolchain)" = 00f848359b1cdaf7c12cd6b7acc5b4364752e154
+          test "$(git rev-parse HEAD:lake-manifest.json)" = e479ef2b019d18bfda3b7efaea7d97f769c189a6
+          dir=PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution
+          test "$(git rev-parse HEAD:$dir/Basic.lean)" = 956e56d9dbbd043e61ed773681c84038f11cd9b1
+          test "$(git rev-parse HEAD:$dir/PureDiscreteSpectrum.lean)" = c3d189891f6296b4471dbbde624af84b22674f46
+          test "$(git rev-parse HEAD:$dir/PureDiscreteSpectrum/Target.lean)" = f4b238bcc96955838a53f77f812714b3fd819590
+          echo "PAPERLIB_SOURCE_PINS_VERIFIED (source identity only)"
