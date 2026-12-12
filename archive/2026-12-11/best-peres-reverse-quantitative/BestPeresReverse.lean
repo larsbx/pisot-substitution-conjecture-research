@@ -527,7 +527,7 @@ theorem pairAt_mass (ℓ : Fin 3 → ℝ) (u v : Word)
   convert (intervalMass_translate 0 (ℓ u[i.val])
     (-(physicalLength ℓ (u.take i.val) - physicalLength ℓ (v.take j.val)))
     (ℓ v[j.val] - (physicalLength ℓ (u.take i.val) - physicalLength ℓ (v.take j.val)))
-    (physicalLength ℓ (u.take i.val))).symm using 1 <;> ring
+    (physicalLength ℓ (u.take i.val))).symm using 1; ring
 
 theorem pairAt_diagonal_iff_tag (ℓ : Fin 3 → ℝ) (u v : Word)
     (hprefix : ∀ x y : Word, physicalLength ℓ x = physicalLength ℓ y → Equiv1 x y)
@@ -615,7 +615,7 @@ theorem wordStrictMass_eq_unmatched (ℓ : Fin 3 → ℝ) (hp : ∀ a, 0 ≤ ℓ
   · obtain ⟨j, hj⟩ := hex
     simp only [show ¬ (¬ ∃ j : Fin v.length, tileTag ℓ u i = tileTag ℓ v j) from not_not.mpr ⟨j,hj⟩, ↓reduceIte]
     exact matched_row_zero ℓ hp u v hprefix i j hj
-  · simp only [hex, ↓reduceIte]
+  · simp only [hex]
     calc
       _ = ∑ j : Fin v.length, packetMass ℓ (pairAt u v i j) := by
         apply Finset.sum_congr rfl
@@ -669,6 +669,275 @@ theorem first_hit_strict_escape (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ) (β :
           ((nonempty_inverse_iff_digitStep s b a).mpr hab.1)
       exact ⟨r, .head (div_pos hcount hβ) hr, i,j,hdiag,hmass⟩
 
+
+/-! ## Exact global occurrence fold: every substituted mark has one parent
+and one digit. The bijection is on actual occurrences, not on packet labels. -/
+section GlobalFold
+
+noncomputable local instance markFinite (w : Word) : Fintype (Mark w) :=
+  Fintype.ofEquiv (Fin w.length) (markEquiv w).symm
+
+noncomputable def inflateMarkEquiv (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ) (β : ℝ)
+    (hp : ∀ a, 0 < ℓ a) (hb : 0 < β)
+    (hscale : ∀ a, physicalLength ℓ (s a) = β * ℓ a) (w : Word) :
+    (Σ m : Mark w, Mark (s m.letter)) ≃ Mark (subst s w) :=
+  Equiv.ofBijective (fun x => x.1.inflate s x.2) (by
+    constructor
+    · rintro ⟨m,d⟩ ⟨n,e⟩ he
+      change m.inflate s d = n.inflate s e at he
+      have hm := inflate_interval_bounds s ℓ β hp hscale m d
+      have hn := inflate_interval_bounds s ℓ β hp hscale n e
+      rw [← he] at hn
+      let x := physicalLength ℓ (m.inflate s d).before + ℓ (m.inflate s d).letter / 2
+      have hxlo : physicalLength ℓ (m.inflate s d).before < x := by
+        dsimp [x]; linarith [hp (m.inflate s d).letter]
+      have hxhi : x < physicalLength ℓ (m.inflate s d).before + ℓ (m.inflate s d).letter := by
+        dsimp [x]; linarith [hp (m.inflate s d).letter]
+      have hmn : m = n := by
+        apply marks_eq_of_overlap ℓ (fun a => (hp a).le) m n (x / β)
+        · exact (lt_div_iff₀ hb).mpr (by nlinarith [hm.1])
+        · exact (div_lt_iff₀ hb).mpr (by nlinarith [hm.2])
+        · exact (lt_div_iff₀ hb).mpr (by nlinarith [hn.1])
+        · exact (div_lt_iff₀ hb).mpr (by nlinarith [hn.2])
+      subst n
+      have hei := congrArg (fun m => m.index) he
+      rw [Mark.inflate_index, Mark.inflate_index] at hei
+      have hde := mark_eq_of_index d e (by omega)
+      subst e
+      rfl
+    · intro m
+      obtain ⟨p,d,h⟩ := mark_uninflate s w m
+      exact ⟨⟨p,d⟩,h⟩)
+
+theorem sum_inflated_marks (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ) (β : ℝ)
+    (hp : ∀ a, 0 < ℓ a) (hb : 0 < β)
+    (hscale : ∀ a, physicalLength ℓ (s a) = β * ℓ a) (w : Word)
+    (f : Mark (subst s w) → ℝ) :
+    (∑ m : Mark (subst s w), f m) =
+      ∑ p : Mark w, ∑ d : Mark (s p.letter), f (p.inflate s d) := by
+  rw [← Fintype.sum_sigma]
+  exact ((inflateMarkEquiv s ℓ β hp hb hscale w).sum_comp f).symm
+
+noncomputable def wordMoment (u v : Word) (f : Packet → ℝ) : ℝ :=
+  ∑ a : Mark u, ∑ b : Mark v, f (MarkedPair.mk (u,v) a b).packet
+
+noncomputable def digitMoment (s : Fin 3 → Word) (p : Packet) (f : Packet → ℝ) : ℝ :=
+  ∑ i : Fin (s p.top).length, ∑ j : Fin (s p.bottom).length, f (digitPacket s p i j)
+
+/-- Reindexing marked pairs by their positions preserves their full
+multiplicity. -/
+theorem wordMoment_indexed (u v : Word) (f : Packet → ℝ) :
+    wordMoment u v f = ∑ i : Fin u.length, ∑ j : Fin v.length, f (pairAt u v i j) := by
+  unfold wordMoment
+  apply Fintype.sum_equiv (markEquiv u) _ _
+  intro a
+  apply Fintype.sum_equiv (markEquiv v) _ _
+  intro b
+  change f (MarkedPair.mk (u,v) a b).packet =
+    f (pairAt u v (markIndex a) (markIndex b))
+  simp only [pairAt, markAt_markIndex]
+
+/-- One exact whole-word inflation is precisely the sum over the ordered
+parent/digit pairs. Valid for arbitrary real weights, not merely mass. -/
+theorem wordMoment_subst (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ) (β : ℝ)
+    (hp : ∀ a, 0 < ℓ a) (hb : 0 < β)
+    (hscale : ∀ a, physicalLength ℓ (s a) = β * ℓ a)
+    (u v : Word) (f : Packet → ℝ) :
+    wordMoment (subst s u) (subst s v) f =
+      wordMoment u v (fun p => digitMoment s p f) := by
+  unfold wordMoment
+  rw [sum_inflated_marks s ℓ β hp hb hscale u]
+  simp_rw [sum_inflated_marks s ℓ β hp hb hscale v]
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro b _
+  unfold digitMoment
+  apply Fintype.sum_equiv (markEquiv (s a.letter)) _ _
+  intro d
+  apply Fintype.sum_equiv (markEquiv (s b.letter)) _ _
+  intro e
+  have he := (MarkedPair.mk (u,v) a b).inflate_packet s d e
+  change f ((MarkedPair.mk (u,v) a b).inflate s d e).packet =
+    f (digitPacket s (MarkedPair.mk (u,v) a b).packet (markIndex d) (markIndex e))
+  rw [he]
+  simp only [digitPacket, markAt_markIndex]
+
+/-- Positive strict states (the complete actual carrier) are the only
+retained values; boundary and aligned states are zero. -/
+noncomputable def extendZero (S : Finset Packet) (f : PacketState S → ℝ) (p : Packet) : ℝ := by
+  classical
+  exact if hp : p ∈ S then f ⟨p,hp⟩ else 0
+
+theorem extendZero_apply (S : Finset Packet) (f : PacketState S → ℝ) (p : PacketState S) :
+    extendZero S f p.val = f p := by simp [extendZero, p.property]
+
+theorem digitMoment_retained (s : Fin 3 → Word) (S : Finset Packet)
+    (f : PacketState S → ℝ) (p : PacketState S) :
+    digitMoment s p.val (extendZero S f) = action (forwardCounts s S) f p := by
+  classical
+  have h := Psc.OccurrencePhysicalBudget.transpose_eq_retained s S (extendZero S f) p
+  change action (forwardCounts s S) (fun q => extendZero S f q.val) p = _ at h
+  simp only [extendZero_apply] at h
+  have hf : (∑ ij : Psc.OccurrencePhysicalBudget.Positions s p.val,
+      if digitPacket s p.val ij.1 ij.2 ∈ S then
+        extendZero S f (digitPacket s p.val ij.1 ij.2) else 0) =
+      ∑ ij : Psc.OccurrencePhysicalBudget.Positions s p.val,
+        extendZero S f (digitPacket s p.val ij.1 ij.2) := by
+    apply Finset.sum_congr rfl
+    intro ij _
+    by_cases hi : digitPacket s p.val ij.1 ij.2 ∈ S <;> simp [extendZero, hi]
+  rw [hf, Fintype.sum_prod_type] at h
+  exact h.symm
+
+theorem seedPacket_interior (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ)
+    (T : WordPair) {p : Packet} (hp : p ∈ seedPackets s ℓ T) : p.Interior ℓ := by
+  obtain ⟨n,a,b,hover,rfl⟩ := hp
+  exact (MarkedPair.overlaps_iff ℓ _).mp hover
+
+/-- An actual strict interior occurrence in the next generation cannot
+come from an outside parent of the complete strict support. -/
+theorem retained_child_has_retained_parent (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ) (β : ℝ)
+    (hp : ∀ a, 0 < ℓ a) (hb : 0 < β)
+    (hscale : ∀ a, physicalLength ℓ (s a) = β * ℓ a) (T : WordPair) (S : Finset Packet)
+    (hS : ∀ p, p ∈ S ↔ p ∈ seedPackets s ℓ T ∧ ¬p.Diagonal)
+    (k : ℕ) (a : Mark ((subst s)^[k] T.1)) (b : Mark ((subst s)^[k] T.2))
+    (i : Fin (s a.letter).length) (j : Fin (s b.letter).length) :
+    let p := (MarkedPair.mk (((subst s)^[k] T.1),((subst s)^[k] T.2)) a b).packet
+    digitPacket s p i j ∈ S → p ∈ S := by
+  dsimp only
+  intro hc
+  let p := (MarkedPair.mk (((subst s)^[k] T.1),((subst s)^[k] T.2)) a b).packet
+  let c := digitPacket s p i j
+  have hseed := (hS c).mp hc
+  have hi := seedPacket_interior s ℓ T hseed.1
+  have step := digitPacket_digitStep s p i j
+  obtain ⟨e⟩ := (nonempty_inverse_iff_digitStep s c p).mpr step
+  have hpi := e.interior s ℓ β hp hb hscale hi
+  have hpd : ¬p.Diagonal := fun h => hseed.2
+    (diagonal_of_digitStep s ℓ (fun a => (hp a).le) step h hi)
+  exact (hS p).mpr ⟨⟨k,a,b,(MarkedPair.overlaps_iff ℓ _).mpr hpi,rfl⟩,hpd⟩
+
+/-- Full finite row evolution agrees with literal whole-word inflation.
+Outside parents have no retained children; no arbitrary cover is allowed. -/
+theorem seedMoment_step (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ) (β : ℝ)
+    (hp : ∀ a, 0 < ℓ a) (hb : 0 < β)
+    (hscale : ∀ a, physicalLength ℓ (s a) = β * ℓ a) (T : WordPair)
+    (S : Finset Packet) (hS : ∀ p, p ∈ S ↔ p ∈ seedPackets s ℓ T ∧ ¬p.Diagonal)
+    (k : ℕ) (f : PacketState S → ℝ) :
+    wordMoment ((subst s)^[k+1] T.1) ((subst s)^[k+1] T.2) (extendZero S f) =
+      β * wordMoment ((subst s)^[k] T.1) ((subst s)^[k] T.2)
+        (extendZero S (action (normalizedCounts s S β) f)) := by
+  rw [Function.iterate_succ_apply', Function.iterate_succ_apply',
+    wordMoment_subst s ℓ β hp hb hscale]
+  unfold wordMoment
+  simp only [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro a _
+  apply Finset.sum_congr rfl
+  intro b _
+  let p := (MarkedPair.mk (((subst s)^[k] T.1),((subst s)^[k] T.2)) a b).packet
+  change digitMoment s p (extendZero S f) =
+    β * extendZero S (action (normalizedCounts s S β) f) p
+  by_cases hin : p ∈ S
+  · rw [show extendZero S (action (normalizedCounts s S β) f) p =
+        action (normalizedCounts s S β) f ⟨p,hin⟩ from extendZero_apply _ _ ⟨p,hin⟩,
+      digitMoment_retained s S f ⟨p,hin⟩, normalized_action]
+    field_simp
+  · have hzero : digitMoment s p (extendZero S f) = 0 := by
+      unfold digitMoment
+      apply Finset.sum_eq_zero
+      intro i _
+      apply Finset.sum_eq_zero
+      intro j _
+      have hc : digitPacket s p i j ∉ S := fun h =>
+        hin (retained_child_has_retained_parent s ℓ β hp hb hscale T S hS k a b i j h)
+      simp [extendZero, hc]
+    rw [hzero]
+    simp [extendZero, hin]
+
+/-- The actual word mass is exactly the complete-support fold of the
+native packet masses, including at depth zero. -/
+theorem seedMoment_mass_eq (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ)
+    (T : WordPair) (S : Finset Packet)
+    (hS : ∀ p, p ∈ S ↔ p ∈ seedPackets s ℓ T ∧ ¬p.Diagonal) (k : ℕ) :
+    wordStrictMass ℓ ((subst s)^[k] T.1) ((subst s)^[k] T.2) =
+      wordMoment ((subst s)^[k] T.1) ((subst s)^[k] T.2)
+        (extendZero S (fun p => packetMass ℓ p.val)) := by
+  unfold wordStrictMass
+  rw [wordMoment_indexed]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  let p := pairAt ((subst s)^[k] T.1) ((subst s)^[k] T.2) i j
+  change strictWeight ℓ p = extendZero S (fun q => packetMass ℓ q.val) p
+  by_cases hmem : p ∈ S
+  · have hd := (hS p).mp hmem
+    simp [strictWeight, extendZero, hmem, hd.2]
+  · by_cases hd : p.Diagonal
+    · simp [strictWeight, extendZero, hmem, hd]
+    · have hmass : packetMass ℓ p = 0 := by
+        apply (packetMass_eq_zero_iff_not_interior ℓ p).mpr
+        intro hi
+        apply hmem
+        exact (hS p).mpr ⟨⟨k, markAt _ i, markAt _ j,
+          (MarkedPair.overlaps_iff ℓ _).mpr hi,rfl⟩, hd⟩
+      simp [strictWeight, extendZero, hmem, hd, hmass]
+
+/-- Exact global normalized recurrence, retaining all actual initial
+occurrences even when their packet labels repeat. -/
+theorem seedMoment_iterate (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ) (β : ℝ)
+    (hp : ∀ a, 0 < ℓ a) (hb : 0 < β)
+    (hscale : ∀ a, physicalLength ℓ (s a) = β * ℓ a) (T : WordPair)
+    (S : Finset Packet) (hS : ∀ p, p ∈ S ↔ p ∈ seedPackets s ℓ T ∧ ¬p.Diagonal)
+    (h : PacketState S → ℝ) (k n : ℕ) :
+    wordMoment ((subst s)^[k] T.1) ((subst s)^[k] T.2)
+      (extendZero S (evolve (normalizedCounts s S β) h n)) =
+      β^k * wordMoment T.1 T.2
+        (extendZero S (evolve (normalizedCounts s S β) h (n+k))) := by
+  induction k generalizing n with
+  | zero => simp
+  | succ k ih =>
+    rw [seedMoment_step s ℓ β hp hb hscale T S hS k]
+    rw [← evolve_succ]
+    rw [ih (n+1), pow_succ, show n+1+k = n+(k+1) by omega]
+    ring
+
+/-- The finite block estimate is a literal whole-seed mass estimate.
+An empty strict carrier is covered by the zero extension; no division by
+its cardinality occurs in this result. -/
+theorem seed_word_mass_block_bound (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ) (β : ℝ)
+    (hp : ∀ a, 0 < ℓ a) (hb : 0 < β)
+    (hscale : ∀ a, physicalLength ℓ (s a) = β * ℓ a) (T : WordPair)
+    (S : Finset Packet) (hS : ∀ p, p ∈ S ↔ p ∈ seedPackets s ℓ T ∧ ¬p.Diagonal)
+    (D : ℕ) (q : ℝ) (k : ℕ)
+    (hbound : ∀ p : PacketState S,
+      evolve (normalizedCounts s S β) (fun r => packetMass ℓ r.val) k p ≤
+        q^(k/D) * packetMass ℓ p.val) :
+    wordStrictMass ℓ ((subst s)^[k] T.1) ((subst s)^[k] T.2) ≤
+      β^k * (q^(k/D) * wordStrictMass ℓ T.1 T.2) := by
+  rw [seedMoment_mass_eq s ℓ T S hS k, ← show evolve (normalizedCounts s S β)
+      (fun r => packetMass ℓ r.val) 0 = (fun r => packetMass ℓ r.val) from rfl,
+    seedMoment_iterate s ℓ β hp hb hscale T S hS _ k 0]
+  simp only [Nat.zero_add]
+  apply mul_le_mul_of_nonneg_left _ (pow_nonneg hb.le _)
+  have hz := seedMoment_mass_eq s ℓ T S hS 0
+  simp only [Function.iterate_zero, id_eq] at hz
+  rw [hz]
+  unfold wordMoment
+  simp only [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro a _
+  apply Finset.sum_le_sum
+  intro b _
+  by_cases hin : (MarkedPair.mk (T.1,T.2) a b).packet ∈ S
+  · simpa only [extendZero, dif_pos hin] using hbound ⟨_,hin⟩
+  · simp [extendZero, hin]
+
+end GlobalFold
+
 end WholeWord
 
 /-- The labels agree as a multiset, but no equal label sits at the same
@@ -718,3 +987,12 @@ end Psc.BestPeresReverse
 #print axioms Psc.BestPeresReverse.wordStrictMass_eq_unmatched
 #print axioms Psc.BestPeresReverse.unmatched_count_le_word_mass
 #print axioms Psc.BestPeresReverse.first_hit_strict_escape
+#print axioms Psc.BestPeresReverse.sum_inflated_marks
+#print axioms Psc.BestPeresReverse.wordMoment_indexed
+#print axioms Psc.BestPeresReverse.wordMoment_subst
+#print axioms Psc.BestPeresReverse.digitMoment_retained
+#print axioms Psc.BestPeresReverse.retained_child_has_retained_parent
+#print axioms Psc.BestPeresReverse.seedMoment_step
+#print axioms Psc.BestPeresReverse.seedMoment_mass_eq
+#print axioms Psc.BestPeresReverse.seedMoment_iterate
+#print axioms Psc.BestPeresReverse.seed_word_mass_block_bound

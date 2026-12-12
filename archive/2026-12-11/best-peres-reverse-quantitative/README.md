@@ -24,3 +24,9 @@ No universal claim, C4 or nonstationary promotion, proof-bank alteration or exte
 ## Second-layer candidate
 
 The refreshed pinned consultation [passed](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/48924752985/job/150472390729). Directly import the merged #709 source at this base. The new proof targets compare exactly its unmatched count, bind positional packet mass to physical intersections, sum unmatched full top lengths, and derive literal strict row escape from first diagonal-hit paths. Pending focused replay; the preceding 19-receipt acceptance is historical. The global inflation recurrence and full quantity composition still remain.
+
+The second-layer PR-head replay passed at `6d35bc3f5ae1ce3eda22cfd1545aa4b3423953cc` with **28 standard-only receipts** and 8,962 native import jobs ([PR job 150476511708](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/48925913447/job/150476511708)). The global recurrence extension below is a new candidate pending replay, not covered by that receipt.
+
+## Global recurrence candidate
+
+Actual child marks are in bijection with parent/digit marks by strict physical interval containment and indexed mark equality. This yields a multiplicity-preserving fold for any weight on packets. For the complete strict support, extension-by-zero makes outside parents contribute no retained children: an interior child has an interior parent, and a diagonal parent cannot have a strict interior descendant. Thus exact retained row counts, normalized by the expansion, transport the whole-seed mass fold. The proposed endpoint composes the block bound with this literal recurrence. Final source verification and the final exponent/empty-support assembly remain required.
