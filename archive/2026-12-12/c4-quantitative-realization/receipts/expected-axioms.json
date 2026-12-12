@@ -1,0 +1,808 @@
+{
+  "compiled_modules": 85,
+  "candidate_modules": 13,
+  "audits": {
+    "AuditBestPeresBHArithmetic": [
+      {
+        "name": "Psc.BestPeresBHBounds.seed_packets_finite_of_pisot",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.rational_left_eigen_of_scaling",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.all_actual_bounded_of_pisot_estimate",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.no_strictSystem_of_swap_estimates_scaling",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    ],
+    "AuditBestPeresBHBounds": [
+      {
+        "name": "Psc.BestPeresBHBounds.Steps.reach",
+        "axioms": []
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.steps_of_reach",
+        "axioms": []
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.hit_of_reach",
+        "axioms": []
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.seed_diagonal_bounded_of_estimate",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.seed_boundary_bounded_of_estimate",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.whole_steps_lift",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.whole_steps_words",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.whole_seed_bounded_target_of_estimate",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.alignedSwap_mem",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.alignedSwap_path_witness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.swap_prefix_witness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.swap_prefix_witness_bounded",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.no_strictSystem_of_swap_estimates",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.seed_boundary_firstHit_of_estimate",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.whole_trace_of_steps",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.WholeTrace.steps",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.whole_seed_addressed_target_of_estimate",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    ],
+    "AuditBestPeresBalancedExtension": [
+      {
+        "name": "Psc.BestPeresBalancedExtension.strict_prefix_start",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBalancedExtension.tileTag_injective",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBalancedExtension.mem_tagSet",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBalancedExtension.unmatched_card_sdiff",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBalancedExtension.unmatched_triangle",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBalancedExtension.unmatched_self",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBalancedExtension.tagsFrom_get",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBalancedExtension.tagSet_eq_tagsFrom",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBalancedExtension.tagsFrom_append",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBalancedExtension.shiftTag_injective",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBalancedExtension.tagsFrom_shift",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBalancedExtension.tagSet_append",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBalancedExtension.unmatched_context",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBalancedExtension.iterate_length_eq",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBalancedExtension.swap_with_context",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBalancedExtension.perm_bound",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBalancedExtension.all_balanced_estimate",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    ],
+    "AuditBestPeresFirstHit": [
+      {
+        "name": "Psc.BestPeresBHBounds.Hit.suffix",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.FirstHit.suffix",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.Hit.toFirstHit",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.Hit.cover",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.firstHit_bound",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.Hit.toSteps",
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.finite_hit_steps",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.loop_exit_control",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.exit_not_inevitable_control",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.omitted_exit_control",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresBHBounds.closed_cycle_control",
+        "axioms": []
+      }
+    ],
+    "AuditC4HullQuantitativeBridge": [
+      {
+        "name": "Psc.C4BalancedPacketCompletion.parikhZ_countWord",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4BalancedPacketCompletion.residual_countWords",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4BalancedPacketCompletion.balancedMark_balanced",
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4BalancedPacketCompletion.balancedMark_packet",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4BalancedPacketCompletion.balancedMark_overlaps",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4BalancedPacketCompletion.exists_balanced_mark",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4BalancedPacketCompletion.mixed_completion_control",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4PotentialQuantitative.balanced_mark_seed",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4PotentialQuantitative.potential_productive_of_estimate",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullPacketRealization.literal_length",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullPacketRealization.exact_scaling",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullPacketRealization.exact_left_eigen",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullPacketRealization.mark_mem_place",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullPacketRealization.realizes_digitStep",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullPacketRealization.realizes_path",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullPacketRealization.common_tile_of_diagonal",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullPacketRealization.potential_productive_of_balanced_estimate",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullPacketRealization.depth_of_productive",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullPacketRealization.origin_integral_displacement",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullPacketRealization.origin_packet_realizes",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullPacketRealization.same_torus_balanced_origin",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullQuantitativeProximal.exists_finite_origin_packets",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullQuantitativeProximal.uniform_same_torus_common_tile",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullQuantitativeProximal.same_history_exactProximal_of_productive",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullQuantitativeProximal.same_history_topologicallyProximal_of_balanced_estimate",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullQuantitativeRankOne.rank_one_of_productive",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullQuantitativeRankOne.no_higher_rank_of_productive",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullQuantitativeRankOne.rank_one_of_balanced_estimate",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullSwapRankOne.rank_one_of_swap_bound",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullSwapRankOne.rank_one_of_intrinsic_swap_bound",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4HullSwapRankOne.no_higher_rank_of_swap_bound",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    ],
+    "AuditC4StrictQuantitative": [
+      {
+        "name": "Psc.C4StrictQuantitative.placeFactor",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictQuantitative.FactorPlaced.packet_eq",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictQuantitative.FactorPlaced.top_address",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictQuantitative.FactorPlaced.bottom_address",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictQuantitative.FactorPlaced.overlap_iff",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictQuantitative.seed_packet_of_factor_ordinal",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictQuantitative.no_realized_seed_packet_of_estimate",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictQuantitative.no_marked_strict_factor_of_estimate",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictQuantitative.no_strict_factor_of_estimate",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictQuantitative.no_strict_reachable_of_estimate",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictQuantitative.no_strictSystem_of_all_balanced_estimate",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictQuantitative.repeated_factor_ordinal_control",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictQuantitative.missing_ordinal_control",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictQuantitative.block_marked_overlap",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictQuantitative.productive_of_block_estimate",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictQuantitative.no_closed_strict_set_of_all_balanced_estimate",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictQuantitative.tm3_strict_control",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictQuantitative.tm3_strict_not_productive_control",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictQuantitative.tm3_length_control",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    ],
+    "AuditC4StrictSwapExclusion": [
+      {
+        "name": "Psc.C4StrictSwapExclusion.productive_of_swap_bound",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictSwapExclusion.no_strictSystem_of_swap_bound",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.C4StrictSwapExclusion.no_closed_strict_set_of_swap_bound",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    ]
+  },
+  "audit_receipts": 102,
+  "unique_audited_endpoints": 102
+}

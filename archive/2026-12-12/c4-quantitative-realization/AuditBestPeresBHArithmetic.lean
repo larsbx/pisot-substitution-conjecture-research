@@ -1,0 +1,6 @@
+import BestPeresBHArithmetic
+open Psc.BestPeresBHBounds
+#print axioms seed_packets_finite_of_pisot
+#print axioms rational_left_eigen_of_scaling
+#print axioms all_actual_bounded_of_pisot_estimate
+#print axioms no_strictSystem_of_swap_estimates_scaling

@@ -1,0 +1,92 @@
+# Reversed quantitative realization: arbitrary balanced sources, BH and C4
+
+Pinned base: 5c0212065a09741529cd8c1d6b4d6f6e497bbf83; tree 0879338b42ac4c32901a3f1f97a43132f1d16bd4. See the [mathematical rationale](../../../docs/c4-quantitative-realization-2026-12-12.md).
+
+## Work shown
+
+The exact external theorem statement chooses constants before both distinct
+letters and inflation depth. This continuation **takes the native uniform
+SwapBound as a proposition hypothesis**, not a project-specific axiom.
+Positive lengths, expansion, irreducible rational literal incidence and
+the corresponding Perron row are retained where used. No legality of an
+arbitrary balanced seed is assumed. No determinant restriction is used.
+
+- Extend the literal tagged mismatch bound through identical surrounding
+  contexts and adjacent permutations. This supplies the same exponent
+  (with a fixed pair-dependent constant) for every balanced pair.
+- Construct actual balanced MarkedPairs for each integral packet by
+  positive/negative prefix counts, retaining exact labels and residual.
+  Positive interior gives actual generation-zero seed membership. Apply
+  the native #709 diagonal consumer to produce potential productivity.
+- Lift diagonal native paths to actual literal ordered reduction children.
+  Exclude nonempty child-closed sets of irreducible noncoincident balanced
+  blocks (not just finite StrictSystem instances); preserve exact factor
+  ordinals in the separate embedding theorem.
+- Use the canonical complete finite Pisot packet cover, exact finite seed
+  set and loop deletion to bind selected first hits to the carrier size.
+  BH requires zero integral residual; a diagonal additionally has equal
+  letters. Lift ordered digit indices and literal occurrence marks.
+- In the actual native hull, equal torus coordinates yield exact integral
+  relative lift vectors. Produce common placed tiles; the bounded lift
+  carrier gives uniform depth over actual hull pairs. Full histories,
+  positive lengths and bijective inflation then yield arbitrary common
+  translated windows, hence ordinary proximality and rank one for the
+  native compatible-history factor.
+
+For detailed endpoints and hypotheses see BH-proof-notes.md,
+STRICT-REALIZATION.md and HULL-BRIDGE.md. Their derivations are scope
+notes; the dedicated audit and exact source replay establish acceptance.
+This does not infer arbitrary abstract carrier realization, a bound
+uniform over substitutions, inevitability of every path, general H4,
+an external theorem-object import, or a new spectral/S-adic result.
+No canonical theorem-bank changes are proposed.
+
+## Independent controls
+
+The independent Python scripts use exact integer/rational arithmetic and
+cubic field coefficients, not floating estimates. They are validation
+oracles, not a replacement production kernel.
+
+- 750 balanced pairs, 14,612 localized positive overlaps and 35,514
+  ordered child addresses; 17,480 actual parent marks. Exact affine
+  residual and interval transport are checked.
+- 3,195 exact rational physical graphs (including bad closed components).
+- 12 actual cubic Pisot swap graphs for unit Tribonacci and literal
+  determinant-two family k=1,2,3: 2,662 strict packets and 6,375 ordered
+  child addresses, complete native support and exact block inequalities.
+- 4,500 inflated balanced comparisons, 8,280 adjacent-context and
+  triangle controls, including 2,952 nonempty two-sided contexts.
+- 6,561 signed integral completions; 1,041 actual strict centered
+  rational placements; 66 boundary-only and 5,454 disjoint refusals.
+- Negative controls distinguish disconnected strict carriers from a
+  single productive swap seed, dependent-length physical alignment from
+  integral equality, forged multiplicity, incomplete support, repeated
+  addresses, boundary contacts, empty support and unequal nonunit
+  compatible histories with the same zeroth coordinate.
+
+The rational dependent-length controls are deliberately not PIP evidence.
+The cubic finite examples do not prove a universal proposition. The
+Lean sources supply the conditional universal implications.
+
+## Replay
+
+See REPLAY-LEAN.md for the isolated source-bound build. The dedicated
+workflow repeats the exact source dependency graph and independent controls
+on the actual PR head. Local compilation, hosted acceptance, canonical
+registration, and independent human mathematical review remain separate.
+
+### Local evidence and hosted gate
+
+All 13 new modules compiled at the exact pinned compiler against
+source-rebuilt pinned canonical and archived dependencies; the separate
+audits produced 102 distinct standard-only recursive receipts. The
+repository was restored after a local executor reset; the successful
+modular compilation and receipt logs are the evidence, not the interrupted
+broad probe. The combined source plan contains 85 reached modules and
+seven audit files, with all candidate source hashes pinned. This plan is
+not described as a complete fresh aggregate local run.
+
+The dedicated exact-head hosted gate must freshly recompile all 85 source
+modules (13 candidate modules) and emit the identical 102 audited endpoint
+receipts, not use the preliminary local project objects. Independent controls,
+route preflight and the applicable repository checks are also mandatory.

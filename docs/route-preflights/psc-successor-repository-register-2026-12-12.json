@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+  "base": "ce761cb9b32f8fd6905454a1efb5386447e1e75e",
   "scope": [
     "docs/psc-successor-repository-register-2026-12-12.md",
     "README.md",
@@ -31,6 +31,11 @@
         "path": "docs/best-peres-field-binding-2026-12-12.md",
         "needle": "row membership and initial mass evaluation",
         "finding": "Merged #714 carries a scoped coefficient/lattice binding; serialized root, rows and initial mass reflection remain to be proved."
+      },
+      {
+        "path": "docs/c4-quantitative-realization-2026-12-12.md",
+        "needle": "The exact native distinct-letter estimate is a premise",
+        "finding": "New archive advances conditional all-source and hull endpoints; do not transfer argument to unconditional native closure, arbitrary unbalanced legal-word edit diameter, or serialized evidence."
       }
     ],
     "canonical": [
@@ -55,6 +60,11 @@
         "path": "archive/2026-12-12/c4-family-nonconjugacy/README.md",
         "needle": "every_positive_parameter_no_shift_conjugacy",
         "finding": "Use actual literal-vs-greedy comparator family endpoint as classification starting point, not general H4 closure."
+      },
+      {
+        "path": "archive/2026-12-12/c4-quantitative-realization/README.md",
+        "needle": "takes the native uniform",
+        "finding": "Merged #716 proves actual balanced-word transfer, integral packet path and native history-factor rank-one consequences of the explicit SwapBound hypothesis; separate source binding and certificate enumeration remain pending."
       }
     ],
     "governance": [
@@ -72,11 +82,11 @@
       }
     ]
   },
-  "parallel_review": "Inspected recent main merge #714 and merged #710–#713; open draft #690 is CI-only geometry work. Reviewed issues #44, #138, #139, #461, #511 and closed #84; verified existing S-adic, finite-math-kernels and tiling-theory repository ownership, including S-adic #21/#22/#24/#25. Reconcile proposed names without creating duplicates.",
+  "parallel_review": "Updated whole-tree consultation at ce761cb9 following #716 (pinned head 928c6a2b; dedicated fresh 85-source/102-standard-only-receipt workflow successful, other broad checks separately tracked). #690 has now closed without merge after verification-only work. Existing #710–#714 evidence and the original #44/#138/#139/#461/#511/#84 issue review remain relevant; #44, #138, #139 and #46 still open. #715 retains the originally inspected S-adic, finite-math-kernels and tiling-theory ownership and #21/#22/#24/#25 scope. The #716 ledger addition and #715 addition are both preserved; no duplicate repository created.",
   "decision": "Extend project documentation only; register six research programmes and sixteen possible extractions plus the existing S-adic name. Do not start implementation or create external repositories. Primary literature distinguishes direct theorem transfer from conjecture and prior art.",
-  "reuse": "Use the native overlap graph, rank and exact field bindings; existing beta-numeration, C4/H4 and S-adic infrastructure; pin shared finite-math-kernels rather than copying any package.",
-  "missing_lemma": "No new deductive endpoint is claimed. Conditional targets include exact literal count/length recurrence for optimal rate, serialized certificate reflection, variable-window nonstationary geometry, and descent of cycle obstructions to homological trace.",
+  "reuse": "Use the native overlap graph, rank and exact field bindings; existing beta-numeration, C4/H4 and S-adic infrastructure; pin shared finite-math-kernels rather than copying any package. Reuse #716's literal balanced-context and ordinal transport, finite seed-cover hit-path and conditional hull-history endpoints at their exact scopes.",
+  "missing_lemma": "No new deductive endpoint is claimed. Conditional targets include upstream estimate source binding, literal count/length recurrence for the sharp optimal rate, serialized certificate reflection, uniform arbitrary-legal-word edit-diameter derivation, variable-window nonstationary geometry, and descent of cycle obstructions to homological trace.",
   "negative_controls": "Distinguish pure point spectrum from topology, full carrier and quantitative rate; reject boundary-only overlap, forged multiplicity, overapproximation, unconditional nonunit homological projection or fixed-depth S-adic transfer. Preserve nonunit counterexamples and (F) counterexample.",
   "acceptance": "Validate all named links, source pins and register ownership; exact-base route-preflight receipt checks; PR Work shown headings; applicable exact-head CI. No executable or Lean changes and no proof-status promotion.",
-  "status_boundary": "Research design and source-linked roadmap only. Imported stationary Liu–Liu/PaperLib theorem, distinct conditional Best–Peres estimate, partial local native evidence and pending independent human validation retain existing statuses."
+  "status_boundary": "Research design and source-linked roadmap only. Imported stationary Liu–Liu/PaperLib theorem, separate conditional Best–Peres estimate, merged #716 native implications with dedicated exact-head standard-only receipts but explicit estimate premise, and pending independent human validation retain their distinctions. Broad repository CI is separately tracked."
 }
