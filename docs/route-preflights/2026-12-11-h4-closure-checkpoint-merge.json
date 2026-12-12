@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "base": "e5c0b59dd231dad9740a49978acd610ef7084f3d",
+  "disposition": "reuse",
+  "target": "Integrate PR #693, the December 5 written H4 ordinary-hull Cech identification checkpoint, as a historical archive record after the later formal H4 archives merged.",
+  "decision": "Merge as historical written record only. Its stated remaining formal debt (reconstruct the H4 modules and the finite-graph naturality comparison) is discharged at the recognizable scope by the merged h4-topology and h4-edge-sums archives; append a dated correction under its ledger entry rather than editing it.",
+  "reuse": "archive/2026-12-05/h4-topology (inverse histories, Cech continuity, finite-stage comparison) and archive/2026-12-05/h4-edge-sums (GeometryPathBinding.edgeSums, H4Closure.h4, H4Closure.h4_equivariant); December 2 h4-foundation replay.",
+  "missing_lemma": "None introduced: no new theorem, kernel, Lean source or proof-bank import. The written checkpoint adds no obligation beyond those already closed or recorded on main.",
+  "negative_controls": "The PR keeps the noninjective doubling refusal, enlarged flap-closed graph, open-collar boundary contacts, transient flaps and nonhomeomorphic inverse limits; singular incidence and disconnected ER excluded from the simplified H3 formula.",
+  "acceptance": "Clean merge with main, append-only ledger order preserved, Markdown integrity, proof-bank and ledger generator checks, route preflight and existing PR CI.",
+  "status_boundary": "Historical written checkpoint; no governed promotion, no general C4, R(4), BH, A1 prime or PSC claim. Hosted acceptance of the formal H4 archives is tracked by their own records.",
+  "parallel_review": "Open PRs at consultation: #706 (draft, positive-parameter spectrum), #690 (CI-only nonunit geometry, do not merge as-is), #693 itself. #707 merged. No other PR touches archive/2026-12-05/h4-closure.",
+  "search_terms": ["H4Closure.h4", "h4-closure", "edgeSums", "Cech", "LocalHull"],
+  "scope": ["archive/2026-12-05/h4-closure/", "docs/h4-ordinary-hull-stop-go-2026-12-05.md", "docs/side-notes-ledger.md", "docs/route-preflights/2026-12-11-h4-closure-checkpoint-merge.json"],
+  "sources": {
+    "roadmaps": [
+      {"path":"docs/proof-ladder.md","needle":"The previous paragraph records the historical December 5 checkpoint","finding":"Main treats the December 5 H4 checkpoint as historical once the formal closure candidate landed."},
+      {"path":"docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md","needle":"#693 (historical H4 checkpoint)","finding":"The audit already classifies #693 as a historical checkpoint to avoid duplicating."}
+    ],
+    "canonical": [
+      {"path":"docs/proof-bank.md","needle":"Proof bank","finding":"Governed inventory is unchanged by this merge; no proof-bank import."}
+    ],
+    "archives": [
+      {"path":"archive/2026-12-05/h4-edge-sums/H4Closure.lean","needle":"theorem h4_equivariant","finding":"Formal inflation-equivariant H4 consumer exists at the recognizable scope."},
+      {"path":"archive/2026-12-05/h4-edge-sums/AuditEdgeSums.lean","needle":"#print axioms Psc.H4Closure.h4","finding":"Axiom receipts for the formal H4 endpoint."}
+    ],
+    "governance": [
+      {"path":"AGENTS.md","needle":"Record side findings","finding":"Ledger is append-only; supersession is recorded as a dated correction beneath."},
+      {"path":"docs/research-route-preflight.md","needle":"Before implementation record a version-1 JSON receipt","finding":"Receipt required for the PR's research paths at the current base."}
+    ],
+    "implementation": [
+      {"path":"archive/2026-12-02/h4-foundation/replay_h4.py","needle":"def","finding":"Unchanged calibration replay that the checkpoint cites."}
+    ]
+  }
+}
