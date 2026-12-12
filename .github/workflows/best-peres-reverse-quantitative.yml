@@ -68,7 +68,9 @@ jobs:
           check_pins(pathlib.Path(sys.argv[2]), require_packages=True)
           PY
           RAYON_NUM_THREADS=2 elan run "$pin" lake --no-cache exe cache get
-          elan run "$pin" lake --no-cache build PscVerif.OccurrenceMassStrict PscVerif.OccurrencePhysicalBudget PscVerif.PhysicalMass
+          elan run "$pin" lake --no-cache build PscVerif.OccurrenceMassStrict PscVerif.OccurrencePhysicalBudget PscVerif.PhysicalMass PscVerif.BHBoundedFactors PscVerif.QuantifierBinding
+          cp "$root/archive/2026-12-11/best-peres-native-transfer/BestPeresTransfer.lean" BestPeresTransfer.lean
+          elan run "$pin" lake --no-cache env lean -o .lake/build/lib/lean/BestPeresTransfer.olean BestPeresTransfer.lean
           cp "$root/archive/2026-12-11/best-peres-reverse-quantitative/BestPeresReverse.lean" BestPeresReverse.lean
           test -z "$(grep -nE '^\s*(axiom|opaque)\s|\b(sorry|admit|sorryAx|native_decide)\b' BestPeresReverse.lean || true)"
           elan run "$pin" lake --no-cache env lean BestPeresReverse.lean 2>&1 | tee "$RUNNER_TEMP/best-peres-reverse.log"
@@ -96,9 +98,18 @@ jobs:
               'Psc.BestPeresReverse.native_edit_eq_unmatched',
               'Psc.BestPeresReverse.swapped_tags_control',
               'Psc.BestPeresReverse.closed_singleton_control',
+              'Psc.BestPeresReverse.nativeUnmatched_eq_forward',
+              'Psc.BestPeresReverse.edit_eq_forward_count',
+              'Psc.BestPeresReverse.pairAt_mass',
+              'Psc.BestPeresReverse.pairAt_diagonal_iff_tag',
+              'Psc.BestPeresReverse.row_mass_eq_tile',
+              'Psc.BestPeresReverse.matched_row_zero',
+              'Psc.BestPeresReverse.wordStrictMass_eq_unmatched',
+              'Psc.BestPeresReverse.unmatched_count_le_word_mass',
+              'Psc.BestPeresReverse.first_hit_strict_escape',
           }
           requested = re.findall(r'^#print axioms ([\w.]+)$', source, re.M)
-          assert len(requested) == len(expected) == 19 and set(requested) == expected, requested
+          assert len(requested) == len(expected) == 28 and set(requested) == expected, requested
           actual = {}
           for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", t, re.S):
               assert name not in actual, name

@@ -19,3 +19,8 @@ The archive reuses the native `forwardCounts` and `deficit_pos_iff`; the latter 
 - Compose the global count bound with the verified forward transfer and conversion to the external exponent, still conditional on the finite carrier and productivity premises.
 
 No universal claim, C4 or nonstationary promotion, proof-bank alteration or external axiom import. Independent human validation remains pending.
+
+
+## Second-layer candidate
+
+The refreshed pinned consultation [passed](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/48924752985/job/150472390729). Directly import the merged #709 source at this base. The new proof targets compare exactly its unmatched count, bind positional packet mass to physical intersections, sum unmatched full top lengths, and derive literal strict row escape from first diagonal-hit paths. Pending focused replay; the preceding 19-receipt acceptance is historical. The global inflation recurrence and full quantity composition still remain.

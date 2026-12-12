@@ -1,3 +1,4 @@
+import BestPeresTransfer
 import PscVerif.OccurrenceMass
 import PscVerif.PhysicalMass
 import PscVerif.OccurrenceMassStrict
@@ -488,6 +489,189 @@ theorem literal_strict_block_certificate (s : Fin 3 → Word) (ℓ : Fin 3 → �
 
 end Literal
 
+/-! ## Binding to the actual merged forward count and physical mass -/
+section WholeWord
+
+open Psc.BestPeresTransfer (tileTag unmatched unmatchedCount)
+open Psc.OccurrenceMass Psc.OccurrenceFinite Psc.OccurrenceInverse
+open Psc.OccurrenceAncestry Psc.BHBoundedFactors Psc.Reduction Psc.Descendants
+open Psc.OccurrenceMassStrict (forwardCounts)
+
+/-- Compare the transcribed indexed count with the actual merged adapter,
+not merely a similarly named mathematical quantity. -/
+theorem nativeUnmatched_eq_forward (ℓ : Fin 3 → ℝ) (u v : Word) :
+    nativeUnmatched ℓ u v = unmatched ℓ u v := by
+  classical
+  ext i
+  rw [mem_nativeUnmatched]
+  simp only [unmatched, Finset.mem_filter, Finset.mem_univ, true_and, tileTag]
+
+theorem edit_eq_forward_count (ℓ : Fin 3 → ℝ) (hp : ∀ a, 0 < ℓ a)
+    (u v : Word) (hlen : u.length = v.length) :
+    (((u.length : ℝ) + v.length) / 2 - lcs (nativeTags ℓ u) (nativeTags ℓ v)) =
+      (unmatchedCount ℓ u v : ℝ) := by
+  simpa only [unmatchedCount, nativeUnmatched_eq_forward] using native_edit_eq_unmatched ℓ hp u v hlen
+
+/-- Actual positional packet; neither row labels nor occurrences are
+deduplicated. -/
+def pairAt (u v : Word) (i : Fin u.length) (j : Fin v.length) : Packet :=
+  (MarkedPair.mk (u,v) (markAt u i) (markAt v j)).packet
+
+theorem pairAt_mass (ℓ : Fin 3 → ℝ) (u v : Word)
+    (i : Fin u.length) (j : Fin v.length) :
+    packetMass ℓ (pairAt u v i j) =
+      intervalMass (physicalLength ℓ (u.take i.val))
+        (physicalLength ℓ (u.take i.val) + ℓ u[i.val])
+        (physicalLength ℓ (v.take j.val))
+        (physicalLength ℓ (v.take j.val) + ℓ v[j.val]) := by
+  simp only [pairAt, MarkedPair.packet, packetMass, offset_residual, markAt_before, markAt_letter]
+  convert (intervalMass_translate 0 (ℓ u[i.val])
+    (-(physicalLength ℓ (u.take i.val) - physicalLength ℓ (v.take j.val)))
+    (ℓ v[j.val] - (physicalLength ℓ (u.take i.val) - physicalLength ℓ (v.take j.val)))
+    (physicalLength ℓ (u.take i.val))).symm using 1 <;> ring
+
+theorem pairAt_diagonal_iff_tag (ℓ : Fin 3 → ℝ) (u v : Word)
+    (hprefix : ∀ x y : Word, physicalLength ℓ x = physicalLength ℓ y → Equiv1 x y)
+    (i : Fin u.length) (j : Fin v.length) :
+    (pairAt u v i j).Diagonal ↔ tileTag ℓ u i = tileTag ℓ v j := by
+  constructor
+  · rintro ⟨hl, hd⟩
+    have ho := congrArg (offset ℓ) hd
+    change offset ℓ (residual (markAt u i).before (markAt v j).before) = offset ℓ 0 at ho
+    rw [offset_residual] at ho
+    have hz : offset ℓ 0 = 0 := by simp [offset, Matrix.dotProduct]
+    rw [hz] at ho
+    exact Prod.ext hl (sub_eq_zero.mp ho)
+  · exact Psc.BestPeresTransfer.tag_diagonal ℓ u v hprefix i j
+
+noncomputable def strictWeight (ℓ : Fin 3 → ℝ) (p : Packet) : ℝ := by
+  classical
+  exact if p.Diagonal then 0 else packetMass ℓ p
+
+noncomputable def wordStrictMass (ℓ : Fin 3 → ℝ) (u v : Word) : ℝ :=
+  ∑ i : Fin u.length, ∑ j : Fin v.length, strictWeight ℓ (pairAt u v i j)
+
+/-- Whole equal-length tracks partition the entire top tile's mass. -/
+theorem row_mass_eq_tile (ℓ : Fin 3 → ℝ) (hp : ∀ a, 0 ≤ ℓ a) (u v : Word)
+    (hlen : physicalLength ℓ u = physicalLength ℓ v) (i : Fin u.length) :
+    (∑ j : Fin v.length, packetMass ℓ (pairAt u v i j)) = ℓ u[i.val] := by
+  simp_rw [pairAt_mass]
+  have h := sum_intervalMass_word ℓ hp v (physicalLength ℓ (u.take i.val))
+    (physicalLength ℓ (u.take i.val) + ℓ u[i.val]) 0 (le_add_of_nonneg_right (hp _))
+  simp only [zero_add] at h
+  rw [h]
+  have hi := mark_prefix_bounds ℓ hp (markAt u i)
+  simp only [markAt_before, markAt_letter] at hi
+  rw [hlen] at hi
+  unfold intervalMass
+  rw [min_eq_left hi.2, max_eq_left hi.1]
+  have hsub : physicalLength ℓ (u.take i.val) + ℓ u[i.val] -
+      physicalLength ℓ (u.take i.val) = ℓ u[i.val] := by ring
+  rw [hsub, max_eq_right (hp _)]
+
+/-- A matched top tile contributes zero strict mass, even before
+projecting the actual bottom occurrences to packet labels. -/
+theorem matched_row_zero (ℓ : Fin 3 → ℝ) (hp : ∀ a, 0 ≤ ℓ a) (u v : Word)
+    (hprefix : ∀ x y : Word, physicalLength ℓ x = physicalLength ℓ y → Equiv1 x y)
+    (i : Fin u.length) (j₀ : Fin v.length) (htag : tileTag ℓ u i = tileTag ℓ v j₀) :
+    (∑ j : Fin v.length, strictWeight ℓ (pairAt u v i j)) = 0 := by
+  apply Finset.sum_eq_zero
+  intro j _
+  classical
+  by_cases hd : (pairAt u v i j).Diagonal
+  · simp [strictWeight, hd]
+  · rw [strictWeight, if_neg hd]
+    apply le_antisymm _ (packetMass_nonneg ℓ _)
+    apply le_of_not_gt
+    intro hpositive
+    have hi := (packetMass_pos_iff_interior ℓ _).mp hpositive
+    have hmark := (MarkedPair.overlaps_iff ℓ (MarkedPair.mk (u,v) (markAt u i) (markAt v j))).mpr hi
+    obtain ⟨x, hxt, htx, hxb, hbx⟩ := hmark
+    have hl : u[i.val] = v[j₀.val] := congrArg Prod.fst htag
+    have hs : physicalLength ℓ (u.take i.val) = physicalLength ℓ (v.take j₀.val) :=
+      congrArg Prod.snd htag
+    have hj0lo : physicalLength ℓ (markAt v j₀).before < x := by
+      rw [markAt_before, ← hs]
+      exact hxt
+    have hj0hi : x < physicalLength ℓ (markAt v j₀).before + ℓ (markAt v j₀).letter := by
+      rw [markAt_before, markAt_letter, ← hs, ← hl]
+      exact htx
+    have hm := marks_eq_of_overlap ℓ hp (markAt v j) (markAt v j₀) x hxb hbx hj0lo hj0hi
+    have hj : j = j₀ := Fin.ext (by simpa only [markAt_index] using congrArg (fun m => m.index) hm)
+    subst j
+    exact hd ((pairAt_diagonal_iff_tag ℓ u v hprefix i j₀).mpr htag)
+
+/-- Literal strict overlap mass equals the sum of full lengths of the
+original unmatched top positions. This is exact, not a density inequality. -/
+theorem wordStrictMass_eq_unmatched (ℓ : Fin 3 → ℝ) (hp : ∀ a, 0 ≤ ℓ a)
+    (u v : Word) (hlen : physicalLength ℓ u = physicalLength ℓ v)
+    (hprefix : ∀ x y : Word, physicalLength ℓ x = physicalLength ℓ y → Equiv1 x y) :
+    wordStrictMass ℓ u v = ∑ i ∈ unmatched ℓ u v, ℓ u[i.val] := by
+  classical
+  unfold wordStrictMass unmatched
+  rw [Finset.sum_filter]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases hex : ∃ j : Fin v.length, tileTag ℓ u i = tileTag ℓ v j
+  · obtain ⟨j, hj⟩ := hex
+    rw [if_neg (by exact not_not.mpr ⟨j,hj⟩)]
+    exact matched_row_zero ℓ hp u v hprefix i j hj
+  · rw [if_pos hex]
+    calc
+      _ = ∑ j : Fin v.length, packetMass ℓ (pairAt u v i j) := by
+        apply Finset.sum_congr rfl
+        intro j _
+        have hd : ¬(pairAt u v i j).Diagonal := fun h =>
+          hex ⟨j,(pairAt_diagonal_iff_tag ℓ u v hprefix i j).mp h⟩
+        simp [strictWeight, hd]
+      _ = _ := row_mass_eq_tile ℓ hp u v hlen i
+
+theorem unmatched_count_le_word_mass (ℓ : Fin 3 → ℝ) (hp : ∀ a, 0 ≤ ℓ a)
+    (u v : Word) (hlen : physicalLength ℓ u = physicalLength ℓ v)
+    (hprefix : ∀ x y : Word, physicalLength ℓ x = physicalLength ℓ y → Equiv1 x y)
+    (L : ℝ) (hL : ∀ a, L ≤ ℓ a) :
+    L * (unmatchedCount ℓ u v : ℝ) ≤ wordStrictMass ℓ u v := by
+  rw [wordStrictMass_eq_unmatched ℓ hp u v hlen hprefix]
+  calc
+    _ = ∑ i ∈ unmatched ℓ u v, L := by simp [unmatchedCount, nsmul_eq_mul, mul_comm]
+    _ ≤ _ := Finset.sum_le_sum (fun i _ => hL _)
+
+/-- From a literal native first-hit path, the final strict row admits
+an actual positive diagonal digit exit, and all earlier strict edges
+have positive retained multiplicity. -/
+theorem first_hit_strict_escape (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ) (β : ℝ)
+    (hβ : 0 < β) (T : WordPair) (S : Finset Packet)
+    (hS : ∀ p, p ∈ S ↔ p ∈ seedPackets s ℓ T ∧ ¬p.Diagonal)
+    {p q : Packet} (path : Relation.ReflTransGen (InteriorStep s ℓ) p q)
+    (hd : q.Diagonal) (hp : p ∈ S) :
+    ∃ r : PacketState S,
+      Relation.ReflTransGen (fun a b => 0 < normalizedCounts s S β a b) ⟨p,hp⟩ r ∧
+      ∃ i : Fin (s r.val.top).length, ∃ j : Fin (s r.val.bottom).length,
+        (digitPacket s r.val i j).Diagonal ∧ 0 < packetMass ℓ (digitPacket s r.val i j) := by
+  revert hp
+  induction path using Relation.ReflTransGen.head_induction_on with
+  | refl =>
+    intro hp
+    exact False.elim (((hS _).mp hp).2 hd)
+  | @head a b hab hpath ih =>
+    intro ha
+    by_cases hbd : b.Diagonal
+    · obtain ⟨dt, db, he⟩ := hab.1
+      refine ⟨⟨a,ha⟩, .refl, markIndex dt, markIndex db, ?_, ?_⟩
+      have heq : digitPacket s a (markIndex dt) (markIndex db) = b := by
+        simp only [digitPacket, markAt_markIndex]
+        exact he.symm
+      · rw [heq]; exact hbd
+      · rw [heq]; exact (packetMass_pos_iff_interior ℓ b).mpr hab.2
+    · have hb : b ∈ S := (hS b).mpr ⟨seedPackets_closed ((hS a).mp ha).1 hab, hbd⟩
+      obtain ⟨r, hr, i, j, hdiag, hmass⟩ := ih hb
+      have hcount : 0 < forwardCounts s S ⟨a,ha⟩ ⟨b,hb⟩ :=
+        (Psc.OccurrencePhysicalBudget.inverseCounts_pos_iff s S ⟨b,hb⟩ ⟨a,ha⟩).mpr
+          ((nonempty_inverse_iff_digitStep s b a).mpr hab.1)
+      exact ⟨r, .head (div_pos hcount hβ) hr, i,j,hdiag,hmass⟩
+
+end WholeWord
+
 /-- The labels agree as a multiset, but no equal label sits at the same
 physical start after the transposition. -/
 theorem swapped_tags_control :
@@ -526,3 +710,12 @@ end Psc.BestPeresReverse
 #print axioms Psc.BestPeresReverse.native_edit_eq_unmatched
 #print axioms Psc.BestPeresReverse.swapped_tags_control
 #print axioms Psc.BestPeresReverse.closed_singleton_control
+#print axioms Psc.BestPeresReverse.nativeUnmatched_eq_forward
+#print axioms Psc.BestPeresReverse.edit_eq_forward_count
+#print axioms Psc.BestPeresReverse.pairAt_mass
+#print axioms Psc.BestPeresReverse.pairAt_diagonal_iff_tag
+#print axioms Psc.BestPeresReverse.row_mass_eq_tile
+#print axioms Psc.BestPeresReverse.matched_row_zero
+#print axioms Psc.BestPeresReverse.wordStrictMass_eq_unmatched
+#print axioms Psc.BestPeresReverse.unmatched_count_le_word_mass
+#print axioms Psc.BestPeresReverse.first_hit_strict_escape

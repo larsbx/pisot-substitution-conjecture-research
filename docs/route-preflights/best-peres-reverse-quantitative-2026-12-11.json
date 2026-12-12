@@ -3,7 +3,7 @@
   "base": "94dc02f32a1268225918cd297a7c5c969485b237",
   "target": "Formalize the reverse quantitative finite strict seed-carrier rate and exact ordered tagged-LCS adapter; preserve source and occurrence coverage boundaries.",
   "disposition": "extend",
-  "decision": "Initial pinned whole-tree scan passed in run 48916965035/job 150446248939; the first reverse archive passed the two source-bound replays at 2b65e2fb8202a71105ef5d73daf5da711546ecc1 (19 standard-only receipts). Main now includes merged #709 at 94dc02f32a1268225918cd297a7c5c969485b237; its four added paths are disjoint from this archive. Refresh the complete scan before new proof work and directly reuse its literal tagged count and transfer rather than duplicate the premise.",
+  "decision": "Initial pinned whole-tree scan passed in run 48916965035/job 150446248939; the first reverse archive passed the two source-bound replays at 2b65e2fb8202a71105ef5d73daf5da711546ecc1 (19 standard-only receipts). Main now includes merged #709 at 94dc02f32a1268225918cd297a7c5c969485b237; its four added paths are disjoint from this archive. Refresh the complete scan before new proof work and directly reuse its literal tagged count and transfer rather than duplicate the premise. Refreshed whole-tree scan against merged main passed in run 48924752985/job 150472390729 before extending source.",
   "search_terms": [
     "tagged",
     "lcs",
