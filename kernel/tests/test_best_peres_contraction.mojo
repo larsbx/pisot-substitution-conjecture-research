@@ -1,7 +1,8 @@
 from std.testing import assert_true
 from mojo_smoke.claims import require_contract
 from psc.overlap_seed_patch import OverlapState, build_seed_overlap_tables, build_seed_overlap_graph_from_tables
-from psc.perron_field3 import CubicElt
+from psc.perron_field3 import CubicElt, TileLengths3
+from psc.best_peres_integral_lift import native_delta, lift_certificate
 from psc.best_peres_contraction import produce, verify, literal_rows, mass
 
 def main() raises:
@@ -22,6 +23,16 @@ def main() raises:
     assert_true(len(strict) > 0)
     var cert = produce(t, strict)
     verify(t, strict, cert, 20000000)
+    var lifts = lift_certificate(t, strict, cert)
+    assert_true(len(lifts) == len(strict))
+    var index_two = TileLengths3(CubicElt(2,0,0), CubicElt(0,1,0), CubicElt(0,0,1))
+    assert_true(native_delta(index_two, CubicElt(2,-1,0)) == List[Int]([-1,1,0]))
+    var off_lattice = False
+    try:
+        _ = native_delta(index_two, CubicElt(1,0,0))
+    except:
+        off_lattice = True
+    assert_true(off_lattice)
     # Empty support is vacuous; no maximum over an empty carrier.
     var empty = List[OverlapState]()
     var vacuous = produce(t, empty)
