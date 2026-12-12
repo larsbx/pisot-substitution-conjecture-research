@@ -30,7 +30,7 @@
       {
         "path": "docs/best-peres-field-binding-2026-12-12.md",
         "needle": "row membership and initial mass evaluation",
-        "finding": "Merged #714 carries a scoped coefficient/lattice binding; serialized root, rows and initial mass reflection remain to be proved."
+        "finding": "Merged #714 has an exact hosted elaboration failure at the field binding; repair and replay are required, alongside serialized root, rows and initial mass reflection."
       },
       {
         "path": "docs/c4-quantitative-realization-2026-12-12.md",
@@ -82,8 +82,8 @@
       }
     ]
   },
-  "parallel_review": "Updated whole-tree consultation at ce761cb9 following #716 (pinned head 928c6a2b; dedicated fresh 85-source/102-standard-only-receipt workflow successful, other broad checks separately tracked). #690 has now closed without merge after verification-only work. Existing #710–#714 evidence and the original #44/#138/#139/#461/#511/#84 issue review remain relevant; #44, #138, #139 and #46 still open. #715 retains the originally inspected S-adic, finite-math-kernels and tiling-theory ownership and #21/#22/#24/#25 scope. The #716 ledger addition and #715 addition are both preserved; no duplicate repository created.",
-  "decision": "Extend project documentation only; register six research programmes and sixteen possible extractions plus the existing S-adic name. Do not start implementation or create external repositories. Primary literature distinguishes direct theorem transfer from conjecture and prior art.",
+  "parallel_review": "Updated whole-tree consultation at ce761cb9 following #716 (pinned head 928c6a2b; dedicated fresh 85-source/102-standard-only-receipt workflow successful, other broad checks separately tracked). #690 has now closed without merge after verification-only work. Existing #710–#714 evidence and the original #44/#138/#139/#461/#511/#84 issue review remain relevant; #44 and #46 remain open; #138/#139/#442 are duplicate trackers consolidated into #46; #43/#85 into #461; #514 into #511. All thirteen prior trackers have been reconciled into seven open roots with the transferred acceptance conditions retained. #714's exact hosted field-binding replay failure is recorded (not a verified field endpoint). #715 retains the originally inspected S-adic, finite-math-kernels and tiling-theory ownership and #21/#22/#24/#25 scope. The #716 ledger addition and #715 addition are both preserved; no duplicate repository created.",
+  "decision": "Extend project documentation only; register six research programmes and sixteen possible extractions plus the existing S-adic name. Do not start implementation or create external repositories. Primary literature distinguishes direct theorem transfer from conjecture and prior art. Reconcile live issue references after #716 and record administrative consolidation without promoting claims.",
   "reuse": "Use the native overlap graph, rank and exact field bindings; existing beta-numeration, C4/H4 and S-adic infrastructure; pin shared finite-math-kernels rather than copying any package. Reuse #716's literal balanced-context and ordinal transport, finite seed-cover hit-path and conditional hull-history endpoints at their exact scopes.",
   "missing_lemma": "No new deductive endpoint is claimed. Conditional targets include upstream estimate source binding, literal count/length recurrence for the sharp optimal rate, serialized certificate reflection, uniform arbitrary-legal-word edit-diameter derivation, variable-window nonstationary geometry, and descent of cycle obstructions to homological trace.",
   "negative_controls": "Distinguish pure point spectrum from topology, full carrier and quantitative rate; reject boundary-only overlap, forged multiplicity, overapproximation, unconditional nonunit homological projection or fixed-depth S-adic transfer. Preserve nonunit counterexamples and (F) counterexample.",
