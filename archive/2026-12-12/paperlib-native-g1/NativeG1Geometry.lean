@@ -25,11 +25,13 @@ theorem digitStep_of_literalOverlapChild {s : Fin 3 → Word}
     DigitStep s (overlapPacket u) (overlapPacket v) := by
   obtain ⟨U,U',V,V',hU,hV,hz⟩ := h
   refine ⟨⟨U,v.top,U',hU⟩, ⟨V,v.bottom,V',hV⟩, ?_⟩
-  apply packet_ext rfl rfl
-  change -v.shift = incidenceZ s *ᵥ (-u.shift) + residual U V
-  rw [hz, incZ_incidence, pvec_parikh, pvec_parikh, Matrix.mulVec_neg]
-  unfold residual
-  abel
+  apply packet_ext
+  · rfl
+  · rfl
+  · change -v.shift = incidenceZ s *ᵥ (-u.shift) + Psc.OccurrenceTransport.residual U V
+    rw [hz, incZ_incidence, pvec_parikh, pvec_parikh, Matrix.mulVec_neg]
+    unfold Psc.OccurrenceTransport.residual
+    abel
 
 /-- Each strict literal overlap edge lifts to the actual native packet path,
 not just to a path in a graph of abstract offsets. -/
