@@ -13,6 +13,10 @@ Best–Peres is a distinct quantitative route with five/four literature inputs.
 Earlier priority addenda below are dated history, not a current claim that the
 classical spectral result lacks an external proof.
 
+Live obligations: docs/psc-post-stationary-obligations-2026-12-12.md and its
+JSON companion. Distinguish external theorem, native correspondence, witness
+production, and generalization; do not re-open the stationary spectral race.
+
 PSC AGENT PRIORITY ADDENDUM — 2026-12-11 (Best–Peres external proof audit)
 ======================================================================
 Pinned main 24ff9f83aaca0f163a50e3f2dbad264e741d058f. Read

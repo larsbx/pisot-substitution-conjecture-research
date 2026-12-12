@@ -1,0 +1,40 @@
+name: Regenerate proof bank for PSC status reconciliation
+on:
+  push:
+    branches: [research/psc-external-closure-status-20261212]
+permissions:
+  contents: read
+jobs:
+  generate:
+    if: github.repository == 'larsbx/pisot-substitution-conjecture-research' && github.ref == 'refs/heads/research/psc-external-closure-status-20261212'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Run existing generator and publish only generated outputs to this branch
+        env:
+          EXPECTED: ${{ github.sha }}
+          TARGET: research/psc-external-closure-status-20261212
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          test -z "$(git status --porcelain)"
+          python3 tools/make_ledger.py --check
+          python3 tools/make_proof_bank.py
+          python3 tools/make_proof_bank.py --check
+          git diff --exit-code -- . ':!proof/proof-bank.json' ':!docs/proof-bank.md'
+          test -z "$(git ls-files --others --exclude-standard)"
+          git diff --stat
+          git add -- proof/proof-bank.json docs/proof-bank.md
+          test -n "$(git diff --cached --name-only)"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Regenerate canonical proof-bank inventory for imported PSC status'
+          git fetch origin "refs/heads/$TARGET"
+          test "$(git rev-parse FETCH_HEAD)" = "$EXPECTED"
+          git push origin "HEAD:refs/heads/$TARGET"
+          echo "PROOF_BANK_REGENERATED $(git rev-parse HEAD)"

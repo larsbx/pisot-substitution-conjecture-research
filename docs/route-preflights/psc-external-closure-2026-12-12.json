@@ -83,7 +83,7 @@
       }
     ]
   },
-  "parallel_review": "Main at 94dc02f32a1268225918cd297a7c5c969485b237 includes #708 and #709. PR #710 reverse quantitative proof accepted at the 41-receipt source revision, separate integration; #706 and #690 remain independent. This update does not merge those PRs or alter their proof sources; reconcile when main changes.",
+  "parallel_review": "Main at 94dc02f32a1268225918cd297a7c5c969485b237 includes #708 and #709. PR #710 reverse quantitative proof accepted at the 41-receipt source revision, separate integration; #706 and #690 remain independent. This update does not merge those PRs or alter their proof sources; reconcile when main changes. The live post-stationary obligations register preserves the #84 closed issue and native open gates, and updates dependent research priorities. Regenerate both proof bank outputs from the canonical generator after the manual PSC literature-status change; no Lean source or generated ledger modification.",
   "reuse": "Reuse actual PSC Binomial/Incidence and the PaperLib exact symbolic and suspension theorem declarations; no native proof-bank or binary cross-toolchain object import. Existing Best–Peres, PDS-to-G1 and seedwise termination remain separately scoped.",
   "missing_lemma": "Prove literal source incidence and word/iterate/length dictionaries at the external toolchain. Native geometric hull, shift, invariant measure and constructive witness correspondence remain later obligations.",
   "negative_controls": "Asymmetric incidence distinguishes row and column conventions; exact pins and exact named standard-only axiom checks; no blanket promotion, no arbitrary-source or nonstationary transfer and no interpretation of bounded refusals as mathematical negations.",
@@ -109,6 +109,11 @@
     "docs/psc-external-closure-2026-12-12.md",
     "docs/psc-external-closure-2026-12-12.json",
     "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean",
-    "archive/2026-12-12/paperlib-stationary-psc/README.md"
+    "archive/2026-12-12/paperlib-stationary-psc/README.md",
+    "docs/psc-post-stationary-obligations-2026-12-12.md",
+    "docs/psc-post-stationary-obligations-2026-12-12.json",
+    "proof/proof-bank.toml",
+    "proof/proof-bank.json",
+    "docs/proof-bank.md"
   ]
 }

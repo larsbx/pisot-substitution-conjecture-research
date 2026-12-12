@@ -1,5 +1,7 @@
 # Classical stationary PSC: external theorem, source import and native correspondence (2026-12-12)
 
+**Live obligations:** [Post-stationary obligation register](psc-post-stationary-obligations-2026-12-12.md) — prioritized P0 native correspondence/backward transfer, P1 constructive certificates and effective bounds, P2 independent structure and nonstationary generalization.
+
 ## Decision
 
 The stationary irreducible Pisot substitution spectrum theorem is accepted as an **imported theorem** for research progression. Chunqing Liu and Chuyu Liu's [final English manuscript](https://github.com/smilexiaoyu/pisot-substitution-paper/commit/df590834239dcfa8c9e170946674a1c7f51c48e6) was released December 8. The [PaperLib integration and verification record](https://github.com/google-deepmind/formal-papers/commit/c563da3cfb34c6d5f92a43ef54308b0029b3ff4e) dated December 9 supplies the actual formal declarations and records independent maintainer verification. This supersedes the December 11 external-status assessment that only considered Best–Peres.
