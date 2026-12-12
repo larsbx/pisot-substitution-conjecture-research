@@ -594,3 +594,7 @@ The [end-to-end local Lean closure](../archive/2026-12-05/h4-edge-sums/README.md
 ### December 10 raw degree-three binding
 
 The [raw degree-three archive](../archive/2026-12-10/c4-raw-degree-three/README.md) identifies #705's literal first layer with the canonical defect degree and `K₃`, and derives from `StrictSystem.deg23_iii` that the actual ordered occurrence operator satisfies `D₃ N = det M · D₃` with `1 ≤ rank D₃ ≤ 2`, for any determinant and without swap closure or periodic injectivity. The two-dimensional determinant sector is nonempty for unit fixtures and is not excluded; a realizability input is the next degree-three obligation, alongside the degree-four sign and degree-five cofactor routes. No C4, rank-two or PSC promotion.
+
+### December 12 literal/greedy nonconjugacy family specialization
+
+The [native candidate](../archive/2026-12-12/c4-family-nonconjugacy/README.md) constructs the greedy comparator at every positive parameter (five letters at k=1), proves actual placed primitivity and recognition for both families, computes their exact model ranks, and uses H4 plus the actual legal unit-suspension/positive-roof correspondence to exclude symbolic shift conjugacy. The final family endpoint has only the positive parameter hypothesis; 94 source-recompiled modules and 114 audited endpoints passed locally. This archive-specific verification does not promote general H4, R(4), C4, BH, A1′ or PSC claims, nor register a canonical proof-bank source.

@@ -1,0 +1,2 @@
+'Psc.H4PrimitiveOnto.inflateH_surjective_of_placed_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4PrimitiveOnto.inflateH_bijective_of_recognizable' depends on axioms: [propext, Classical.choice, Quot.sound]

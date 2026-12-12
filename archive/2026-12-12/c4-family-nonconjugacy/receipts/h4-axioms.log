@@ -1,0 +1,5 @@
+'Psc.H4Cech.homeomorphEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.finrank_eq_of_homeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.no_homeomorph_of_finrank_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Cech.no_homeomorph_of_model_finrank_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.H4Nonhomeomorphism.no_homeomorph_of_BDH1_finrank_ne' depends on axioms: [propext, Classical.choice, Quot.sound]

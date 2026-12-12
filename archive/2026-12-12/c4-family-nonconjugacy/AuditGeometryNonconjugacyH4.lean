@@ -1,0 +1,4 @@
+import C4FamilyGeometryNonconjugacyH4
+
+#print axioms Psc.C4FamilyGeometryNonconjugacyH4.greedy_three_geometry_nonhomeomorph
+#print axioms Psc.C4FamilyGeometryNonconjugacyH4.greedy_five_geometry_nonhomeomorph
