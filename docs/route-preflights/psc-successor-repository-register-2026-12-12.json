@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "base": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+  "scope": [
+    "docs/psc-successor-repository-register-2026-12-12.md",
+    "README.md",
+    "docs/README.md",
+    "docs/psc-post-stationary-obligations-2026-12-12.md",
+    "docs/side-notes-ledger.md"
+  ],
+  "disposition": "extend",
+  "target": "Document the post-stationary mathematical research portfolio and proposed repository names while preserving the authoritative P0–P2 obligation ledger and existing repository ownership.",
+  "search_terms": [
+    "coincidence rank",
+    "edit exponent",
+    "S-adic",
+    "Pisot family",
+    "Rauzy fractal",
+    "homological Pisot",
+    "bounded remainder",
+    "edit diameter"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "## P0 — source correspondence and backward transfer",
+        "finding": "Live P0–P2 governs exact native obligations. Supplement, do not replace, its proof/status priorities."
+      },
+      {
+        "path": "docs/best-peres-field-binding-2026-12-12.md",
+        "needle": "row membership and initial mass evaluation",
+        "finding": "Merged #714 carries a scoped coefficient/lattice binding; serialized root, rows and initial mass reflection remain to be proved."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "docs/mathematical-object-catalogue.md",
+        "needle": "Finite-state objects",
+        "finding": "Canonical existing overlap, BPA and numeration interfaces avoid duplicate research machinery."
+      },
+      {
+        "path": "docs/coincidence-rank-imports-literature-gate-2026-10-04.md",
+        "needle": "cr(Phi) = 1",
+        "finding": "Coincidence-rank imports already scoped; homological/Pisot-family conjectures require different hypotheses."
+      },
+      {
+        "path": "docs/beta-numeration-research-route-2026-11-27.md",
+        "needle": "Stop treating unrestricted uniqueness",
+        "finding": "Reuse existing numeration route; greedy representation and unrestricted uniqueness differ."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/c4-family-nonconjugacy/README.md",
+        "needle": "every_positive_parameter_no_shift_conjugacy",
+        "finding": "Use actual literal-vs-greedy comparator family endpoint as classification starting point, not general H4 closure."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Prioritize genuinely nonstationary generalizations",
+        "finding": "External stationary theorem, native proof bank and independent human validation stay distinct; document only, do not promote."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/overlap_seed_patch.mojo",
+        "needle": "Exact one-dimensional seed-patch overlap graph for G1b-2 diagnostics",
+        "finding": "Existing canonical seed-patch implementation is reused; no new executable claim or duplicate kernel."
+      }
+    ]
+  },
+  "parallel_review": "Inspected recent main merge #714 and merged #710–#713; open draft #690 is CI-only geometry work. Reviewed issues #44, #138, #139, #461, #511 and closed #84; verified existing S-adic, finite-math-kernels and tiling-theory repository ownership, including S-adic #21/#22/#24/#25. Reconcile proposed names without creating duplicates.",
+  "decision": "Extend project documentation only; register six research programmes and sixteen possible extractions plus the existing S-adic name. Do not start implementation or create external repositories. Primary literature distinguishes direct theorem transfer from conjecture and prior art.",
+  "reuse": "Use the native overlap graph, rank and exact field bindings; existing beta-numeration, C4/H4 and S-adic infrastructure; pin shared finite-math-kernels rather than copying any package.",
+  "missing_lemma": "No new deductive endpoint is claimed. Conditional targets include exact literal count/length recurrence for optimal rate, serialized certificate reflection, variable-window nonstationary geometry, and descent of cycle obstructions to homological trace.",
+  "negative_controls": "Distinguish pure point spectrum from topology, full carrier and quantitative rate; reject boundary-only overlap, forged multiplicity, overapproximation, unconditional nonunit homological projection or fixed-depth S-adic transfer. Preserve nonunit counterexamples and (F) counterexample.",
+  "acceptance": "Validate all named links, source pins and register ownership; exact-base route-preflight receipt checks; PR Work shown headings; applicable exact-head CI. No executable or Lean changes and no proof-status promotion.",
+  "status_boundary": "Research design and source-linked roadmap only. Imported stationary Liu–Liu/PaperLib theorem, distinct conditional Best–Peres estimate, partial local native evidence and pending independent human validation retain existing statuses."
+}

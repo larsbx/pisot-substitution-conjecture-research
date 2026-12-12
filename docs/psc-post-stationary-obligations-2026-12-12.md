@@ -1,5 +1,7 @@
 # PSC obligations after the external stationary theorem (2026-12-12)
 
+**Successor research programmes:** [Repository name and open-question register](psc-successor-repository-register-2026-12-12.md) — six programmes, existing repository ownership, proposed names, mathematical scope and extraction gates (no new claim promotion).
+
 **Decision:** classical stationary pure discrete spectrum for finite irreducible Pisot substitutions is an imported, externally machine-verified theorem, by Liu–Liu / PaperLib. See [source, exact scope and trust boundary](psc-external-closure-2026-12-12.md). The word "open" below concerns a native proof, correspondence, constructive certificate, stronger structure, uniform bound or nonstationary theorem, not absence of the external stationary result.
 
 Do not continue a general stationary spectral novelty race. Reuse the exact external theorem, and work backward to our original constructive/algebraic questions. Independent human validation is downstream and remains pending.
