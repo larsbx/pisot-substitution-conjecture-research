@@ -496,15 +496,14 @@ open Psc.BestPeresTransfer (tileTag unmatched unmatchedCount)
 open Psc.OccurrenceMass Psc.OccurrenceFinite Psc.OccurrenceInverse
 open Psc.OccurrenceAncestry Psc.BHBoundedFactors Psc.Reduction Psc.Descendants
 open Psc.OccurrenceMassStrict (forwardCounts)
+open Matrix
 
 /-- Compare the transcribed indexed count with the actual merged adapter,
 not merely a similarly named mathematical quantity. -/
 theorem nativeUnmatched_eq_forward (ℓ : Fin 3 → ℝ) (u v : Word) :
     nativeUnmatched ℓ u v = unmatched ℓ u v := by
-  classical
-  ext i
-  rw [mem_nativeUnmatched]
-  simp only [unmatched, Finset.mem_filter, Finset.mem_univ, true_and, tileTag]
+  unfold nativeUnmatched unmatched tileTag
+  rfl
 
 theorem edit_eq_forward_count (ℓ : Fin 3 → ℝ) (hp : ∀ a, 0 < ℓ a)
     (u v : Word) (hlen : u.length = v.length) :
@@ -539,7 +538,7 @@ theorem pairAt_diagonal_iff_tag (ℓ : Fin 3 → ℝ) (u v : Word)
     have ho := congrArg (offset ℓ) hd
     change offset ℓ (residual (markAt u i).before (markAt v j).before) = offset ℓ 0 at ho
     rw [offset_residual] at ho
-    have hz : offset ℓ 0 = 0 := by simp [offset, Matrix.dotProduct]
+    have hz : offset ℓ 0 = 0 := by simp [offset, dotProduct]
     rw [hz] at ho
     exact Prod.ext hl (sub_eq_zero.mp ho)
   · exact Psc.BestPeresTransfer.tag_diagonal ℓ u v hprefix i j
@@ -580,7 +579,7 @@ theorem matched_row_zero (ℓ : Fin 3 → ℝ) (hp : ∀ a, 0 ≤ ℓ a) (u v : 
   classical
   by_cases hd : (pairAt u v i j).Diagonal
   · simp [strictWeight, hd]
-  · rw [strictWeight, if_neg hd]
+  · simp only [strictWeight, hd, ↓reduceIte]
     apply le_antisymm _ (packetMass_nonneg ℓ _)
     apply le_of_not_gt
     intro hpositive
@@ -614,9 +613,9 @@ theorem wordStrictMass_eq_unmatched (ℓ : Fin 3 → ℝ) (hp : ∀ a, 0 ≤ ℓ
   intro i _
   by_cases hex : ∃ j : Fin v.length, tileTag ℓ u i = tileTag ℓ v j
   · obtain ⟨j, hj⟩ := hex
-    rw [if_neg (by exact not_not.mpr ⟨j,hj⟩)]
+    simp only [show ¬ (¬ ∃ j : Fin v.length, tileTag ℓ u i = tileTag ℓ v j) from not_not.mpr ⟨j,hj⟩, ↓reduceIte]
     exact matched_row_zero ℓ hp u v hprefix i j hj
-  · rw [if_pos hex]
+  · simp only [hex, ↓reduceIte]
     calc
       _ = ∑ j : Fin v.length, packetMass ℓ (pairAt u v i j) := by
         apply Finset.sum_congr rfl
@@ -657,10 +656,10 @@ theorem first_hit_strict_escape (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ) (β :
     intro ha
     by_cases hbd : b.Diagonal
     · obtain ⟨dt, db, he⟩ := hab.1
-      refine ⟨⟨a,ha⟩, .refl, markIndex dt, markIndex db, ?_, ?_⟩
       have heq : digitPacket s a (markIndex dt) (markIndex db) = b := by
         simp only [digitPacket, markAt_markIndex]
         exact he.symm
+      refine ⟨⟨a,ha⟩, .refl, markIndex dt, markIndex db, ?_, ?_⟩
       · rw [heq]; exact hbd
       · rw [heq]; exact (packetMass_pos_iff_interior ℓ b).mpr hab.2
     · have hb : b ∈ S := (hS b).mpr ⟨seedPackets_closed ((hS a).mp ha).1 hab, hbd⟩
