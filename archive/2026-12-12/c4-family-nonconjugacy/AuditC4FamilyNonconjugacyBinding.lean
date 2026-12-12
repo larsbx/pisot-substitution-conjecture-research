@@ -1,0 +1,3 @@
+import PscVerif.C4FamilyNonconjugacyBinding
+#print axioms Psc.C4FamilyNonconjugacyBinding.three_greedy_actual_rank
+#print axioms Psc.C4FamilyNonconjugacyBinding.five_greedy_actual_rank

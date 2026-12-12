@@ -38,6 +38,8 @@ The mathematical implications from the existing written proofs may yield consequ
 | P2.4 | [S-adic research](https://github.com/larsbx/s-adic-pisot-conjecture-research) | Genuinely nonstationary directive sequences: uniform discrepancy, recognition, height/finite-place geometry, recurrence and effective contraction; stationary theorem does not transfer spontaneously. |
 | P2.5 | [#3](https://github.com/larsbx/pisot-substitution-conjecture-research/issues/3) | Independent human mathematical validation, exact source/statement audit and manuscript historical reporting; keep the distinction between formal source replay and human review. |
 
+**P2.2 family specialization (December 12).** The [literal/greedy nonconjugacy archive](../archive/2026-12-12/c4-family-nonconjugacy/README.md) composes the actual H3/H4 rank obstruction with native literal and comparator recognition and the full legal symbolic suspension correspondence. Its positive-parameter family endpoint passed fresh local source replay (94 modules, 114 distinct audited endpoints); the wider general P2.2/#690 correspondence and canonical proof-bank registration remain separate.
+
 ## Governance and sequencing
 
 1. Merge the already-authorized #710 only after its exact applicable final gates, current base and review checks pass. Its scope is unchanged.

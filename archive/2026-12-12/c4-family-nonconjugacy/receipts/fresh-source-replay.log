@@ -1,0 +1,111 @@
+PIN 09f55e0b9b943e19afb06bca347f526de7676235 TREE bcbf656caf7dc6e4f8518009183dc0058bdd9179
+DAG 94 modules, including 21 candidate modules; 14 audit scripts
+BUILD PscVerif.PeriodicPartner 0
+BUILD PscVerif.Binomial 0
+BUILD PscVerif.PeriodicPartnerFixedPointParity 0
+BUILD PscVerif.PeriodicPartnerCollapse 0
+BUILD PscVerif.Incidence 0
+BUILD PscVerif.GraphCohomology 0
+BUILD PscVerif.PeriodicPartnerDynamics 0
+BUILD PscVerif.PeriodicPartnerLiteralDefect 0
+BUILD PscVerif.PeriodicPartnerAsymptotic 0
+BUILD PscVerif.BargeDiamondModel 0
+BUILD PscVerif.PeriodicPartnerDichotomy 0
+BUILD PscVerif.PeriodicPartnerMarkerParity 0
+BUILD H4Subdivision 0
+BUILD PscVerif.PeriodicPartnerReflection 0
+BUILD PscVerif.BargeDiamondRelative 0
+BUILD PscVerif.PeriodicPartnerHull 0
+BUILD BargeDiamondCollarSeparation 0
+BUILD PscVerif.BargeDiamondEventual 0
+BUILD CellularPathDraft 0
+BUILD PscVerif.PeriodicPartnerEvenTails 0
+BUILD PscVerif.PeriodicPartnerSelection 0
+BUILD PscVerif.C4ParameterFamilyWords 0
+BUILD PscVerif.PeriodicPartnerHullContinuity 0
+BUILD PscVerif.PeriodicPartnerFixedPointHull 0
+BUILD PscVerif.PeriodicPartnerHullNonempty 0
+BUILD PscVerif.PeriodicPartnerHullComplete 0
+BUILD PscVerif.PeriodicPartnerHullSelection 0
+BUILD PscVerif.PeriodicPartnerHullPatches 0
+BUILD PscVerif.PeriodicPartnerLocalTopology 0
+BUILD PscVerif.PeriodicPartnerTwinEndpoint 0
+BUILD PscVerif.PeriodicPartnerRealization 0
+BUILD PscVerif.WordComplexity 0
+BUILD PscVerif.PeriodicPartnerLocalHausdorff 0
+BUILD PscVerif.C4ParameterFamilyPisot 0
+BUILD PscVerif.PeriodicPartnerLocalRealization 0
+BUILD PscVerif.PeriodicPartnerOriginContinuity 0
+BUILD PscVerif.BetaNumeration 0
+BUILD PscVerif.PeriodicPartnerHullLeft 0
+BUILD UnitSuspension 0
+BUILD PscVerif.PeriodicPartnerHullCompact 0
+BUILD PscVerif.MarkerParentRecognition 0
+BUILD PscVerif.PeriodicPartnerDesubContinuity 0
+BUILD PscVerif.C4ParameterFamilyGreedy 0
+BUILD PscVerif.PeriodicPartnerFixedPointClassification 0
+BUILD PscVerif.PeriodicPartnerRealizationContinuity 0
+BUILD H4PrimitiveOnto 0
+BUILD PscVerif.C4FamilyNonconjugacyRoot 0
+BUILD PscVerif.PeriodicPartnerHullTheoremR 0
+BUILD PscVerif.PeriodicPartnerRealizationOnto 0
+BUILD PscVerif.BargeDiamondTheoremR 0
+BUILD PscVerif.PeriodicPartnerLocalAction 0
+BUILD PscVerif.BargeDiamondPresentation 0
+BUILD BargeDiamondInverseLimit 0
+BUILD C4GenericSymbolicSection 0
+BUILD PscVerif.BargeDiamondConnected 0
+BUILD H4StationaryTopology 0
+BUILD C4GenericHullSuspension 0
+BUILD CollarProjectionDraft 0
+BUILD C4GenericSymbolicLanguage 0
+BUILD H4CollarHull 0
+BUILD H4CechDegreeOne 0
+BUILD PscVerif.C4FamilyNonconjugacyER 0
+BUILD C4GenericSymbolicSuspension 0
+BUILD H4GraphRealization 0
+BUILD H4CechHomeomorphism 0
+BUILD H4NerveGraph 0
+BUILD H4StandardGraph 0
+BUILD PscVerif.C4FamilyComparatorMarkers 0
+BUILD PscVerif.C4FamilyComparatorGeometry 0
+BUILD H4CechContinuity 0
+BUILD PscVerif.C4FamilyNonconjugacyBinding 0
+BUILD PscVerif.C4FamilyComparatorNoRepeat 0
+BUILD H4OpenStars 0
+BUILD H4CechHomotopy 0
+BUILD PscVerif.C4FamilyComparatorRecognition 0
+BUILD PscVerif.C4FamilyLiteralRecognition 0
+BUILD H4CellularGeometry 0
+BUILD H4StarRefinement 0
+BUILD H4InflatedCells 0
+BUILD H4Binding 0
+BUILD H4FiniteStage 0
+BUILD H4CollarInterop 0
+BUILD H4PartitionNaturality 0
+BUILD H4LiteralWord 0
+BUILD H4AlignedBinding 0
+BUILD H4LocalTrace 0
+BUILD H4FlapAlignment 0
+BUILD H4PartitionAssembly 0
+BUILD H4TileAlignment 0
+BUILD H4Closure 0
+BUILD H4Nonhomeomorphism 0
+BUILD C4FamilyNonconjugacyH4 0
+BUILD C4FamilyGeometryNonconjugacyH4 0
+BUILD C4FamilyNonconjugacyFinal 0
+AUDIT AuditC4FamilyComparatorGeometry: 16 standard-only receipts
+AUDIT AuditC4FamilyComparatorMarkers: 7 standard-only receipts
+AUDIT AuditC4FamilyComparatorRecognition: 11 standard-only receipts
+AUDIT AuditC4FamilyLiteralRecognition: 2 standard-only receipts
+AUDIT AuditC4FamilyNonconjugacyBinding: 2 standard-only receipts
+AUDIT AuditC4FamilyNonconjugacyER: 17 standard-only receipts
+AUDIT AuditC4FamilyNonconjugacyFinal: 6 standard-only receipts
+AUDIT AuditC4FamilyNonconjugacyRoot: 4 standard-only receipts
+AUDIT AuditC4ParameterFamilyGreedy: 14 standard-only receipts
+AUDIT AuditFamilyNonconjugacyH4: 2 standard-only receipts
+AUDIT AuditGenericSymbolicSuspension: 24 standard-only receipts
+AUDIT AuditGeometryNonconjugacyH4: 2 standard-only receipts
+AUDIT AuditH4PrimitiveOnto: 2 standard-only receipts
+AUDIT AuditNonhomeomorphism: 5 standard-only receipts
+PASS: 94 fresh source modules; 114 standard-only receipts (114 unique audited endpoints)

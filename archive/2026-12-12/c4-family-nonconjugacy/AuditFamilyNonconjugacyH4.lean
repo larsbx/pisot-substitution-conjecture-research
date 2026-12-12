@@ -1,0 +1,4 @@
+import C4FamilyNonconjugacyH4
+
+#print axioms Psc.C4FamilyNonconjugacyH4.literal_three_nonhomeomorph
+#print axioms Psc.C4FamilyNonconjugacyH4.literal_five_at_one_nonhomeomorph
