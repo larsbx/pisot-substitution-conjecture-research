@@ -1,0 +1,20 @@
+BALANCED_PAIRS 750 LOCALIZED_POSITIVE_OCCURRENCES 14612
+AFFINE_TRANSPORT 17480 parents; 35514 ordered child occurrences
+PHYSICAL_ONLY_CENSUS 2187 swap graphs; 8682 strict states across graphs
+PRODUCTIVE 1743 NONPRODUCTIVE 444 MAX_FIRST_HIT 3
+VARIABLE_LENGTH_PHYSICAL_ONLY 1008 swap graphs; 10392 strict states across graphs
+PRODUCTIVE 747 NONPRODUCTIVE 261 MAX_FIRST_HIT 6 NONZERO_SHIFT_SEEDS 1008
+PERMUTATION_CHAINS 4500 inflated balanced comparisons; 8280 adjacent context equalities; 8280 triangle controls; 2952 with both contexts nonempty
+REJECT unbalanced permutation chain
+REJECT boundary/nonoverlap source
+CONTROL dependent lengths: 021/120 has physical but not integral diagonal
+CONTROL primitive non-PIP: productive seed disjoint from literal closed strict carrier: 5 seed packets; 9 strict packets
+REJECT empty strict carrier
+REJECT missing literal child block
+REJECT forged/missing ordered occurrence
+REJECT incomplete positive strict support
+REJECT forged/missing ordered occurrence
+CONTROL repeated native strict packet with distinct literal digit indices (0, 0) (2, 2)
+CONTROL valid empty strict support (identical tracks)
+REJECT finite closure not established
+PASS exact independent C4 realization/contraction controls
