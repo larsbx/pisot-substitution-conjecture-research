@@ -150,7 +150,8 @@ def test_audit_rejects_psc_closed_premise(tmp_path: Path, text: str) -> None:
     [
         "Never describe overlap productivity, SCC Producer, or PSC as proved.",
         'The earlier premise that PSC is closed is withdrawn.',
-        "PSC remains open; Tier 2 does not assume it.",
+        "PSC remains open; Tier 2 does not assume it.",  # historical framing
+        "Liu–Liu’s externally machine-verified stationary spectrum theorem is recorded at PaperLib c563da3cfb34c6d5f92a43ef54308b0029b3ff4e; native constructive gates remain separate.",
         "See `archive/tier2-post-psc-draft.md` for the old path.",
         "Avoid these formulations unless a proof justifies them:\n\n- \"PSC is closed.\"\n- \"BPA finiteness is solved.\"",
     ],

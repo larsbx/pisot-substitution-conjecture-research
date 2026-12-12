@@ -1,3 +1,18 @@
+PSC AGENT PRIORITY ADDENDUM — 2026-12-12 (external stationary theorem)
+====================================================================
+Read docs/psc-external-closure-2026-12-12.md. Liu–Liu / PaperLib@c563da3cfb34c6d5f92a43ef54308b0029b3ff4e
+proves the classical stationary shift/suspension result on arbitrary finite
+irreducible Pisot substitutions under standard Lean axioms only (reported
+independent maintainer replay; source pins independently checked here).
+Register the classical result as imported, not as a PscVerif-native proof.
+Use its exact hypotheses and theorem scope; no external axiom may enter the
+native proof bank. Next: exact correspondence, extract literal constructive
+coincidences and certificates; derive effective bounds and preserve independent
+BH, C4/H4 and parameter proofs; investigate nonstationary S-adic uniformity.
+Best–Peres is a distinct quantitative route with five/four literature inputs.
+Earlier priority addenda below are dated history, not a current claim that the
+classical spectral result lacks an external proof.
+
 PSC AGENT PRIORITY ADDENDUM — 2026-12-11 (Best–Peres external proof audit)
 ======================================================================
 Pinned main 24ff9f83aaca0f163a50e3f2dbad264e741d058f. Read
@@ -273,7 +288,7 @@ extension to every finite alphabet is a further goal. In particular:
   - Perron eigenvalue beta is Pisot;
   - NON-unimodular examples are included, |det M|=1 is not assumed.
 
-Do not claim native general PSC is proved: its governed status is OPEN. The external Best–Peres closure candidate has a separate December 11 audit and acceptance boundary.
+Do not claim the native general proof bank is closed: the classical PSC row is now imported from Liu–Liu / PaperLib, while native constructive gates retain their scope. Best–Peres has its separate December 11 quantitative audit.
 
 The direct sufficient implication chain is:
   primitive irreducible Pisot

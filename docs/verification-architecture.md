@@ -1,5 +1,7 @@
 # Verification architecture
 
+**2026-12-12 — External stationary PSC theorem.** [Liu–Liu / PaperLib closure and source correspondence](psc-external-closure-2026-12-12.md) records the December 9 standard-axiom-only theorem for arbitrary finite irreducible Pisot substitutions (symbolic shift and positive Perron-length suspension, including nonunits). The classical spectral assertion is accepted as an external theorem for project progression; the separate native constructive obligations and independent human validation retain their exact statuses. The December 11 Best–Peres audit and older priority snapshots are historical where superseded. No assertion of native proof-bank closure, arbitrary-source witnesses, C4, or nonstationary generalization.
+
 The repository uses several complementary verification layers. No layer is allowed to claim more than it actually checks.
 
 ## Independent human review boundary

@@ -1,5 +1,7 @@
 # Best–Peres v1: independent replay, mathematical correspondence and PSC research decision — 2026-12-11
 
+**Later status, 2026-12-12:** The [separate Liu–Liu / PaperLib theorem](psc-external-closure-2026-12-12.md) supplies an external standard-only stationary spectral result. This dated Best–Peres audit continues to have its exact five/four literature-input boundary; it is not the same proof. #709 is now merged, with the conditional native forward estimate-to-coincidence adapter. Preserve this audit and its historical decision.
+
 **Status:** external closure candidate; independent source replay succeeded and written statement/literature correspondence checked. This note is a research audit and conditional crosswalk, not a new native Lean proof, a peer-review report, or a governed-claim promotion. Human validation remains outstanding. The native universal gates retain their existing registry statuses. Do not use the external declarations as silent axioms of PscVerif.
 
 ## 1. Decision and pins

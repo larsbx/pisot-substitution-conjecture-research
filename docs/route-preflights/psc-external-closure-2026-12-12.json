@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "base": "94dc02f32a1268225918cd297a7c5c969485b237",
+  "target": "Register the externally machine-verified Liu–Liu stationary spectral theorem and import its exact pinned source in an isolated toolchain, with actual PSC literal word and incidence correspondence.",
+  "disposition": "redirect",
+  "decision": "Full pinned tracked-tree consultation and PaperLib source pin checks passed in run 48949827871 jobs 150554144580 and 150554144732 before implementation. No prior tracked PaperLib or Liu occurrence was found. The primary theorem source, exact target predicates and maintainer six-kernel report were reviewed. Redirect stationary spectral novelty work to source-bound import and constructive/independent structure; do not alter canonical native proof gates.",
+  "search_terms": [
+    "Pisot substitution conjecture",
+    "pure discrete spectrum",
+    "Best–Peres",
+    "BestPeresEstimate",
+    "PDSImpliesG1",
+    "PDSImpliesSeedwiseTermination",
+    "FormalProductivity",
+    "PSC",
+    "PaperLib",
+    "Liu"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/research-roadmap-2026-09-21.md",
+        "needle": "P0: bind its all-pair tagged estimate",
+        "finding": "The prior Best–Peres conditional transfer is now distinct from a source-verified external general spectrum theorem."
+      },
+      {
+        "path": "docs/proof-ladder.md",
+        "needle": "The current shortest native constructive route",
+        "finding": "The native route remains a constructive programme; the classical conclusion no longer requires this route."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/Incidence.lean",
+        "needle": "def inc (s : α → List α)",
+        "finding": "Use actual source column count, and compare the public external row orientation and internal column orientation."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Binomial.lean",
+        "needle": "def subst (s : α → List α)",
+        "finding": "Compile the real native word substitution from tracked source; bind its iterates to external legal words."
+      },
+      {
+        "path": "tools/make_ledger.py",
+        "needle": "PDSImpliesSeedwiseTermination",
+        "finding": "Existing written implications are downstream prospects rather than automatically added native evidence."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-11/best-peres-native-transfer/README.md",
+        "needle": "The external estimate is an explicit proposition hypothesis",
+        "finding": "The forward conditional estimate transfer remains intact; the standard-only Liu–Liu proof is a separate result."
+      },
+      {
+        "path": "docs/best-peres-2026-12-11-audit.md",
+        "needle": "five explicit literature inputs",
+        "finding": "Do not collapse the five/four literature assumptions into the new proof's standard-only evidence."
+      }
+    ],
+    "governance": [
+      {
+        "path": "claim_governance.toml",
+        "needle": "name = \"PSC\"",
+        "finding": "Only the manually recorded stationary PSC result is reclassified imported. The generated ledger and native proof-bank gates remain unchanged."
+      },
+      {
+        "path": "docs/claim-status-and-source-map-2026-09-13.md",
+        "needle": "Pisot substitution conjecture in the standing regime",
+        "finding": "The old open external status is superseded by the exact pinned general theorem; constructive claim rows retain their status."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/pisot_screen.mojo",
+        "needle": "A refusal is not a negative result",
+        "finding": "Keep exact screening semantics and refusal controls; external theorem does not turn bounded search into a native witness."
+      },
+      {
+        "path": "tools/audit_manuscript.py",
+        "needle": "name=\"psc-closed-premise\"",
+        "finding": "Keep the legacy rejection of blanket closure assertions; only revise diagnostic framing and add explicit source attribution control."
+      }
+    ]
+  },
+  "parallel_review": "Main at 94dc02f32a1268225918cd297a7c5c969485b237 includes #708 and #709. PR #710 reverse quantitative proof accepted at the 41-receipt source revision, separate integration; #706 and #690 remain independent. This update does not merge those PRs or alter their proof sources; reconcile when main changes.",
+  "reuse": "Reuse actual PSC Binomial/Incidence and the PaperLib exact symbolic and suspension theorem declarations; no native proof-bank or binary cross-toolchain object import. Existing Best–Peres, PDS-to-G1 and seedwise termination remain separately scoped.",
+  "missing_lemma": "Prove literal source incidence and word/iterate/length dictionaries at the external toolchain. Native geometric hull, shift, invariant measure and constructive witness correspondence remain later obligations.",
+  "negative_controls": "Asymmetric incidence distinguishes row and column conventions; exact pins and exact named standard-only axiom checks; no blanket promotion, no arbitrary-source or nonstationary transfer and no interpretation of bounded refusals as mathematical negations.",
+  "acceptance": "Exact pinned full tree source consultation, exact PaperLib source and manifest pins, build actual source import closure and PSC word/incidence modules, 15 exact standard-only named receipts, negative controls and all applicable exact-head CI.",
+  "status_boundary": "External stationary PSC theorem imported on the basis of the reported independent PaperLib verification and inspected source. PSC source-pin replay passed, independent local theorem replay pending. No claim of native proof-bank closure, peer review or unrelated universal constructiveness.",
+  "scope": [
+    "README.md",
+    "README.llm.txt",
+    "AGENTS.md",
+    "docs/claim-status-and-source-map-2026-09-13.md",
+    "docs/conjecture-ledger.md",
+    "docs/proof-ladder.md",
+    "docs/research-roadmap-2026-09-21.md",
+    "docs/README.md",
+    "docs/verification-architecture.md",
+    "docs/current-proof-architecture-2026-09-14.md",
+    "docs/best-peres-2026-12-11-audit.md",
+    "claim_governance.toml",
+    "tools/audit_manuscript.py",
+    "tests/test_audit_manuscript.py",
+    "manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
+    "docs/side-notes-ledger.md",
+    "docs/psc-external-closure-2026-12-12.md",
+    "docs/psc-external-closure-2026-12-12.json",
+    "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean",
+    "archive/2026-12-12/paperlib-stationary-psc/README.md"
+  ]
+}
