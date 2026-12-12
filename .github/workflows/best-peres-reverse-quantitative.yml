@@ -134,5 +134,19 @@ jobs:
           assert all(v <= {'propext', 'Classical.choice', 'Quot.sound'} for v in actual.values()), actual
           print('REVERSE_BEST_PERES_STANDARD_ONLY_RECEIPTS', len(actual))
           PY
+          elan run "$pin" lake --no-cache env lean -o .lake/build/lib/lean/BestPeresReverse.olean BestPeresReverse.lean
+          cp "$root/archive/2026-12-11/best-peres-reverse-quantitative/BestPeresExecutableBlock.lean" BestPeresExecutableBlock.lean
+          test -z "$(grep -nE '^\s*(axiom|opaque)\s|\b(sorry|admit|sorryAx|native_decide)\b' BestPeresExecutableBlock.lean || true)"
+          elan run "$pin" lake --no-cache env lean BestPeresExecutableBlock.lean 2>&1 | tee "$RUNNER_TEMP/best-peres-executable.log"
+          python3 - "$RUNNER_TEMP/best-peres-executable.log" <<'PY'
+          import pathlib, re, sys
+          t = pathlib.Path(sys.argv[1]).read_text()
+          name = "Psc.BestPeresExecutableBlock.consume"
+          match = re.search(r"'" + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", t)
+          if match:
+              assert {x.strip() for x in match[1].split(",") if x.strip()} <= {"propext", "Classical.choice", "Quot.sound"}
+          else:
+              assert "'" + name + "' does not depend on any axioms" in t
+          PY
           cd "$root"
           test -z "$(git status --porcelain)"
