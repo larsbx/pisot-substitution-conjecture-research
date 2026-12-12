@@ -24,10 +24,10 @@ jobs:
           persist-credentials: false
       - name: Whole tracked-tree consultation
         env:
-          BASE: ea7f090ae56a0c6437a8fb2735475e8a7aca186a
+          BASE: 94dc02f32a1268225918cd297a7c5c969485b237
         run: |
           set -euo pipefail
-          python3 tools/route_preflight.py scan --base "$BASE" 'tagged' 'lcs' 'unmatched' 'noncommon' 'strictMass' 'sum_digitPacket_mass' 'packetMass_pos_iff_interior' 'seedPackets_closed' 'HereditarilyProductive' 'exponential' 'overlap-depth' 'mass conservation' 'finite carrier' 'reverse reachability'
+          python3 tools/route_preflight.py scan --base "$BASE" 'tagged' 'lcs' 'unmatched' 'noncommon' 'strictMass' 'sum_digitPacket_mass' 'packetMass_pos_iff_interior' 'seedPackets_closed' 'HereditarilyProductive' 'exponential' 'overlap-depth' 'mass conservation' 'finite carrier' 'reverse reachability' 'BestPeresEstimate' 'unmatchedCount' 'mark_uninflate' 'markEquiv' 'marks_eq_of_overlap' 'seed_packets_diagonal_of_estimate'
   replay:
     needs: consultation
     runs-on: ubuntu-latest

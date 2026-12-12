@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "base": "ea7f090ae56a0c6437a8fb2735475e8a7aca186a",
+  "target": "Formalize the conditional native ternary constructive transfer of the Best–Peres tagged mismatch estimate to all actual seed packet paths, using complete literal mark ancestry and strict interval mass.",
+  "disposition": "extend",
+  "decision": "Retain the source-verified conditional archive at the same literal endpoint scope. Initial pinned whole-tree scan passed at 24ff9f83aaca0f163a50e3f2dbad264e741d058f in run 48872527095 job 150292540847; both documentation-head scans also passed before #708 merged. Reconciled base is ea7f090ae56a0c6437a8fb2735475e8a7aca186a (merge of #708); the exact main delta is ten additive audit/documentation/workflow paths, disjoint from the four native adapter paths, and all prior source anchors and the now-merged source correspondence were reviewed at the reconciled base. No native theorem source or proof-bank configuration changed on main. Refresh the complete tracked-tree scan on this exact new base before focused replay; do not treat prior-base receipts as current-base acceptance.",
+  "search_terms": [
+    "Best–Peres",
+    "Best-Peres",
+    "tagged",
+    "sum_digitPacket_mass",
+    "sum_intervalMass_word",
+    "mark_uninflate",
+    "overlapping_parent",
+    "inflate_interval_bounds",
+    "packet_path_lift",
+    "HereditarilyProductive",
+    "density one",
+    "noncommon",
+    "physicalLength_take",
+    "PhysicalLength",
+    "strict overlap",
+    "transposedLetters",
+    "tagged distance",
+    "Native formal correspondence backlog"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/proof-ladder.md",
+        "needle": "## Primary ladder: two universal lemmas",
+        "finding": "The native gate asks for actual seed overlap productivity; use an explicitly assumed quantitative estimate to supply the constructive implication."
+      },
+      {
+        "path": "docs/research-roadmap-2026-09-21.md",
+        "needle": "Prioritize the determinant-independent raw leading-defect",
+        "finding": "Keep independent C4 and native family objectives distinct from this transfer."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "docs/overlap-finiteness-and-coincidence-density-2026-09-13.md",
+        "needle": "Conversely, if `delta(s) = 1`",
+        "finding": "The existing occurrence/density converse is the written antecedent of this native conditional proof."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/BHBoundedFactors.lean",
+        "needle": "def WholeStep",
+        "finding": "Reuse the actual two-track path from a scaled common interior point; seedPackets and seedPackets_closed already bind every actual iterate."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceMass.lean",
+        "needle": "theorem sum_intervalMass_word",
+        "finding": "Clipped interval mass telescopes over all indexed top tiles with actual prefix lengths."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceNewborn.lean",
+        "needle": "theorem physicalLength_eq_iff",
+        "finding": "Exact physical equality implies Parikh equality under the actual irreducible incidence and Perron row, not an independent independence axiom."
+      },
+      {
+        "path": "docs/best-peres-2026-12-11-audit.md",
+        "needle": "The result is stronger than merely finding one coincidence at the seed.",
+        "finding": "Merged #708 records the written conditional tagged count to actual seed-overlap transfer, with explicit factor two, four external literature inputs to the quantitative estimate, and separate native LCS import obligation. This archive mechanizes only the conditional constructive part."
+      }
+    ],
+    "archives": [
+      {
+        "path": "docs/bh-higher-determinant-stop-go-2026-11-24.md",
+        "needle": "The BH target is a path to zero integral displacement",
+        "finding": "Existing higher-determinant work has actual source/target occurrence quantifiers; this route supplies a diagonal at distinct stationary seed scope."
+      },
+      {
+        "path": "docs/side-notes-ledger.md",
+        "needle": "Raw literal degree-three layer bound to the canonical determinant sector",
+        "finding": "Do not conflate strict-carrier algebra or independent C4 geometry with this conditional spectral-estimate consequence."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Independent human review is a final validation gate, not a research-progress gate.",
+        "finding": "Maintain external theorem hypothesis, source-bound verification and human-review statuses separately."
+      },
+      {
+        "path": "docs/ledger-index.md",
+        "needle": "| AllSeedOverlapProductivity | Open conjectural gate",
+        "finding": "No governed universal promotion before the conditional theorem is replayed and registered; its premise stays explicit."
+      },
+      {
+        "path": "docs/quantifier-transfer-audit-2026-11-09.md",
+        "needle": "every state reachable from `s` reaches a target",
+        "finding": "Hereditary productivity not inevitable arrival or finite termination without a finite graph."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceAncestry.lean",
+        "needle": "theorem mark_uninflate",
+        "finding": "Actual mark uninflation and interval bounds support a composable scaled-point history."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceInverse.lean",
+        "needle": "theorem marks_eq_of_overlap",
+        "finding": "Strict interior in each track chooses unique marks, not just labels."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceTransport.lean",
+        "needle": "def Packet.Diagonal",
+        "finding": "Integral zero plus equal letters is the target; offset is top-minus-bottom."
+      },
+      {
+        "path": "kernel/tests/test_overlap_seed_patch.mojo",
+        "needle": "test_ternary_nonunit_good_exit_is_an_actual_labelled_overlap",
+        "finding": "Existing productive exit with self-loop validates existential versus inevitable distinction."
+      }
+    ]
+  },
+  "reuse": "Reuse WholeStep, seedPackets_closed, physicalLength_iterate, mark_prefix_bounds, marks_eq_of_overlap, mark_uninflate, inflate_interval_bounds, sum_intervalMass_word, physicalLength_eq_iff, and WholeStep.packet. Bounds count original Fin positions, not deduplicated letters or packet labels.",
+  "missing_lemma": "A wide open interval strictly inside a marked overlap cannot consist solely of unmatched top tiles if their total clipped mass is less than the interval width. Obtain a matched interior point, pull actual source marks back, and use irreducible incidence to turn equal start into integral diagonal. Then prove the late-depth bound from the exponential estimate and apply to each seedPackets member.",
+  "negative_controls": "Check empty and repeated-letter words, tag equality versus untagged matching, wrong start and unequal label, boundary touching zero mass, actual ordered ancestry, strict positive overlap, no total termination without finite graph, and no premise of unit determinant; preserve the dependent-length refusal from OccurrenceNewborn.",
+  "acceptance": "Require focused exact-head clean pinned Lean 4.34.0-rc2 replay of archive module against canonical native imports, explicit endpoint type and standard-only recursive axiom receipts, route preflight and all applicable CI. Preserve proof-bank and archive evidence boundaries. Independent review pending. The refreshed full-tree consultation job is a prerequisite of the focused native replay on the reconciled base; all applicable exact-head push and PR checks and blocking-review assessment remain required.",
+  "status_boundary": "Conditional archived native formal transfer only. The Best–Peres source theorem itself remains external with four explicit literature inputs; no axiom declarations, no unconditional general PSC/G1/C4 or arbitrary-source coverage, no new proof-bank registration until its generated inventory is audited.",
+  "parallel_review": "#708 merged at ea7f090ae56a0c6437a8fb2735475e8a7aca186a with all 64 checks passing and exact-head independent external replay on push/PR. This is the now-current main; no changes to native theorem sources or proof bank in the main delta. #706 and #690 remain separate open branches (reviewed at heads 1beb067742e673ee47288cc49ae9787056ed8af1 and 842b954941414ec7092bbd873a22f8ee506af426). Do not modify their sources or claim scopes. #709 has unchanged accepted adapter bytes; rerun exact-head gates after merge-base reconciliation.",
+  "scope": [
+    "archive/2026-12-11/best-peres-native-transfer/"
+  ]
+}

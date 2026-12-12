@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "base": "ea7f090ae56a0c6437a8fb2735475e8a7aca186a",
+  "base": "94dc02f32a1268225918cd297a7c5c969485b237",
   "target": "Formalize the reverse quantitative finite strict seed-carrier rate and exact ordered tagged-LCS adapter; preserve source and occurrence coverage boundaries.",
   "disposition": "extend",
-  "decision": "Whole-tree scan passed before proof work in [run 48916965035/job 150446248939]. Reuse occurrence mass, exact row counts, physical budget and the canonical reachability quantifier. On a finite complete strict carrier, positive actual diagonal escapes yield a rational block loss bound; no universal productivity is inferred. The forward #709 archive remains independently pending.",
+  "decision": "Initial pinned whole-tree scan passed in run 48916965035/job 150446248939; the first reverse archive passed the two source-bound replays at 2b65e2fb8202a71105ef5d73daf5da711546ecc1 (19 standard-only receipts). Main now includes merged #709 at 94dc02f32a1268225918cd297a7c5c969485b237; its four added paths are disjoint from this archive. Refresh the complete scan before new proof work and directly reuse its literal tagged count and transfer rather than duplicate the premise.",
   "search_terms": [
     "tagged",
     "lcs",
@@ -18,7 +18,13 @@
     "overlap-depth",
     "mass conservation",
     "finite carrier",
-    "reverse reachability"
+    "reverse reachability",
+    "BestPeresEstimate",
+    "unmatchedCount",
+    "mark_uninflate",
+    "markEquiv",
+    "marks_eq_of_overlap",
+    "seed_packets_diagonal_of_estimate"
   ],
   "sources": {
     "roadmaps": [
@@ -65,6 +71,11 @@
         "path": "docs/side-notes-ledger.md",
         "needle": "Raw literal degree-three layer bound to the canonical determinant sector",
         "finding": "Independent ordered leading-defect scope is not closed by this overlap rate."
+      },
+      {
+        "path": "archive/2026-12-11/best-peres-native-transfer/BestPeresTransfer.lean",
+        "needle": "def unmatchedCount",
+        "finding": "Exact merged #709 native count definition and conditional forward transfer are available for direct composition; preserve source-LCS boundary."
       }
     ],
     "governance": [
@@ -98,11 +109,11 @@
     ]
   },
   "reuse": "Native physicalLength, OccurrenceMass.sum_digitPacket_mass, OccurrenceMassStrict.forwardCounts, OccurrencePhysicalBudget.transpose_budget and deficit_pos_iff, PhysicalMass.action, exact finite reachability. Native tagged list is List.ofFn over physical start at proper-prefix index.",
-  "missing_lemma": "A strictly ordered tagged list intersection is a longest common sublist; every loss-reachable finite strict row has common block length D and rational q in (0,1), giving normalized row mass ≤ q^(k/D) times starting mass. Then still need exact whole-word strict occurrence sum equals unmatched top length and source-bound #709 index/cross-toolchain LCS composition; do not claim global result until those are proved.",
+  "missing_lemma": "A strictly ordered tagged list intersection is a longest common sublist; every loss-reachable finite strict row has common block length D and rational q in (0,1), giving normalized row mass ≤ q^(k/D) times starting mass. Then still need exact whole-word strict occurrence sum equals unmatched top length and source-bound #709 index/cross-toolchain LCS composition; do not claim global result until those are proved. Next close exact literal whole-word mass versus unmatched top tiles, derive strict-row loss reachability from native first-hit paths, bind ordered inflation recurrence and compose exact rate with the merged forward endpoint.",
   "negative_controls": "Reject duplicate-start or unordered tags, label-only equality, missing positive strict child, zero-mass boundary escape, closed nonproductive SCC, arbitrary carrier, and universal rates. Preserve finite carrier and actual ordered digit multiplicity.",
   "acceptance": "Exact-head independent pinned Lean replay, fixed named standard-only receipt set, full route preflight and applicable CI. Archive candidate until successful.",
   "status_boundary": "Conditional finite strict-row rate and literal ordered-tag metric only; no unconditional PSC, all-source productivity, external axiom discharge, C4 or nonstationary closure.",
-  "parallel_review": "Main contains merged #708 at ea7f090a. #709 at 41da23f3 is separate source-verified conditional forward adapter awaiting full CI; #706 and #690 separate branches. This new archive does not modify any of those branches or main proof-bank sources.",
+  "parallel_review": "#708 and #709 verified merged. Main 94dc02f32a1268225918cd297a7c5c969485b237; #710 only separate archive/workflow/route receipt. #706/#690 and C4 routes remain independent; no shared source changes.",
   "scope": [
     "archive/2026-12-11/best-peres-reverse-quantitative/"
   ]
