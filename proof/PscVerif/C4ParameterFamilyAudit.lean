@@ -37,7 +37,7 @@ def literalSubstitution (k : Nat) (a : Fin 3) : List (Fin 3) :=
   else [0, 0, 1]
 
 def FiniteAndProductiveType : Prop :=
-  ∀ k : Nat, 2 ≤ k →
+  ∀ k : Nat, 1 ≤ k →
     {T | Relation.ReflTransGen (Psc.Descendants.ChildNC (literalSubstitution k))
       ([0, 1], [1, 0]) T}.Finite ∧
     ∀ T, Relation.ReflTransGen (Psc.Descendants.ChildNC (literalSubstitution k))
@@ -52,7 +52,7 @@ def CoincidenceChildType : Prop :=
       ∃ U, Psc.Descendants.ChildNC (literalSubstitution k) T U ∧ U.1 = U.2
 
 def TerminationType : Prop :=
-  ∀ k : Nat, 2 ≤ k →
+  ∀ k : Nat, 1 ≤ k →
     Psc.StrictSystem.TerminatesWithCoincidence (literalSubstitution k)
       ([0, 1], [1, 0])
 
@@ -84,7 +84,7 @@ def FactorsEquivalenceType : Prop :=
           ∃ m a, ([a], [a]) ∈ red ((subst s)^[m] U.1) ((subst s)^[m] U.2))
 
 def FullFactorTerminationType : Prop :=
-  ∀ k : Nat, 2 ≤ k →
+  ∀ k : Nat, 1 ≤ k →
     {U | ∃ n, U ∈ red ((subst (literalSubstitution k))^[n] [0, 1])
       ((subst (literalSubstitution k))^[n] [1, 0])}.Finite ∧
       ∀ U, (∃ n, U ∈ red ((subst (literalSubstitution k))^[n] [0, 1])
@@ -93,7 +93,7 @@ def FullFactorTerminationType : Prop :=
           ((subst (literalSubstitution k))^[m] U.2)
 
 def SpectralCriterionInputsType : Prop :=
-  ∀ k : Nat, 2 ≤ k →
+  ∀ k : Nat, 1 ≤ k →
     (∃ n ≥ 1, ∀ a c, 0 < (inc (literalSubstitution k) ^ n) a c) ∧
     Irreducible ((inc (literalSubstitution k)).map (Nat.cast : Nat → Rat)).charpoly ∧
     (∃ b : Real, 2 < b ∧ Irrational b ∧
@@ -144,7 +144,7 @@ def DenseRotationType : Prop :=
     DenseRange (fun n : ℤ => n • (S.ℓ 0 : AddCircle (S.ℓ 0 + S.ℓ 1)))
 
 def DenseSwapCoincidenceType : Prop :=
-  ∀ (k : ℕ) (hk : 2 ≤ k),
+  ∀ (k : ℕ) (hk : 1 ≤ k),
     let S := geometry k (show 1 ≤ k by omega)
     ∀ t ∈ Ioo 0 (S.ℓ 0 + S.ℓ 1), ∀ ε > 0,
       ∃ y ∈ Ioo 0 (S.ℓ 0 + S.ℓ 1), |y - t| < ε ∧
@@ -153,7 +153,7 @@ def DenseSwapCoincidenceType : Prop :=
           S.β ^ j * y ∈ Ioo q.2 (q.2 + S.ℓ q.1)
 
 def PeriodicSwapGeometryType : Prop :=
-  ∀ (k : ℕ) (hk : 2 ≤ k),
+  ∀ (k : ℕ) (hk : 1 ≤ k),
     let S := geometry k (show 1 ≤ k by omega)
     let Q := repeatWord S [0, 1]
     S.IsTiling Q ∧ Dense {y : ℝ | ∃ (j : ℕ) (q : Fin 3 × ℝ),
@@ -161,25 +161,25 @@ def PeriodicSwapGeometryType : Prop :=
       S.β ^ j * y ∈ Ioo q.2 (q.2 + S.ℓ q.1)}
 
 def LegalPatchDensityType : Prop :=
-  ∀ (k : ℕ) (hk : 2 ≤ k),
+  ∀ (k : ℕ) (hk : 1 ≤ k),
     let S := geometry k (show 1 ≤ k by omega)
     ∀ {A B}, LegalPatch S A → LegalPatch S B → (A ∩ B).Nonempty →
       openOverlap S A B ⊆ closure (eventual S A B ∩ openOverlap S A B)
 
 def HullCoincidenceDensityType : Prop :=
-  ∀ (k : ℕ) (hk : 2 ≤ k),
+  ∀ (k : ℕ) (hk : 1 ≤ k),
     let S := geometry k (show 1 ≤ k by omega)
     ∀ {T U : S.Hull}, (T.1 ∩ U.1).Nonempty → Dense (eventual S T.1 U.1)
 
 def PeriodicOriginWitnessType : Prop :=
-  ∀ (k : ℕ) (hk : 2 ≤ k),
+  ∀ (k : ℕ) (hk : 1 ≤ k),
     let S := geometry k (show 1 ≤ k by omega)
     ∀ {T U T' U' : S.Hull} {m n : ℕ}, 0 < m → 0 < n → inflateH^[m] T = T → inflateH^[n] U = U →
       ∀ {v : ℝ}, originPatch S T.1 = originPatch S T'.1 → originPatch S U.1 = originPatch S U'.1 →
         originPatch S (shift v T'.1) = originPatch S (shift v U'.1) → (T.1 ∩ U.1).Nonempty
 
 def PeriodicFibreType : Prop :=
-  ∀ {Y : Type u} (k : ℕ) (hk : 2 ≤ k),
+  ∀ {Y : Type u} (k : ℕ) (hk : 1 ≤ k),
     let S := geometry k (show 1 ≤ k by omega)
     ∀ (g : S.Hull → Y) (f : Y → Y), Function.Injective (inflateH (S := S)) →
       Function.Semiconj g inflateH f → (∀ y, {T | g T = y}.Finite) →
@@ -246,7 +246,7 @@ def CriterionEquivalenceType : Prop :=
     (Psc.StrictSystem.TerminatesWithCoincidence s T ↔ Psc.FullFactorCriterion s T)
 
 def FamilyCriterionType : Prop :=
-  ∀ k : Nat, 2 ≤ k → Psc.FullFactorCriterion (literalSubstitution k) ([0, 1], [1, 0])
+  ∀ k : Nat, 1 ≤ k → Psc.FullFactorCriterion (literalSubstitution k) ([0, 1], [1, 0])
 
 def IdentityCriterionControlType : Prop :=
   {U | ∃ n, U ∈ red ((subst (fun a : Fin 2 => [a]))^[n] [0, 1])

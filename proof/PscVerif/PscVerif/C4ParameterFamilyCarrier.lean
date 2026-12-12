@@ -1,8 +1,80 @@
 import PscVerif.C4ParameterFamilyWords
 import PscVerif.Termination
 import PscVerif.FastForwardCarrier
+import PscVerif.C4ParameterFamilyKOne
+import PscVerif.BetaFamilyBalancedPairsK1
 
 /-! Bind the symbolic word rows to the repository's literal `ChildNC` relation. -/
+
+namespace Psc.ParameterFamilyRows
+open Psc.ParameterFamilyWords (Word)
+
+/-! The same representative schema at its zero-repetition boundary.
+The successor case reuses the original symbolic proof unchanged. -/
+def baseStateAtFour : Nat → Pair
+  | 0 => ([0], [0])
+  | 1 => ([0, 1], [1, 0])
+  | 2 => ([0, 1, 0, 1, 1, 1, 1, 2], [1, 1, 1, 1, 2, 0, 0, 1])
+  | 3 => ([0, 1, 1], [1, 1, 0])
+  | 4 => ([0, 1, 1, 0, 1, 1, 1, 1, 2], [1, 1, 1, 1, 2, 0, 0, 1, 1])
+  | 5 => ([0, 1, 1, 0, 1, 1, 1, 1, 2, 0], [1, 1, 1, 1, 2, 0, 0, 1, 0, 1])
+  | 6 => ([0, 1, 1, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2], [1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 0, 1, 1])
+  | 7 => ([0, 1, 1, 1, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2], [1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 0, 1, 1, 1])
+  | 8 => ([0, 1, 1, 1, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0], [1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 0, 1, 1, 0, 1])
+  | 9 => ([0, 1, 1, 1, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 1, 0], [1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 0, 1, 1, 0, 1, 1])
+  | 10 => ([1], [1])
+  | 11 => ([1, 1, 2, 0], [2, 0, 1, 1])
+  | 12 => ([1, 1, 2, 0, 0], [2, 0, 0, 1, 1])
+  | 13 => ([1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 0], [2, 0, 0, 1, 1, 0, 1, 1, 1, 1, 2])
+  | 14 => ([1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 0, 1], [2, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 2])
+  | 15 => ([1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 0], [2, 0, 0, 1, 1, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2])
+  | 16 => ([1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 0, 1], [2, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2])
+  | 17 => ([1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 0, 1, 1], [2, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 2, 1, 0, 1, 1, 1, 1, 2])
+  | 18 => ([1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 0], [2, 0, 0, 1, 1, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2])
+  | 19 => ([1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 0, 1], [2, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2])
+  | 20 => ([1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 0, 1, 0, 1], [2, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 1, 0, 1, 1, 1, 1, 2, 0])
+  | 21 => ([1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 0, 1, 1], [2, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 1, 0, 1, 1, 1, 1, 2])
+  | 22 => ([1, 2], [2, 1])
+  | 23 => ([1, 2, 0], [2, 0, 1])
+  | 24 => ([1, 2, 1, 0], [2, 0, 1, 1])
+  | _ => ([], [])
+
+def baseRowAtFour : Nat → List Nat
+  | 1 => [26, 10, 10, 10, 22]
+  | 2 => [26, 10, 10, 10, 24, 10, 10, 11, 10, 10, 11, 10, 10, 14]
+  | 3 => [26, 10, 10, 10, 23, 10, 10, 10, 22]
+  | 4 => [26, 10, 10, 10, 23, 10, 10, 10, 24, 10, 10, 11, 10, 10, 16]
+  | 5 => [26, 10, 10, 10, 23, 10, 10, 10, 24, 10, 10, 11, 10, 10, 17]
+  | 6 => [26, 10, 10, 10, 23, 10, 10, 10, 24, 10, 10, 11, 10, 10, 15, 28, 10, 10, 11, 10, 10, 16]
+  | 7 => [26, 10, 10, 10, 23, 10, 10, 10, 23, 10, 10, 10, 24, 10, 10, 18, 28, 10, 10, 19]
+  | 8 => [26, 10, 10, 10, 23, 10, 10, 10, 23, 10, 10, 10, 24, 10, 10, 18, 28, 10, 10, 21]
+  | 9 => [26, 10, 10, 10, 23, 10, 10, 10, 23, 10, 10, 10, 24, 10, 10, 18, 28, 10, 10, 20, 10, 10, 10, 47]
+  | 11 => [0, 31]
+  | 12 => [0, 32]
+  | 13 => [0, 34, 10, 10, 36, 10, 10, 36, 10, 10, 36, 10, 10, 37, 10]
+  | 14 => [0, 33, 10, 10, 10, 49, 10, 10, 36, 10, 10, 36, 10, 10, 39]
+  | 15 => [0, 34, 10, 10, 36, 10, 10, 36, 10, 10, 36, 10, 10, 37, 3, 10, 10, 36, 10, 10, 36, 10, 10, 36, 10, 10, 37, 10]
+  | 16 => [0, 33, 10, 10, 10, 49, 10, 10, 36, 10, 10, 36, 10, 10, 38, 3, 10, 10, 36, 10, 10, 36, 10, 10, 39]
+  | 17 => [0, 33, 10, 10, 10, 49, 10, 10, 36, 10, 10, 36, 10, 10, 38, 1, 10, 10, 10, 49, 10, 10, 36, 10, 10, 41]
+  | 18 => [0, 34, 10, 10, 36, 10, 10, 36, 10, 10, 36, 10, 10, 37, 3, 10, 10, 36, 10, 10, 36, 10, 10, 36, 10, 10, 37, 3, 10, 10, 36, 10, 10, 36, 10, 10, 36, 10, 10, 37, 10]
+  | 19 => [0, 33, 10, 10, 10, 49, 10, 10, 36, 10, 10, 36, 10, 10, 38, 3, 10, 10, 36, 10, 10, 36, 10, 10, 38, 3, 10, 10, 36, 10, 10, 36, 10, 10, 39]
+  | 20 => [0, 33, 10, 10, 10, 49, 10, 10, 36, 10, 10, 36, 10, 10, 38, 3, 10, 10, 36, 10, 10, 36, 10, 10, 38, 1, 10, 10, 10, 49, 10, 10, 36, 10, 10, 42]
+  | 21 => [0, 33, 10, 10, 10, 49, 10, 10, 36, 10, 10, 36, 10, 10, 38, 3, 10, 10, 36, 10, 10, 36, 10, 10, 38, 1, 10, 10, 10, 49, 10, 10, 36, 10, 10, 41]
+  | 22 => [0, 27]
+  | 23 => [0, 29]
+  | 24 => [0, 30, 10, 10, 10, 47]
+  | _ => []
+
+def stateFromFour : Nat → Nat → Pair
+  | 0, i => if i < 25 then baseStateAtFour i else (baseStateAtFour (i - 25)).swap
+  | n + 1, i => state n i
+
+def childrenFromFour : Nat → Nat → List Pair
+  | 0, i => (if i < 25 then baseRowAtFour i else
+      (baseRowAtFour (i - 25)).map swapIndex).map (stateFromFour 0)
+  | n + 1, i => children n i
+
+end Psc.ParameterFamilyRows
 
 namespace Psc.ParameterFamilyCarrier
 
@@ -205,6 +277,30 @@ theorem finite_and_productive (n : Nat) :
   · obtain ⟨U, hTU, hU⟩ := reached_coincidence_child n hT h
     exact ⟨U, Relation.ReflTransGen.single hTU, hU⟩
 
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 8192 in
+/-- The 50-index ordered schema at the full boundary k = n+4. The zero
+parameter has no P₄ repetition, and every successor is the symbolic row. -/
+theorem children_eq_red_from_four (n i : Nat) (hi : i < 50)
+    (h : (Psc.ParameterFamilyRows.stateFromFour n i).1 ≠
+      (Psc.ParameterFamilyRows.stateFromFour n i).2) :
+    Psc.ParameterFamilyRows.childrenFromFour n i =
+      red (subst (substitution (n + 4)) (Psc.ParameterFamilyRows.stateFromFour n i).1)
+        (subst (substitution (n + 4)) (Psc.ParameterFamilyRows.stateFromFour n i).2) := by
+  cases n with
+  | zero =>
+    interval_cases i <;> first | exact False.elim (h rfl) | decide +kernel
+  | succ n => exact children_eq_red n i hi h
+
+set_option maxHeartbeats 0 in
+theorem state_block_from_four (n i : Nat) (hi : i < 50) :
+    IsBlock (Psc.ParameterFamilyRows.stateFromFour n i) := by
+  cases n with
+  | zero =>
+    apply isBlockCheck_sound
+    interval_cases i <;> decide +kernel
+  | succ n => exact state_block n i hi
 
 end Psc.ParameterFamilyCarrier
 
@@ -617,6 +713,28 @@ theorem reached_coincidence_child_4 {T : Pair}
 
 end Psc.ParameterFamilyBoundary
 
+namespace Psc.ParameterFamilyCarrier
+
+open Psc.Descendants Psc.FastForwardCarrier
+open Psc.ParameterFamilyRows (substitution)
+
+theorem finite_and_productive_from_four (n : Nat) :
+    {T | Relation.ReflTransGen (ChildNC (substitution (n + 4))) ([0, 1], [1, 0]) T}.Finite ∧
+      ∀ T, Relation.ReflTransGen (ChildNC (substitution (n + 4))) ([0, 1], [1, 0]) T →
+        ∃ U, Relation.ReflTransGen (ChildNC (substitution (n + 4))) T U ∧ U.1 = U.2 := by
+  cases n with
+  | zero => exact Psc.ParameterFamilyBoundary.finite_and_productive_4
+  | succ n => exact finite_and_productive n
+
+theorem reached_coincidence_child_from_four (n : Nat) {T : Pair}
+    (hT : Relation.ReflTransGen (ChildNC (substitution (n + 4))) ([0, 1], [1, 0]) T)
+    (hne : T.1 ≠ T.2) : ∃ U, ChildNC (substitution (n + 4)) T U ∧ U.1 = U.2 := by
+  cases n with
+  | zero => exact Psc.ParameterFamilyBoundary.reached_coincidence_child_4 hT hne
+  | succ n => exact reached_coincidence_child n hT hne
+
+end Psc.ParameterFamilyCarrier
+
 /-! Assemble the generic and boundary proofs over one literal substitution. -/
 
 namespace Psc.ParameterFamily
@@ -625,34 +743,35 @@ open Psc.Descendants Psc.FastForwardCarrier
 open Psc.ParameterFamilyRows (substitution)
 
 /-- Finite actual ordered reachability and productivity at every reached state. -/
-theorem finite_and_productive (k : Nat) (hk : 2 ≤ k) :
+theorem finite_and_productive (k : Nat) (hk : 1 ≤ k) :
     {T | Relation.ReflTransGen (ChildNC (substitution k)) ([0, 1], [1, 0]) T}.Finite ∧
       ∀ T, Relation.ReflTransGen (ChildNC (substitution k)) ([0, 1], [1, 0]) T →
         ∃ U, Relation.ReflTransGen (ChildNC (substitution k)) T U ∧ U.1 = U.2 := by
-  by_cases h : 5 ≤ k
-  · obtain ⟨n, rfl⟩ : ∃ n, k = n + 5 := ⟨k - 5, by omega⟩
-    exact Psc.ParameterFamilyCarrier.finite_and_productive n
-  have hs : k = 2 ∨ k = 3 ∨ k = 4 := by omega
+  by_cases h : 4 ≤ k
+  · obtain ⟨n, rfl⟩ : ∃ n, k = n + 4 := ⟨k - 4, by omega⟩
+    exact Psc.ParameterFamilyCarrier.finite_and_productive_from_four n
+  have hs : k = 1 ∨ k = 2 ∨ k = 3 := by omega
   rcases hs with rfl | rfl | rfl
+  · exact Psc.ParameterFamilyKOne.terminates_of_square_certificate 1
+      (Psc.Descendants.seed_isBlock (by decide : (0 : Fin 3) ≠ 1))
+      Psc.BetaFamilyBalancedPairs.K1.certificate1 (by decide +kernel)
   · exact Psc.ParameterFamilyBoundary.finite_and_productive_2
   · exact Psc.ParameterFamilyBoundary.finite_and_productive_3
-  · exact Psc.ParameterFamilyBoundary.finite_and_productive_4
 
 /-- At every parameter k ≥ 3 every reached noncoincident state has a
 coincidence among its immediate actual children. -/
 theorem coincidence_child (k : Nat) (hk : 3 ≤ k) {T : Pair}
     (hT : Relation.ReflTransGen (ChildNC (substitution k)) ([0, 1], [1, 0]) T)
     (hne : T.1 ≠ T.2) : ∃ U, ChildNC (substitution k) T U ∧ U.1 = U.2 := by
-  by_cases h : 5 ≤ k
-  · obtain ⟨n, rfl⟩ : ∃ n, k = n + 5 := ⟨k - 5, by omega⟩
-    exact Psc.ParameterFamilyCarrier.reached_coincidence_child n hT hne
-  have hs : k = 3 ∨ k = 4 := by omega
-  rcases hs with rfl | rfl
-  · exact Psc.ParameterFamilyBoundary.reached_coincidence_child_3 hT hne
-  · exact Psc.ParameterFamilyBoundary.reached_coincidence_child_4 hT hne
+  by_cases h : 4 ≤ k
+  · obtain ⟨n, rfl⟩ : ∃ n, k = n + 4 := ⟨k - 4, by omega⟩
+    exact Psc.ParameterFamilyCarrier.reached_coincidence_child_from_four n hT hne
+  have hs : k = 3 := by omega
+  subst k
+  exact Psc.ParameterFamilyBoundary.reached_coincidence_child_3 hT hne
 
 /-- The family satisfies the repository's existing balanced-pair termination predicate. -/
-theorem terminates_with_coincidence (k : Nat) (hk : 2 ≤ k) :
+theorem terminates_with_coincidence (k : Nat) (hk : 1 ≤ k) :
     Psc.StrictSystem.TerminatesWithCoincidence (substitution k) ([0, 1], [1, 0]) :=
   finite_and_productive k hk
 
@@ -660,5 +779,6 @@ end Psc.ParameterFamily
 
 #print axioms Psc.ParameterFamily.terminates_with_coincidence
 #print axioms Psc.ParameterFamilyCarrier.children_eq_red
+#print axioms Psc.ParameterFamilyCarrier.children_eq_red_from_four
 #print axioms Psc.ParameterFamily.finite_and_productive
 #print axioms Psc.ParameterFamily.coincidence_child

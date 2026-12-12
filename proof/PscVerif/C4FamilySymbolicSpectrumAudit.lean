@@ -15,7 +15,7 @@ open Psc.C4FamilySymbolicLanguage (SymbolicHull itinerary itineraryHomeomorph sh
 open Psc.C4FamilySymbolicSpectrum
 
 section
-variable (k : ℕ) (hk : 1 ≤ k) (hk₂ : 2 ≤ k)
+variable (k : ℕ) (hk : 1 ≤ k) (hk₂ : 1 ≤ k)
 
 def RoofType : Prop := ∀ B : Transversal k hk,
   roof B = meanRoof k hk + correction (next B) - correction B

@@ -19,7 +19,7 @@ open Psc.C4FamilyMeasuredSpectrum (pullback eigenfunctionLp translationKoopman)
 open Psc.C4FamilySolenoidCharacters (eigenfunction)
 
 section
-variable (k : ℕ) (hk : 1 ≤ k) (hk₂ : 2 ≤ k)
+variable (k : ℕ) (hk : 1 ≤ k) (hk₂ : 1 ≤ k)
 local notation "μₛ" => haar (geometry k hk)
 local notation "νₕ" => hullMeasure k hk hk₂
 local notation "π" => solenoidRealize k hk

@@ -10,7 +10,7 @@ actual substituted words, replacing the unbundled conjunction that
 * `terminates_iff_fullFactorCriterion`: for an irreducible balanced seed this is exactly
   `TerminatesWithCoincidence`; it is a repackaging of
   `TerminationFactors.terminates_iff_finite_factors_and_coincidences`.
-* `family_fullFactorCriterion`: the σₖ family at the seed `01/10`, for `k ≥ 2`.
+* `family_fullFactorCriterion`: the σₖ family at the seed `01/10`, for `k ≥ 1`.
 * `spectral_criterion_inputs_bundled`: the family's criterion inputs with the criterion as
   one conjunct.
 * `identity_not_fullFactorCriterion`: the `productive` field is not implied by `finite`.
@@ -42,14 +42,14 @@ theorem terminates_iff_fullFactorCriterion [Finite α] {s : α → List α}
   (Psc.TerminationFactors.terminates_iff_finite_factors_and_coincidences hT).trans
     ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.finite, h.productive⟩⟩
 
-/-- The σₖ family satisfies the criterion at `01/10` for every `k ≥ 2`. -/
-theorem family_fullFactorCriterion (k : ℕ) (hk : 2 ≤ k) :
+/-- The σₖ family satisfies the criterion at `01/10` for every `k ≥ 1`. -/
+theorem family_fullFactorCriterion (k : ℕ) (hk : 1 ≤ k) :
     Psc.FullFactorCriterion (substitution k) ([0, 1], [1, 0]) :=
   ⟨(Psc.ParameterFamilyBridge.full_factor_termination k hk).1,
     (Psc.ParameterFamilyBridge.full_factor_termination k hk).2⟩
 
 /-- The family's spectral-criterion inputs, with the full-factor criterion as one conjunct. -/
-theorem spectral_criterion_inputs_bundled (k : ℕ) (hk : 2 ≤ k) :
+theorem spectral_criterion_inputs_bundled (k : ℕ) (hk : 1 ≤ k) :
     (∃ n ≥ 1, ∀ a c, 0 < (inc (substitution k) ^ n) a c) ∧
     Irreducible ((inc (substitution k)).map (Nat.cast : ℕ → ℚ)).charpoly ∧
     (∃ b : ℝ, 2 < b ∧ Irrational b ∧

@@ -114,7 +114,7 @@ test "$(grep -Fxc $'PSC_ZERO_FIBRE_AUDIT_COMPLETE\t38\t76' "$PSC_FAMILY_TMP/zero
 elan run "$PSC_FAMILY_PIN" lake --no-cache env lean \
     -DautoImplicit=false -Dpp.unicode.fun=true C4FiniteTileAutomatonAudit.lean \
     | tee "$PSC_FAMILY_TMP/finite-tile-audit.log"
-test "$(grep -Fxc $'PSC_FINITE_TILE_AUDIT_COMPLETE\t164\t103' "$PSC_FAMILY_TMP/finite-tile-audit.log")" -eq 1
+test "$(grep -Fxc $'PSC_FINITE_TILE_AUDIT_COMPLETE\t166\t105' "$PSC_FAMILY_TMP/finite-tile-audit.log")" -eq 1
 test "$(grep -Fxc $'PSC_FINITE_TILE_REFUSAL_CONTROLS\t20' "$PSC_FAMILY_TMP/finite-tile-audit.log")" -eq 1
 elan run "$PSC_FAMILY_PIN" lake --no-cache env lean \
     -DautoImplicit=false -Dpp.unicode.fun=true C4FiniteHullWitnessAudit.lean \
@@ -196,10 +196,13 @@ for PSC_FAMILY_REFUSED in InvarianceWithoutProbabilityType ProbabilityWithoutInv
          $3 == contract && NF == 3 {n++} END {print n+0}' \
         "$PSC_FAMILY_TMP/canonical-audit.log")" -eq 1
 done
-test "$(grep -Fxc $'PSC_FAMILY_CANONICAL_CONTRACT_REFUSED\tPsc.C4FamilyCanonicalSpectrum.existsUnique_invariant_probability\tPsc.C4FamilyCanonicalMeasureAudit.UniqueExistenceWithoutKTwoType' \
+test "$(grep -Fxc $'PSC_FAMILY_CANONICAL_CONTRACT_REFUSED\tPsc.C4FamilyCanonicalSpectrum.existsUnique_invariant_probability\tPsc.C4FamilyCanonicalMeasureAudit.UniqueExistenceWithoutProbabilityType' \
     "$PSC_FAMILY_TMP/canonical-audit.log")" -eq 1
 test "$(grep -Fxc $'PSC_FAMILY_CANONICAL_CONTROLS\t22' "$PSC_FAMILY_TMP/canonical-audit.log")" -eq 1
 test "$(grep -Fxc $'PSC_FAMILY_CANONICAL_AUDIT_COMPLETE\t45\t25' "$PSC_FAMILY_TMP/canonical-audit.log")" -eq 1
+for endpoint in pureDiscrete_shift_of_invariant_probability existsUnique_invariant_probability; do
+    test "$(grep -Fc "'Psc.C4FamilyCanonicalSpectrum.${endpoint}' depends on axioms:" "$PSC_FAMILY_TMP/canonical-audit.log")" -eq 1
+done
 elan run "$PSC_FAMILY_PIN" lake --no-cache env lean \
     -DautoImplicit=false -Dpp.unicode.fun=true \
     "$PSC_FAMILY_ROOT/evidence/c4-zero-fibre-anchor-proof-2026-11-22/OriginCycleAxioms.lean" \
