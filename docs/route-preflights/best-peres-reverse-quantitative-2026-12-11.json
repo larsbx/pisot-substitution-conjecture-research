@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "base": "ea7f090ae56a0c6437a8fb2735475e8a7aca186a",
+  "target": "Formalize the reverse quantitative finite strict seed-carrier rate and exact ordered tagged-LCS adapter; preserve source and occurrence coverage boundaries.",
+  "disposition": "extend",
+  "decision": "Whole-tree scan passed before proof work in [run 48916965035/job 150446248939]. Reuse occurrence mass, exact row counts, physical budget and the canonical reachability quantifier. On a finite complete strict carrier, positive actual diagonal escapes yield a rational block loss bound; no universal productivity is inferred. The forward #709 archive remains independently pending.",
+  "search_terms": [
+    "tagged",
+    "lcs",
+    "unmatched",
+    "noncommon",
+    "strictMass",
+    "sum_digitPacket_mass",
+    "packetMass_pos_iff_interior",
+    "seedPackets_closed",
+    "HereditarilyProductive",
+    "exponential",
+    "overlap-depth",
+    "mass conservation",
+    "finite carrier",
+    "reverse reachability"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/proof-ladder.md",
+        "needle": "Overlap productivity — the current critical gate",
+        "finding": "Productivity and finite graph scope are separate. The new estimate is the converse with supplied loss-reachability, not a proof of universal productivity."
+      },
+      {
+        "path": "docs/research-roadmap-2026-09-21.md",
+        "needle": "P1: explicit exact certificate extraction",
+        "finding": "Use finite exact block rates rather than try to reprove the stationary spectral endpoint."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceMass.lean",
+        "needle": "theorem sum_digitPacket_mass",
+        "finding": "Conserved actual ordered digit positions including multiplicity."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceMassStrict.lean",
+        "needle": "noncomputable def forwardCounts",
+        "finding": "Use existing complete retained row matrix."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrencePhysicalBudget.lean",
+        "needle": "theorem deficit_pos_iff",
+        "finding": "Exact positive omitted digit occurrence gives genuine mass deficit; do not infer loss from arbitrary truncation."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/QuantifierInterface.lean",
+        "needle": "theorem hereditarilyProductive_of_nullStrict",
+        "finding": "Existing null strict mass implication is forward; new finite rate converse has explicit reachability and positive mass."
+      }
+    ],
+    "archives": [
+      {
+        "path": "docs/best-peres-2026-12-11-audit.md",
+        "needle": "Native formal correspondence backlog",
+        "finding": "External pinned tagged metric uses ordered common sublists of letter and physical start tags; no imported axiom or shared-toolchain proof asserted."
+      },
+      {
+        "path": "docs/side-notes-ledger.md",
+        "needle": "Raw literal degree-three layer bound to the canonical determinant sector",
+        "finding": "Independent ordered leading-defect scope is not closed by this overlap rate."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Independent human review is a final validation gate, not a research-progress gate.",
+        "finding": "Archived source replay is separate from canonical claim promotion."
+      },
+      {
+        "path": "docs/ledger-index.md",
+        "needle": "| AllSeedOverlapProductivity | Open conjectural gate",
+        "finding": "Do not promote universal claim with a conditional certificate."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "proof/PscVerif/PscVerif/PhysicalMass.lean",
+        "needle": "def action",
+        "finding": "Use row-parent/column-child action, keep positive-edge reachability direction exact."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/BHBoundedFactors.lean",
+        "needle": "theorem seedPackets_closed",
+        "finding": "Future global literal seed mass composition uses actual packet closure; not inferred from arbitrary finite subset."
+      },
+      {
+        "path": "docs/p1-overlap-seed-growth-bridge-2026-09-17.md",
+        "needle": "Path–occurrence multiplicity lemma",
+        "finding": "Existing native whole-word growth dictionary is the next binding after row-level rate."
+      }
+    ]
+  },
+  "reuse": "Native physicalLength, OccurrenceMass.sum_digitPacket_mass, OccurrenceMassStrict.forwardCounts, OccurrencePhysicalBudget.transpose_budget and deficit_pos_iff, PhysicalMass.action, exact finite reachability. Native tagged list is List.ofFn over physical start at proper-prefix index.",
+  "missing_lemma": "A strictly ordered tagged list intersection is a longest common sublist; every loss-reachable finite strict row has common block length D and rational q in (0,1), giving normalized row mass ≤ q^(k/D) times starting mass. Then still need exact whole-word strict occurrence sum equals unmatched top length and source-bound #709 index/cross-toolchain LCS composition; do not claim global result until those are proved.",
+  "negative_controls": "Reject duplicate-start or unordered tags, label-only equality, missing positive strict child, zero-mass boundary escape, closed nonproductive SCC, arbitrary carrier, and universal rates. Preserve finite carrier and actual ordered digit multiplicity.",
+  "acceptance": "Exact-head independent pinned Lean replay, fixed named standard-only receipt set, full route preflight and applicable CI. Archive candidate until successful.",
+  "status_boundary": "Conditional finite strict-row rate and literal ordered-tag metric only; no unconditional PSC, all-source productivity, external axiom discharge, C4 or nonstationary closure.",
+  "parallel_review": "Main contains merged #708 at ea7f090a. #709 at 41da23f3 is separate source-verified conditional forward adapter awaiting full CI; #706 and #690 separate branches. This new archive does not modify any of those branches or main proof-bank sources.",
+  "scope": [
+    "archive/2026-12-11/best-peres-reverse-quantitative/"
+  ]
+}
