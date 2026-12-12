@@ -1,5 +1,7 @@
 # Proof ladder
 
+**2026-12-12 — External stationary PSC theorem.** [Liu–Liu / PaperLib closure and source correspondence](psc-external-closure-2026-12-12.md) records the December 9 standard-axiom-only theorem for arbitrary finite irreducible Pisot substitutions (symbolic shift and positive Perron-length suspension, including nonunits). The classical spectral assertion is accepted as an external theorem for project progression; the separate native constructive obligations and independent human validation retain their exact statuses. The December 11 Best–Peres audit and older priority snapshots are historical where superseded. No assertion of native proof-bank closure, arbitrary-source witnesses, C4, or nonstationary generalization.
+
 **2026-12-11 external proof-candidate and native transfer decision.** [Best–Peres independent source replay and formal correspondence audit](best-peres-2026-12-11-audit.md): both external endpoint types and the five/four declared literature dependencies passed pinned Lean replay; the quantitative estimate supplies, conditionally, common fraction tending to one for every literal swap seed and can use our existing occurrence/density equivalence. Native graph/Lean binding, governed promotion and independent human validation remain separate. The ladder below is our independent constructive/native route, not the only route to the stationary external spectral result. **2026-12-08 current C4 decision (supersedes older nonunit debt lists).** At main `91b65d79104e767d679caa5231a8b85536ae06d9` (#703), the [archived direct nonunit rank-two exclusion](../archive/2026-12-08/c4-nonunit-exclusion/README.md) proves `not_rankTwo_of_nonunit` and `rankTwo_absDet_eq_one` at explicit actual ternary PisotData, bijective inflation, expansion, placed primitivity, irreducible literal rational incidence and ordinary-hull rank hypotheses. This is local archived Lean evidence, not governed promotion or universal C4/PSC. Unit rank two, higher rank, general realization and arbitrary-failure extraction remain. See the [full current endpoint audit and continuation](c4-unit-frontier-and-endpoint-audit-2026-12-08.md) and [repository-first preflight policy](research-route-preflight.md). Retain historical failed/pending receipts and dated plans; do not read them as current mathematical debt.
 
 ## November 14 priority: existence of a BH escape
@@ -45,7 +47,7 @@ unbounded X-carrier, or the non-unit realization bridge. The accepted
 Class-C lower-cone frontier is below plus `2n>=5d+8` /
 minus `2n>=5d+16` (for `d>=6`), with `n>=3d` already covered.
 Class B retains open low/high residue and `l<4` regions. Universal
-A1′ #138, BH #139, seedwise productivity #84, G1b-2 and PSC remain open;
+The prior snapshot leaves A1′ #138, BH #139, seedwise productivity #84, G1b-2 and the native PSC route open;
 independent human review remains final validation debt.
 
 
@@ -64,7 +66,7 @@ all-level word-length bounds `2(3a+8)^6` and `2(3a+5)^8` respectively.
 The absence of a uniform spectral contraction margin is compatible with
 these uniform hitting-depth bounds. Neither fact settles the universal
 problem. This is a scoped derived corollary, with independent human review
-pending; universal #138/#139/#84, G1 and PSC remain open. Continue the
+pending; universal #138/#139/#84 and G1 remain open as native gates. Continue the
 remaining A/C coverage from the live roadmap, without reopening class D.
 
 `ClassDFiniteBPA` now records this specialization in the generated ledger,
@@ -224,7 +226,7 @@ and a native complete-minus-residual receipt; its assembly with the existing
 wedge theorem covers the PIP minus branch. This plus session inspected that
 receipt and its source/evidence hashes, without executing or importing the
 minus proof. Both scoped contributions retain their full Pixi/CI integration
-gates. Universal #139/#84 and general PSC remain separate and open.
+gates. Universal native #139/#84 remain separate and open.
 
 Mechanically sufficient scoped results are project-accepted for progression;
 independent human review remains final validation and is not being claimed.

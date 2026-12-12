@@ -1,0 +1,163 @@
+name: External stationary PSC source audit
+on:
+  push:
+    branches: [research/psc-external-closure-status-20261212]
+  pull_request:
+    paths:
+      - '.github/workflows/psc-external-closure-source-audit.yml'
+      - 'archive/2026-12-12/paperlib-stationary-psc/**'
+      - 'docs/psc-external-closure-2026-12-12.md'
+      - 'docs/psc-external-closure-2026-12-12.json'
+      - 'docs/route-preflights/psc-external-closure-2026-12-12.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  consultation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Full pinned tree consultation
+        env:
+          BASE: 94dc02f32a1268225918cd297a7c5c969485b237
+        run: |
+          set -euo pipefail
+          python3 tools/route_preflight.py scan --base "$BASE" 'Pisot substitution conjecture' 'pure discrete spectrum' 'Best–Peres' 'BestPeresEstimate' 'PDSImpliesG1' 'PDSImpliesSeedwiseTermination' 'FormalProductivity' 'PSC' 'PaperLib' 'Liu'
+  source-pins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-papers
+          ref: c563da3cfb34c6d5f92a43ef54308b0029b3ff4e
+          persist-credentials: false
+      - name: Verify source object pins (not a Lean replay)
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = c563da3cfb34c6d5f92a43ef54308b0029b3ff4e
+          test -z "$(git status --porcelain)"
+          test "$(git rev-parse HEAD:lean-toolchain)" = 00f848359b1cdaf7c12cd6b7acc5b4364752e154
+          test "$(git rev-parse HEAD:lake-manifest.json)" = e479ef2b019d18bfda3b7efaea7d97f769c189a6
+          dir=PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution
+          test "$(git rev-parse HEAD:$dir/Basic.lean)" = 956e56d9dbbd043e61ed773681c84038f11cd9b1
+          test "$(git rev-parse HEAD:$dir/PureDiscreteSpectrum.lean)" = c3d189891f6296b4471dbbde624af84b22674f46
+          test "$(git rev-parse HEAD:$dir/PureDiscreteSpectrum/Target.lean)" = f4b238bcc96955838a53f77f812714b3fd819590
+          echo "PAPERLIB_SOURCE_PINS_VERIFIED (source identity only)"
+  import-replay:
+    needs: [consultation, source-pins]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: psc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-papers
+          ref: c563da3cfb34c6d5f92a43ef54308b0029b3ff4e
+          path: paperlib
+          persist-credentials: false
+      - name: Install isolated pinned Lean and build PaperLib import closure from source
+        working-directory: paperlib
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          RAYON_NUM_THREADS: 2
+        run: |
+          set -euo pipefail
+          test "$(git -C ../psc rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git -C ../psc status --porcelain)"
+          test "$(git rev-parse HEAD)" = c563da3cfb34c6d5f92a43ef54308b0029b3ff4e
+          test "$(git rev-parse HEAD:lean-toolchain)" = 00f848359b1cdaf7c12cd6b7acc5b4364752e154
+          test "$(git rev-parse HEAD:lake-manifest.json)" = e479ef2b019d18bfda3b7efaea7d97f769c189a6
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.36.0
+          test -z "$(git ls-files '*.olean' '*.ilean')"
+          test -z "$(git status --porcelain)"
+          tmp="$(mktemp -d)"
+          curl --retry 5 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/download/v4.2.4/elan-x86_64-unknown-linux-gnu.tar.gz -o "$tmp/elan.tar.gz"
+          echo "42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63  $tmp/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$tmp/elan.tar.gz" -C "$tmp"
+          "$tmp/elan-init" -y --no-modify-path --default-toolchain none
+          rm -rf "$tmp"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          for key in ${!LEAN_@} ${!LAKE_@} ${!MATHLIB_CACHE_@}; do unset "$key"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          pin="$(cat lean-toolchain)"
+          elan toolchain install "$pin"
+          elan run "$pin" lean --version
+          elan run "$pin" lake --no-cache env true
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          root = pathlib.Path('.')
+          for p in json.loads((root / 'lake-manifest.json').read_text())['packages']:
+              checkout = root / '.lake/packages' / p['name'].strip('«»')
+              got = subprocess.check_output(['git','-C',str(checkout),'rev-parse','HEAD'],text=True).strip()
+              assert got == p['rev'], (p['name'],got,p['rev'])
+              assert not subprocess.check_output(['git','-C',str(checkout),'status','--porcelain','--untracked-files=no'],text=True), p['name']
+          print('PAPERLIB_DEPENDENCY_PINS_VERIFIED')
+          PY
+          # Fetch Mathlib dependency artifacts only. Do not fetch PaperLib cache.
+          elan run "$pin" lake --no-cache exe mathlib/cache get
+          test ! -d .lake/build/lib/lean/PaperLib
+          elan run "$pin" lake --no-cache --wfail build PaperLib.Dynamics.SymbolicDynamics.PisotSubstitution.PureDiscreteSpectrum
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Rebuild actual PSC word/incidence source and compile import adapter
+        working-directory: paperlib
+        run: |
+          set -euo pipefail
+          for key in ${!LEAN_@} ${!LAKE_@} ${!MATHLIB_CACHE_@}; do unset "$key"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          pin="$(cat lean-toolchain)"
+          mkdir -p PscVerif .lake/build/lib/lean/PscVerif
+          for file in Binomial Incidence; do
+            cp "../psc/proof/PscVerif/PscVerif/$file.lean" "PscVerif/$file.lean"
+            cmp "PscVerif/$file.lean" "../psc/proof/PscVerif/PscVerif/$file.lean"
+            elan run "$pin" lake --no-cache env lean -DwarningAsError=true -o ".lake/build/lib/lean/PscVerif/$file.olean" "PscVerif/$file.lean"
+          done
+          cp ../psc/archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean .
+          test -z "$(grep -nE '^\s*(axiom|opaque)\s|\b(sorry|admit|sorryAx|native_decide)\b' PaperLibStationaryPSC.lean || true)"
+          elan run "$pin" lake --no-cache env lean -DwarningAsError=true PaperLibStationaryPSC.lean 2>&1 | tee "$RUNNER_TEMP/paperlib-psc-receipts.txt"
+          python3 - "$RUNNER_TEMP/paperlib-psc-receipts.txt" <<'PY'
+          import pathlib, re, sys
+          expected = {
+              'PaperLib.SymbolicDynamics.Substitution.pisotSubstitutionConjecture',
+              'PaperLib.SymbolicDynamics.Substitution.pisotSubstitutionConjectureFor',
+              'PaperLib.SymbolicDynamics.Substitution.hasPureDiscreteSpectrum_of_isIrreduciblePisot',
+              'PaperLib.SymbolicDynamics.Substitution.pisotSubstitution_shift_and_suspension',
+              'PaperLib.Pisot.Native.native_irreducible_pisot',
+              'Psc.ExternalStationary.stationary_symbolic',
+              'Psc.ExternalStationary.row_incidence_agrees',
+              'Psc.ExternalStationary.column_incidence_agrees',
+              'Psc.ExternalStationary.charpoly_agrees',
+              'Psc.ExternalStationary.substitute_agrees',
+              'Psc.ExternalStationary.iterate_agrees',
+              'Psc.ExternalStationary.legal_word_agrees',
+              'Psc.ExternalStationary.perron_length_agrees',
+              'Psc.ExternalStationary.stationary_psc_incidence',
+              'Psc.ExternalStationary.orientation_control',
+          }
+          t = pathlib.Path(sys.argv[1]).read_text()
+          source = pathlib.Path('PaperLibStationaryPSC.lean').read_text()
+          requested = re.findall(r'^#print axioms ([\w.]+)$', source, re.M)
+          assert len(requested) == len(expected) == 15 and set(requested) == expected
+          actual = {}
+          for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", t, re.S):
+              assert name not in actual, name
+              actual[name] = {x.strip() for x in body.split(',') if x.strip()}
+          for name in re.findall(r"'([^']+)' does not depend on any axioms", t):
+              assert name not in actual, name
+              actual[name] = set()
+          assert set(actual) == expected, (expected-set(actual),set(actual)-expected)
+          assert all(v <= {'propext','Classical.choice','Quot.sound'} for v in actual.values()), actual
+          print('PAPERLIB_PSC_STANDARD_ONLY_RECEIPTS', len(actual))
+          PY
+          rm -r PscVerif PaperLibStationaryPSC.lean
+          test -z "$(git status --porcelain)"
+          test -z "$(git -C ../psc status --porcelain)"
