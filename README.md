@@ -1,5 +1,7 @@
 # Pisot Substitution Conjecture Research
 
+**Successor research programmes:** [Repository name and open-question register](docs/psc-successor-repository-register-2026-12-12.md) — six programmes, existing repository ownership, proposed names, mathematical scope and extraction gates (no new claim promotion).
+
 **Live obligations:** [Post-stationary obligation register](docs/psc-post-stationary-obligations-2026-12-12.md) — prioritized P0 native correspondence/backward transfer, P1 constructive certificates and effective bounds, P2 independent structure and nonstationary generalization.
 
 **December 12 — classical stationary PSC: externally machine-verified theorem.** [Liu–Liu / PaperLib source and proof-status audit](docs/psc-external-closure-2026-12-12.md) records the general result integrated on December 9 (standard Lean axioms only, six-kernel verification reported by PaperLib maintainers). All finite alphabet sizes and nonunit determinants are included. The project now emphasizes constructive witnesses, effective bounds, source-bound correspondence, independent algebraic/geometric structure and the nonstationary S-adic frontier. [Best–Peres](docs/best-peres-2026-12-11-audit.md) remains a separate quantitative route with five/four external literature inputs; the merged [native conditional adapter](archive/2026-12-11/best-peres-native-transfer/README.md) preserves its explicit estimate premise.

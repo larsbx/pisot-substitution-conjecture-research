@@ -27,9 +27,9 @@ import sys
 HISTORICAL_BASE = "ce761cb9b32f8fd6905454a1efb5386447e1e75e"
 MERGED_BASE = "17a355f2ecebfda199a3eb16ef2b087bab74bec9"
 # Actual main inspected immediately before this compatibility repair. Imported
-# native predecessors are bound to the accepted tree after #728 (including
-# concurrent packet-premise reflection); only Cyclicity is replaced below.
-BASE = "23b5101ca5f90628f5a59f67796b03cf3bb764ac"
+# native predecessors are bound to the accepted tree after #720 (including concurrent #729, #728 and #715
+# changes); only Cyclicity is replaced below.
+BASE = "531c2f66e81d8fccd20367d8e99cb30d5f98ca43"
 CYCLICITY = "proof/PscVerif/PscVerif/Cyclicity.lean"
 HISTORICAL_CYCLICITY = "de96945a8f40ecf2d0b47f9dfbc1775e5e701324"
 MERGED_CYCLICITY = "a5e8f6577b58cc1ac9fbc051a39409491501b5e2"
