@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
+  "target": "#46 P1.2: exact ordered interior cuts, address and affine-defect metadata joined to native finite ordered renewal graph.",
+  "disposition": "extend",
+  "decision": "Extend the exact #718 literal transcript and #721 proof-bearing ordered row projection; reuse the native occurrence address and affine residual lemmas rather than construct a new graph.",
+  "reuse": "OccurrenceAddress.locate_prefix and locate_complete, OccurrenceTransport.residual_inflate, Descendants.zero_return_iff, #721 exact native carrier equality, #718 transcript oracle.",
+  "missing_lemma": "Proof-bearing joined projection of exact state metadata and complete ordered interior cuts, including literal owner, source indices and digits, signed defect and affine cancellation. Full strict JSON schema, source execution, effective scalability and field/mass remain.",
+  "negative_controls": "Three independent exact oracle cases including nonunit and nonproductive identity; 16 forged cut/metadata transcripts; two further graph-only corruptions in joined replay.",
+  "acceptance": "21 named new standard-only recursive receipts plus 18 pinned ordered-graph receipts in hosted replay; 3 positive and 16 negative cut cases; 3 positive and 18 negative joined cases. 14 exact native source pins; no full fresh local dependency build claimed. Require exact-head CI and accepted upstream projections before credit.",
+  "status_boundary": "Exact finite supplied literal ternary swap-seed carrier projection only; no general producer acceptance, arbitrary-carrier theorem, full strict JSON schema or universal effective bound.",
+  "parallel_review": "Main includes merged #717 and #722 G1 replay repair; no reached native source blobs changed relative to the original consultation. #718 exporter, #721 ordered graph reflection, #719 field and #720 quantitative binding are separate pending candidates. Pin and reuse #718 and #721 sources; do not mutate their branches. Targeted relevant source and archived route crosswalk plus tracked-tree inventory inspected; exhaustive content scan of partial clone limited by storage. Pure internal extension, not novel literature claim.",
+  "search_terms": [
+    "OccurrenceTransport",
+    "locate_prefix",
+    "zero_return_iff",
+    "cutPositions",
+    "prefix_defect",
+    "renewal certificate",
+    "bpaStatesNC"
+  ],
+  "scope": [
+    "archive/2026-12-13/renewal-cut-reflection/",
+    ".github/workflows/renewal-cut-reflection.yml",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Exact finite carrier and effective witness depth retained in #46."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceTransport.lean",
+        "needle": "theorem residual_inflate",
+        "finding": "Native integral affine transport of marked literal residual."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceAddress.lean",
+        "needle": "theorem locate_prefix",
+        "finding": "Recover actual source and within-image digit."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Descendants.lean",
+        "needle": "theorem zero_return_iff",
+        "finding": "Native zero-return boundary correspondence."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/README.md",
+        "needle": "37 named standard-only",
+        "finding": "Independent source-bound existential G1 transfer and separate full hosted gate."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Mojo is the default and canonical implementation language",
+        "finding": "Keep actual Mojo producer unchanged; Lean is deductive checker and Python only independent fixture oracle."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Exact base and scoped paths."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/renewal_address.mojo",
+        "needle": "def certified_renewal_cut_from_state",
+        "finding": "Canonical marked interior cut computation."
+      },
+      {
+        "path": "kernel/psc/renewal.mojo",
+        "needle": "def strict_first_return_word",
+        "finding": "Canonical literal renewal row; do not replace producer."
+      }
+    ]
+  }
+}
