@@ -1,6 +1,6 @@
 {
   "scope": "Successor to exact-head PaperLib 4.36 runs 49096136013, 49121112306 and 49159017461; 37-receipt exact-head replay remains required",
-  "actual_main_base": "26866bd23536d7214fe62707cd2fa851d2b0c400",
+  "actual_main_base": "8166b10e3991ffb10d02771dc6ae1518e61af01f",
   "failed_run_head": "866aa58b91a2b2db1c7e3c5633c982be87387505",
   "failed_run": 49096136013,
   "failed_job": 151023445683,

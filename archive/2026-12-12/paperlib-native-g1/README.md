@@ -40,3 +40,17 @@ The scoped correction adds the same explicit `Fin.reduceEq` and `reduceIte` redu
 [Exact-head run 49159017461](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49159017461/job/151223238365) again rebuilt all 7,643 pinned PaperLib jobs and passed the independent native-geometry job.  Its cross-source job also verified the compatibility source pin and controls and freshly compiled fifteen native predecessors, but the explicit `simp` arguments still left the same closed numeral equalities (`0 = 2`, `1 = 2`, `2 = 0`) inside `if` expressions in `wedge2_transpose_mul_mul`.  The retained [exact module log](lean436-second-conditional-reduction-failure-49159017461.log.gz) records the nine resulting non-polynomial goals.  The intermediate-correspondence replay failed at the identical source point; no downstream endpoint receipt was reached.
 
 The successor changes only this proof tactic from simplification to `norm_num` on the already closed `Fin 3` cases before `ring`.  The public lookup definitions, theorem statement, and every mathematical hypothesis remain unchanged.  The repair is reconciled with current main after #718 and all source pins, proof-bank output and dependent source plans must be regenerated.  Native compilation remains only a preflight: acceptance still requires the actual Lean 4.36 source-bound replay with all 37 named standard-only receipts on one reviewed exact head.
+
+### Current-main reconciliation after #731
+
+Main advanced to `8166b10e3991ffb10d02771dc6ae1518e61af01f`
+through the separately accepted higher-Laurent-moment work in #731.  Preserve
+that complete source, proof-bank and evidence history.  Rebind every unchanged
+native predecessor to this exact main; the only native source exception remains
+the named Cyclicity compatibility repair above.  The intermediate replay's G1
+helper pin is refreshed to the actual reconciled candidate blob
+`802b54ad96a534b87243c7d86da2a274c73574e8`, correcting exact-head failure
+49171308031; none of its 23 theorem endpoints changes.  The append-only ledger
+keeps both #731's entries and all historical failed G1 receipts.  Fresh review,
+route preflight, the actual Lean 4.36 37-receipt replay and every applicable
+exact-head job remain mandatory before acceptance or issue-status changes.

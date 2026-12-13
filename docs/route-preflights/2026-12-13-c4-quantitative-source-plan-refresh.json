@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "26866bd23536d7214fe62707cd2fa851d2b0c400",
+  "base": "8166b10e3991ffb10d02771dc6ae1518e61af01f",
   "disposition": "extend",
   "target": "Refresh the existing C4 quantitative source-closure plan after the native G1 Cyclicity normalization change, without altering the conditional quantitative theorem.",
   "decision": "Re-pin only the exact source base and regenerate source-plan provenance at the intermediate G1 repair commit; preserve all candidate sources, explicit SwapBound premise, receipts and negative controls.",

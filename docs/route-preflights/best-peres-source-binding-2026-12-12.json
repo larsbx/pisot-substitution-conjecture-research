@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "26866bd23536d7214fe62707cd2fa851d2b0c400",
+  "base": "8166b10e3991ffb10d02771dc6ae1518e61af01f",
   "target": "Close exact upstream metric-to-native SwapBound and integral packet termination correspondence for P0.5, retaining source literature boundary.",
   "disposition": "extend",
   "decision": "Reuse exact archived ordered-tag declarations and the literal balanced-packet consumer; separate original-source Lean 4.24 projection from native Lean 4.34 adapter. No canonical theorem promotion.",
