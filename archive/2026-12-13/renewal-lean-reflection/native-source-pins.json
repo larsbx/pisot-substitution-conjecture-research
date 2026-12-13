@@ -1,5 +1,5 @@
 {
-  "base": "65dad75a16c671f50be65e17d4c394611da0d524",
+  "base": "531c2f66e81d8fccd20367d8e99cb30d5f98ca43",
   "modules": {
     "PscVerif.Binomial": {
       "git_blob": "28d582a281cb804291c572c006074e1c9a0dd205",
