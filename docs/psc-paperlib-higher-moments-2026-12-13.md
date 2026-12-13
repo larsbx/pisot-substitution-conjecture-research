@@ -1,0 +1,179 @@
+# Laurent higher moments and strict-carrier growth
+
+**Status:** candidate, not yet accepted Lean correspondence or claim-governance promotion.
+
+## Repository and literature stop/go
+
+At main `da0b8fabd0f3655d2ddf92acd2fca9fb1052ef9d`, #729 has been
+externally merged but the dedicated 4.36 source replay was queued at
+inspection. Keep its first-moment result and verification status separate.
+
+- [Liu–Liu final manuscript source](https://github.com/smilexiaoyu/pisot-substitution-paper/blob/df590834239dcfa8c9e170946674a1c7f51c48e6/main.tex):
+  positioned Laurent chains, closed paths, fraction-field comparison.
+- [PaperLib pinned finite comparison](https://github.com/google-deepmind/formal-papers/blob/c563da3cfb34c6d5f92a43ef54308b0029b3ff4e/PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativeFiniteComparison.lean)
+  and [fast cycle of disjoint parents](https://github.com/google-deepmind/formal-papers/blob/c563da3cfb34c6d5f92a43ef54308b0029b3ff4e/PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativeFast.lean):
+  actual occurrence lists and positive parent overlap, not any abstract cyclic graph.
+- [Native K3](../proof/PscVerif/PscVerif/Intertwiner3.lean),
+  [K4](../proof/PscVerif/PscVerif/Defect4.lean) and [K5](../proof/PscVerif/PscVerif/Defect5.lean):
+  use the exact scattered-word counts, and the collision corrections in
+  native infiltration identities. A commutative prefix population cannot
+  encode the entire noncommuting tensor.
+- [Native strict cut-pair exclusion](../proof/PscVerif/PscVerif/StrictSystemCore.lean):
+  a cut pair in a complete closed strict system has no aligned literal
+  equal-letter witness, even after arbitrary iterations.
+- [Best–Peres separate audit](best-peres-2026-12-11-audit.md): no transfer of
+  PaperLib coefficient-norm comparison into an unproved explicit exponent.
+
+Decision: proceed with finite-degree symmetric prefix projections and a
+strict-system-to-fast-cycle obstruction. The route is distinct from the
+full native G1 geometry, spectrum, arbitrary recurrent carrier extraction,
+and the independent Best–Peres estimate. See the
+[pinned consultation](route-preflights/2026-12-13-paperlib-higher-moments.json).
+
+## The higher-degree identity
+
+For prefix labels $a_1,\ldots,a_r$, define the falling coordinate weight
+at an integral vector $x$ by
+$$
+P_{a_1\ldots a_r}(x)=
+\prod_{j=1}^r\left(x_{a_j}-\#\{i<j:a_i=a_j\}\right).
+$$
+This product counts assignments of distinct prefix occurrences to the
+labelled slots. For example the repeated prefix $aa$ has weight
+$x_a(x_a-1)$, not $x_a^2$ or $\binom{x_a}{2}$. Its two permutations
+count the same ordered word with multiplicity two.
+
+Let $C(w)=\mathrm{wordChain}(0,w)$ be the actual PaperLib chain of a
+positive word at the common origin. Use PaperLib's actual additive
+`edgeScore` on a positioned edge $(x,b)$ with weight
+$\mathbf 1_{b=e}P_{a_1\ldots a_r}(x)$.
+For $r=2,3,4$, the source bridge proves
+$$
+F_{a_1\ldots a_r,e}(C(w))=
+\sum_{\pi\in S_r}N_{a_{\pi(1)}\ldots a_{\pi(r)}e}(w),
+$$
+where $N$ is the existing native scattered-subword counter
+`n3`, `n4`, or `n5`. On the actual signed chain difference this gives the
+same permutation sum of native $K_3,K_4,K_5$ coefficients. This is full
+prefix symmetrization for every choice of ternary labels, with repeated
+permutations retained, not just single-coordinate power moments.
+
+The native count proof inserts the first letter: a new prefix assignment
+uses that occurrence in exactly one eligible labelled slot. This is the
+discrete step identity for the falling coordinate polynomial. The
+positioned-edge proof appends a last letter, using `wordChain_append`,
+additivity of `edgeScore`, and the native count identity at its actual
+prefix vector. The pair formula follows by subtraction before norm
+measurement. For a common zero origin, every substitution iterate is
+bound to the original native word substitution. Under the existing
+lower-degree equivalence hypotheses `Equiv2`, `Equiv3`, and `Equiv4`,
+the actual native tensor push-forward identities `k3_subst`, `k4_subst`
+and `k5_subst` then give the projected action. There is no new claim
+of an autonomous operator on the projected space, nor a claim of full
+ordered tensor recovery or arbitrary translated-origin equivalence.
+
+### Why it is useful and what the projection forgets
+
+A nonzero projected moment certifies a nonzero full Laurent chain even if
+all degree-two moments vanish. The actual native Thue–Morse calibration
+pairs of lengths 4, 8 and 16 have projected higher defects −2, 12 and −192
+at the repeated prefix 0 and final label 1. They are not Pisot examples.
+An arbitrary tensor antisymmetric in the first two slots can have a zero
+degree-three projection while remaining nonzero. The formal control uses
+an abstract alternating tensor; it is not claimed to be a realizable
+leading defect. The independent computation also checks the lower-degree
+agreement of the literal calibration pairs.
+
+## Quantitative strict-system obstruction
+
+The canonical `StrictSystem s C` is finite, nonempty, noncoincident,
+irreducible and closed under **every actual ordered child**. A recurrent
+subgraph with outgoing occurrences or omitted children is not such a system.
+
+A strict system supplies an actual cut pair `(i,j)`. At each depth, a
+common positioned descendant for the two parent letters at origin zero
+would supply equal-label split witnesses and equal prefix populations.
+By native `StrictSystem.not_witness` this is impossible. Positive
+Perron lengths make their common-origin parent overlap positive. Therefore
+PaperLib's actual `fast_cycle_of_disjoint_parents` produces a nonzero closed
+chain $D$ and $c>0$ with
+$$
+c\beta^n\leq\|A^nD\|_1\quad(n\geq0).
+$$
+
+Now fix any nonzero closed chain $C_0$. At irreducible Pisot incidence and
+positive Perron lengths, the actual upstream fraction-field independence
+and finite-span comparison give a fixed $K>0$ satisfying
+$$
+\|A^nD\|_1\leq K\|A^nC_0\|_1.
+$$
+Combining the inequalities gives $\|A^nC_0\|_1/\beta^n\geq c/K>0$.
+This is the quantitative obstruction for **every specified nonzero
+closed chain**, not just a low-degree nonzero moment. The constant is
+allowed to depend on the substitution, lengths and reference chain;
+no algorithm for that constant or uniform cross-substitution estimate is
+asserted.
+
+With a balanced literal pair and a nonzero projected native $K_3,K_4$
+or $K_5$, the moment correspondence certifies that its signed chain is
+nonzero; the literal boundary theorem certifies it is closed. The
+obstruction specializes directly to those pairs. Conversely, any supplied
+nonzero closed chain with normalized Laurent mass tending to zero rules out
+the complete strict system by the positive lower bound. A distinct
+composition file consumes the exact pinned extracted positive-rank
+PaperLib small-cycle theorem (the #717 parcel, required to be verified in this gate as a
+separate upstream step) to discharge this hypothesis for primitive,
+irreducible ternary Pisot data and a positive Perron row. This does not
+invoke either stationary spectral endpoint or the G1 result, and does not
+supply arbitrary failure-to-carrier extraction, least hitting times, finite
+renewal enumeration, higher-degree ordered sector classification, or an
+independent nonstationary theorem.
+
+## Source and verification
+
+The isolated archive contains:
+
+- `HigherPrefixCounts.lean`: 28 native arithmetic/projection/control endpoints.
+- `HigherMomentCorrespondence.lean`: 13 actual Laurent-chain correspondences.
+- `LiteralRecurrentExclusion.lean`: eight literal cut-pair and growth endpoints.
+- `MomentStrictTransfer.lean`: six nonzero-projection and strict-growth bindings.
+- `StationaryStrictExclusion.lean`: one final composition, explicitly dependent
+  on the five separately audited positive-rank small-cycle declarations.
+
+The new gate expects 56 new and 11 reused declaration-keyed standard-only
+recursive axiom receipts, building 20 canonical native predecessor
+modules under pinned Lean 4.36.0 from actual source. The separate native
+4.34 job replays the 28 native endpoints from the actual canonical closure.
+Neither #729's proof declarations nor #717's native G1 final theorem is
+imported. The prior word-chain subtraction expression is pinned and
+used as written, without loading the pending #729 proof object.
+
+No issue or canonical proof-bank status changes are entailed by merely
+committing this source. Fresh exact-head workflows and all applicable
+checks are required. Independent human validation remains pending.
+
+### Available local evidence
+
+- Exact-base whole-tree consultation, source pins (six PSC parcels, 21
+  upstream files including toolchain and manifest), 20 transitive native
+  modules, mutation controls, Python and YAML syntax passed.
+- Independent integer calibration checks every word of length at most five
+  over three letters: 9,828 degree-three, 29,484 degree-four, and 88,452
+  degree-five projected moments. The Thue–Morse strict-system and a
+  deliberately incomplete carrier provide controls outside the assumed
+  Pisot/closed scope. Bounded checks are not proofs.
+- A narrow independent Lean 4.34 diagnostic compiled 25 arithmetic and
+  projection endpoints with standard-only recursive receipts, extracting the
+  actual needed native count declarations and append lemmas from the pinned
+  tree; the three full native projected substitution endpoints were
+  excluded from this diagnostic, not assumed or admitted. The first
+  diagnostic failed at two equality-case normalizations, the second at
+  a missing isolated Fin Fintype import; their selected exact failures
+  and digests and the third diagnostic log are preserved in the archive.
+  The third diagnostic header had a deprecation warning; the actual
+  candidate uses its existing canonical imports instead. A few style
+  linters are scoped off in the repeated finite polynomial case proofs,
+  not Lean kernel/axiom checks or the receipt policy.
+- Complete canonical local rebuild was still in progress; no Lean 4.36.0
+  installation with its fresh dependency closure was available locally.
+  The dedicated hosted gate is required for actual acceptance.

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "base": "da0b8fabd0f3655d2ddf92acd2fca9fb1052ef9d",
+  "disposition": "extend",
+  "target": "Prove exact symmetric higher-prefix moment projections of the actual Laurent word chains through native degrees three, four and five, and derive a strict carrier obstruction by actual cycle comparison.",
+  "decision": "Extend the #729 exact chain expression without assuming its unaccepted proof receipts. Work through symmetric prefix sums, with factorial corrections for repeated labels, and use literal cut pairs to get a quantitative obstruction to a small closed cycle.",
+  "reuse": "Use actual native n2/n3/n4/n5, K3/K4/K5 and Equiv2/3/4, StrictSystemCore.not_witness and exists_cutPair, actual PaperLib wordChain, edgeScore, NativeFast and NativeFiniteComparison, and the pinned six-declaration #711 dictionary.",
+  "missing_lemma": "Bind symmetric prefix permutations to falling polynomial moments of actual word chains, derive the native defect projections, and show that any actual strict carrier forces positive normalized chain mass for every nonzero closed chain. Separately compose the pinned small-cycle construction if its independently checked source compiles.",
+  "negative_controls": "Repeated-letter multiplicities and collision corrections, zero-origin and balanced hypotheses, moment projection is not full ordered-tensor equality, strict systems outside Pisot conditions, and a conditional fast-growth conclusion rather than a new PDS assumption.",
+  "acceptance": "Exact-head fresh native 4.34 arithmetic replay and isolated PaperLib 4.36 fresh source build with actual native closures, uniquely named standard-only recursive axiom receipts, controls, route preflight, applicable CI and current-base merge checks.",
+  "status_boundary": "No unverified #729 or #717 acceptance assumed. Explicitly separate native polynomial identities, cross-source correspondence, quantitative fast growth, and the small-cycle-derived exclusion. No arbitrary SCC carrier extraction or nonstationary claim.",
+  "parallel_review": "Main externally merged #729 while its dedicated replay was queued. #717 and #727 source repairs remain under independent replay. #715 documents post-stationary paths; #718/721/723/725/726/728 handle constructive renewal; #719/720 Best–Peres remain separate. No existing Laurent higher-moment bridge located by whole-tree scan.",
+  "search_terms": ["prefixMoment", "K4", "K5", "CycleNormComparison", "not_witness", "small_cycle"],
+  "scope": ["archive/2026-12-13/paperlib-higher-moments/", "docs/psc-paperlib-higher-moments-2026-12-13.md", "docs/side-notes-ledger.md", ".github/workflows/psc-paperlib-higher-moments.yml"],
+  "sources": {
+    "roadmaps": [
+      {"path":"docs/psc-post-stationary-obligations-2026-12-12.md","needle":"| P2.1 |","finding":"Actual literal ordered C4 structure remains beyond the spectral endpoint."},
+      {"path":"docs/psc-post-stationary-obligations-2026-12-12.md","needle":"| P1.3 |","finding":"Independent concentration and wedge structure remain meaningful after stationary closure."}
+    ],
+    "canonical": [
+      {"path":"proof/PscVerif/PscVerif/Intertwiner3.lean","needle":"def K3","finding":"Use actual degree-three scattered counts with lower degree equivalence."},
+      {"path":"proof/PscVerif/PscVerif/Defect4.lean","needle":"theorem n4_append","finding":"Use literal concatenation and collision-corrected shuffle identities for native degree four."},
+      {"path":"proof/PscVerif/PscVerif/Defect5.lean","needle":"theorem n5_append","finding":"Reuse actual degree-five count and lower degree equivalence."},
+      {"path":"proof/PscVerif/PscVerif/StrictSystemCore.lean","needle":"theorem not_witness","finding":"A strict cut pair forbids every equal-label balanced-prefix witness; exact disjoint descendants produce fast growth."}
+    ],
+    "archives": [
+      {"path":"archive/2026-12-13/paperlib-intermediate-correspondence/IntermediateCorrespondence.lean","needle":"def pairChain","finding":"Use the actual shared-origin signed word-chain expression, not a surrogate; its pending receipt is not a premise."},
+      {"path":"archive/2026-12-12/paperlib-native-g1/PaperLibG1SmallCycle.lean","needle":"theorem psc_native_small_cycle","finding":"The isolated small-cycle parcel can discharge the explicit slow-growth premise only after its own actual source replay."},
+      {"path":"archive/2026-12-12/paperlib-native-g1/replay_lean.py","needle":"def audit_receipts","finding":"Reuse recursive declaration-keyed standard-only receipt and source parcel controls."}
+    ],
+    "governance": [
+      {"path":"AGENTS.md","needle":"Never add a project-specific axiom","finding":"Preserve native and external proof environments and claim gates."},
+      {"path":"docs/research-route-preflight.md","needle":"Source anchors must occur in files at the pinned base","finding":"Refresh current-base consultation, not merely old approval."}
+    ],
+    "implementation": [
+      {"path":"docs/mathematical-object-catalogue.md","needle":"kernel/psc/w3.mojo","finding":"No new canonical executable is required; finite direct enumeration is an independent diagnostic only."},
+      {"path":"docs/best-peres-2026-12-11-audit.md","needle":"five/four literature-input boundary","finding":"Laurent cycle comparison is separate from Best–Peres tagged estimates."}
+    ]
+  }
+}
