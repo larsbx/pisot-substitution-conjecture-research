@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "base": "09f55e0b9b943e19afb06bca347f526de7676235",
+  "disposition": "extend",
+  "target": "Uniform literal/greedy beta nonhomeomorphism and symbolic nonconjugacy at every positive parameter, with native recognition and exact suspension comparison.",
+  "decision": "Extend earlier one-step intertwiner screen to a written rank invariant and complete native greedy/root, placed geometry, ER/H3, recognition, H4 and actual legal symbolic suspension chain. No imported recognizability theorem or new spectral premise.",
+  "reuse": "C4ParameterFamilyWords, C4ParameterFamilyPisot, BetaNumeration.renyiMap/renyiExpansion, BD ofSubst legalSeams and flap closure, finrank_BDH1_eq, H4CechDegreeOne pullCech, H4Closure.h4, existing independent Anderson–Putnam oracle and canonical H1 census.",
+  "missing_lemma": "The original missing chain was exact greedy word binding, actual legal eventual flaps and ranks, local unique-marker inverse (including the no-adjacent-final proof), H4 actual comparison, and generic legal-word itinerary/positive-roof suspension. The candidate constructs these; exact fresh source replay and eventual hosted registration remain separate.",
+  "negative_controls": "Non-greedy three-letter comparator at k=1, forged exceptional rank three, illegal/missing legal or eventual flaps, extra transient flap, spurious isolated vertex, omitted incident vertex, empty/nonpositive input and no recognition-free H4 claim.; zero is not a unique placed marker, actual 22/33/44 exclusions with legal 00 positive controls, repeated unmarked parent ambiguity in unrestricted zero tilings, malformed marker offsets and prefixes; exact audit receipt parser refuses missing or nonstandard receipts.",
+  "acceptance": "Exact written hypotheses and source citations, deterministic independent integer/rational graph replay and collared AP cross-check; source-bound Lean 4.34.0-rc2 compilation and recursive #print axioms of each achieved native endpoint; archived source/hosted acceptance/canonical proof bank remain distinct. No uncompiled theorem promotion. Dedicated exact-head hosted candidate replay with 94 compiled modules and 114 distinct standard-only receipts; independent finite checks; local route and proof-bank consistency. No canonical proof-bank promotion.",
+  "status_boundary": "Written theorem and end-to-end archived native Lean candidate for literal/greedy nonhomeomorphism and actual symbolic shift nonconjugacy. Only k≥1 on the final family endpoints. Local source replay is separate from hosted CI and canonical governed proof bank. No general PSC claim, no spectral theorem, no replacement of #706, no independent human review.",
+  "parallel_review": "Initial checkout eef0f08d1beaa096356ecb8c69f4ecb3b5b89603 includes merged #711. Reconciled against 09f55e0b9b943e19afb06bca347f526de7676235 after #712: GitHub changed-file review shows only best-peres contraction archive/kernel/oracle/workflow, its route receipt and additive side-notes ledger, not relevant family, H3 or H4 sources. #690 remains open as CI-only nonunit hull geometry compilation; no competing nonconjugacy issue found. The proof uses existing H4 source without changing #690 or reclassifying its acceptance.",
+  "search_terms": [
+    "nonconjugacy",
+    "non-conjugacy",
+    "word complexity",
+    "β-substitution",
+    "greedy",
+    "01^k2",
+    "eventual range",
+    "finrank_BDH1_eq",
+    "legalSeams",
+    "H4Closure",
+    "pullCech",
+    "H1 census",
+    "inflateH_injective",
+    "UniquePlacedMarker",
+    "LegalSequence",
+    "itineraryHomeomorph",
+    "nextHomeomorph",
+    "unit suspension"
+  ],
+  "scope": [
+    "docs/c4-family-nonconjugacy-2026-12-12.md",
+    "docs/c4-parameter-family-stop-go-2026-11-14.md",
+    "docs/side-notes-ledger.md",
+    "archive/2026-12-12/c4-family-nonconjugacy/",
+    "docs/psc-post-stationary-obligations-2026-12-12.md",
+    "docs/proof-ladder.md",
+    ".github/workflows/c4-family-nonconjugacy.yml"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P2.2 |",
+        "finding": "H4 exact correspondence is independent of the external stationary theorem; explicit recognition premises retained."
+      },
+      {
+        "path": "docs/c4-parameter-family-stop-go-2026-11-14.md",
+        "needle": "These are hand-checked",
+        "finding": "Earlier literal intertwiners ruled out, but not general dynamical conjugacy; the present written argument supplies a cohomological invariant."
+      },
+      {
+        "path": "docs/proof-ladder.md",
+        "needle": "H4Closure.h4_equivariant",
+        "finding": "Existing end-to-end H4 candidate has explicit bijective inflation and separate hosted/governed acceptance."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/BetaNumeration.lean",
+        "needle": "noncomputable def renyiExpansion",
+        "finding": "Use actual Rényi digit and remainder definitions, not a new expansion predicate disconnected from the repository."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/C4ParameterFamilyPisot.lean",
+        "needle": "theorem charpoly_eq",
+        "finding": "The expanding root is bound to the literal incidence polynomial, not an arbitrary polynomial comparator."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+        "needle": "noncomputable def ofSubst",
+        "finding": "The graph presentation uses actual legalSeams of the length substitution."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+        "needle": "theorem finrank_BDH1_eq",
+        "finding": "Connected graph and ER, injective incidence transpose imply the finite-model dimension formula for arbitrary alphabet size."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/C4ParameterFamilyRecognizability.lean",
+        "needle": "theorem inflate_injective_on_tilings",
+        "finding": "Reuse the exact literal parent-marker recovery argument at the common root."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/C4FamilySymbolicLanguage.lean",
+        "needle": "noncomputable def itineraryHomeomorph",
+        "finding": "Generalize literal anchored word completeness and topology to arbitrary finite alphabet with actual placed primitivity."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/C4FamilySymbolicSection.lean",
+        "needle": "theorem physical_injOn",
+        "finding": "Reuse unique half-open physical coordinates; form a compact closed unit quotient, not a half-open homeomorphism."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-05/h4-edge-sums/H4Closure.lean",
+        "needle": "noncomputable def h4 :",
+        "finding": "Existing H4 closure with positive lengths, expansion, primitivity, and actual bijective inflation."
+      },
+      {
+        "path": "archive/2026-12-05/h4-topology/H4CechDegreeOne.lean",
+        "needle": "theorem pullCech_comp",
+        "finding": "Actual Čech functoriality provides homeomorphism invariance without an added axiom."
+      },
+      {
+        "path": "docs/side-notes-ledger.md",
+        "needle": "These hand-checked identities do not establish dynamical nonconjugacy",
+        "finding": "Keep the original negative-screen entry historical; add the rank obstruction as separate written evidence."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Mojo is the default and canonical implementation language",
+        "finding": "Reuse current Mojo H1 kernel. New Python code is an independent symbolic/finite validation oracle only, not production research infrastructure."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Reconcile current base and validate consultation. Preserve archive versus canonical verification."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/h1_census.mojo",
+        "needle": "dim H^1(Omega_sigma; Q) = evrank(M^T) + E(ER) - V(ER) + 1",
+        "finding": "Existing native rank machinery and arbitrary finite alphabet support; no duplicate production graph implementation."
+      },
+      {
+        "path": "oracles/python/h1_census_ap.py",
+        "needle": "Two vertex presentations are computed and must agree",
+        "finding": "Second independent collared Anderson–Putnam cross-check at explicit parameters, not an unbounded proof."
+      },
+      {
+        "path": "tests/test_h1_census_oracle.py",
+        "needle": "def test_published_calibration_values",
+        "finding": "Retain the existing calibration and refusal controls."
+      }
+    ]
+  }
+}

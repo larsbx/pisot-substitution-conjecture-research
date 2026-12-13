@@ -1,0 +1,6 @@
+'Psc.C4FamilyGeometryNonconjugacyH4.greedy_three_geometry_nonhomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Psc.C4FamilyGeometryNonconjugacyH4.greedy_five_geometry_nonhomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

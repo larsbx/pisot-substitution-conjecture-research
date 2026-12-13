@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "updated": "2026-12-12",
+  "baseline": "94dc02f32a1268225918cd297a7c5c969485b237",
+  "stationary": {
+    "status": "imported-external-machine-verified",
+    "source": "google-deepmind/formal-papers@c563da3cfb34c6d5f92a43ef54308b0029b3ff4e",
+    "native_proof_bank": false,
+    "human_validation": "pending"
+  },
+  "obligations": [
+    {
+      "id": "P0.0",
+      "kind": "stationary_spectral_statement",
+      "status": "external_verified",
+      "depends": [],
+      "evidence": "docs/psc-external-closure-2026-12-12.md"
+    },
+    {
+      "id": "P0.1",
+      "kind": "source_replay_and_word_incidence_correspondence",
+      "status": "source_replay_passed_integration_pending",
+      "depends": [
+        "P0.0"
+      ],
+      "pr": 711,
+      "evidence": "docs/psc-external-closure-2026-12-12.json",
+      "replayed_head": "f09108afa55295b4c7337c7e4733fd50f66df693"
+    },
+    {
+      "id": "P0.2",
+      "kind": "native_hull_shift_measure_correspondence",
+      "status": "open",
+      "depends": [
+        "P0.1"
+      ]
+    },
+    {
+      "id": "P0.3",
+      "kind": "native_bpa_termination_and_finiteness_transfer",
+      "status": "open_native",
+      "depends": [
+        "P0.2"
+      ],
+      "issues": [
+        44,
+        84,
+        46
+      ]
+    },
+    {
+      "id": "P0.4",
+      "kind": "formal_potential_overlap_productivity_transfer",
+      "status": "open_native",
+      "depends": [
+        "P0.3"
+      ],
+      "evidence": "docs/formal-productivity-reduction-2026-10-04.md"
+    },
+    {
+      "id": "P0.5",
+      "kind": "independent_best_peres_quantitative_source_correspondence",
+      "status": "partially_verified",
+      "depends": [],
+      "prs": [
+        709,
+        710
+      ]
+    },
+    {
+      "id": "P1.1",
+      "kind": "aligned_and_boundary_hit_uniform_witnesses",
+      "status": "open_constructive",
+      "depends": [],
+      "issues": [
+        138,
+        139
+      ]
+    },
+    {
+      "id": "P1.2",
+      "kind": "renewal_carrier_and_effective_depth",
+      "status": "open_constructive",
+      "depends": [],
+      "issues": [
+        44,
+        46
+      ]
+    },
+    {
+      "id": "P1.3",
+      "kind": "concentration_and_wedge",
+      "status": "open_structure",
+      "depends": [],
+      "issues": [
+        43,
+        85
+      ]
+    },
+    {
+      "id": "P1.4",
+      "kind": "exact_finite_carrier_and_rational_decay_certificates",
+      "status": "open_constructive",
+      "depends": [
+        "P0.5"
+      ],
+      "prs": [
+        709,
+        710
+      ]
+    },
+    {
+      "id": "P1.5",
+      "kind": "independent_family_witnesses",
+      "status": "open_constructive",
+      "depends": [],
+      "issues": [
+        442
+      ],
+      "prs": [
+        706
+      ]
+    },
+    {
+      "id": "P1.6",
+      "kind": "versioned_corpus_export",
+      "status": "open",
+      "depends": [],
+      "issues": [
+        2
+      ]
+    },
+    {
+      "id": "P2.1",
+      "kind": "c4_literal_recurrent_structure",
+      "status": "open_structure",
+      "depends": [],
+      "issues": [
+        461
+      ],
+      "prs": [
+        707
+      ]
+    },
+    {
+      "id": "P2.2",
+      "kind": "h4_hull_cohomology",
+      "status": "open_correspondence",
+      "depends": [],
+      "prs": [
+        690
+      ]
+    },
+    {
+      "id": "P2.3",
+      "kind": "independent_loop_gain_and_bprime",
+      "status": "open_structure",
+      "depends": [],
+      "issues": [
+        511,
+        514,
+        151
+      ]
+    },
+    {
+      "id": "P2.4",
+      "kind": "nonstationary_sadic",
+      "status": "open_generalization",
+      "depends": []
+    },
+    {
+      "id": "P2.5",
+      "kind": "human_validation",
+      "status": "pending",
+      "depends": [],
+      "issues": [
+        3
+      ]
+    }
+  ],
+  "proof_bank_native_gates_preserved": true
+}

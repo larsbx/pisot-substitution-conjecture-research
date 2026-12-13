@@ -1,0 +1,31 @@
+SYMBOLIC k=2+n, n>=0 literal legal={00,01,10,11,12,20,21} ER={10,11,20,21} det=2
+SYMBOLIC k=2+n, n>=0 canonical beta legal={00,01,02,10,20} ER={00,10,20} det=2
+k=1 greedy=(2, 0, 1, 0, 2)
+  literal: legal={00,01,10,11,12,20,21} ER={10,11,20,21} V=4 c=1 cycles=1 rank(M)=3 conditional_H1=4
+  canonical beta: legal={00,01,03,10,12,14,20,30,40} ER={00,10,20,30,40} V=6 c=1 cycles=0 rank(M)=5 conditional_H1=5
+k=2 greedy=(2, 2, 2)
+  literal: legal={00,01,10,11,12,20,21} ER={10,11,20,21} V=4 c=1 cycles=1 rank(M)=3 conditional_H1=4
+  canonical beta: legal={00,01,02,10,20} ER={00,10,20} V=4 c=1 cycles=0 rank(M)=3 conditional_H1=3
+k=3 greedy=(3, 2, 2)
+  literal: legal={00,01,10,11,12,20,21} ER={10,11,20,21} V=4 c=1 cycles=1 rank(M)=3 conditional_H1=4
+  canonical beta: legal={00,01,02,10,20} ER={00,10,20} V=4 c=1 cycles=0 rank(M)=3 conditional_H1=3
+k=4 greedy=(4, 2, 2)
+  literal: legal={00,01,10,11,12,20,21} ER={10,11,20,21} V=4 c=1 cycles=1 rank(M)=3 conditional_H1=4
+  canonical beta: legal={00,01,02,10,20} ER={00,10,20} V=4 c=1 cycles=0 rank(M)=3 conditional_H1=3
+k=16 greedy=(16, 2, 2)
+  literal: legal={00,01,10,11,12,20,21} ER={10,11,20,21} V=4 c=1 cycles=1 rank(M)=3 conditional_H1=4
+  canonical beta: legal={00,01,02,10,20} ER={00,10,20} V=4 c=1 cycles=0 rank(M)=3 conditional_H1=3
+k=1000000 greedy=(1000000, 2, 2)
+  literal: legal={00,01,10,11,12,20,21} ER={10,11,20,21} V=4 c=1 cycles=1 rank(M)=3 conditional_H1=4
+  canonical beta: legal={00,01,02,10,20} ER={00,10,20} V=4 c=1 cycles=0 rank(M)=3 conditional_H1=3
+REJECT illegal edge
+REJECT missing legal transition
+REJECT missing eventual transition
+REJECT extra transient transition
+REJECT empty carrier
+REJECT spurious isolated endpoint
+REJECT omitted incident endpoint
+REJECT non-greedy three-letter k=1 companion
+REJECT forged k=1 canonical rank-three graph
+REJECT nonpositive parameter
+PASS finite exact graph inputs; written Barge-Diamond implication remains separate

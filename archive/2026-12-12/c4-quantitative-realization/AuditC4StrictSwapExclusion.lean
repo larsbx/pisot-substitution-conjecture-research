@@ -1,0 +1,4 @@
+import C4StrictSwapExclusion
+#print axioms Psc.C4StrictSwapExclusion.productive_of_swap_bound
+#print axioms Psc.C4StrictSwapExclusion.no_strictSystem_of_swap_bound
+#print axioms Psc.C4StrictSwapExclusion.no_closed_strict_set_of_swap_bound

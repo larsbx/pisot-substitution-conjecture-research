@@ -1,0 +1,5 @@
+'Psc.C4StrictSwapExclusion.productive_of_swap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictSwapExclusion.no_strictSystem_of_swap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4StrictSwapExclusion.no_closed_strict_set_of_swap_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
