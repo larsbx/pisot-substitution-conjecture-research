@@ -3,6 +3,7 @@ name: Physical mass Lean Quint refinement
 on:
   pull_request:
     paths:
+      - 'docs/proof-bank.md'
       - '.github/workflows/physical-mass-kernel.yml'
       - 'proof/PscVerif/**'
       - 'proof/quint/PhysicalMass.qnt'
@@ -16,6 +17,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'docs/proof-bank.md'
       - '.github/workflows/physical-mass-kernel.yml'
       - 'proof/PscVerif/**'
       - 'proof/quint/PhysicalMass.qnt'

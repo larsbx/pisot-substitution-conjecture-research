@@ -3,6 +3,8 @@ name: C4 eigenphase and actual-stack replay
 on:
   pull_request:
     paths:
+      - 'proof/proof-bank.json'
+      - 'docs/proof-bank.md'
       - 'archive/2026-12-06/c4-twin-transport/**'
       - 'archive/2026-12-07/c4-stack-bonding/**'
       - 'archive/2026-12-07/c4-eigenphase-detection/**'
@@ -17,6 +19,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'proof/proof-bank.json'
+      - 'docs/proof-bank.md'
       - 'archive/2026-12-06/c4-twin-transport/**'
       - 'archive/2026-12-07/c4-stack-bonding/**'
       - 'archive/2026-12-07/c4-eigenphase-detection/**'
