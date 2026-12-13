@@ -1,0 +1,58 @@
+Initial diagnostic: sym3_cons and sym4_cons failed because simplifying x= a did not propagate other equalities.
+Diagnostic.lean:310:36: error: unsolved goals
+case pos
+w : W
+x a b c : Fin 3
+h0 : x = a
+h1 : x = b
+h2 : x = c
+⊢ ((((↑(n2 w b c) + ↑(n3 w a b c) + ↑(n2 w c b) + ↑(n3 w a c b) + if a = b then ↑(n2 w a c) else 0) + ↑(n3 w b a c) +
+                if a = b then ↑(n2 w c a) else 0) +
+              ↑(n3 w b c a) +
+            if a = c then ↑(n2 w a b) else 0) +
+          ↑(n3 w c a b) +
+        if a = c then ↑(n2 w b a) else 0) +
+      ↑(n3 w c b a) =
+    (↑(n2 w b c) + ↑(n3 w a b c) + ↑(n2 w c b) + ↑(n3 w a c b) + ↑(n3 w b a c) + ↑(n3 w b c a) + ↑(n3 w c a b) +
+          ↑(n3 w c b a) +
+        if a = b then ↑(n2 w a c) + ↑(n2 w c a) else 0) +
+      if a = c then ↑(n2 w a b) + ↑(n2 w b a) else 0
+
+
+Diagnostic.lean:404:38: error: unsolved goals
+case pos
+w : W
+x a b c d : Fin 3
+h0 : x = a
+h1 : x = b
+h2 : x = c
+h3 : x = d
+⊢ ((((((((((((((((((↑(n3 w b c d) + ↑(n4 w a b c d) + ↑(n3 w b d c) + ↑(n4 w a b d c) + ↑(n3 w c b d) +
+                                                                                          ↑(n4 w a c b d) +
+                                                                                        ↑(n3 w c d b) +
+                                                                                      ↑(n4 w a c d b) +
+                                                                                    ↑(n3 w d b c) +
+                                                                                  ↑(n4 w a d b c) +
+                                                                                ↑(n3 w d c b) +
+                                                                              ↑(n4 w a d c b) +
+                                                                            if a = b then ↑(n3 w a c d) else 0) +
+                                                                          ↑(n4 w b a c d) +
+                                                                        if a = b then ↑(n3 w a d c) else 0) +
+
+Second diagnostic: missing Fintype Fin instance in the isolated extraction.
+Diagnostic.lean:652:2: error: failed to synthesize
+  Fintype (Fin 3)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Diagnostic.lean:652:18: error: failed to synthesize
+  Fintype (Fin 3)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Diagnostic.lean:652:34: error: failed to synthesize
+  Fintype (Fin 3)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Diagnostic.lean:652:50: error: Expected type must not contain free variables
+  alternatingControl a b e = -alternatingControl b a e
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
