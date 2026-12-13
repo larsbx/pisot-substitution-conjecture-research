@@ -1,0 +1,229 @@
+{
+  "base": "da0b8fabd0f3655d2ddf92acd2fca9fb1052ef9d",
+  "head": "88feae388ae9d2ebb5162b01df0a6108a8fbe166",
+  "logs": {
+    "native-counts-49109772137-151066603119.log.gz": {
+      "decoded_sha256": "4cc3a68ff63996efc88d69fc459e8b0597a22674b9140e32cf351deb7fa93e03",
+      "gzip_sha256": "fb92407d150e10a4b6dbe3f5d5fd053bf5b1276570861f3f8b77e68dc2a851e5"
+    },
+    "paperlib-source-49109772137-151066603274.log.gz": {
+      "decoded_sha256": "661d771fa95f701bde4ac0865b5fbe937d984e5a6eb9b3b19a0815c19ed72b85",
+      "gzip_sha256": "220199fed9f26dcf25297e9ed2e521f19a3391524ba24fa6b6f87d22822d5969"
+    },
+    "route-preflight-49109772080-151066603144.log.gz": {
+      "decoded_sha256": "37b95c1aa963ecd5df3a94e3bc27250f011b83a2a63a057a2f8823be303efaa0",
+      "gzip_sha256": "13669545a3056d481f68fe95dbd3e2fe7ed6070392765991a49447b2c3c7ed0f"
+    }
+  },
+  "native_counts": {
+    "calibration": "pass (byte-identical)",
+    "canonical_predecessor_warnings": [
+      "Defect5.lean:109:17 unused simp argument",
+      "Defect5.lean:164:46 unused simp argument",
+      "Defect5.lean:164:63 unused simp argument"
+    ],
+    "compiler": "Lean 4.34.0-rc2 6a10ac8c22beadecabdbb0919c2b50214762f91d",
+    "conclusion": "success",
+    "fresh_module_closure": [
+      "PscVerif.Binomial",
+      "PscVerif.PerronCore",
+      "PscVerif.ConcentrationAlgebra",
+      "PscVerif.FixedPointLimit",
+      "PscVerif.Incidence",
+      "PscVerif.Basic",
+      "PscVerif.Cyclicity",
+      "PscVerif.Intertwiner3",
+      "PscVerif.ConcentrationControls",
+      "PscVerif.ParikhIntertwiner",
+      "PscVerif.Intertwiner2",
+      "PscVerif.SignedCocycle",
+      "PscVerif.Reduction",
+      "PscVerif.CountBridge",
+      "PscVerif.Descendants",
+      "PscVerif.StrictSystemCore",
+      "PscVerif.Lie3",
+      "PscVerif.SignedIntertwiner",
+      "PscVerif.Defect4",
+      "PscVerif.Defect5"
+    ],
+    "job_id": 151066603119,
+    "proof_bank": "pass",
+    "receipt_count": 28,
+    "recursive_axiom_receipts": {
+      "Psc.HigherPrefixCounts.countVec_cons": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.fall2_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.fall3_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.fall4_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.project3_antisymmetric_prefix_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.project3_literal_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.project3_noninjective_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.project3_subst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.project4_literal_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.project4_subst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.project5_literal_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.project5_subst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.sym1_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.sym2_cons": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.sym2_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.sym3_cons": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.sym3_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.sym4_cons": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.sym4_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.symLast2_difference": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.symLast2_project": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.symLast2_snoc": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.symLast3_difference": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.symLast3_project": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.symLast3_snoc": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.symLast4_difference": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.symLast4_project": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.symLast4_snoc": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "paperlib_source": {
+    "artifact_id": 16680267591,
+    "compiler": "Lean 4.36.0 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "conclusion": "failure",
+    "expected_cross_source_receipts": 67,
+    "failing_declaration": "Psc.Cyclicity.wedge2_transpose_mul_mul",
+    "failing_module": "PscVerif.Cyclicity",
+    "failing_source_blob": "880f5a47a139f565816efedc856a8628a6ad8973",
+    "failure": "nine unsolved goals at line 175:61 with unreduced pairFst/pairSnd applications",
+    "fresh_upstream_build": "pass (7643 jobs)",
+    "job_id": 151066603274,
+    "native_modules_completed": [
+      "PscVerif.Binomial",
+      "PscVerif.Incidence",
+      "PscVerif.Basic",
+      "PscVerif.ConcentrationControls",
+      "PscVerif.ConcentrationAlgebra"
+    ],
+    "paperlib_pin": "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e",
+    "source_extraction_independent_controls": "pass",
+    "verified_cross_source_receipts": 0
+  },
+  "reconciled_head": "29d39f1a8411a09c580e5e5346d2d9517966a7f9",
+  "reconciled_run": 49120406869,
+  "route_preflight": {
+    "conclusion": "failure",
+    "job_id": 151066603144,
+    "reason": "target moved since this PR event",
+    "run_id": 49109772080
+  },
+  "run_id": 49109772137,
+  "scope": "Historical hosted evidence at original exact head, not acceptance of reconciled head.",
+  "status": "queued at this inspection; no transfer of native or external hosted receipts.",
+  "tree": "acf723dff24a12f701a1b098292ce6671b30db4b"
+}
