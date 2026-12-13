@@ -22,7 +22,8 @@
     "UniversalBoundaryHitting"
   ],
   "scope": [
-    "archive/2026-12-12/c4-quantitative-realization/"
+    "archive/2026-12-12/c4-quantitative-realization/",
+    ".github/workflows/c4-quantitative-realization.yml"
   ],
   "sources": {
     "roadmaps": [
