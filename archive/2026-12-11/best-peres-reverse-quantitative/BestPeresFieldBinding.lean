@@ -109,8 +109,13 @@ theorem block_of_cross_product (s : Fin 3 → Word) (S : Finset Packet)
   rw [unnormalized_evolve s S β hβ h] at hp
   have hpow : 0 < β^D := pow_pos hβ D
   have hn : den * evolve (normalizedCounts s S β) h D p ≤ num * h p := by
-    apply (mul_le_mul_right hpow).mp
-    convert hp using 1 <;> ring
+    have hcross :
+        (den * evolve (normalizedCounts s S β) h D p) * β^D ≤ (num * h p) * β^D := by
+      calc
+        _ = den * (β^D * evolve (normalizedCounts s S β) h D p) := by ring
+        _ ≤ num * β^D * h p := hp
+        _ = _ := by ring
+    exact le_of_mul_le_mul_right hcross hpow
   calc
     evolve (normalizedCounts s S β) h D p ≤ (num * h p) / den :=
       (le_div_iff₀ hd).2 (by simpa only [mul_comm] using hn)
