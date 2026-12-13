@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "base": "da0b8fabd0f3655d2ddf92acd2fca9fb1052ef9d",
+  "target": "#46 P1.2: reflect serialized exact field/packet premises into the #726 length and #725 enumeration endpoints",
+  "disposition": "extend",
+  "decision": "Extend #726 rather than replace literal geometry; use rational interval signs and native marks, coefficient scaling and IVT.",
+  "reuse": "Native markAt, markIndex, count_iterate_subst, covers_seed_iterates_of_closed, #721/#725/#726 immutable archive sources.",
+  "missing_lemma": "Finite field/root/scaling check implies positive exact Perron lengths and a ranked literal cover; compose numeric length, complete enumeration and selected hit.",
+  "negative_controls": "Independent exact reconstruction and adversarial field, polynomial, packet, rank, boundary, empty, primitive and budget mutations.",
+  "acceptance": "Fresh exact-head native rebuild, named standard-only recursive receipts, both positive fixtures and eight independently generated Lean refusals, upstream acceptance and all applicable checks.",
+  "status_boundary": "Conditional finite certificate only; no uniform producer, claim promotion or issue closure.",
+  "parallel_review": "Main includes #724/#727 and #729. #729 adds an independent PaperLib/native intermediate-correspondence archive, workflow, route and ledger only; no native dependency sources change. #721/#725/#726 remain pending. Prior #728 head 8ffaca8 passed hosted packet replay, but route refused the moved main; require fresh exact-head review.",
+  "search_terms": [
+    "covers_seed_iterates_of_closed",
+    "factor_bound_of_tileCuts",
+    "count_iterate_subst",
+    "rank_reach",
+    "packetLength",
+    "bpaStatesNC"
+  ],
+  "scope": [
+    "archive/2026-12-13/renewal-packet-premise-reflection/",
+    ".github/workflows/renewal-packet-premise-reflection.yml",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Exact finite carrier and effective witness depth retained in #46."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/BHFiniteReachability.lean",
+        "needle": "theorem factor_bound_of_tileCuts",
+        "finding": "Actual factor length from uniform padded cuts, not an approximate point collision."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/BHFiniteCarrier.lean",
+        "needle": "theorem covers_seed_iterates_of_closed",
+        "finding": "Complete literal seed coverage plus closure implies every generation, not sampled depths."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Incidence.lean",
+        "needle": "theorem count_iterate_subst",
+        "finding": "Positive integer primitive power binds every letter occurrence in actual iterated words."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/BHBoundedFactors.lean",
+        "needle": "theorem terminates_of_closed_diagonal_cover",
+        "finding": "Use native labelled full integral diagonal productivity; no mere physical zero."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/README.md",
+        "needle": "37 named standard-only",
+        "finding": "Independent source-bound existential G1 transfer and separate full hosted gate."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Mojo is the default and canonical implementation language",
+        "finding": "Keep actual Mojo producer unchanged; Lean is deductive checker and Python only independent fixture oracle."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Exact base and scoped paths."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "oracles/python/best_peres_field_binding.py",
+        "needle": "def comparison",
+        "finding": "Reuse exact isolated-root signs for independent cubic controls only."
+      },
+      {
+        "path": "kernel/substitution_dynamics/balanced_pair_algorithm.mojo",
+        "needle": "def build_bounded(",
+        "finding": "Canonical producer remains separate from executable Lean reference bound."
+      }
+    ]
+  }
+}

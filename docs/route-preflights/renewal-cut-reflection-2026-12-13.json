@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
+  "base": "531c2f66e81d8fccd20367d8e99cb30d5f98ca43",
   "target": "#46 P1.2: exact ordered interior cuts, address and affine-defect metadata joined to native finite ordered renewal graph.",
   "disposition": "extend",
   "decision": "Extend the exact #718 literal transcript and #721 proof-bearing ordered row projection; reuse the native occurrence address and affine residual lemmas rather than construct a new graph.",
@@ -9,7 +9,7 @@
   "negative_controls": "Three independent exact oracle cases including nonunit and nonproductive identity; 16 forged cut/metadata transcripts; two further graph-only corruptions in joined replay.",
   "acceptance": "21 named new standard-only recursive receipts plus 18 pinned ordered-graph receipts in hosted replay; 3 positive and 16 negative cut cases; 3 positive and 18 negative joined cases. 14 exact native source pins; no full fresh local dependency build claimed. Require exact-head CI and accepted upstream projections before credit.",
   "status_boundary": "Exact finite supplied literal ternary swap-seed carrier projection only; no general producer acceptance, arbitrary-carrier theorem, full strict JSON schema or universal effective bound.",
-  "parallel_review": "Main includes merged #717 and #722 G1 replay repair; no reached native source blobs changed relative to the original consultation. #718 exporter, #721 ordered graph reflection, #719 field and #720 quantitative binding are separate pending candidates. Pin and reuse #718 and #721 sources; do not mutate their branches. Targeted relevant source and archived route crosswalk plus tracked-tree inventory inspected; exhaustive content scan of partial clone limited by storage. Pure internal extension, not novel literature claim.",
+  "parallel_review": "Main includes merged #717 and #722 G1 replay repair; no reached native source blobs changed relative to the original consultation. #718 exporter, #721 ordered graph reflection, #719 field and #720 quantitative binding are separate pending candidates. Pin and reuse #718 and #721 sources; do not mutate their branches. Targeted relevant source and archived route crosswalk plus tracked-tree inventory inspected; exhaustive content scan of partial clone limited by storage. Pure internal extension, not novel literature claim. Current-main conflict reconciliation: main now 531c2f66e81d8fccd20367d8e99cb30d5f98ca43 after independent #727, #729, #728, #715 and #720 changes. Only overlapping path is the append-only ledger: preserved all current main bytes and appended the branch-specific entry. #728 packet-premise reflection is present on main; it does not establish universal renewal termination. #729 external merge is not verified by its failed cross-source replay; #730 remains an unaccepted compatibility repair. No G1 or spectral endpoint presumed. Checked all 14 native module pins and all immutable upstream proof/fixture parcels; only Cyclicity proof-body blob changed, now pinned to actual current main; fresh native replay required. Historical receipts retained; new exact-head checks required.",
   "search_terms": [
     "OccurrenceTransport",
     "locate_prefix",
