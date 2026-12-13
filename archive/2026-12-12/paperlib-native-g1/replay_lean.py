@@ -20,14 +20,16 @@ import sys
 # Historical pre-compatibility baseline: the native-only 4.34 evidence and
 # first 4.36 attempt remain attributed to that source tree.  The actual
 # merged #717 tree includes the first Cyclicity compatibility attempt.  The
-# repaired exact head replaces only that module's extensionally equal Fin-3
-# lookup representation after the 4.36 replay exposed incomplete reduction.
+# final exact head preserves the original public Fin-3 table definitions and
+# uses private kernel-checked closed-entry lemmas. The conditional-table
+# candidate failed two later native polynomial proofs under Lean 4.34.
 HISTORICAL_BASE = "ce761cb9b32f8fd6905454a1efb5386447e1e75e"
 BASE = "17a355f2ecebfda199a3eb16ef2b087bab74bec9"
 CYCLICITY = "proof/PscVerif/PscVerif/Cyclicity.lean"
 HISTORICAL_CYCLICITY = "de96945a8f40ecf2d0b47f9dfbc1775e5e701324"
 MERGED_CYCLICITY = "a5e8f6577b58cc1ac9fbc051a39409491501b5e2"
-FIXED_CYCLICITY = "13df97e4710d0a35d646f1417bfb352502a534cf"
+CONDITIONAL_CYCLICITY = "13df97e4710d0a35d646f1417bfb352502a534cf"
+FIXED_CYCLICITY = "880f5a47a139f565816efedc856a8628a6ad8973"
 PAPERLIB = "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e"
 ARCHIVE = "archive/2026-12-12/paperlib-native-g1"
 STATIONARY = "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean"
@@ -251,13 +253,13 @@ def independent_controls(paperlib: Path, candidate: str, original: str, word: st
 
 
 def dependency_pin_control(psc: Path) -> None:
-    """The exact 4.36-compatible dependency must replace both stale versions."""
+    """The exact 4.36-compatible dependency must replace all three earlier versions."""
     need(git(psc, "rev-parse", f"{HISTORICAL_BASE}:{CYCLICITY}") == HISTORICAL_CYCLICITY,
          "historical Cyclicity source pin changed")
     need(git(psc, "rev-parse", f"{BASE}:{CYCLICITY}") == MERGED_CYCLICITY,
          "merged Cyclicity source pin mismatch")
     read_tracked(psc, CYCLICITY, FIXED_CYCLICITY)
-    for stale in (HISTORICAL_CYCLICITY, MERGED_CYCLICITY):
+    for stale in (HISTORICAL_CYCLICITY, MERGED_CYCLICITY, CONDITIONAL_CYCLICITY):
         try:
             read_tracked(psc, CYCLICITY, stale)
         except ValueError:

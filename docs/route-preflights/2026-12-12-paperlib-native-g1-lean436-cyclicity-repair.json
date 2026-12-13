@@ -3,13 +3,13 @@
   "base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
   "disposition": "repair",
   "target": "Repair the exact Lean 4.36 closed-index reduction failure in the already integrated native ternary G1 source-bound replay.",
-  "decision": "Proceed with a scoped regression repair: preserve the exterior-square theorem and table values, replace only their Fin-3 lookup representation so the pinned Lean 4.36 simplifier closes the same polynomial identity.",
-  "reuse": "Reuse the #717/#722 source-bound replay, all four candidate modules, every PaperLib/native source pin, and the full 37-receipt audit. Preserve runs 49040796906, 49043748832 and 49049594494 as unsuccessful historical evidence.",
-  "missing_lemma": "No new mathematical lemma. The existing wedge2_transpose_mul_mul proof must reduce the six closed Fin-3 table values before ring normalization under Lean 4.36, after which the unchanged native closure must compile and emit 37 standard-only receipts.",
-  "negative_controls": "Reject the historical and first merged Cyclicity blobs; require the exact repaired blob from the candidate head. Retain binder, source-parcel, positive-rank, word-dictionary, duplicate, forged, nonstandard-axiom and proof-bypass refusal controls.",
-  "acceptance": "Fresh exact-head Lean 4.36 PaperLib/native source rebuild, all 31 native predecessors, 37 named standard-only recursive receipts, route/evidence and all applicable checks. No G1 or issue promotion before same-head success.",
+  "decision": "The proposed closed-conditional representation failed the full native Lean 4.34 module at the two later polynomial identities. Restore the original public vector tables, use six proof-checked closed lookup equalities in all four polynomial proofs, and combine #724 generated-inventory and trigger repairs on one exact head.",
+  "reuse": "Existing source-bound replay and four candidate proof modules, original public lookup definitions, six kernel-checked closed entry lemmas, canonical generator and every original test body. Preserve historical 4.36 failures and the actual 4.34 conditional-table failure.",
+  "missing_lemma": "No new mathematical hypothesis: explicit evaluation of the six closed indices in all four actual polynomial identities. Require fresh same-head cross-source replay and regenerated native proof inventory.",
+  "negative_controls": "Reject all three earlier Cyclicity source blobs, preserve original proof-parcel/binder/receipt controls, refuse original stale inventory, and test both original public lookup definitions and all four polynomial identity axiom receipts on native Lean.",
+  "acceptance": "Strict native Cyclicity module compile and four standard-only identity receipts, both canonical inventories regenerated and checked; fresh exact-head Lean 4.36 cross-source replay with all 37 named standard-only receipts and every applicable gate remain required.",
   "status_boundary": "This is a compatibility repair after a real hosted failure, not a proof promotion. Keep #44 open until acceptance; keep P0.2 native shift/hull/action/measure and #46 constructive/serialized obligations separate.",
-  "parallel_review": "Main is exactly 17a355f2 after external #722 merge. #715 remains open and mergeable but queued. No other open PR repairs run 49049594494 or the closed Fin-3 lookup reduction failure.",
+  "parallel_review": "Current main remains exact #722 merge. #724 repairs stale inventory and missing workflow triggers while #727 attempts closed-index repair; explicitly combine their exact heads because each alone leaves material verification defects. No scope change to #46 or other pending PRs.",
   "search_terms": [
     "wedge2_transpose_mul_mul",
     "pairFst",
@@ -60,7 +60,7 @@
       {
         "path": "proof/PscVerif/PscVerif/Cyclicity.lean",
         "needle": "theorem wedge2_transpose_mul_mul",
-        "finding": "Run 49049594494 binds the merged source but Lean 4.36 leaves its vector-table applications unreduced; preserve the identity and make only the closed lookup representation cross-version reducible."
+        "finding": "Retain the original public literal lookup definitions and prove six closed evaluation equalities before polynomial normalization; the conditional candidate failed the native full-module replay."
       }
     ],
     "archives": [
@@ -72,12 +72,12 @@
       {
         "path": "archive/2026-12-12/c4-quantitative-realization/README.md",
         "needle": "takes the native uniform",
-        "finding": "Preserve the conditional Best–Peres path; new direct PaperLib extraction has a distinct proof source."
+        "finding": "Preserve the conditional Best\u2013Peres path; new direct PaperLib extraction has a distinct proof source."
       },
       {
         "path": "archive/2026-12-12/paperlib-native-g1/PaperLibG1SmallCycle.lean",
         "needle": "theorem psc_native_cycle_comparison",
-        "finding": "Upstream comparison body uses hℓ but the extracted binder is hl; restore the binder without editing the pinned proof parcel."
+        "finding": "Upstream comparison body uses h\u2113 but the extracted binder is hl; restore the binder without editing the pinned proof parcel."
       },
       {
         "path": "archive/2026-12-12/paperlib-native-g1/replay_lean.py",
