@@ -1,0 +1,144 @@
+{
+  "compiled_modules": 44,
+  "candidate_modules": 4,
+  "audits": {
+    "AuditBestPeresSourceBinding": [
+      {
+        "name": "Psc.BestPeresSourceBinding.substWord_eq",
+        "axioms": [
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresSourceBinding.length_eq",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresSourceBinding.tagged_eq",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresSourceBinding.lcs_eq",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresSourceBinding.edit_eq_count",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresSourceBinding.aligned_eq_count",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresSourceBinding.matrix_rat_eq",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresSourceBinding.charpoly_eq",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresSourceBinding.source_lengths",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresSourceBinding.source_irredPisot",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresSourceBinding.source_estimate_to_swap",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresSourceBinding.image_nonempty",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresSourceBinding.balanced_estimates_from_source",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresSourceBinding.potential_productive_from_source",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresSourceBinding.terminates_from_source",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresReverse.actual_tagged_edit",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "name": "Psc.BestPeresReverse.edit_eq_forward_count",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    ]
+  },
+  "audit_receipts": 17,
+  "unique_audited_endpoints": 17
+}

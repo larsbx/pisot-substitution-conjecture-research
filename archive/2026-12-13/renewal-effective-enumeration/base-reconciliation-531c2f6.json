@@ -1,0 +1,92 @@
+{
+  "changed_native_pins": {},
+  "current_base": "531c2f66e81d8fccd20367d8e99cb30d5f98ca43",
+  "current_base_tree": "3f4bbdc95b9986e933b68bf3717302957196bce7",
+  "current_native_source_pins": {
+    "PscVerif.Binomial": {
+      "git_blob": "28d582a281cb804291c572c006074e1c9a0dd205",
+      "path": "proof/PscVerif/PscVerif/Binomial.lean",
+      "sha256": "9aa1afee2d53a4f89cf47e26940b0a6f661f3469a04b4ce15cfa1100950771a8"
+    },
+    "PscVerif.ConcentrationAlgebra": {
+      "git_blob": "529c04fa0d619c44bdc0184f3bf1f4058627d6d9",
+      "path": "proof/PscVerif/PscVerif/ConcentrationAlgebra.lean",
+      "sha256": "301a1a13eca8a554d1313afc96e0a374dfc0774dfa8d2a2e8e60b97345c921b2"
+    },
+    "PscVerif.Descendants": {
+      "git_blob": "6db75ee82addf1ac190e5b9e25ec351c696926b5",
+      "path": "proof/PscVerif/PscVerif/Descendants.lean",
+      "sha256": "6641b65d81d90be34c13937b6ab8ebc029fcce91babd7c2ce398738dac783a40"
+    },
+    "PscVerif.FixedPointLimit": {
+      "git_blob": "20a4437098a8f599ac4f25638901be212780b8f2",
+      "path": "proof/PscVerif/PscVerif/FixedPointLimit.lean",
+      "sha256": "cd4a824f288d4c1072fd375e0e7b9014f56028e23e00cb4336fd678a210b7bbe"
+    },
+    "PscVerif.Incidence": {
+      "git_blob": "6c88148a0d0cbae42e4471a41218ef14f4506817",
+      "path": "proof/PscVerif/PscVerif/Incidence.lean",
+      "sha256": "b0c865d4177dac9485a2ddbd35201143ee3d263ad735af05785b077e1f6bd6ff"
+    },
+    "PscVerif.ParikhIntertwiner": {
+      "git_blob": "b57b4b41c351887df60ebca04ed8d4a741190f3c",
+      "path": "proof/PscVerif/PscVerif/ParikhIntertwiner.lean",
+      "sha256": "bc7120433f0c103c966fc6faf41407b969537fd0881971a5d36b98169b220d96"
+    },
+    "PscVerif.PerronCore": {
+      "git_blob": "f94a93db0ef0afa87f72a9aacd71223a1149e33b",
+      "path": "proof/PscVerif/PscVerif/PerronCore.lean",
+      "sha256": "1f06da1e0b57e74b31fc03d753bd314f25561a37e512b3a8f7f05fda0d75458c"
+    },
+    "PscVerif.Reduction": {
+      "git_blob": "289875b384d6a70c8929b1f6fd28efb999380a67",
+      "path": "proof/PscVerif/PscVerif/Reduction.lean",
+      "sha256": "357fa49ab6991513e07f249b8a4d74caabad75f68db76ce501395b3a0af87d2d"
+    },
+    "PscVerif.SignedCocycle": {
+      "git_blob": "a9711db8f60c4dcf1deef95c4af00cb3b472edca",
+      "path": "proof/PscVerif/PscVerif/SignedCocycle.lean",
+      "sha256": "eccc753e1656cc949db13d50ff8d97883f084fe18ab32ef70226cded35237e7e"
+    },
+    "PscVerif.Termination": {
+      "git_blob": "1589508fbfef3899100cd4015475b83dcb06a849",
+      "path": "proof/PscVerif/PscVerif/Termination.lean",
+      "sha256": "bdc24ad4fddd5d01aee6f986c8d5476aead0655902db7a129e14c1921d364196"
+    }
+  },
+  "ledger_preservation": {
+    "branch_only_append_sha256": "d50070a76f706015e7e54c4f02d3c0666fb02549058edcd526ae82df8231fd8a",
+    "main_sha256": "13a97754e87341bd76bc051b6f8b2df283eaa3416fd83e00add0069f78081ebe",
+    "result_sha256": "9edcfa8b93f53d9335fddc1f61dbc6d5c72fdb1f5e749a78fdfccbfdb0467599"
+  },
+  "overlapping_path": "docs/side-notes-ledger.md",
+  "pinned_upstream_parcels_checked": {
+    "oracle": {
+      "commit": "dfc13b113f60560320f0aa0245b216c072be72e2",
+      "git_blob": "cc977f7aa3da6c9f32e28dc10b1a9841dc4f15b8",
+      "path": "oracles/python/renewal_certificate.py"
+    },
+    "ordered_projection": {
+      "commit": "739ac6fdefaed41c42ed435ae86f10ea9f691a39",
+      "files": 4
+    }
+  },
+  "pr": 725,
+  "prior_base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
+  "prior_head": "50113f2a02e14edd4bc5a9573eb54ec2651405a9",
+  "prior_head_tree": "ab474983797fc355fd9a14b3e93601d07e3aeef1",
+  "prior_pin_base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
+  "scope": "Static conflict and source pin reconciliation, not fresh proof acceptance or issue closure.",
+  "source_anchor_check": "pass",
+  "unchanged_candidate_sources": {
+    ".github/workflows/renewal-effective-enumeration.yml": "e2298d714f810408f523b51712ab5579b8e8d831",
+    "archive/2026-12-13/renewal-effective-enumeration/NativeEnumeration.lean": "5396522528f1d833197a7546838c1db2976c7bb5",
+    "archive/2026-12-13/renewal-effective-enumeration/README.md": "b237cfa9aa0e2d2d7e4dc8d7e9e7062587aa5525",
+    "archive/2026-12-13/renewal-effective-enumeration/ReplayEnumeration.lean": "a96b9fa200729f06da28902471e88f45ca46c1d8",
+    "archive/2026-12-13/renewal-effective-enumeration/check_receipts.py": "23c56c4517c6d6cddc12d1769f6e4461c8e9c301",
+    "archive/2026-12-13/renewal-effective-enumeration/receipts/axioms.log": "9bdc536c486865e9f192304f78ff7abab6a6e870",
+    "archive/2026-12-13/renewal-effective-enumeration/receipts/controls.log": "10ec196363c26942f82aa5d99a807b1080b51c7b"
+  },
+  "verification_boundary": "Fresh exact-head CI remains mandatory; no native proof-bank edits, theorem/statement changes, or claim promotion.",
+  "whole_tree_scan": "completed; no competing replacement of branch-specific source"
+}
