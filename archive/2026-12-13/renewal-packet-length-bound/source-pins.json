@@ -1,5 +1,5 @@
 {
-  "base": "8166b10e3991ffb10d02771dc6ae1518e61af01f",
+  "base": "976033c8c959b0c9ddcd784a4401cdfbeee490ad",
   "modules": {
     "PscVerif.Termination": {
       "path": "proof/PscVerif/PscVerif/Termination.lean",
@@ -88,8 +88,8 @@
     },
     "PscVerif.Cyclicity": {
       "path": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "git_blob": "880f5a47a139f565816efedc856a8628a6ad8973",
-      "sha256": "44043a7c92d3c34f9e579df025d24795f207684a5560d2f55855027da5a8e3b9"
+      "git_blob": "03dba144aa6e62780636daa4ad8780b99bbc7840",
+      "sha256": "ea9838036014023ac9871bd85f7779f616aaedb39dca620f60fead02d2f704a6"
     },
     "PscVerif.OccurrenceFinite": {
       "path": "proof/PscVerif/PscVerif/OccurrenceFinite.lean",
