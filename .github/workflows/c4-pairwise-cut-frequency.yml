@@ -3,6 +3,8 @@ name: C4 pairwise strict cut frequency
 on:
   pull_request:
     paths:
+      - 'proof/proof-bank.json'
+      - 'docs/proof-bank.md'
       - '.github/workflows/c4-pairwise-cut-frequency.yml'
       - 'docs/c4-every-cut-pair-positive-density-2026-11-04.md'
       - 'docs/side-notes-ledger.md'

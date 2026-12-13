@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "base": "866aa58b91a2b2db1c7e3c5633c982be87387505",
+  "disposition": "extend",
+  "target": "Bind PaperLib's actual Laurent edge chains, closed-chain comparison, and coefficient scores to PSC's ordered literal balanced pairs, reduction and degree-two wedge intertwiner.",
+  "decision": "Proceed with the intermediate algebraic dictionary; the stationary theorem and pending G1 repair already exist. Do not repeat them or import them as axioms.",
+  "reuse": "Use the exact #711 word/iteration dictionary extracted in #717, Psc.Binomial.n2, Psc.Intertwiner2.K2/kw/kw_subst/k2_join, canonical Reduction.red, and actual PaperLib NativeMarkedWords, NativeFastPairing, NativeIndependent and NativeFiniteComparison.",
+  "missing_lemma": "Exact first-moment equality for a positioned word chain, signed pair moment/degree-two defect equality, closed-chain equivalence with Equiv1, actual complete child reductions and cycle norm comparison at the literal pair inputs.",
+  "negative_controls": "Unbalanced words are not closed cycles; repeated occurrences retain integer positions; exchanging top and bottom reverses the sign; K2 can vanish on a nonzero chain, so no converse from moment zero to literal coincidence or fraction-field rank.",
+  "acceptance": "Fresh source-level Lean 4.36 replay of pinned PaperLib and actual native dependency sources with exact declaration-keyed standard-only axiom receipts, independent gate controls, route preflight, applicable CI, verified head and base. Keep native 4.34 proof-bank unchanged.",
+  "status_boundary": "Cross-source intermediate correspondence only, conditional until actual hosted replay; no hull-measure conjugacy, G1 acceptance, arbitrary-source certificates, C4 promotion, Best–Peres premise discharge, or nonstationary result.",
+  "parallel_review": "Main after #727 combined G1 replay repair (not itself acceptance). Open #715 documentation and #718/#721/#723/#725/#726/#728 constructive certificate rows are separate; #719/#720 preserve Best–Peres field and metric correspondence. No tracked prefixMatrix or native Laurent dictionary beyond #711/#717 source extracts found by whole-tree scan.",
+  "search_terms": ["wordChain", "K2", "cycle comparison", "n2_append", "EdgeCoincident", "prefixMatrix"],
+  "scope": ["archive/2026-12-13/paperlib-intermediate-correspondence/", "docs/psc-paperlib-intermediate-correspondence-2026-12-13.md", "docs/side-notes-ledger.md", ".github/workflows/psc-paperlib-intermediate-correspondence.yml"],
+  "sources": {
+    "roadmaps": [
+      {"path":"docs/psc-post-stationary-obligations-2026-12-12.md","needle":"| P0.1 |","finding":"Exact word/length/incidence dictionary already replayed; build beyond it."},
+      {"path":"docs/psc-post-stationary-obligations-2026-12-12.md","needle":"| P2.1 |","finding":"Literal ordered structural identities remain independent of spectral closure."},
+      {"path":"docs/mathematical-object-catalogue.md","needle":"Wedge defect","finding":"Use canonical wedge coordinates rather than a new moment convention."}
+    ],
+    "canonical": [
+      {"path":"proof/PscVerif/PscVerif/Intertwiner2.lean","needle":"theorem kw_subst","finding":"Transport the existing actual wedge push-forward via the moment dictionary."},
+      {"path":"proof/PscVerif/PscVerif/Binomial.lean","needle":"def n2","finding":"Count native scattered occurrences, not adjacent bigrams."},
+      {"path":"proof/PscVerif/PscVerif/Reduction.lean","needle":"theorem red_isBlock","finding":"Consume complete ordered reductions with every child balanced."},
+      {"path":"proof/PscVerif/PscVerif/OccurrenceTransport.lean","needle":"structure Mark","finding":"Preserve literal selected prefix and suffix and actual population coordinates."}
+    ],
+    "archives": [
+      {"path":"archive/2026-12-12/paperlib-native-g1/PaperLibG1WordBinding.lean","needle":"theorem iterate_agrees","finding":"Reuse source-bound dictionary without the stationary spectral endpoint."},
+      {"path":"archive/2026-12-12/paperlib-native-g1/PaperLibG1SmallCycle.lean","needle":"theorem psc_native_cycle_comparison","finding":"Avoid duplicating the geometric small-cycle extraction; compare the intermediate norm theorem directly on literal cycles."},
+      {"path":"archive/2026-12-12/paperlib-native-g1/replay_lean.py","needle":"def audit_receipts","finding":"Reuse the independently keyed recursive receipt gate, not old compilation outputs."}
+    ],
+    "governance": [
+      {"path":"AGENTS.md","needle":"Never add a project-specific axiom","finding":"Separate Lean 4.34 native and 4.36 external source rebuilds."},
+      {"path":"docs/research-route-preflight.md","needle":"Source anchors must occur in files at the pinned base","finding":"Require current-base pinned consultation."}
+    ],
+    "implementation": [
+      {"path":"docs/mathematical-object-catalogue.md","needle":"kernel/psc/w3.mojo","finding":"Canonical exact native wedge code is untouched; no parallel implementation."},
+      {"path":"docs/best-peres-2026-12-11-audit.md","needle":"five/four literature-input boundary","finding":"Do not silently identify the separate Best–Peres estimate with PaperLib cycle comparison."}
+    ]
+  }
+}
