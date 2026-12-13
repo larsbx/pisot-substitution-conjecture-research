@@ -1,0 +1,181 @@
+name: PaperLib higher Laurent moments and literal strict exclusion
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/psc-paperlib-higher-moments.yml'
+      - 'archive/2026-12-13/paperlib-higher-moments/**'
+      - 'archive/2026-12-12/paperlib-native-g1/PaperLibG1SmallCycle.lean'
+      - 'archive/2026-12-12/paperlib-native-g1/PaperLibG1WordBinding.lean'
+      - 'archive/2026-12-12/paperlib-native-g1/replay_lean.py'
+      - 'archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean'
+      - 'archive/2026-12-13/paperlib-intermediate-correspondence/IntermediateCorrespondence.lean'
+      - 'archive/2026-12-13/paperlib-intermediate-correspondence/replay.py'
+      - 'proof/PscVerif/PscVerif/**'
+      - 'docs/psc-paperlib-higher-moments-2026-12-13.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paperlib-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          path: psc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-papers
+          ref: c563da3cfb34c6d5f92a43ef54308b0029b3ff4e
+          path: paperlib
+          persist-credentials: false
+      - name: Install isolated pinned Lean and build PaperLib import closure from source
+        working-directory: paperlib
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          RAYON_NUM_THREADS: 2
+        run: |
+          set -euo pipefail
+          test "$(git -C ../psc rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git -C ../psc status --porcelain)"
+          # Fail early before the expensive PaperLib build if the checked-in inventory drifted.
+          python3 ../psc/tools/make_proof_bank.py --check
+          test "$(git rev-parse HEAD)" = c563da3cfb34c6d5f92a43ef54308b0029b3ff4e
+          test "$(git rev-parse HEAD:lean-toolchain)" = 00f848359b1cdaf7c12cd6b7acc5b4364752e154
+          test "$(git rev-parse HEAD:lake-manifest.json)" = e479ef2b019d18bfda3b7efaea7d97f769c189a6
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.36.0
+          test -z "$(git ls-files '*.olean' '*.ilean')"
+          test -z "$(git status --porcelain)"
+          tmp="$(mktemp -d)"
+          curl --retry 5 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/download/v4.2.4/elan-x86_64-unknown-linux-gnu.tar.gz -o "$tmp/elan.tar.gz"
+          echo "42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63  $tmp/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$tmp/elan.tar.gz" -C "$tmp"
+          "$tmp/elan-init" -y --no-modify-path --default-toolchain none
+          rm -rf "$tmp"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          for key in ${!LEAN_@} ${!LAKE_@} ${!MATHLIB_CACHE_@}; do unset "$key"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          pin="$(cat lean-toolchain)"
+          elan toolchain install "$pin"
+          elan run "$pin" lean --version
+          elan run "$pin" lake --no-cache env true
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          root = pathlib.Path('.')
+          for p in json.loads((root / 'lake-manifest.json').read_text())['packages']:
+              checkout = root / '.lake/packages' / p['name'].strip('«»')
+              got = subprocess.check_output(['git','-C',str(checkout),'rev-parse','HEAD'],text=True).strip()
+              assert got == p['rev'], (p['name'],got,p['rev'])
+              assert not subprocess.check_output(['git','-C',str(checkout),'status','--porcelain','--untracked-files=no'],text=True), p['name']
+          print('PAPERLIB_DEPENDENCY_PINS_VERIFIED')
+          PY
+          # Fetch Mathlib dependency artifacts only. Do not fetch PaperLib cache.
+          elan run "$pin" lake --no-cache exe mathlib/cache get
+          test ! -d .lake/build/lib/lean/PaperLib
+          root=PaperLib.Dynamics.SymbolicDynamics.PisotSubstitution.PureDiscreteSpectrum
+          elan run "$pin" lake --no-cache --wfail build \
+            "$root.Target" "$root.NativeHistoryRank" "$root.NativeIndependent" \
+            "$root.NativeFiniteComparison" "$root.NativeFastPairing" "$root.CycleComparisonGrowth"
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Rebuild actual native sources and audit every new and reused endpoint
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 psc/archive/2026-12-13/paperlib-higher-moments/replay.py \
+            --psc psc --paperlib paperlib --expected-head "$EXPECTED_HEAD" \
+            --receipts "$RUNNER_TEMP/higher-moments-cross-source"
+      - name: Preserve actual declaration-keyed receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: higher-moments-cross-source
+          path: ${{ runner.temp }}/higher-moments-cross-source/
+          retention-days: 14
+          if-no-files-found: warn
+  native-counts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact native dependency source closure
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          python3 tools/make_proof_bank.py --check
+          python3 - <<'PY'
+          import pathlib, runpy, subprocess
+          root=pathlib.Path('.')
+          r=runpy.run_path('archive/2026-12-13/paperlib-higher-moments/replay.py')
+          r['tracked'](root,r['G1']+'replay_lean.py',r['PINS'][r['G1']+'replay_lean.py'])
+          helper=runpy.run_path(r['G1']+'replay_lean.py')
+          seen=set()
+          def visit(m):
+              if m in seen:return
+              seen.add(m)
+              p='proof/PscVerif/'+m.replace('.','/')+'.lean'
+              d=r['tracked'](root,p,r['git'](root,'rev-parse',r['BASE']+':'+p))
+              for dep in helper['imports'](d.decode()):
+                  if dep.startswith('PscVerif.'):visit(dep)
+          for m in ('PscVerif.Defect5','PscVerif.StrictSystemCore'):visit(m)
+          assert len(seen)==20
+          print('NATIVE_SOURCE_CLOSURE_PINNED',len(seen))
+          PY
+      - name: Reproduce independent exact moment and strict-system controls
+        run: |
+          set -euo pipefail
+          a=archive/2026-12-13/paperlib-higher-moments
+          python3 "$a/calibration.py" > "$RUNNER_TEMP/higher-controls.json"
+          cmp "$a/calibration.json" "$RUNNER_TEMP/higher-controls.json"
+      - name: Provision pinned native Lean
+        run: |
+          set -euo pipefail
+          ./tools/setup_lean.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Native fresh arithmetic build and recursive axiom audit
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          archive="$root/archive/2026-12-13/paperlib-higher-moments"
+          tmp="$RUNNER_TEMP/native-higher-counts"
+          mkdir -p "$tmp"
+          git rev-parse HEAD HEAD^{tree} > "$tmp/revision.txt"
+          cd proof/PscVerif
+          for name in ${!LEAN_@} ${!LAKE_@}; do unset "$name"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          test ! -d .lake/build/lib/lean/PscVerif
+          lake --no-cache build PscVerif.Defect5 PscVerif.StrictSystemCore 2>&1 | tee "$tmp/native-build.log"
+          lake --no-cache env lean -j1 -DautoImplicit=false -DwarningAsError=true "$archive/HigherPrefixCounts.lean" | tee "$tmp/native-counts.log"
+          python3 - "$archive" "$tmp" "$root" <<'PY'
+          import pathlib, runpy, sys, json
+          archive,tmp,root=map(pathlib.Path,sys.argv[1:])
+          r=runpy.run_path(str(archive/'replay.py'))
+          g=runpy.run_path(str(root/r['G1']/'replay_lean.py'))
+          names=r['NAMES']['HigherPrefixCounts']
+          rec=g['audit_receipts']((tmp/'native-counts.log').read_text(),names)
+          assert len(rec)==28
+          (tmp/'axioms.json').write_text(json.dumps(rec,indent=2,sort_keys=True)+'\n')
+          print('NATIVE_HIGHER_COUNTS_STANDARD_ONLY',len(rec))
+          PY
+          cd "$root"
+          git rev-parse HEAD HEAD^{tree} > "$tmp/revision-after.txt"
+          cmp "$tmp/revision.txt" "$tmp/revision-after.txt"
+      - name: Preserve independent native receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-higher-counts-source-replay
+          path: ${{ runner.temp }}/native-higher-counts/
+          if-no-files-found: warn

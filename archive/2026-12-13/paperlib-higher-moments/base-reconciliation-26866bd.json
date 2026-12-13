@@ -1,0 +1,143 @@
+{
+  "current_base": "26866bd23536d7214fe62707cd2fa851d2b0c400",
+  "current_base_tree": "2824a4ea4aa553b562fd3a9cb29aa1e969112b6e",
+  "ledger_preservation": {
+    "branch_only_append_sha256": "28a86ec8b735524a4126aa7b3918ed9ce1041935d729a520557a4d2a1377fca2",
+    "main_sha256": "d72b26871d0891589265c93dec3c1ed8948da985d423ad0295cbabf6a7e84533",
+    "result_sha256": "3dfc193fe59fb3c27a6a4cba9e320d9f1e417c0ce224c5648ab91248f044ebee"
+  },
+  "native_pins": {
+    "PscVerif.Basic": {
+      "git_blob": "d224e19d5e22eb96b713705b6245a5ed2f583105",
+      "path": "proof/PscVerif/PscVerif/Basic.lean",
+      "sha256": "0bc7a2dfef40ef6ab7524a1655099645abf0d0637af03ae70c8111d7df0a1d64"
+    },
+    "PscVerif.Binomial": {
+      "git_blob": "28d582a281cb804291c572c006074e1c9a0dd205",
+      "path": "proof/PscVerif/PscVerif/Binomial.lean",
+      "sha256": "9aa1afee2d53a4f89cf47e26940b0a6f661f3469a04b4ce15cfa1100950771a8"
+    },
+    "PscVerif.ConcentrationAlgebra": {
+      "git_blob": "529c04fa0d619c44bdc0184f3bf1f4058627d6d9",
+      "path": "proof/PscVerif/PscVerif/ConcentrationAlgebra.lean",
+      "sha256": "301a1a13eca8a554d1313afc96e0a374dfc0774dfa8d2a2e8e60b97345c921b2"
+    },
+    "PscVerif.ConcentrationControls": {
+      "git_blob": "bf0d29bc067b8a8353f5fd5d3d81441327a90b8f",
+      "path": "proof/PscVerif/PscVerif/ConcentrationControls.lean",
+      "sha256": "881e9c16e846722918332385c74503f0e1e697e02db4ff20dec004679feed7d7"
+    },
+    "PscVerif.CountBridge": {
+      "git_blob": "74f2dd98dea4e8a4895e58c200eb60483b26c2df",
+      "path": "proof/PscVerif/PscVerif/CountBridge.lean",
+      "sha256": "ee00588159713544ce4259d8652545a87b74ec69ca20877489d085d6e0cacc9e"
+    },
+    "PscVerif.Cyclicity": {
+      "git_blob": "880f5a47a139f565816efedc856a8628a6ad8973",
+      "path": "proof/PscVerif/PscVerif/Cyclicity.lean",
+      "sha256": "44043a7c92d3c34f9e579df025d24795f207684a5560d2f55855027da5a8e3b9"
+    },
+    "PscVerif.Defect4": {
+      "git_blob": "9473735700e1f8d5209ed78b893568cc6ce0ebee",
+      "path": "proof/PscVerif/PscVerif/Defect4.lean",
+      "sha256": "c9033863c13086fc26c8e43de294cea144702f1df36a379d0fa09dbebdb37d84"
+    },
+    "PscVerif.Defect5": {
+      "git_blob": "8ced2c1d993af846cb95640f4c0d4e489a00cdae",
+      "path": "proof/PscVerif/PscVerif/Defect5.lean",
+      "sha256": "8ef3ed8261d8e6bf78acdb21794af46ee43a99448fb07728d4799c2de84bf4d2"
+    },
+    "PscVerif.Descendants": {
+      "git_blob": "6db75ee82addf1ac190e5b9e25ec351c696926b5",
+      "path": "proof/PscVerif/PscVerif/Descendants.lean",
+      "sha256": "6641b65d81d90be34c13937b6ab8ebc029fcce91babd7c2ce398738dac783a40"
+    },
+    "PscVerif.FixedPointLimit": {
+      "git_blob": "20a4437098a8f599ac4f25638901be212780b8f2",
+      "path": "proof/PscVerif/PscVerif/FixedPointLimit.lean",
+      "sha256": "cd4a824f288d4c1072fd375e0e7b9014f56028e23e00cb4336fd678a210b7bbe"
+    },
+    "PscVerif.Incidence": {
+      "git_blob": "6c88148a0d0cbae42e4471a41218ef14f4506817",
+      "path": "proof/PscVerif/PscVerif/Incidence.lean",
+      "sha256": "b0c865d4177dac9485a2ddbd35201143ee3d263ad735af05785b077e1f6bd6ff"
+    },
+    "PscVerif.Intertwiner2": {
+      "git_blob": "5b7badf1e692297e558e952e01301577a742f538",
+      "path": "proof/PscVerif/PscVerif/Intertwiner2.lean",
+      "sha256": "4fdc6a9497a5c3fd4b39101b033e6814b70aec8391f0cbc8691028319b1143d6"
+    },
+    "PscVerif.Intertwiner3": {
+      "git_blob": "1e49284ac0a73ac4155b5a6b6eba8af7acd9e9b7",
+      "path": "proof/PscVerif/PscVerif/Intertwiner3.lean",
+      "sha256": "23a3732cd2c16cd77175c71068e7d5fca3dc1df1a0c8ac11e94b5adfb988fde7"
+    },
+    "PscVerif.Lie3": {
+      "git_blob": "93d2e9314fb92b6658b1be9b56fc9f03e52fc156",
+      "path": "proof/PscVerif/PscVerif/Lie3.lean",
+      "sha256": "f214cb13bcaa399ecfe626fcc3c912753cdd29ade14ba4a4337b816ce4b22b8d"
+    },
+    "PscVerif.ParikhIntertwiner": {
+      "git_blob": "b57b4b41c351887df60ebca04ed8d4a741190f3c",
+      "path": "proof/PscVerif/PscVerif/ParikhIntertwiner.lean",
+      "sha256": "bc7120433f0c103c966fc6faf41407b969537fd0881971a5d36b98169b220d96"
+    },
+    "PscVerif.PerronCore": {
+      "git_blob": "f94a93db0ef0afa87f72a9aacd71223a1149e33b",
+      "path": "proof/PscVerif/PscVerif/PerronCore.lean",
+      "sha256": "1f06da1e0b57e74b31fc03d753bd314f25561a37e512b3a8f7f05fda0d75458c"
+    },
+    "PscVerif.Reduction": {
+      "git_blob": "289875b384d6a70c8929b1f6fd28efb999380a67",
+      "path": "proof/PscVerif/PscVerif/Reduction.lean",
+      "sha256": "357fa49ab6991513e07f249b8a4d74caabad75f68db76ce501395b3a0af87d2d"
+    },
+    "PscVerif.SignedCocycle": {
+      "git_blob": "a9711db8f60c4dcf1deef95c4af00cb3b472edca",
+      "path": "proof/PscVerif/PscVerif/SignedCocycle.lean",
+      "sha256": "eccc753e1656cc949db13d50ff8d97883f084fe18ab32ef70226cded35237e7e"
+    },
+    "PscVerif.SignedIntertwiner": {
+      "git_blob": "a5165bc082669bb11bf235f29247278c6669bf41",
+      "path": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
+      "sha256": "9db35d26a6a8d434ab893b31218fcc50ba73872a74a305da366d5f95543d5280"
+    },
+    "PscVerif.StrictSystemCore": {
+      "git_blob": "c9cd1abf9f8c308882be5ce1043e1ba9fc9af57f",
+      "path": "proof/PscVerif/PscVerif/StrictSystemCore.lean",
+      "sha256": "1d0541339119827d208ea4e1dafffc46fe0bf1749b067f9e0b1eeb541aa7fc1a"
+    }
+  },
+  "overlap": "docs/side-notes-ledger.md",
+  "pr": 731,
+  "prior_base": "531c2f66e81d8fccd20367d8e99cb30d5f98ca43",
+  "prior_head": "29d39f1a8411a09c580e5e5346d2d9517966a7f9",
+  "prior_head_tree": "d2366e9cd465cfb7bd04b271d543d7a7b5e0c87d",
+  "scope": "Static conflict reconciliation only, not fresh proof acceptance.",
+  "source_anchors": "pass",
+  "unchanged_candidate_sources": {
+    ".github/workflows/psc-paperlib-higher-moments.yml": "788cec1a2f2abdab572feb6db863da4aa7ca60a9",
+    "archive/2026-12-13/paperlib-higher-moments/HigherMomentCorrespondence.lean": "b67e6d4b0ce48a6cf697c2577c366c47a7d69dba",
+    "archive/2026-12-13/paperlib-higher-moments/HigherPrefixCounts.lean": "de50b924e8ebf770042b24c0b3b83bd6d7431a58",
+    "archive/2026-12-13/paperlib-higher-moments/LiteralRecurrentExclusion.lean": "52587f9e3d1a0944c1ad661863735cb867673a3e",
+    "archive/2026-12-13/paperlib-higher-moments/MomentStrictTransfer.lean": "62ccd2d7509a18ba5c599b9bdea7171e5eb9cf47",
+    "archive/2026-12-13/paperlib-higher-moments/StationaryStrictExclusion.lean": "28f71997a0a4ab0994886297754f0eec1f012356",
+    "archive/2026-12-13/paperlib-higher-moments/base-reconciliation-531c2f6.json": "24f7e2ca1051dbdef00def75c4d36c62bf877492",
+    "archive/2026-12-13/paperlib-higher-moments/calibration.json": "e0a421b8dfde24977b708854ce023a6bd3b1882f",
+    "archive/2026-12-13/paperlib-higher-moments/calibration.py": "f20e0ff4eac35e6b89e81d4e43457e216bcd9fa4",
+    "archive/2026-12-13/paperlib-higher-moments/diagnostic_source.py": "68d70d63c6282549faf504bcee14fbcb425ed751",
+    "archive/2026-12-13/paperlib-higher-moments/local-diagnostic-receipt.json": "795b64498a9e90c74913524c1c29e013484edf0c",
+    "archive/2026-12-13/paperlib-higher-moments/local-failed-diagnostic-excerpts.txt": "42f6aac8becea94126e0b5e8f361bb2e5be14261",
+    "archive/2026-12-13/paperlib-higher-moments/local-lean434-diagnostic.log": "d4c9710dacd8227fcc96f27b44da57d6086a0cf5",
+    "docs/psc-paperlib-higher-moments-2026-12-13.md": "fad3bdc0d286639fef78839708ccb934c5866d15"
+  },
+  "upstream_parcels_checked": {
+    "archive/2026-12-12/paperlib-native-g1/PaperLibG1SmallCycle.lean": "8b9c68314e7f2a511d7dbed388b06483717c2e3d",
+    "archive/2026-12-12/paperlib-native-g1/PaperLibG1WordBinding.lean": "6e41ac559d0f486cc14d55f430c45b36fd192715",
+    "archive/2026-12-12/paperlib-native-g1/replay_lean.py": "3988568324482ba173227d427dd87279ff36b5af",
+    "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean": "1fb9eb6f11cd76278c5b62bee7b73ba10fc2e276",
+    "archive/2026-12-13/paperlib-intermediate-correspondence/IntermediateCorrespondence.lean": "b3375618fba968a30604b21c9f2b3b00977fb87f",
+    "archive/2026-12-13/paperlib-intermediate-correspondence/replay.py": "e5f1d1c16ad453fb2d33b06dc0eb9c881989cf6e"
+  },
+  "verification_boundary": "Fresh exact-head verification remains mandatory; no proof-bank edits, statements or claim promotion."
+}
