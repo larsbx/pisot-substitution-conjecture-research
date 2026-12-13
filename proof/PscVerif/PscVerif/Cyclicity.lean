@@ -166,7 +166,8 @@ theorem wedge2_transpose_mul_mul (M : Matrix (Fin 3) (Fin 3) R) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [wedge2, wedgePairing, pairFst, pairSnd, Matrix.mul_apply, Fin.sum_univ_three,
-      Matrix.det_fin_three] <;> ring
+      Matrix.det_fin_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
+      Fin.isValue] <;> ring
 
 /-- `Λ²` commutes with ring homomorphisms. -/
 theorem wedge2_map {R' : Type*} [CommRing R'] (f : R →+* R') (M : Matrix (Fin 3) (Fin 3) R) :
