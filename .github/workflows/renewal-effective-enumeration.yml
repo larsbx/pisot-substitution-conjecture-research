@@ -1,0 +1,109 @@
+name: Native renewal effective enumeration
+on:
+  pull_request:
+    paths:
+      - 'archive/2026-12-13/renewal-effective-enumeration/**'
+      - 'archive/2026-12-13/renewal-lean-reflection/**'
+      - 'proof/PscVerif/**'
+      - '.github/workflows/renewal-effective-enumeration.yml'
+      - 'tools/setup_lean.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-effective:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: larsbx/pisot-substitution-conjecture-research
+          ref: dfc13b113f60560320f0aa0245b216c072be72e2
+          path: pinned-fixture-source
+          sparse-checkout: oracles/python/renewal_certificate.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: larsbx/pisot-substitution-conjecture-research
+          ref: 739ac6fdefaed41c42ed435ae86f10ea9f691a39
+          path: pinned-ordered-source
+          sparse-checkout: archive/2026-12-13/renewal-lean-reflection
+          persist-credentials: false
+      - name: Exact source revision and dependency pins
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          a=pathlib.Path('archive/2026-12-13/renewal-effective-enumeration')
+          pins=json.loads((a/'source-pins.json').read_text())
+          def rev(root, ref):
+              return subprocess.check_output(['git','-C',str(root),'rev-parse',ref],text=True).strip()
+          def verify(root, path, row):
+              p=root/path
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==row['sha256'],p
+              assert rev(root,'HEAD:'+path)==row['git_blob'],p
+          for row in pins['modules'].values():
+              verify(pathlib.Path('.'),row['path'],row)
+          ordered=pathlib.Path('pinned-ordered-source')
+          assert rev(ordered,'HEAD')==pins['ordered_projection']['commit']
+          for path,row in pins['ordered_projection']['files'].items():
+              verify(ordered,path,row)
+          oracle=pathlib.Path('pinned-fixture-source')
+          assert rev(oracle,'HEAD')==pins['oracle']['commit']
+          verify(oracle,pins['oracle']['path'],pins['oracle'])
+          PY
+      - name: Provision pinned Lean and external dependencies
+        run: |
+          set -euo pipefail
+          ./tools/setup_lean.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fresh native build and executable complete enumeration replay
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          a="$root/archive/2026-12-13/renewal-effective-enumeration"
+          ordered="$root/pinned-ordered-source/archive/2026-12-13/renewal-lean-reflection"
+          tmp="$RUNNER_TEMP/renewal-effective"
+          mkdir -p "$tmp"
+          git rev-parse HEAD HEAD^{tree} > "$tmp/revision.txt"
+          python3 "$ordered/make_controls.py" "$root/pinned-fixture-source/oracles/python/renewal_certificate.py" "$tmp/fixtures"
+          cd proof/PscVerif
+          for name in ${!LEAN_@} ${!LAKE_@}; do unset "$name"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          test ! -d .lake/build/lib/lean/PscVerif
+          lake --no-cache --wfail build PscVerif.Termination 2>&1 | tee "$tmp/native.log"
+          lake --no-cache env bash -c '
+            set -euo pipefail
+            export LEAN_PATH="$1:$LEAN_PATH"
+            for n in RenewalReflection DecodeRenewal; do
+              lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/$n.olean" "$3/$n.lean" | tee "$1/$n.log"
+            done
+            lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/NativeEnumeration.olean" "$2/NativeEnumeration.lean" | tee "$1/proof.log"
+            lean -j1 -DautoImplicit=false -DwarningAsError=true --run "$2/ReplayEnumeration.lean" "$1/fixtures" | tee "$1/controls.log"
+          ' _ "$tmp" "$a" "$ordered"
+          python3 "$ordered/check_receipts.py" "$tmp/RenewalReflection.log" "$tmp/DecodeRenewal.log"
+          python3 "$a/check_receipts.py" "$tmp/proof.log"
+          test "$(grep -c '^EXACT ' "$tmp/controls.log")" = 3
+          test "$(grep -c '^REFUSE short-fuel ' "$tmp/controls.log")" = 2
+          grep -Fx "WORD-ENVELOPE 6 exact controls" "$tmp/controls.log"
+          cd "$root"
+          git rev-parse HEAD HEAD^{tree} > "$tmp/revision-after.txt"
+          cmp "$tmp/revision.txt" "$tmp/revision-after.txt"
+      - name: Preserve exact-head receipt logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: renewal-effective-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/renewal-effective/*.log
+            ${{ runner.temp }}/renewal-effective/revision*.txt
+          if-no-files-found: warn

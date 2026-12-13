@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
+  "target": "#46 P1.2: effective complete seed-reachable terminal BPA enumeration and numerical cardinal/discovery/selected coincidence depth bounds.",
+  "disposition": "extend",
+  "decision": "Reuse existing actual terminal row and exact carrier/rank reflection from #721, and prove finite closure iteration and a total proof-parameterized enumerator rather than derive another spectral sufficient condition.",
+  "reuse": "Native Descendants.ChildNC, bpaStatesNC_subset, six seeds; exact #721 terminalRow, PathN and decoder for independent #718 comparisons. The native G1 finiteness assumption is a proof argument only, not enumeration data.",
+  "missing_lemma": "Executable fixed-point closure terminates under finite actual carrier; explicit N-6 discovery-round and N-1 selected-hit bounds and ternary length envelope. An a priori length bound from substitution data remains separate.",
+  "negative_controls": "Compare complete literal sets and every least discovery rank against exact independent #718 transcripts; reject one-short fuel, retain finite nonproductive identity, exercise six exact word-envelope counts.",
+  "acceptance": "15 named standard-only recursive receipts, executable total and capped iteration and independent positive/negative controls, exact-source pins and fresh hosted replay. No theorem status promotion pending integration.",
+  "status_boundary": "Ternary literal seed-reachable terminal closure. Total given proof of native finiteness, numeric length envelope conditional on certified length bound, selected hit conditional on productivity. No all-arbitrary-block bound, inevitability, field/root/mass or long-witness performance claim.",
+  "parallel_review": "Main includes merged #717 and #722 but replay repair #724 remains pending. #718/#721/#723 are exact upstream executable/reflection candidates; use pinned #718/#721 source without mutating them. #719/#720 address separate quantitative/field obligations. Targeted source anchor, relevant archive and tracked-tree inventory consulted; no new literature claim.",
+  "search_terms": [
+    "bpaStatesNC_subset",
+    "ChildNC",
+    "fixed point",
+    "cardinality bound",
+    "word length",
+    "renewal certificate"
+  ],
+  "scope": [
+    "archive/2026-12-13/renewal-effective-enumeration/",
+    ".github/workflows/renewal-effective-enumeration.yml",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Exact finite carrier and effective witness depth retained in #46."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/Descendants.lean",
+        "needle": "theorem bpaStatesNC_subset",
+        "finding": "Exact least native terminal child-closed seed carrier, not an arbitrary closed graph."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Descendants.lean",
+        "needle": "def seeds",
+        "finding": "Use actual six ordered seed pairs and deduplicate only carrier membership."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/BHFiniteReachability.lean",
+        "needle": "theorem bounded_late_factors_of_finite_packet_hits",
+        "finding": "Existing physical length consequences motivate separate future explicit numerical length binding."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/README.md",
+        "needle": "37 named standard-only",
+        "finding": "Independent source-bound existential G1 transfer and separate full hosted gate."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Mojo is the default and canonical implementation language",
+        "finding": "Keep actual Mojo producer unchanged; Lean is deductive checker and Python only independent fixture oracle."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Exact base and scoped paths."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/substitution_dynamics/balanced_pair_algorithm.mojo",
+        "needle": "def build_bounded(",
+        "finding": "Canonical bounded Mojo enumerator; this Lean reference model is not a replacement."
+      },
+      {
+        "path": "kernel/psc/renewal.mojo",
+        "needle": "def strict_first_return_word",
+        "finding": "Retain actual first-return literal semantics."
+      }
+    ]
+  }
+}
