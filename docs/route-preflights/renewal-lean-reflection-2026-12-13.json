@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "65dad75a16c671f50be65e17d4c394611da0d524",
+  "base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
   "target": "#46: native finite ordered renewal transcript state/row/rank projection and exact selected depth reflection.",
   "disposition": "extend",
   "decision": "Reuse the canonical terminal ChildNC and actual red list; extend the independent #718 transcript rather than another producer or stationary argument.",
@@ -9,7 +9,7 @@
   "negative_controls": "Three actual oracle controls including nonunit and finite nonproductive identity; omitted/duplicate literal occurrences with repaired counts, wrong rank/source/seed/child/ordinal/letter, truncated and extra records.",
   "acceptance": "18 exact recursive standard-only receipts, three positive and fourteen rejecting controls, pinned ten reached native source bytes, exact hosted fresh native replay and applicable CI. Local source-matched cached dependencies; no full fresh local build claimed.",
   "status_boundary": "Finite literal state/row/rank projection only, no producer acceptance, all-fields decoder, universal finiteness, or spectral/claim promotion.",
-  "parallel_review": "Main contains merged #717 with exact replay still pending; #718 covers producer/full oracle and #719/#720 cover separate field and quantitative bridges. Do not change their branches or proof claims. Targeted relevant source and archive crosswalk plus tracked-tree inventory inspected; exhaustive content scan of the partial clone is constrained by storage. This is a direct existing-route extension, not a new literature claim.",
+  "parallel_review": "Main contains merged #717 with exact replay still pending; #718 covers producer/full oracle and #719/#720 cover separate field and quantitative bridges. Do not change their branches or proof claims. Targeted relevant source and archive crosswalk plus tracked-tree inventory inspected; exhaustive content scan of the partial clone is constrained by storage. This is a direct existing-route extension, not a new literature claim. Reconciled the existing branch against actual main 17a355f2ecebfda199a3eb16ef2b087bab74bec9, the external #722 merge after #717. The only conflicting path is the append-only side-notes ledger; preserve all accepted main bytes then append the branch-only entry. #722 exact-head 37-receipt Lean 4.36 source replay 49049594494 remains queued, so neither merge establishes native G1 or #44 closure. Open #715, #718, #719, #720, #721 remain independent candidates; preserve historical unsuccessful receipts and all branch-specific acceptance gates. Current-base delta and all source anchors rechecked. All ten actual native source blob pins in the historical reflection replay remain identical at current main; the pinned original #718 fixture source stays unchanged.",
   "search_terms": [
     "bpaStatesNC",
     "ChildNC",

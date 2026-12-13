@@ -17,7 +17,14 @@ import shutil
 import subprocess
 import sys
 
-BASE = "ce761cb9b32f8fd6905454a1efb5386447e1e75e"
+# Historical pre-compatibility baseline: the native-only 4.34 evidence and
+# first 4.36 attempt remain attributed to that source tree.  The actual
+# merged #717 tree includes the reviewed Cyclicity proof compatibility fix.
+HISTORICAL_BASE = "ce761cb9b32f8fd6905454a1efb5386447e1e75e"
+BASE = "65dad75a16c671f50be65e17d4c394611da0d524"
+CYCLICITY = "proof/PscVerif/PscVerif/Cyclicity.lean"
+HISTORICAL_CYCLICITY = "de96945a8f40ecf2d0b47f9dfbc1775e5e701324"
+MERGED_CYCLICITY = "a5e8f6577b58cc1ac9fbc051a39409491501b5e2"
 PAPERLIB = "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e"
 ARCHIVE = "archive/2026-12-12/paperlib-native-g1"
 STATIONARY = "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean"
@@ -172,6 +179,11 @@ def extraction_control(paperlib: Path, candidate: str) -> None:
     general = (paperlib / (EXT + "/GeneralConjecture.lean")).read_text()
     comparison = general[general.index("  intro C D hne hC hD"):general.index("\n\n\nend PaperLib.Pisot.Native")]
     need(comparison in candidate, "changed pinned finite-independence comparison proof")
+    comparison_start = candidate.index("theorem psc_native_cycle_comparison")
+    comparison_header = candidate[comparison_start:
+                                  candidate.index("    CycleNormComparison σ := by", comparison_start)]
+    need("(hℓ : IsPerronLength σ β ℓ)" in comparison_header,
+         "comparison binder does not match the pinned proof parcel")
     need("exists_common_descendant_of_small_cycle σ β ℓ hP hl" in candidate,
          "no actual common-descendant theorem consumption")
     print("PAPERLIB_SMALL_CYCLE_SOURCE_EXTRACTION_VERIFIED")
@@ -198,6 +210,8 @@ def independent_controls(paperlib: Path, candidate: str, original: str, word: st
         candidate.replace("(hpos : 0 < c)", "(hpos : 1 < c)", 1),
         candidate.replace("let Y := samePhasePairs", "let Y := bogusSamePhasePairs", 1),
         candidate.replace("d.historyHaar c hc hcard hdis", "d.historyHaar c hcard hdis", 1),
+        candidate.replace("(hℓ : IsPerronLength σ β ℓ) :\n    CycleNormComparison σ := by",
+                          "(hl : IsPerronLength σ β ℓ) :\n    CycleNormComparison σ := by", 1),
     ):
         try:
             extraction_control(paperlib, bad)
@@ -233,6 +247,22 @@ def independent_controls(paperlib: Path, candidate: str, original: str, word: st
     print("PAPERLIB_NATIVE_G1_INDEPENDENT_GATE_CONTROLS_PASSED")
 
 
+def dependency_pin_control(psc: Path) -> None:
+    """The corrected native dependency must be used, not a stale predecessor."""
+    need(git(psc, "rev-parse", f"{HISTORICAL_BASE}:{CYCLICITY}") == HISTORICAL_CYCLICITY,
+         "historical Cyclicity source pin changed")
+    need(git(psc, "rev-parse", f"{BASE}:{CYCLICITY}") == MERGED_CYCLICITY,
+         "merged Cyclicity source pin mismatch")
+    read_tracked(psc, CYCLICITY, MERGED_CYCLICITY)
+    try:
+        read_tracked(psc, CYCLICITY, HISTORICAL_CYCLICITY)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("accepted stale pre-compatibility Cyclicity source pin")
+    print("PAPERLIB_NATIVE_G1_COMPATIBILITY_SOURCE_PIN_VERIFIED")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--psc", type=Path, required=True)
@@ -247,6 +277,7 @@ def main() -> None:
     need(git(psc, "rev-parse", "HEAD") == args.expected_head, "wrong PSC head")
     need(not git(psc, "status", "--porcelain"), "dirty PSC checkout")
     subprocess.run(["git", "-C", str(psc), "merge-base", "--is-ancestor", BASE, "HEAD"], check=True)
+    dependency_pin_control(psc)
     need(git(paperlib, "rev-parse", "HEAD") == PAPERLIB, "wrong PaperLib head")
     need(not git(paperlib, "status", "--porcelain"), "dirty PaperLib checkout")
     for name, blob in PINS.items():
@@ -371,7 +402,8 @@ def main() -> None:
     (receipt_dir / "native-g1-axioms.json").write_text(json.dumps(all_receipts, ensure_ascii=False,
                                                                   indent=2, sort_keys=True) + "\n")
     (receipt_dir / "native-g1-source-provenance.json").write_text(json.dumps({
-        "base": BASE, "psc_head": args.expected_head, "paperlib": PAPERLIB,
+        "base": BASE, "historical_native_base": HISTORICAL_BASE,
+        "psc_head": args.expected_head, "paperlib": PAPERLIB,
         "compiler": compiler, "modules": built, "paperlib_pins": PINS, "axiom_count": len(all_receipts),
     }, indent=2, sort_keys=True) + "\n")
     # The temporary native/candidate copies are untracked in the external
