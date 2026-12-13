@@ -2,6 +2,8 @@ name: PaperLib native G1 source replay
 on:
   pull_request:
     paths:
+      - 'proof/proof-bank.json'
+      - 'docs/proof-bank.md'
       - '.github/workflows/psc-paperlib-native-g1.yml'
       - 'archive/2026-12-12/paperlib-native-g1/**'
       - 'archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean'
@@ -37,6 +39,8 @@ jobs:
           set -euo pipefail
           test "$(git -C ../psc rev-parse HEAD)" = "$EXPECTED_HEAD"
           test -z "$(git -C ../psc status --porcelain)"
+          # Fail early before the expensive PaperLib build if the checked-in inventory drifted.
+          python3 ../psc/tools/make_proof_bank.py --check
           test "$(git rev-parse HEAD)" = c563da3cfb34c6d5f92a43ef54308b0029b3ff4e
           test "$(git rev-parse HEAD:lean-toolchain)" = 00f848359b1cdaf7c12cd6b7acc5b4364752e154
           test "$(git rev-parse HEAD:lake-manifest.json)" = e479ef2b019d18bfda3b7efaea7d97f769c189a6
@@ -92,3 +96,58 @@ jobs:
           path: ${{ runner.temp }}/native-g1-receipts/
           if-no-files-found: warn
           retention-days: 14
+  native-geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact source and provision the pinned native Lean
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          python3 tools/make_proof_bank.py --check
+          ./tools/setup_lean.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fresh native Cyclicity and geometry replay
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          archive="$root/archive/2026-12-12/paperlib-native-g1"
+          tmp="$RUNNER_TEMP/native-g1-geometry"
+          mkdir -p "$tmp"
+          git rev-parse HEAD HEAD^{tree} > "$tmp/revision.txt"
+          cd proof/PscVerif
+          for name in ${!LEAN_@} ${!LAKE_@}; do unset "$name"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          test ! -d .lake/build/lib/lean/PscVerif
+          lake --no-cache build PscVerif.BHPisotFiniteBPA PscVerif.OccurrenceInverse 2>&1 | tee "$tmp/native-build.log"
+          lake --no-cache env lean -j1 -DautoImplicit=false -DwarningAsError=true "$archive/CyclicityCompatibility.lean" | tee "$tmp/cyclicity.log"
+          lake --no-cache env lean -j1 -DautoImplicit=false -DwarningAsError=true "$archive/NativeG1Geometry.lean" | tee "$tmp/geometry.log"
+          python3 - "$archive" "$tmp" <<'PY'
+          import pathlib, runpy, sys
+          archive, tmp = map(pathlib.Path, sys.argv[1:])
+          replay = runpy.run_path(str(archive/'replay_lean.py'))
+          geometry = replay['audit_receipts']((tmp/'geometry.log').read_text(), replay['GEOMETRY_RECEIPTS'])
+          cyc = replay['audit_receipts']((tmp/'cyclicity.log').read_text(), {
+              'Psc.Cyclicity.wedge2_transpose_mul_mul', 'Psc.Cyclicity.charpoly_fin_three',
+              'Psc.Cyclicity.trace_wedge2_wedge2', 'Psc.Cyclicity.det_wedge2'})
+          assert len(geometry)==9 and len(cyc)==4
+          print('NATIVE_GEOMETRY_STANDARD_ONLY_RECEIPTS',len(geometry))
+          print('NATIVE_CYCLICITY_STANDARD_ONLY_RECEIPTS',len(cyc))
+          PY
+          cd "$root"
+          git rev-parse HEAD HEAD^{tree} > "$tmp/revision-after.txt"
+          cmp "$tmp/revision.txt" "$tmp/revision-after.txt"
+      - name: Retain the independent native receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-g1-geometry-exact-head
+          path: ${{ runner.temp }}/native-g1-geometry/
+          if-no-files-found: error
