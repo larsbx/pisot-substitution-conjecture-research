@@ -18,7 +18,8 @@
     "archive/2026-12-12/paperlib-native-g1/",
     "docs/psc-native-g1-correspondence-2026-12-12.md",
     "docs/side-notes-ledger.md",
-    ".github/workflows/psc-paperlib-native-g1.yml"
+    ".github/workflows/psc-paperlib-native-g1.yml",
+    "proof/PscVerif/PscVerif/Cyclicity.lean"
   ],
   "sources": {
     "roadmaps": [
