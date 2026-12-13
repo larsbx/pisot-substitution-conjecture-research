@@ -1,0 +1,35 @@
+{
+  "scope": "Successor to exact-head PaperLib 4.36 runs 49096136013, 49121112306 and 49159017461; 37-receipt exact-head replay remains required",
+  "actual_main_base": "8166b10e3991ffb10d02771dc6ae1518e61af01f",
+  "failed_run_head": "866aa58b91a2b2db1c7e3c5633c982be87387505",
+  "failed_run": 49096136013,
+  "failed_job": 151023445683,
+  "failed_private_entry_blob": "880f5a47a139f565816efedc856a8628a6ad8973",
+  "candidate_whole_table_blob": "03dba144aa6e62780636daa4ad8780b99bbc7840",
+  "candidate_sha256": "ea9838036014023ac9871bd85f7779f616aaedb39dca620f60fead02d2f704a6",
+  "native_compiler": "Lean 4.34.0-rc2",
+  "native_result": "complete Cyclicity module compiled with autoImplicit=false and warningAsError=true",
+  "failure": "Lean 4.36 left pairFst/pairSnd applications after matrix expansion, so ring received nine non-polynomial lookup goals in wedge2_transpose_mul_mul",
+  "failure_log": {
+    "path": "archive/2026-12-12/paperlib-native-g1/lean436-private-entry-failure-49096136013.log.gz",
+    "sha256": "636393d1b3584054866bb77d33fc87a906da203539190d02ed6c6d762f37fe9d",
+    "uncompressed_sha256": "daee8b0f05c25a47cadae6ae8e19f3a185fc9fc709f960ba19fc3d388e295573"
+  },
+  "repair": "Keep public vector definitions unchanged; prove private whole-function equalities; rewrite before polynomial normalization; explicitly reduce Fin equalities and conditionals in all affected identities, including wedge2_transpose_mul_mul; bind all unchanged native predecessors to actual accepted main after PRs #729, #728, #715 and #720; reject every earlier Cyclicity blob.",
+  "failed_whole_table_run": 49121112306,
+  "failed_whole_table_job": 151102402871,
+  "whole_table_failure": "Lean 4.36 rewrote the whole functions but left closed equality conditionals after matrix expansion in wedge2_transpose_mul_mul; explicit Fin.reduceEq and reduceIte are required before ring.",
+  "whole_table_failure_log": {
+    "path": "archive/2026-12-12/paperlib-native-g1/lean436-whole-table-reduction-failure-49121112306.log.gz",
+    "sha256": "76b42f1cb8148abd63efa16b25bacbee4aa5d7982cfb5b525ac06de43089b529",
+    "uncompressed_sha256": "add6595183f54e06172364077554dbd00d942ae49bd122f10c6d4ec937565fcf"
+  },
+  "failed_explicit_simp_run": 49159017461,
+  "failed_explicit_simp_job": 151223238365,
+  "explicit_simp_failure": "Lean 4.36 retained the same closed Fin equality conditionals after simp with Fin.reduceEq and reduceIte; the successor uses norm_num for the closed numeral equalities before ring.",
+  "explicit_simp_failure_log": {
+    "path": "archive/2026-12-12/paperlib-native-g1/lean436-second-conditional-reduction-failure-49159017461.log.gz",
+    "sha256": "b7e137fe3f51098dc69d36b661fe0d54a7bbafb19c541e823c78bea2ff950a61",
+    "uncompressed_sha256": "b439205352ddc2e55e8c9927a5a45ab31f17cc8812f563bd9b0b7d4c46e2601a"
+  }
+}

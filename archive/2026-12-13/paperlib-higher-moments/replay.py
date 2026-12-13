@@ -13,7 +13,7 @@ import re
 import runpy
 import subprocess
 
-BASE = "26866bd23536d7214fe62707cd2fa851d2b0c400"
+BASE = "542b17100d31e9621eb3c322afe89a0bf5b71b5c"
 PAPERLIB = "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e"
 G1 = "archive/2026-12-12/paperlib-native-g1/"
 STATION = "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean"
@@ -21,12 +21,12 @@ PREVIOUS = "archive/2026-12-13/paperlib-intermediate-correspondence/"
 HERE = "archive/2026-12-13/paperlib-higher-moments/"
 EXT = "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/"
 PINS = {
- G1 + "replay_lean.py": "3988568324482ba173227d427dd87279ff36b5af",
+ G1 + "replay_lean.py": "802b54ad96a534b87243c7d86da2a274c73574e8",
  G1 + "PaperLibG1WordBinding.lean": "6e41ac559d0f486cc14d55f430c45b36fd192715",
  G1 + "PaperLibG1SmallCycle.lean": "8b9c68314e7f2a511d7dbed388b06483717c2e3d",
  STATION: "1fb9eb6f11cd76278c5b62bee7b73ba10fc2e276",
  PREVIOUS + "IntermediateCorrespondence.lean": "b3375618fba968a30604b21c9f2b3b00977fb87f",
- PREVIOUS + "replay.py": "e5f1d1c16ad453fb2d33b06dc0eb9c881989cf6e",
+ PREVIOUS + "replay.py": "ae5e2ad8cb26230672b2ec847e3e35652ef0c200",
 }
 
 # Fixed expected names, independent of #print commands in candidate sources.
