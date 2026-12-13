@@ -9,7 +9,7 @@
   "negative_controls": "Reject all earlier Cyclicity blobs; preserve failed run logs, source pins and proof parcel controls; do not substitute native Lean 4.34 geometry, documentation merge state, or conditional Best–Peres results for the cross-source G1 proof.",
   "acceptance": "Current-base route and inventory checks; exact-head review; PaperLib 4.36 source build and 37 standard-only receipts with actual source binding; native geometry replay; every applicable exact-head check. Keep #44 and #46 open until the separately stated issue updates are justified.",
   "status_boundary": "Reconciliation and compatibility repair only until the exact-head gate succeeds. P0.2 native shift/hull/action/measure correspondence stays separate; #46 retains consolidated #138/#139/#442 constructive obligations.",
-  "parallel_review": "Actual main is 531c2f66e81d8fccd20367d8e99cb30d5f98ca43 after externally merged #715 and #720. Preserve #715 root-tracker consolidation and #720 source evidence. #715 merged with a stale-target route failure, so this exact-head reconciliation supplies current-base evidence without treating that merge as verification.",
+  "parallel_review": "Actual main is 531c2f66e81d8fccd20367d8e99cb30d5f98ca43 after externally merged #715 and #720. Preserve #715 root-tracker consolidation and #720 source evidence. #715 merged with a stale-target route failure, so this exact-head reconciliation supplies current-base evidence without treating that merge as verification. Refresh the intermediate-correspondence helper pin when the actual G1 gate changes, without changing its 23 intermediate endpoints.",
   "search_terms": [
     "wedge2_transpose_mul_mul",
     "pairFst",
@@ -24,7 +24,8 @@
     "archive/2026-12-12/paperlib-native-g1/",
     "docs/psc-native-g1-correspondence-2026-12-12.md",
     "docs/side-notes-ledger.md",
-    ".github/workflows/psc-paperlib-native-g1.yml"
+    ".github/workflows/psc-paperlib-native-g1.yml",
+    "archive/2026-12-13/paperlib-intermediate-correspondence/replay.py"
   ],
   "sources": {
     "roadmaps": [

@@ -90,3 +90,8 @@ The dedicated exact-head hosted gate must freshly recompile all 85 source
 modules (13 candidate modules) and emit the identical 102 audited endpoint
 receipts, not use the preliminary local project objects. Independent controls,
 route preflight and the applicable repository checks are also mandatory.
+
+
+### Source-plan refresh after native G1 compatibility repair
+
+The native G1 exact-head replay changed only the proof normalization of `PscVerif.Cyclicity.wedge2_transpose_mul_mul`, without changing its statement. Refresh this archive's exact dependency base and checked-in source-plan provenance to commit `bc7643ed2fd8a7d5d74e209b9ff0fa925a3e0c11`, whose Cyclicity blob is `49a7278198f05b80a0449d0032f6deaf89bee8d7`. The prior replay correctly refused the stale source plan. This refresh does not alter the quantitative theorem or its explicit SwapBound premise; fresh exact-head compilation and 102 standard-only receipts remain required.
