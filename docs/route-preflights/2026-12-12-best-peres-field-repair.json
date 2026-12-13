@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "ce761cb9b32f8fd6905454a1efb5386447e1e75e",
+  "base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
   "disposition": "repair",
   "target": "Repair the exact #714 positive-factor field-binding Lean elaboration failure without changing either theorem statement or any gate.",
   "decision": "Reuse the native existing positive multiplicative cancellation lemma with explicit ring rearrangement. No new mathematical route or producer implementation.",
@@ -9,7 +9,7 @@
   "negative_controls": "Retain #714's existing exact sign, interval, forged/multiplicity and support controls; positive factor and positive denominator are unchanged, no floating arithmetic.",
   "acceptance": "Actual exact-head reverse workflow must compile existing endpoints including all eleven field receipts with standard axioms only; route/evidence and applicable repository CI; no theorem weakening or proof-bank change.",
   "status_boundary": "Scoped archive proof-term repair candidate, isolated exact arithmetic checked; not a new canonical theorem or an accepted full archive until hosted replay passes.",
-  "parallel_review": "Consulted main after #716 and actual #714 failing hosted log. #715 documentation register remains separate. #46 now owns P0.5/complete constructive certificate work; no overlapping source repair observed.",
+  "parallel_review": "Consulted main after #716 and actual #714 failing hosted log. #715 documentation register remains separate. #46 now owns P0.5/complete constructive certificate work; no overlapping source repair observed. Reconciled the existing branch against actual main 17a355f2ecebfda199a3eb16ef2b087bab74bec9, the external #722 merge after #717. The only conflicting path is the append-only side-notes ledger; preserve all accepted main bytes then append the branch-only entry. #722 exact-head 37-receipt Lean 4.36 source replay 49049594494 remains queued, so neither merge establishes native G1 or #44 closure. Open #715, #718, #719, #720, #721 remain independent candidates; preserve historical unsuccessful receipts and all branch-specific acceptance gates. Current-base delta and all source anchors rechecked.",
   "search_terms": [
     "mul_le_mul_right hpow",
     "le_of_mul_le_mul_right",
