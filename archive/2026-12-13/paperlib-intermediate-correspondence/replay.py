@@ -11,7 +11,13 @@ import runpy
 import subprocess
 import sys
 
-BASE = "866aa58b91a2b2db1c7e3c5633c982be87387505"
+# Actual main inspected for the native G1 compatibility repair.  Every
+# transitive native dependency remains bound to this accepted tree except the
+# one repaired Cyclicity source, which is named and pinned separately below.
+BASE = "531c2f66e81d8fccd20367d8e99cb30d5f98ca43"
+CYCLICITY = "proof/PscVerif/PscVerif/Cyclicity.lean"
+BASE_CYCLICITY = "880f5a47a139f565816efedc856a8628a6ad8973"
+FIXED_CYCLICITY = "49a7278198f05b80a0449d0032f6deaf89bee8d7"
 PAPERLIB = "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e"
 G1 = "archive/2026-12-12/paperlib-native-g1/"
 STATION = "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean"
@@ -140,6 +146,9 @@ def main():
         need(not git(checkout, "status", "--porcelain", "--untracked-files=no"), "dirty dependency")
     tracked(psc, G1 + "replay_lean.py", OLD_GATE)
     helper = runpy.run_path(str(psc / G1 / "replay_lean.py"))
+    need(git(psc, "rev-parse", BASE + ":" + CYCLICITY) == BASE_CYCLICITY,
+         "accepted-main Cyclicity source pin mismatch")
+    tracked(psc, CYCLICITY, FIXED_CYCLICITY)
     station = tracked(psc, STATION, STATION_PIN).decode()
     word = tracked(psc, G1 + "PaperLibG1WordBinding.lean", WORD_PIN)
     intermediate = tracked(psc, HERE + "IntermediateCorrespondence.lean")
@@ -158,7 +167,8 @@ def main():
         need(re.fullmatch(r"PscVerif(?:\.\w+)+", module), "noncanonical native import")
         seen.add(module)
         path = "proof/PscVerif/" + module.replace(".", "/") + ".lean"
-        d = tracked(psc, path, git(psc, "rev-parse", BASE + ":" + path))
+        pin = FIXED_CYCLICITY if path == CYCLICITY else git(psc, "rev-parse", BASE + ":" + path)
+        d = tracked(psc, path, pin)
         for dep in helper["imports"](d.decode()):
             if dep.startswith("PscVerif."):
                 visit(dep)
