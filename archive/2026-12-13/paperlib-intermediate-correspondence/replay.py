@@ -14,10 +14,10 @@ import sys
 # Actual main inspected for the native G1 compatibility repair.  Every
 # transitive native dependency remains bound to this accepted tree except the
 # one repaired Cyclicity source, which is named and pinned separately below.
-BASE = "531c2f66e81d8fccd20367d8e99cb30d5f98ca43"
+BASE = "26866bd23536d7214fe62707cd2fa851d2b0c400"
 CYCLICITY = "proof/PscVerif/PscVerif/Cyclicity.lean"
 BASE_CYCLICITY = "880f5a47a139f565816efedc856a8628a6ad8973"
-FIXED_CYCLICITY = "49a7278198f05b80a0449d0032f6deaf89bee8d7"
+FIXED_CYCLICITY = "03dba144aa6e62780636daa4ad8780b99bbc7840"
 PAPERLIB = "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e"
 G1 = "archive/2026-12-12/paperlib-native-g1/"
 STATION = "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean"

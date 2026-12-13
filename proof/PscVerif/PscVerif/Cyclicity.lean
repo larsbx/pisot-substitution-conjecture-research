@@ -178,7 +178,7 @@ theorem wedge2_transpose_mul_mul (M : Matrix (Fin 3) (Fin 3) R) :
     (wedge2 M)ᵀ * wedgePairing * M = M.det • wedgePairing := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [wedge2, wedgePairing, pairFst_eq, pairSnd_eq, Matrix.mul_apply, Fin.sum_univ_three,
+    norm_num [wedge2, wedgePairing, pairFst_eq, pairSnd_eq, Matrix.mul_apply, Fin.sum_univ_three,
       Matrix.det_fin_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
       Fin.isValue, Fin.reduceEq, ↓reduceIte] <;> ring
 
