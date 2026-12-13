@@ -30,6 +30,8 @@ jobs:
             done
           done
       - name: Independent exact controls and source pins
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
           a=archive/2026-12-13/renewal-packet-premise-reflection
@@ -38,6 +40,7 @@ jobs:
           for name in nonunit trib; do
             git show "ff1f41db73dfd17a0b62bd157fa9945ec8b38761:archive/2026-12-13/renewal-packet-length-bound/fixtures/$name.json" | cmp - "$a/fixtures/$name.json"
           done
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
           git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/psc46/revision.txt"
       - name: Provision pinned Lean
         run: |
@@ -58,12 +61,12 @@ jobs:
             set -euo pipefail
             export LEAN_PATH="$1:$LEAN_PATH"
             for n in RenewalReflection DecodeRenewal NativeEnumeration PacketLengthBound; do
-              lean -j1 -DautoImplicit=false -o "$1/$n.olean" "$1/$n.lean" | tee "$1/$n.log"
+              lean --root="$1" -j1 -DautoImplicit=false -o "$1/$n.olean" "$1/$n.lean" | tee "$1/$n.log"
             done
             for n in PacketPremiseReflection Composition FieldInterval ClassifierBinding ScalingBinding RootCertificate; do
-              lean -j1 -DautoImplicit=false -o "$1/$n.olean" "$2/$n.lean" | tee "$1/$n.log"
+              lean --root="$2" -j1 -DautoImplicit=false -o "$1/$n.olean" "$2/$n.lean" | tee "$1/$n.log"
             done
-            lean -j1 -DautoImplicit=false --run "$2/ReplayPacket.lean" "$2/fixtures/nonunit.json" "$2/fixtures/trib.json" "$1"/refusals/*.json | tee "$1/replay.log"
+            lean --root="$2" -j1 -DautoImplicit=false --run "$2/ReplayPacket.lean" "$2/fixtures/nonunit.json" "$2/fixtures/trib.json" "$1"/refusals/*.json | tee "$1/replay.log"
           ' _ "$tmp" "$a"
           python3 "$a/check_receipts.py" "$tmp"
           test "$(grep -c "^ACCEPT " "$tmp/replay.log")" = 2
@@ -76,4 +79,6 @@ jobs:
         if: always()
         with:
           name: exact-packet-premises-${{ github.event.pull_request.head.sha || github.sha }}
-          path: ${{ runner.temp }}/psc46/*.log
+          path: |
+            ${{ runner.temp }}/psc46/*.log
+            ${{ runner.temp }}/psc46/revision.txt

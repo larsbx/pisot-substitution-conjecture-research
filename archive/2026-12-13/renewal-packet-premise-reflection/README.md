@@ -43,3 +43,17 @@ applicable repository checks before merging. The local cached Lean replay
 is not a fresh current-main native build. An accepted finite certificate
 does not establish an all-input producer, unrestricted closure of #46,
 a hull conjugacy, or any new stationary theorem. No claim-bank promotion.
+
+## Hosted replay root repair (2026-12-13)
+
+The upstream #721 and #725 native builds completed, but their archive
+replays stopped before elaboration because the archived source was outside
+the default Lean package root (Actions runs 49051748123 and 49057778100).
+This workflow had the same out-of-root invocation. Set `--root` explicitly
+to the recovered upstream directory for those immutable sources, and to
+the packet-premise archive directory for the local sources and the replay
+entry point. This preserves flat module names and the same source bytes,
+source pins, proof obligations, fixtures, and receipt allowlist. Also bind
+checkout HEAD explicitly to the event and retain the tested revision/tree
+with the hosted logs. No native build, refusal, or upstream acceptance gate
+is relaxed.
