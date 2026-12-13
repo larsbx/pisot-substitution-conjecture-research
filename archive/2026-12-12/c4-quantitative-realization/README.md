@@ -90,3 +90,21 @@ The dedicated exact-head hosted gate must freshly recompile all 85 source
 modules (13 candidate modules) and emit the identical 102 audited endpoint
 receipts, not use the preliminary local project objects. Independent controls,
 route preflight and the applicable repository checks are also mandatory.
+
+
+### Source-plan refresh after native G1 compatibility repair
+
+The native G1 exact-head replay changed only the proof normalization of `PscVerif.Cyclicity.wedge2_transpose_mul_mul`, without changing its statement. Refresh this archive's exact dependency base and checked-in source-plan provenance to commit `bc7643ed2fd8a7d5d74e209b9ff0fa925a3e0c11`, whose Cyclicity blob is `49a7278198f05b80a0449d0032f6deaf89bee8d7`. The prior replay correctly refused the stale source plan. This refresh does not alter the quantitative theorem or its explicit SwapBound premise; fresh exact-head compilation and 102 standard-only receipts remain required.
+
+### Source-plan refresh after the Lean 4.36 numeral-normalization repair
+
+Exact-head PaperLib run `49159017461` established that the prior `simp` proof
+still left closed `Fin` numeral equalities under Lean 4.36.  Commit
+`542b17100d31e9621eb3c322afe89a0bf5b71b5c` changes only that proof's
+normalization tactic to `norm_num`; the public definitions, theorem statement,
+and hypotheses remain unchanged.  The checked source plan is refreshed to that
+commit and tree `02339b5f53cd90f54a5325d7989360d2c2655369`; its
+`PscVerif/Cyclicity.lean` blob is
+`03dba144aa6e62780636daa4ad8780b99bbc7840`.  Historical stale-source
+refusals remain evidence rather than being relabelled.  The exact-head gate must
+still rebuild all 85 reached modules and emit all 102 standard-only receipts.

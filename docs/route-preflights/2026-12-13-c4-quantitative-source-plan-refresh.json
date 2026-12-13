@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "base": "8166b10e3991ffb10d02771dc6ae1518e61af01f",
+  "disposition": "extend",
+  "target": "Refresh the existing C4 quantitative source-closure plan after the native G1 Cyclicity normalization change, without altering the conditional quantitative theorem.",
+  "decision": "Re-pin only the exact source base and regenerate source-plan provenance at the intermediate G1 repair commit; preserve all candidate sources, explicit SwapBound premise, receipts and negative controls.",
+  "reuse": "Existing 85-module source replay, 13 candidate modules, seven audit modules and 102 standard-only receipt contract. The previous exact-head failure is retained as a successful stale-source refusal.",
+  "missing_lemma": "No new lemma. Freshly compile the unchanged theorem-facing archive against the new definitionally equivalent Cyclicity proof source.",
+  "negative_controls": "Continue refusing any reached project source whose current blob differs from the regenerated plan, any project olean/cache, and any non-standard axiom receipt.",
+  "acceptance": "Current-base route check, exact source-plan regeneration, fresh Lean replay of 85 modules and all 102 standard-only receipts on the same reviewed exact head.",
+  "status_boundary": "Source-plan maintenance only. The quantitative theorem remains conditional on SwapBound and does not establish native G1 or unconditional PSC construction.",
+  "parallel_review": "Triggered by the native G1 Lean 4.36 compatibility repair. Preserve #715/#720 documentation and Best–Peres source correspondence, the exact failed G1 receipt, and all existing quantitative candidate statements.",
+  "search_terms": [
+    "BestPeresEstimate",
+    "SwapBound",
+    "finite_seed_productivity_iff_estimate",
+    "no_strictSystem_of_strongCoincidence",
+    "packet_path_literal_target",
+    "potential_productive",
+    "realizeHistory",
+    "dot_realVec",
+    "UniversalBoundaryHitting"
+  ],
+  "scope": [
+    "archive/2026-12-12/c4-quantitative-realization/",
+    ".github/workflows/c4-quantitative-realization.yml"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P2.1 |",
+        "finding": "Actual C4 literal strict-carrier extraction remains distinct from external spectrum."
+      },
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.1 |",
+        "finding": "BH and A1 prime uniform native first-hit evidence remains separate."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/StrictSystemCore.lean",
+        "needle": "theorem no_strictSystem_of_strongCoincidence",
+        "finding": "Use exact canonical strict child-closed balanced word carrier, not an arbitrary graph."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceTransport.lean",
+        "needle": "theorem packet_path_literal_target",
+        "finding": "Lift a native integral packet path to literal reduction-child pairs."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/BHPisotFiniteBPA.lean",
+        "needle": "theorem finite_closed_packet_cover_of_pisot",
+        "finding": "Use existing exact finite Pisot cover to derive actual finite seed set."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/PeriodicPartnerRealizationFinite.lean",
+        "needle": "theorem dot_realVec",
+        "finding": "Use actual native torus lift and Perron length offset identity."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/PeriodicPartnerRealizationFinite.lean",
+        "needle": "theorem finite_lattice_ball",
+        "finding": "Bound all lift differences by a finite lattice set."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-11/best-peres-native-transfer/BestPeresTransfer.lean",
+        "needle": "def BestPeresEstimate",
+        "finding": "Reuse exact native tagged estimate and its factor two."
+      },
+      {
+        "path": "archive/2026-12-11/best-peres-native-transfer/BestPeresTransfer.lean",
+        "needle": "theorem seed_packets_diagonal_of_estimate",
+        "finding": "Consumer provides native integral diagonal path from actual seed overlaps."
+      },
+      {
+        "path": "archive/2026-12-11/best-peres-reverse-quantitative/BestPeresReverse.lean",
+        "needle": "theorem finite_seed_productivity_iff_estimate",
+        "finding": "Preserve finite seed equivalence; extension derives estimate from uniform swaps for all balanced pairs."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Mojo is the default and canonical implementation language",
+        "finding": "New scripts are independent exact controls, not production replacement algorithms."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Preserve exact current base consultation and claim boundaries."
+      },
+      {
+        "path": "AGENTS.md",
+        "needle": "## Record side findings",
+        "finding": "Record the aligned-swap private-definition elaboration workaround as a dated append-only side-note with the exact evidence locator; no proof, receipt, or premise change."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "archive/2026-12-11/best-peres-reverse-quantitative/BestPeresRankBinding.lean",
+        "needle": "theorem rank_reach",
+        "finding": "Keep exact selected occurrence rank path binding and distinguish reachability from abstract adjacency."
+      },
+      {
+        "path": "docs/best-peres-field-binding-2026-12-12.md",
+        "needle": "A JSON checker in Python is not a Lean reflection proof",
+        "finding": "Do not mistake independent executable calibration for serialized Lean reflection."
+      }
+    ]
+  }
+}
