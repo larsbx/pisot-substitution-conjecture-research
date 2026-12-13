@@ -1,0 +1,248 @@
+{
+  "candidate_source_hashes": {
+    "NativeG1Geometry": {
+      "git_blob": "7479f1d26d17ea79991e95044d5d382253f4727c",
+      "sha256": "486a817911a759fbc7913e59140cf90fae280196948e6d4c5750b512b73bf0b1"
+    },
+    "PaperLibG1Native": {
+      "git_blob": "ad7ebfebd540277074d936dfbf950a618106dea9",
+      "sha256": "c67276604b0c4cac45c61a483ac7fb4c881af152d06ad21fc46c7b00c752f757"
+    },
+    "PaperLibG1SmallCycle": {
+      "git_blob": "8b9c68314e7f2a511d7dbed388b06483717c2e3d",
+      "sha256": "9c943a3d08bd84c8cfa5ffd8e02840c95200c0d3563009d9b91f4eded3a0b9c6"
+    },
+    "PaperLibG1WordBinding": {
+      "git_blob": "6e41ac559d0f486cc14d55f430c45b36fd192715",
+      "sha256": "076e90ec42d78da32f0651eb3797af33b828c0cb3fc9b2648af640e66e7e7e57"
+    }
+  },
+  "cross_source_compiler_replay": "pending; no actual 37 receipts asserted",
+  "expected_axiom_receipt_names": [
+    "PaperLib.Pisot.Native.NativeTorusLift.psc_small_cycle_of_history",
+    "PaperLib.Pisot.Native.psc_all_positive_parent_descendants",
+    "PaperLib.Pisot.Native.psc_exists_small_cycle_from_regular_packets",
+    "PaperLib.Pisot.Native.psc_native_cycle_comparison",
+    "PaperLib.Pisot.Native.psc_native_small_cycle",
+    "Psc.ExternalG1.all_blocks_terminate",
+    "Psc.ExternalG1.all_parent_edges_coincident",
+    "Psc.ExternalG1.all_source_diagonal",
+    "Psc.ExternalG1.all_swap_seeds_terminate",
+    "Psc.ExternalG1.edge_descendant_of_occurrence",
+    "Psc.ExternalG1.finite_bpa_full",
+    "Psc.ExternalG1.finite_bpa_terminal",
+    "Psc.ExternalG1.height_agrees",
+    "Psc.ExternalG1.incidence_agrees",
+    "Psc.ExternalG1.nativePIP_upstream",
+    "Psc.ExternalG1.native_normalized_bpa_finite",
+    "Psc.ExternalG1.native_restricted_renewal_finite",
+    "Psc.ExternalG1.native_stationary_G1",
+    "Psc.ExternalG1.population_agrees",
+    "Psc.ExternalG1.positive_parent_overlap",
+    "Psc.ExternalG1.push_iterate_agrees",
+    "Psc.ExternalG1.scaling_of_perron",
+    "Psc.ExternalStationary.charpoly_agrees",
+    "Psc.ExternalStationary.column_incidence_agrees",
+    "Psc.ExternalStationary.iterate_agrees",
+    "Psc.ExternalStationary.legal_word_agrees",
+    "Psc.ExternalStationary.perron_length_agrees",
+    "Psc.ExternalStationary.substitute_agrees",
+    "Psc.NativeG1Geometry.all_blocks_terminate",
+    "Psc.NativeG1Geometry.depth_zero_common_iff_diagonal",
+    "Psc.NativeG1Geometry.diagonal_of_edgeCoincident",
+    "Psc.NativeG1Geometry.digitStep_of_literalOverlapChild",
+    "Psc.NativeG1Geometry.finite_bpa_full_of_all_blocks",
+    "Psc.NativeG1Geometry.finite_bpa_terminal_of_all_blocks",
+    "Psc.NativeG1Geometry.normalized_bpa_finite",
+    "Psc.NativeG1Geometry.overlapReach_packet_path",
+    "Psc.NativeG1Geometry.restricted_renewal_finite"
+  ],
+  "historical_failed_hosted_run": 49040796906,
+  "historical_native_base": "ce761cb9b32f8fd6905454a1efb5386447e1e75e",
+  "native_base": "65dad75a16c671f50be65e17d4c394611da0d524",
+  "native_source_pins_verified": {
+    "PscVerif.BHBoundedFactors": {
+      "git_blob": "34d0992498abd89afefeebd790ffe80273dd9229",
+      "path": "proof/PscVerif/PscVerif/BHBoundedFactors.lean",
+      "sha256": "cce5578ad9f622d6d365a70e8e7d340fa80dcf697c84e87dcfb079befc2ccf01"
+    },
+    "PscVerif.BHFiniteCarrier": {
+      "git_blob": "8b5ff1734b613c07b20062c360462e042eb03246",
+      "path": "proof/PscVerif/PscVerif/BHFiniteCarrier.lean",
+      "sha256": "58ca13926d84d3107cf69408c457a4e7da3ca96761818e5cc0086d2c017537fe"
+    },
+    "PscVerif.BHFiniteReachability": {
+      "git_blob": "573d199c7ff3f961ae8b545ac8a77d4f507889b2",
+      "path": "proof/PscVerif/PscVerif/BHFiniteReachability.lean",
+      "sha256": "5b9f2fd96957c25211ebadb767ba7747dd2966b474bce2922c56e87d4f623e94"
+    },
+    "PscVerif.BHPisotFiniteBPA": {
+      "git_blob": "cb5a84cdf8bdd2f470bb41bfe77c1dbc40d7dfc9",
+      "path": "proof/PscVerif/PscVerif/BHPisotFiniteBPA.lean",
+      "sha256": "13ea94e7cea12c23a1c27cf14ae5c8bca925ed21685e18ecf268ccd8589f9ea0"
+    },
+    "PscVerif.BPrimeBinding": {
+      "git_blob": "352f84eb20e4d7950577f6ff9267a79633161469",
+      "path": "proof/PscVerif/PscVerif/BPrimeBinding.lean",
+      "sha256": "f9c9723bc6bd59b95ec83c632aa81b5d47dcef1e3c805a692279c4dec2448048"
+    },
+    "PscVerif.Binomial": {
+      "git_blob": "28d582a281cb804291c572c006074e1c9a0dd205",
+      "path": "proof/PscVerif/PscVerif/Binomial.lean",
+      "sha256": "9aa1afee2d53a4f89cf47e26940b0a6f661f3469a04b4ce15cfa1100950771a8"
+    },
+    "PscVerif.ConcentrationAlgebra": {
+      "git_blob": "529c04fa0d619c44bdc0184f3bf1f4058627d6d9",
+      "path": "proof/PscVerif/PscVerif/ConcentrationAlgebra.lean",
+      "sha256": "301a1a13eca8a554d1313afc96e0a374dfc0774dfa8d2a2e8e60b97345c921b2"
+    },
+    "PscVerif.Cyclicity": {
+      "git_blob": "a5e8f6577b58cc1ac9fbc051a39409491501b5e2",
+      "path": "proof/PscVerif/PscVerif/Cyclicity.lean",
+      "sha256": "92cc8766c3e04b9c7d9f5e742680917b0bcf180226a39fed5f58ca7b36da6946"
+    },
+    "PscVerif.Descendants": {
+      "git_blob": "6db75ee82addf1ac190e5b9e25ec351c696926b5",
+      "path": "proof/PscVerif/PscVerif/Descendants.lean",
+      "sha256": "6641b65d81d90be34c13937b6ab8ebc029fcce91babd7c2ce398738dac783a40"
+    },
+    "PscVerif.FixedPointLimit": {
+      "git_blob": "20a4437098a8f599ac4f25638901be212780b8f2",
+      "path": "proof/PscVerif/PscVerif/FixedPointLimit.lean",
+      "sha256": "cd4a824f288d4c1072fd375e0e7b9014f56028e23e00cb4336fd678a210b7bbe"
+    },
+    "PscVerif.GeometricFInclusion": {
+      "git_blob": "df8ecf058d6b784aca507da4b637fd01725e9586",
+      "path": "proof/PscVerif/PscVerif/GeometricFInclusion.lean",
+      "sha256": "4b96ca14c725dbcfd473ba1af7b2f9c93489a1fae2e6af7fe285008ca0685c54"
+    },
+    "PscVerif.GeometricFLength": {
+      "git_blob": "56e55bbe451786d8c5a8be760893595413649897",
+      "path": "proof/PscVerif/PscVerif/GeometricFLength.lean",
+      "sha256": "0354cabcc25a0400205c1caf2dbd9c6cfda29aeef1754772702a7764745ed062"
+    },
+    "PscVerif.GeometricFPisotCore": {
+      "git_blob": "bba4a43a0f33c0b6995b2f797c94a0fd97f83118",
+      "path": "proof/PscVerif/PscVerif/GeometricFPisotCore.lean",
+      "sha256": "79f48afa1d822716565375c13f45e6a9cc92b7e43083ce119b45db1e3a56b4fc"
+    },
+    "PscVerif.GeometricFRank": {
+      "git_blob": "8526f70ff6f4e04096d867e25e98777ef072920a",
+      "path": "proof/PscVerif/PscVerif/GeometricFRank.lean",
+      "sha256": "2f2cfca2ad6e05ce8347e97b1968c09b7bbb671f4e0d8f0a366966c0503d47b9"
+    },
+    "PscVerif.Incidence": {
+      "git_blob": "6c88148a0d0cbae42e4471a41218ef14f4506817",
+      "path": "proof/PscVerif/PscVerif/Incidence.lean",
+      "sha256": "b0c865d4177dac9485a2ddbd35201143ee3d263ad735af05785b077e1f6bd6ff"
+    },
+    "PscVerif.OccurrenceAddress": {
+      "git_blob": "a374d158168ebddf4c966178aead9bbace52a458",
+      "path": "proof/PscVerif/PscVerif/OccurrenceAddress.lean",
+      "sha256": "fd8d4020fc3f720c8a81d23c9811056802c901eec35a48efcbb40954c5a375ad"
+    },
+    "PscVerif.OccurrenceAncestry": {
+      "git_blob": "c34932901eaffa84cc95c6e802070b0f850eac12",
+      "path": "proof/PscVerif/PscVerif/OccurrenceAncestry.lean",
+      "sha256": "1b4323181a2bac78235875750da7da558eecff02dee50fc2aded4ee26a9873e2"
+    },
+    "PscVerif.OccurrenceFinite": {
+      "git_blob": "c19c28418b8745d0146dab8cc3bab9382a2146a2",
+      "path": "proof/PscVerif/PscVerif/OccurrenceFinite.lean",
+      "sha256": "65ef11444d2f03c9a49febf9a859eb8d48bd8dd0e1a37fd972c47935526b48a0"
+    },
+    "PscVerif.OccurrenceInverse": {
+      "git_blob": "d72e59f423dccd277c1abaf9f03ed8a5bb61a2cd",
+      "path": "proof/PscVerif/PscVerif/OccurrenceInverse.lean",
+      "sha256": "f31fded6a56a9e7c9b67050319d766e5967ed431716ebb89f192caead73d5605"
+    },
+    "PscVerif.OccurrenceMass": {
+      "git_blob": "e372c6739080ded122acc7cc442bc9b0502ee53b",
+      "path": "proof/PscVerif/PscVerif/OccurrenceMass.lean",
+      "sha256": "dd68bb8c196a146aab302cbd7e86a3ea40ed3d6980fa77ab740c5a0e94c57d13"
+    },
+    "PscVerif.OccurrenceNewborn": {
+      "git_blob": "9624c5e96106c03a61ec2d4e49e6546ea9689db8",
+      "path": "proof/PscVerif/PscVerif/OccurrenceNewborn.lean",
+      "sha256": "7afaf823023d45cc6d1d4d9b6d08e2b3d6e74dce165d77174de86d7cd23dd1d0"
+    },
+    "PscVerif.OccurrenceSuccessor": {
+      "git_blob": "5445c2f90c27459dd8b748c58fa7d08e84040817",
+      "path": "proof/PscVerif/PscVerif/OccurrenceSuccessor.lean",
+      "sha256": "103e3cb42b93b234c593f46bf2d53426b198248e33408461e9c05fd3ce8c6f33"
+    },
+    "PscVerif.OccurrenceTransport": {
+      "git_blob": "e2b1606b9da19690a085971ef77d64733ebe6dcc",
+      "path": "proof/PscVerif/PscVerif/OccurrenceTransport.lean",
+      "sha256": "3ef9fcb7df8c395c36879b63933eb626f57437f1b813e03ad429148b47d09fe0"
+    },
+    "PscVerif.ParikhIntertwiner": {
+      "git_blob": "b57b4b41c351887df60ebca04ed8d4a741190f3c",
+      "path": "proof/PscVerif/PscVerif/ParikhIntertwiner.lean",
+      "sha256": "bc7120433f0c103c966fc6faf41407b969537fd0881971a5d36b98169b220d96"
+    },
+    "PscVerif.PerronCore": {
+      "git_blob": "f94a93db0ef0afa87f72a9aacd71223a1149e33b",
+      "path": "proof/PscVerif/PscVerif/PerronCore.lean",
+      "sha256": "1f06da1e0b57e74b31fc03d753bd314f25561a37e512b3a8f7f05fda0d75458c"
+    },
+    "PscVerif.PrimitiveExpansion": {
+      "git_blob": "826bf9badada1c0fe2715ed2255d786d300be2cf",
+      "path": "proof/PscVerif/PscVerif/PrimitiveExpansion.lean",
+      "sha256": "70307f2cb4fb0eb854086f20bb04ca82ceb04c5433d41f0984c29a5f70bd4eff"
+    },
+    "PscVerif.Reduction": {
+      "git_blob": "289875b384d6a70c8929b1f6fd28efb999380a67",
+      "path": "proof/PscVerif/PscVerif/Reduction.lean",
+      "sha256": "357fa49ab6991513e07f249b8a4d74caabad75f68db76ce501395b3a0af87d2d"
+    },
+    "PscVerif.SignedCocycle": {
+      "git_blob": "a9711db8f60c4dcf1deef95c4af00cb3b472edca",
+      "path": "proof/PscVerif/PscVerif/SignedCocycle.lean",
+      "sha256": "eccc753e1656cc949db13d50ff8d97883f084fe18ab32ef70226cded35237e7e"
+    },
+    "PscVerif.Termination": {
+      "git_blob": "1589508fbfef3899100cd4015475b83dcb06a849",
+      "path": "proof/PscVerif/PscVerif/Termination.lean",
+      "sha256": "bdc24ad4fddd5d01aee6f986c8d5476aead0655902db7a129e14c1921d364196"
+    },
+    "PscVerif.TerminationFactors": {
+      "git_blob": "29a7eeadfab7e3cceab7a01bef220a916ed2aee7",
+      "path": "proof/PscVerif/PscVerif/TerminationFactors.lean",
+      "sha256": "3415e1034becf2c937f29aa61326fa174cfcbb52a605fb467a362721d20bf831"
+    },
+    "PscVerif.ZeroFibreOverlap": {
+      "git_blob": "f602e7e8ae89f9b07a808fa5f9c91c43d6c0d67b",
+      "path": "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean",
+      "sha256": "16b97726f11014e8f3086e1471858c8ea23d77a703c7680173b4dfd817af35f8"
+    }
+  },
+  "paperlib": "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e",
+  "paperlib_pins_verified": {
+    "LICENSE": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/Conjecture.lean": "273e6401329c87de92a11e237644d08fc8c7e61e",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/CycleComparisonGrowth.lean": "c817dff426445d0ad78ff708334ae4c4f5f916dd",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/GeneralConjecture.lean": "6b703cdeb42a23572b71ffbb11abede0543f0cbf",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativeFast.lean": "b109970a8a5cec95f18b80c2ed9e87c04a6bcbf3",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativeFibres.lean": "df8aacc106717f3ea87993e1288ea1e65263a00c",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativeFiniteComparison.lean": "935eb341d9af3b5f552d78ef424c33ddc0b7bcac",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativeHistoryRank.lean": "88314eab2f77027d048e26e84ffbd66ceb423d7a",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativeIndependent.lean": "de88707c59bb78e993ec3cfdcab7be05a1e83953",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativeObservedCycle.lean": "3d9156f6631b582e8ede8705e42a7b113c11342a",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativePacketRank.lean": "2bdf7ee401d67a852ead523a4ae2ca9309ea7722",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/ObservationProjectedPackets.lean": "e547316ee58e88e95f62eae6f69bb30351c35860",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/ProjectedPacketRegular.lean": "f987ac97e9a9ac73b5abb0d1fa2830679f19c84d",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/Target.lean": "f4b238bcc96955838a53f77f812714b3fd819590",
+    "lake-manifest.json": "e479ef2b019d18bfda3b7efaea7d97f769c189a6",
+    "lean-toolchain": "00f848359b1cdaf7c12cd6b7acc5b4364752e154"
+  },
+  "passed_controls": [
+    "upstream exact source extraction including comparison binder",
+    "historical/native source pin refusal",
+    "word dictionary exact extraction",
+    "negative source and simulated receipt checks",
+    "candidate lexical bypass refusal and exact declaration-name sets"
+  ],
+  "scope": "Static exact-source controls only; not a Lean build or any kernel axiom receipt",
+  "unaccepted_external_merge_head": "ac5bcefac0717a510f69d45d17c27fd9b960b0a0"
+}
