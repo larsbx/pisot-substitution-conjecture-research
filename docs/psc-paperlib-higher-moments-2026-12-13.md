@@ -177,3 +177,25 @@ checks are required. Independent human validation remains pending.
 - Complete canonical local rebuild was still in progress; no Lean 4.36.0
   installation with its fresh dependency closure was available locally.
   The dedicated hosted gate is required for actual acceptance.
+
+### Current-base integration reconciliation
+
+Main advanced from `da0b8fabd0f3655d2ddf92acd2fca9fb1052ef9d` to
+`531c2f66e81d8fccd20367d8e99cb30d5f98ca43` after independent renewal,
+roadmap and Best–Peres work. Reconstructed and matched the actual main Git
+tree `3f4bbdc95b9986e933b68bf3717302957196bce7`. All 20 native
+predecessors and six PSC parcel/helper pins are byte-identical to the prior
+base; all 21 pinned upstream file blob identities were rechecked. The
+five candidate Lean files and original diagnostic evidence are unchanged.
+Refresh the route consultation and re-run both complete exact-head gates.
+
+The adjacent #729 source replay
+[49101901554](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49101901554)
+failed at `Psc.Cyclicity.wedge2_transpose_mul_mul` under 4.36 after the
+PaperLib source build: the remaining closed finite-index applications were
+not reduced by the prior proof. The same native source blob remains at this
+base, and #730 is a separate, still-unaccepted compatibility candidate.
+This is an integration risk, not a #731 Lean failure receipt. The original
+#731 run 49109772137 was queued at inspection. Preserve all actual attempt
+histories and require a fresh native and cross-source replay; do not
+substitute a patched extraction or rely on either prior final theorem.

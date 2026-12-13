@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "base": "866aa58b91a2b2db1c7e3c5633c982be87387505",
+  "scope": [
+    "docs/psc-successor-repository-register-2026-12-12.md",
+    "README.md",
+    "docs/README.md",
+    "docs/psc-post-stationary-obligations-2026-12-12.md",
+    "docs/side-notes-ledger.md",
+    "docs/psc-native-g1-correspondence-2026-12-12.md"
+  ],
+  "disposition": "extend",
+  "target": "Document the post-stationary mathematical research portfolio and proposed repository names while preserving the authoritative P0–P2 obligation ledger and existing repository ownership.",
+  "search_terms": [
+    "coincidence rank",
+    "edit exponent",
+    "S-adic",
+    "Pisot family",
+    "Rauzy fractal",
+    "homological Pisot",
+    "bounded remainder",
+    "edit diameter",
+    "native_restricted_renewal_finite",
+    "psc_all_positive_parent_descendants"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "## P0 — source correspondence and backward transfer",
+        "finding": "Live P0–P2 governs exact native obligations. Supplement, do not replace, its proof/status priorities."
+      },
+      {
+        "path": "docs/best-peres-field-binding-2026-12-12.md",
+        "needle": "row membership and initial mass evaluation",
+        "finding": "Merged #714 has an exact hosted elaboration failure at the field binding; repair and replay are required, alongside serialized root, rows and initial mass reflection."
+      },
+      {
+        "path": "docs/c4-quantitative-realization-2026-12-12.md",
+        "needle": "The exact native distinct-letter estimate is a premise",
+        "finding": "New archive advances conditional all-source and hull endpoints; do not transfer argument to unconditional native closure, arbitrary unbalanced legal-word edit diameter, or serialized evidence."
+      },
+      {
+        "path": "docs/psc-native-g1-correspondence-2026-12-12.md",
+        "needle": "this is a source-attributed proof candidate",
+        "finding": "#717's externally merged direct native common-descendant route is still a proof candidate pending the dedicated exact-head gate; P0.2 and constructive #46 remain distinct. Preserve both the failed predecessor and native-only evidence."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "docs/mathematical-object-catalogue.md",
+        "needle": "Finite-state objects",
+        "finding": "Canonical existing overlap, BPA and numeration interfaces avoid duplicate research machinery."
+      },
+      {
+        "path": "docs/coincidence-rank-imports-literature-gate-2026-10-04.md",
+        "needle": "cr(Phi) = 1",
+        "finding": "Coincidence-rank imports already scoped; homological/Pisot-family conjectures require different hypotheses."
+      },
+      {
+        "path": "docs/beta-numeration-research-route-2026-11-27.md",
+        "needle": "Stop treating unrestricted uniqueness",
+        "finding": "Reuse existing numeration route; greedy representation and unrestricted uniqueness differ."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Cyclicity.lean",
+        "needle": "wedge2_transpose_mul_mul",
+        "finding": "Exact native predecessor implicated by the hosted Lean 4.36.0 failure; main contains the compatibility repair, whose exact-head gates were not yet complete."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/c4-family-nonconjugacy/README.md",
+        "needle": "every_positive_parameter_no_shift_conjugacy",
+        "finding": "Use actual literal-vs-greedy comparator family endpoint as classification starting point, not general H4 closure."
+      },
+      {
+        "path": "archive/2026-12-12/c4-quantitative-realization/README.md",
+        "needle": "takes the native uniform",
+        "finding": "Merged #716 proves actual balanced-word transfer, integral packet path and native history-factor rank-one consequences of the explicit SwapBound hypothesis; separate source binding and certificate enumeration remain pending."
+      },
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/README.md",
+        "needle": "requires 37 named standard-only recursive axiom receipts",
+        "finding": "Expected 37 cross-source receipts are not completed by the 31-module, nine-receipt native-only replay. The first hosted 4.36 build reached Cyclicity then failed; finite-vector simplification repair is on main but must pass source-bound replay."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Prioritize genuinely nonstationary generalizations",
+        "finding": "External stationary theorem, native proof bank and independent human validation stay distinct; document only, do not promote."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/overlap_seed_patch.mojo",
+        "needle": "Exact one-dimensional seed-patch overlap graph for G1b-2 diagnostics",
+        "finding": "Existing canonical seed-patch implementation is reused; no new executable claim or duplicate kernel."
+      }
+    ]
+  },
+  "parallel_review": "Updated whole-tree consultation at ce761cb9 following #716 (pinned head 928c6a2b; dedicated fresh 85-source/102-standard-only-receipt workflow successful, other broad checks separately tracked). #690 has now closed without merge after verification-only work. Existing #710–#714 evidence and the original #44/#138/#139/#461/#511/#84 issue review remain relevant; #44 and #46 remain open; #138/#139/#442 are duplicate trackers consolidated into #46; #43/#85 into #461; #514 into #511. All thirteen prior trackers have been reconciled into seven open roots with the transferred acceptance conditions retained. #714's exact hosted field-binding replay failure is recorded (not a verified field endpoint). #715 retains the originally inspected S-adic, finite-math-kernels and tiling-theory ownership and #21/#22/#24/#25 scope. The #716 ledger addition and #715 addition are both preserved; no duplicate repository created. Reconciled again against actual main 65dad75a16c671f50be65e17d4c394611da0d524 after #717 externally merged from repaired ac5bcefac0717a510f69d45d17c27fd9b960b0a0; complete whole-tree scan repeated. Checked #715 branch and #717 exact head, dedicated workflow 49043748832 (queued), and #717 historical failed run 49040796906 (actual PaperLib closure built, native Cyclicity error before G1 endpoints). Preserve #716 and #717 ledger entries and #715 register entry. Rechecked all seven root trackers open and the six duplicate trackers closed; #718 ordered renewal-certificate and #719 field cancellation repair remain open candidates, not accepted proofs. Reconciled the existing branch against actual main 17a355f2ecebfda199a3eb16ef2b087bab74bec9, the external #722 merge after #717. The only conflicting path is the append-only side-notes ledger; preserve all accepted main bytes then append the branch-only entry. #722 exact-head 37-receipt Lean 4.36 source replay 49049594494 remains queued, so neither merge establishes native G1 or #44 closure. Open #715, #718, #719, #720, #721 remain independent candidates; preserve historical unsuccessful receipts and all branch-specific acceptance gates. Current-base delta and all source anchors rechecked. Reconciled again against actual main 866aa58b91a2b2db1c7e3c5633c982be87387505 after externally merged combined repair #727; exact reviewed head 89f6b529929bee7507853677767266f9831841ef carried source, generated inventory and trigger repairs, but none of its exact-head jobs had succeeded at merge. Manual exact-main PaperLib replay 49096136013 was queued. #44 was reopened; P0.2 and all #46 consolidated obligations remain open.",
+  "decision": "Extend project documentation only; register six research programmes and sixteen possible extractions plus the existing S-adic name. Do not start implementation or create external repositories. Primary literature distinguishes direct theorem transfer from conjecture and prior art. Reconcile live issue references after #716 and record administrative consolidation without promoting claims. Reconcile the external merge of #717 without relying on its unaccepted cross-source proof for closure or mathematical promotion. Record the #727 post-merge recovery boundary and corrected #44/#46 disposition without treating merge state as verification.",
+  "reuse": "Use the native overlap graph, rank and exact field bindings; existing beta-numeration, C4/H4 and S-adic infrastructure; pin shared finite-math-kernels rather than copying any package. Reuse #716's literal balanced-context and ordinal transport, finite seed-cover hit-path and conditional hull-history endpoints at their exact scopes. Record #717's direct source-bound candidate explicitly, preserving its ternary, seed-reachable, nonunit-inclusive quantifiers and distinct P0.2 and #46 boundaries.",
+  "missing_lemma": "No new deductive endpoint is claimed. The immediate missing acceptance is the actual PaperLib 4.36 source-bound native G1 replay on exact main: all 31 native predecessors and 37 named standard-only recursive receipts, with actual source binding and no project axioms. P0.2 and the complete #46 constructive programme remain separate. No new deductive endpoint is claimed. Conditional targets include upstream estimate source binding, literal count/length recurrence for the sharp optimal rate, serialized certificate reflection, uniform arbitrary-legal-word edit-diameter derivation, variable-window nonstationary geometry, and descent of cycle obstructions to homological trace. Required #717 native cross-source verification remains outstanding; no substitute from #716 or native-only geometry.",
+  "negative_controls": "Distinguish pure point spectrum from topology, full carrier and quantitative rate; reject boundary-only overlap, forged multiplicity, overapproximation, unconditional nonunit homological projection or fixed-depth S-adic transfer. Preserve nonunit counterexamples and (F) counterexample.",
+  "acceptance": "Validate all named links, source pins and register ownership; exact-base route-preflight receipt checks; PR Work shown headings; applicable exact-head CI, including the 37-receipt PaperLib 4.36 source-bound replay triggered by the native correspondence path. No proof-status promotion from an external merge.",
+  "status_boundary": "Research design and source-linked roadmap only. Imported stationary Liu–Liu/PaperLib theorem, separate conditional Best–Peres estimate, merged #716 native implications with dedicated exact-head standard-only receipts but explicit estimate premise, and pending independent human validation retain their distinctions. Broad repository CI is separately tracked. #717 appeared on main before acceptance; retain historical unsuccessful replay and require the actual repaired 37-receipt Lean 4.36 gate and applicable CI before crediting its native G1 endpoint. P0.2 correspondence remains independently tracked. #727 was externally merged as 866aa58b91a2b2db1c7e3c5633c982be87387505 before any exact-head job succeeded; manual exact-main replay 49096136013 is recovery evidence only when successful. #44 is reopened and retains P0.2; #46 remains constructive."
+}
