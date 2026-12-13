@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
+  "disposition": "repair",
+  "target": "Repair #717 native G1 integration: regenerate stale proof bank after Cyclicity compatibility and rerun all affected native and governance gates.",
+  "decision": "Regenerate both inventories with their unchanged canonical generator. Add inventory changes to existing affected replay path filters so the exact repaired head is exercised, and fail early on stale inventory in the G1 gate. Do not change mathematical proof or test jobs.",
+  "reuse": "Exact #717 merged native source, #722 cross-source repair, unchanged make_proof_bank.py, unchanged verification commands and all 37 named receipt checks.",
+  "missing_lemma": "No new lemma. Stale generated source inventory prevented 26 historical #717 workflow jobs from checking actual mathematics; exact repaired-head cross-source proof and all applicable reruns remain required.",
+  "negative_controls": "Require existing stale-inventory failure on exact main; regenerate from exact source inventory and check twice; compare claim statuses and declaration names, no axioms or proof holes; exercise existing unchanged receipt and geometry controls in hosted CI.",
+  "acceptance": "Generator verification and route preflight pass locally; all impacted source-replay workflows rerun at exact repaired head with original test bodies; dedicated 37 named standard-only receipts and broad/route/manuscript/governance completion mandatory before merge or #44 closure.",
+  "status_boundary": "Repair only generated inventories and their replay integration. Mathematical and human-review status unchanged; #44 stays open, full P0.2 separately tracked and #46 constructive scope unchanged.",
+  "parallel_review": "Main is exact #722 merge. Historical #717 dedicated run 49043748832 failed stale Cyclicity pin; #722 corrects it but its hosted run is queued. New distinct stale proof bank failure is confirmed across historical native jobs, not resolved by #722. Separate queued #718/#719/#720/#721/#723 work does not alter this scope. Targeted exact source consultations and affected workflow inventory, not exhaustive independent literature review for a nonmathematical repair.",
+  "search_terms": [
+    "Stale proof bank",
+    "wedge2_transpose_mul_mul",
+    "make_proof_bank.py",
+    "native_stationary_G1"
+  ],
+  "scope": [
+    "proof/proof-bank.json",
+    "docs/proof-bank.md",
+    "docs/psc-native-g1-correspondence-2026-12-12.md",
+    "docs/side-notes-ledger.md",
+    ".github/workflows/barge-diamond-bridge.yml",
+    ".github/workflows/beta-numeration-lean.yml",
+    ".github/workflows/beta-numeration-obligations.yml",
+    ".github/workflows/bh-a1-progress.yml",
+    ".github/workflows/bh-diagonal-closure.yml",
+    ".github/workflows/c4-archived-graph-refinement.yml",
+    ".github/workflows/c4-collar-path-candidate.yml",
+    ".github/workflows/c4-eigenphase-stack-candidate.yml",
+    ".github/workflows/c4-family-nonconjugacy.yml",
+    ".github/workflows/c4-pairwise-cut-frequency.yml",
+    ".github/workflows/c4-parameter-family.yml",
+    ".github/workflows/c4-quantitative-realization.yml",
+    ".github/workflows/c4-rectangle-candidate.yml",
+    ".github/workflows/c4-stable-prefix-window.yml",
+    ".github/workflows/c4-tree-phase-candidate.yml",
+    ".github/workflows/class-a-plus-upper-cycles.yml",
+    ".github/workflows/h4-foundation-candidate.yml",
+    ".github/workflows/h4-hull-cech-candidate.yml",
+    ".github/workflows/physical-mass-kernel.yml",
+    ".github/workflows/psc-paperlib-native-g1.yml"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P0.3 |",
+        "finding": "Native literal finite BPA transfer remains distinct from the external stationary theorem."
+      },
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Executable renewal enumeration, bounds and long-witness provenance remain constructive obligations."
+      },
+      {
+        "path": "docs/psc-native-g1-correspondence-2026-12-12.md",
+        "needle": "**Acceptance:**",
+        "finding": "Source attribution and finite native geometry are not complete cross-source proof acceptance."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/BHPisotFiniteBPA.lean",
+        "needle": "theorem terminates_of_pisot_all_source_exit",
+        "finding": "Native finite packet support and termination already proved under all-source labelled exits; discharge only that premise."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean",
+        "needle": "theorem edgeCoincident_iff_overlap_productive",
+        "finding": "Use native literal source-occurrence ancestry instead of guessed coordinate sequences."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Descendants.lean",
+        "needle": "theorem finite_bpaStates_iff",
+        "finding": "Use actual ordered full versus terminal carrier equivalence; side-normalization does not spoil finite images."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Cyclicity.lean",
+        "needle": "theorem wedge2_transpose_mul_mul",
+        "finding": "The compatibility proof is now tracked at its correct pin but its generated inventory is stale; regenerate without changing the proof."
+      },
+      {
+        "path": "tools/make_proof_bank.py",
+        "needle": "Stale proof bank:",
+        "finding": "Use the checked-in canonical generator and exact source digest rather than editing inventories manually."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean",
+        "needle": "theorem iterate_agrees",
+        "finding": "Bind upstream actual iterated words to native substitution, not proxies."
+      },
+      {
+        "path": "archive/2026-12-12/c4-quantitative-realization/README.md",
+        "needle": "takes the native uniform",
+        "finding": "Preserve the conditional Best\u2013Peres path; new direct PaperLib extraction has a distinct proof source."
+      },
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/PaperLibG1SmallCycle.lean",
+        "needle": "theorem psc_native_cycle_comparison",
+        "finding": "Original #722 repair restored the actual upstream binder; no change to that comparison theorem is needed for inventory regeneration."
+      },
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/replay_lean.py",
+        "needle": "source pin drift:",
+        "finding": "The #722 gate now pins the actual merged Cyclicity blob; historical stale source failure is superseded by that repair."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Never add a project-specific axiom",
+        "finding": "Keep external proof, native source compilation, and human mathematical review separate."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Use fresh current-base provenance, not old approval or compiled proof artifacts."
+      },
+      {
+        "path": ".github/workflows/c4-quantitative-realization.yml",
+        "needle": "Plan exact source dependency closure",
+        "finding": "The stale proof-bank guard rejected the actual target before fresh Lean replay; preserve it and trigger it on inventory changes."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/overlap_seed_patch.mojo",
+        "needle": "Exact one-dimensional seed-patch overlap graph",
+        "finding": "Keep the canonical exact executable graph as later certificate producer; do not claim it has been completed by proof existence."
+      },
+      {
+        "path": "docs/best-peres-field-binding-2026-12-12.md",
+        "needle": "A JSON checker in Python is not a Lean reflection proof",
+        "finding": "The serialized renewal and reflection deliverables remain independent of mathematical finiteness."
+      }
+    ]
+  }
+}

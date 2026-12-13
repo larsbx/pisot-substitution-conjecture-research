@@ -25348,7 +25348,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 172,
+      "line": 173,
       "declaration": "theorem wedge2_map {R' : Type*} [CommRing R'] (f : R →+* R') (M : Matrix (Fin 3) (Fin 3) R) :"
     },
     {
@@ -25356,7 +25356,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 178,
+      "line": 179,
       "declaration": "theorem charpoly_fin_three (M : Matrix (Fin 3) (Fin 3) R) :"
     },
     {
@@ -25364,7 +25364,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 187,
+      "line": 188,
       "declaration": "theorem trace_wedge2_wedge2 (M : Matrix (Fin 3) (Fin 3) R) :"
     },
     {
@@ -25372,7 +25372,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 194,
+      "line": 195,
       "declaration": "theorem det_wedge2 (M : Matrix (Fin 3) (Fin 3) R) : (wedge2 M).det = M.det ^ 2 := by"
     },
     {
@@ -25380,7 +25380,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 201,
+      "line": 202,
       "declaration": "theorem charpoly_wedge2 (M : Matrix (Fin 3) (Fin 3) R) :"
     },
     {
@@ -25388,7 +25388,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 215,
+      "line": 216,
       "declaration": "theorem not_isRoot_of_irreducible (A : Matrix (Fin 3) (Fin 3) F)"
     },
     {
@@ -25396,7 +25396,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 223,
+      "line": 224,
       "declaration": "theorem det_ne_zero_of_irreducible (A : Matrix (Fin 3) (Fin 3) F)"
     },
     {
@@ -25404,7 +25404,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 229,
+      "line": 230,
       "declaration": "theorem vecMul_wedgePairing_ne_zero (v : Fin 3 → F) (hv : v ≠ 0) :"
     },
     {
@@ -25412,7 +25412,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 240,
+      "line": 241,
       "declaration": "theorem irreducible_wedge2_of_field (M : Matrix (Fin 3) (Fin 3) F)"
     },
     {
@@ -25420,7 +25420,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 265,
+      "line": 266,
       "declaration": "theorem irreducible_wedge2 (M : Matrix (Fin 3) (Fin 3) ℚ)"
     },
     {
@@ -25428,7 +25428,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 273,
+      "line": 274,
       "declaration": "theorem eigenrow_wedge2 {K : Type*} [Field K] [Algebra ℚ K]"
     },
     {
@@ -72517,7 +72517,7 @@
     "proof/PscVerif/PscVerif/CutAddress.lean": "49aaa210ed0c1bdf53fd7ce97f68d1378c102cff7b355407a28f89e1b53b76ad",
     "proof/PscVerif/PscVerif/CutPrefixControls.lean": "6d6ecf01da60338db6f1a364f3565db18cbe6407aaa03f7996754058c5f9f2c5",
     "proof/PscVerif/PscVerif/CutPrefixEmbedding.lean": "0f652300410b5a1fb9b8271d1b793d41dacc173f7faf3e106d4951e8256c45c3",
-    "proof/PscVerif/PscVerif/Cyclicity.lean": "a31b77d0fcb06d1dcb582156679c7316d2847fab2ff9b06db2b998ca6effa770",
+    "proof/PscVerif/PscVerif/Cyclicity.lean": "92cc8766c3e04b9c7d9f5e742680917b0bcf180226a39fed5f58ca7b36da6946",
     "proof/PscVerif/PscVerif/Defect4.lean": "c9033863c13086fc26c8e43de294cea144702f1df36a379d0fa09dbebdb37d84",
     "proof/PscVerif/PscVerif/Defect4Lie.lean": "edfd4b1eb95fb2ecc729712712643d8e5e544346c0c65a109d0991c5f2b76f37",
     "proof/PscVerif/PscVerif/Defect5.lean": "8ef3ed8261d8e6bf78acdb21794af46ee43a99448fb07728d4799c2de84bf4d2",

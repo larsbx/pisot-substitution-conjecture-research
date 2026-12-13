@@ -2,6 +2,8 @@ name: PaperLib native G1 source replay
 on:
   pull_request:
     paths:
+      - 'proof/proof-bank.json'
+      - 'docs/proof-bank.md'
       - '.github/workflows/psc-paperlib-native-g1.yml'
       - 'archive/2026-12-12/paperlib-native-g1/**'
       - 'archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean'
@@ -37,6 +39,8 @@ jobs:
           set -euo pipefail
           test "$(git -C ../psc rev-parse HEAD)" = "$EXPECTED_HEAD"
           test -z "$(git -C ../psc status --porcelain)"
+          # Fail early before the expensive PaperLib build if the checked-in inventory drifted.
+          python3 ../psc/tools/make_proof_bank.py --check
           test "$(git rev-parse HEAD)" = c563da3cfb34c6d5f92a43ef54308b0029b3ff4e
           test "$(git rev-parse HEAD:lean-toolchain)" = 00f848359b1cdaf7c12cd6b7acc5b4364752e154
           test "$(git rev-parse HEAD:lake-manifest.json)" = e479ef2b019d18bfda3b7efaea7d97f769c189a6

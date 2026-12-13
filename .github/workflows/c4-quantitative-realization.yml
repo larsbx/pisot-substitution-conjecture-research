@@ -3,6 +3,8 @@ name: C4 quantitative realization replay
 on:
   pull_request:
     paths:
+      - 'proof/proof-bank.json'
+      - 'docs/proof-bank.md'
       - 'archive/2026-12-12/c4-quantitative-realization/**'
       - 'archive/2026-12-11/best-peres-native-transfer/**'
       - 'archive/2026-12-11/best-peres-reverse-quantitative/**'
@@ -14,6 +16,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'proof/proof-bank.json'
+      - 'docs/proof-bank.md'
       - 'archive/2026-12-12/c4-quantitative-realization/**'
       - 'archive/2026-12-11/best-peres-native-transfer/**'
       - 'archive/2026-12-11/best-peres-reverse-quantitative/**'
