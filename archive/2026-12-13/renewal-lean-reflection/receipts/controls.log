@@ -1,0 +1,17 @@
+ACCEPT nonunit states=136 productive=true
+ACCEPT identity states=6 productive=false
+ACCEPT trib states=11 productive=true
+REFUSE missing_edge
+REFUSE wrong_child
+REFUSE wrong_rank
+REFUSE wrong_hit
+REFUSE wrong_ordinal
+REFUSE wrong_source
+REFUSE wrong_seed
+REFUSE missing_summary
+REFUSE duplicate_state
+REFUSE bad_letter
+REFUSE extra_record
+REFUSE nonproductive_identity_lie
+REFUSE omitted_occurrence_reindexed
+REFUSE duplicated_occurrence_reindexed

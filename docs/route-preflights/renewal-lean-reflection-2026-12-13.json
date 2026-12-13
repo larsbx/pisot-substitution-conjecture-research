@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "base": "65dad75a16c671f50be65e17d4c394611da0d524",
+  "target": "#46: native finite ordered renewal transcript state/row/rank projection and exact selected depth reflection.",
+  "disposition": "extend",
+  "decision": "Reuse the canonical terminal ChildNC and actual red list; extend the independent #718 transcript rather than another producer or stationary argument.",
+  "reuse": "Descendants.bpaStatesNC_subset, mem_seeds, Reduction.red, native StrictSystem.Termination, existing TableDiscovery and the exact #718 schema/oracle.",
+  "missing_lemma": "Verified typed checker equivalence to exact native carrier, actual length paths, rank minimality and nonproductivity, then direct JSONL projection binding. Full cut, defect/field/mass and strict schema reflection remain separate.",
+  "negative_controls": "Three actual oracle controls including nonunit and finite nonproductive identity; omitted/duplicate literal occurrences with repaired counts, wrong rank/source/seed/child/ordinal/letter, truncated and extra records.",
+  "acceptance": "18 exact recursive standard-only receipts, three positive and fourteen rejecting controls, pinned ten reached native source bytes, exact hosted fresh native replay and applicable CI. Local source-matched cached dependencies; no full fresh local build claimed.",
+  "status_boundary": "Finite literal state/row/rank projection only, no producer acceptance, all-fields decoder, universal finiteness, or spectral/claim promotion.",
+  "parallel_review": "Main contains merged #717 with exact replay still pending; #718 covers producer/full oracle and #719/#720 cover separate field and quantitative bridges. Do not change their branches or proof claims. Targeted relevant source and archive crosswalk plus tracked-tree inventory inspected; exhaustive content scan of the partial clone is constrained by storage. This is a direct existing-route extension, not a new literature claim.",
+  "search_terms": [
+    "bpaStatesNC",
+    "ChildNC",
+    "TableDiscovery",
+    "renewal certificate",
+    "Productive",
+    "red",
+    "rank"
+  ],
+  "scope": [
+    "archive/2026-12-13/renewal-lean-reflection/",
+    ".github/workflows/renewal-lean-reflection.yml",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Exact finite carrier and effective witness depth retained in #46."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/Descendants.lean",
+        "needle": "theorem bpaStatesNC_subset",
+        "finding": "Actual inclusion via seed coverage and child closure."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Termination.lean",
+        "needle": "def TerminatesWithCoincidence",
+        "finding": "Native terminal-path finiteness and productivity, not arbitrary initial blocks."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceGraphBinding.lean",
+        "needle": "def TableDiscovery",
+        "finding": "Reuse principle of real literal rows and decreasing discovery ranks."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/README.md",
+        "needle": "37 named standard-only",
+        "finding": "Independent source-bound existential G1 transfer and separate full hosted gate."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Mojo is the default and canonical implementation language",
+        "finding": "Keep actual Mojo producer unchanged; Lean is deductive checker and Python only independent fixture oracle."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Exact base and scoped paths."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/substitution_dynamics/balanced_pair_algorithm.mojo",
+        "needle": "def build_bounded(",
+        "finding": "Canonical capped enumeration; refusal is not a certificate."
+      },
+      {
+        "path": "kernel/psc/renewal_address.mojo",
+        "needle": "def certified_renewal_cut_from_state",
+        "finding": "Full marked interior cut addresses still need Lean reflection."
+      }
+    ]
+  }
+}

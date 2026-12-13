@@ -1,0 +1,75 @@
+name: Native renewal projection reflection
+on:
+  pull_request:
+    paths:
+      - 'archive/2026-12-13/renewal-lean-reflection/**'
+      - 'proof/PscVerif/**'
+      - '.github/workflows/renewal-lean-reflection.yml'
+      - 'tools/setup_lean.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-reflection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: larsbx/pisot-substitution-conjecture-research
+          ref: dfc13b113f60560320f0aa0245b216c072be72e2
+          path: pinned-fixture-source
+          sparse-checkout: oracles/python/renewal_certificate.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Exact head and dependency pins
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git -C pinned-fixture-source rev-parse HEAD)" = dfc13b113f60560320f0aa0245b216c072be72e2
+          test "$(git -C pinned-fixture-source rev-parse HEAD:oracles/python/renewal_certificate.py)" = cc977f7aa3da6c9f32e28dc10b1a9841dc4f15b8
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          a=pathlib.Path('archive/2026-12-13/renewal-lean-reflection')
+          pins=json.loads((a/'native-source-pins.json').read_text())
+          for row in pins['modules'].values():
+              p=pathlib.Path(row['path'])
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==row['sha256'], p
+              assert subprocess.check_output(['git','rev-parse','HEAD:'+str(p)],text=True).strip()==row['git_blob'],p
+          PY
+      - name: Provision pinned Lean and external dependencies
+        run: |
+          set -euo pipefail
+          ./tools/setup_lean.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fresh native source build and projection replay
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          a="$root/archive/2026-12-13/renewal-lean-reflection"
+          tmp="$RUNNER_TEMP/renewal-native"
+          mkdir -p "$tmp"
+          python3 "$a/make_controls.py" "$root/pinned-fixture-source/oracles/python/renewal_certificate.py" "$tmp/fixtures"
+          cd proof/PscVerif
+          for name in ${!LEAN_@} ${!LAKE_@}; do unset "$name"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          test ! -d .lake/build/lib/lean/PscVerif
+          lake --no-cache --wfail build PscVerif.Termination
+          lake --no-cache env bash -c 'set -euo pipefail; export LEAN_PATH="$1:$LEAN_PATH"; lean -j1 -DwarningAsError=true -o "$1/RenewalReflection.olean" "$2/RenewalReflection.lean" | tee "$1/proof.log"; lean -j1 -DwarningAsError=true -o "$1/DecodeRenewal.olean" "$2/DecodeRenewal.lean" | tee "$1/decoder.log"; lean -j1 -DwarningAsError=true "$2/RunRenewal.lean"; lean -j1 -DwarningAsError=true --run "$2/ReplayControls.lean" "$1/fixtures" | tee "$1/controls.log"' _ "$tmp" "$a"
+          python3 "$a/check_receipts.py" "$tmp/proof.log" "$tmp/decoder.log"
+          test "$(grep -c '^ACCEPT ' "$tmp/controls.log")" = 3
+          test "$(grep -c '^REFUSE ' "$tmp/controls.log")" = 14
+      - name: Retain exact-head receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: renewal-native-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/renewal-native/*.log
+          if-no-files-found: warn
