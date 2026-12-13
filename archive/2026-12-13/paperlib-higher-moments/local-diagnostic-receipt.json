@@ -1,0 +1,28 @@
+{
+  "accepted_narrow_receipts": 25,
+  "archive_log_normalization": "Trailing horizontal whitespace only removed from the successful diagnostic log for Git diff integrity; original digest is above.",
+  "archive_log_sha256": "9e111f7c71933081b490c050ecfbdb886499d082a184003ec189e5728eb2b0bd",
+  "base": "da0b8fabd0f3655d2ddf92acd2fca9fb1052ef9d",
+  "compiler": "lean 4.34.0-rc2 6a10ac8c22beadecabdbb0919c2b50214762f91d",
+  "diagnostic_source_sha256": "d7b8e047ae1e8be4d1dd9aee14b0ccbfa4baca097e0e531dcea192bd4a59eb5b",
+  "local_canonical_rebuild": "in progress at inspection; no complete native source or external 4.36 build credited.",
+  "logs": {
+    "diagnostic-first-failure.log": {
+      "axiom_receipts": 20,
+      "errors": 2,
+      "sha256": "3f56d04258c9527f63f75971e33ff3f24f866df73b8fca80ded8265bc27932c0"
+    },
+    "diagnostic-second.log": {
+      "axiom_receipts": 25,
+      "errors": 4,
+      "sha256": "bf51872be48e1cd16b9d16efd3e317796b111929f334dad0dfce69be1ad4b6f2"
+    },
+    "diagnostic-third.log": {
+      "axiom_receipts": 25,
+      "errors": 0,
+      "sha256": "02e60966015b3bc598acf6351e0fb1ee2a83f08f98c382a61d89fbac4024e10f"
+    }
+  },
+  "scope": "Lean 4.34.0-rc2 narrow diagnostic extracting real native declarations at pinned base, excluding the three native projected substitution endpoints; not the fresh canonical-module or cross-source gate.",
+  "warning": "Standalone diagnostic header used deprecated Real.Basic import; candidate omits redundant import. The three style linter options are limited to repetitive finite algebra tactic branches, not typechecking or axiom checks."
+}
