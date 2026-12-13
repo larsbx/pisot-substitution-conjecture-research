@@ -1,0 +1,162 @@
+{
+  "base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
+  "modules": {
+    "PscVerif.Termination": {
+      "path": "proof/PscVerif/PscVerif/Termination.lean",
+      "git_blob": "1589508fbfef3899100cd4015475b83dcb06a849",
+      "sha256": "bdc24ad4fddd5d01aee6f986c8d5476aead0655902db7a129e14c1921d364196"
+    },
+    "PscVerif.Descendants": {
+      "path": "proof/PscVerif/PscVerif/Descendants.lean",
+      "git_blob": "6db75ee82addf1ac190e5b9e25ec351c696926b5",
+      "sha256": "6641b65d81d90be34c13937b6ab8ebc029fcce91babd7c2ce398738dac783a40"
+    },
+    "PscVerif.Reduction": {
+      "path": "proof/PscVerif/PscVerif/Reduction.lean",
+      "git_blob": "289875b384d6a70c8929b1f6fd28efb999380a67",
+      "sha256": "357fa49ab6991513e07f249b8a4d74caabad75f68db76ce501395b3a0af87d2d"
+    },
+    "PscVerif.FixedPointLimit": {
+      "path": "proof/PscVerif/PscVerif/FixedPointLimit.lean",
+      "git_blob": "20a4437098a8f599ac4f25638901be212780b8f2",
+      "sha256": "cd4a824f288d4c1072fd375e0e7b9014f56028e23e00cb4336fd678a210b7bbe"
+    },
+    "PscVerif.Binomial": {
+      "path": "proof/PscVerif/PscVerif/Binomial.lean",
+      "git_blob": "28d582a281cb804291c572c006074e1c9a0dd205",
+      "sha256": "9aa1afee2d53a4f89cf47e26940b0a6f661f3469a04b4ce15cfa1100950771a8"
+    },
+    "PscVerif.SignedCocycle": {
+      "path": "proof/PscVerif/PscVerif/SignedCocycle.lean",
+      "git_blob": "a9711db8f60c4dcf1deef95c4af00cb3b472edca",
+      "sha256": "eccc753e1656cc949db13d50ff8d97883f084fe18ab32ef70226cded35237e7e"
+    },
+    "PscVerif.ParikhIntertwiner": {
+      "path": "proof/PscVerif/PscVerif/ParikhIntertwiner.lean",
+      "git_blob": "b57b4b41c351887df60ebca04ed8d4a741190f3c",
+      "sha256": "bc7120433f0c103c966fc6faf41407b969537fd0881971a5d36b98169b220d96"
+    },
+    "PscVerif.ConcentrationAlgebra": {
+      "path": "proof/PscVerif/PscVerif/ConcentrationAlgebra.lean",
+      "git_blob": "529c04fa0d619c44bdc0184f3bf1f4058627d6d9",
+      "sha256": "301a1a13eca8a554d1313afc96e0a374dfc0774dfa8d2a2e8e60b97345c921b2"
+    },
+    "PscVerif.PerronCore": {
+      "path": "proof/PscVerif/PscVerif/PerronCore.lean",
+      "git_blob": "f94a93db0ef0afa87f72a9aacd71223a1149e33b",
+      "sha256": "1f06da1e0b57e74b31fc03d753bd314f25561a37e512b3a8f7f05fda0d75458c"
+    },
+    "PscVerif.Incidence": {
+      "path": "proof/PscVerif/PscVerif/Incidence.lean",
+      "git_blob": "6c88148a0d0cbae42e4471a41218ef14f4506817",
+      "sha256": "b0c865d4177dac9485a2ddbd35201143ee3d263ad735af05785b077e1f6bd6ff"
+    },
+    "PscVerif.BHBoundedFactors": {
+      "path": "proof/PscVerif/PscVerif/BHBoundedFactors.lean",
+      "git_blob": "34d0992498abd89afefeebd790ffe80273dd9229",
+      "sha256": "cce5578ad9f622d6d365a70e8e7d340fa80dcf697c84e87dcfb079befc2ccf01"
+    },
+    "PscVerif.OccurrenceInverse": {
+      "path": "proof/PscVerif/PscVerif/OccurrenceInverse.lean",
+      "git_blob": "d72e59f423dccd277c1abaf9f03ed8a5bb61a2cd",
+      "sha256": "f31fded6a56a9e7c9b67050319d766e5967ed431716ebb89f192caead73d5605"
+    },
+    "PscVerif.OccurrenceMass": {
+      "path": "proof/PscVerif/PscVerif/OccurrenceMass.lean",
+      "git_blob": "e372c6739080ded122acc7cc442bc9b0502ee53b",
+      "sha256": "dd68bb8c196a146aab302cbd7e86a3ea40ed3d6980fa77ab740c5a0e94c57d13"
+    },
+    "PscVerif.OccurrenceSuccessor": {
+      "path": "proof/PscVerif/PscVerif/OccurrenceSuccessor.lean",
+      "git_blob": "5445c2f90c27459dd8b748c58fa7d08e84040817",
+      "sha256": "103e3cb42b93b234c593f46bf2d53426b198248e33408461e9c05fd3ce8c6f33"
+    },
+    "PscVerif.OccurrenceTransport": {
+      "path": "proof/PscVerif/PscVerif/OccurrenceTransport.lean",
+      "git_blob": "e2b1606b9da19690a085971ef77d64733ebe6dcc",
+      "sha256": "3ef9fcb7df8c395c36879b63933eb626f57437f1b813e03ad429148b47d09fe0"
+    },
+    "PscVerif.OccurrenceAddress": {
+      "path": "proof/PscVerif/PscVerif/OccurrenceAddress.lean",
+      "git_blob": "a374d158168ebddf4c966178aead9bbace52a458",
+      "sha256": "fd8d4020fc3f720c8a81d23c9811056802c901eec35a48efcbb40954c5a375ad"
+    },
+    "PscVerif.OccurrenceNewborn": {
+      "path": "proof/PscVerif/PscVerif/OccurrenceNewborn.lean",
+      "git_blob": "9624c5e96106c03a61ec2d4e49e6546ea9689db8",
+      "sha256": "7afaf823023d45cc6d1d4d9b6d08e2b3d6e74dce165d77174de86d7cd23dd1d0"
+    },
+    "PscVerif.Cyclicity": {
+      "path": "proof/PscVerif/PscVerif/Cyclicity.lean",
+      "git_blob": "a5e8f6577b58cc1ac9fbc051a39409491501b5e2",
+      "sha256": "92cc8766c3e04b9c7d9f5e742680917b0bcf180226a39fed5f58ca7b36da6946"
+    },
+    "PscVerif.OccurrenceFinite": {
+      "path": "proof/PscVerif/PscVerif/OccurrenceFinite.lean",
+      "git_blob": "c19c28418b8745d0146dab8cc3bab9382a2146a2",
+      "sha256": "65ef11444d2f03c9a49febf9a859eb8d48bd8dd0e1a37fd972c47935526b48a0"
+    },
+    "PscVerif.BHFiniteCarrier": {
+      "path": "proof/PscVerif/PscVerif/BHFiniteCarrier.lean",
+      "git_blob": "8b5ff1734b613c07b20062c360462e042eb03246",
+      "sha256": "58ca13926d84d3107cf69408c457a4e7da3ca96761818e5cc0086d2c017537fe"
+    },
+    "PscVerif.BHFiniteReachability": {
+      "path": "proof/PscVerif/PscVerif/BHFiniteReachability.lean",
+      "git_blob": "573d199c7ff3f961ae8b545ac8a77d4f507889b2",
+      "sha256": "5b9f2fd96957c25211ebadb767ba7747dd2966b474bce2922c56e87d4f623e94"
+    },
+    "PscVerif.TerminationFactors": {
+      "path": "proof/PscVerif/PscVerif/TerminationFactors.lean",
+      "git_blob": "29a7eeadfab7e3cceab7a01bef220a916ed2aee7",
+      "sha256": "3415e1034becf2c937f29aa61326fa174cfcbb52a605fb467a362721d20bf831"
+    },
+    "PscVerif.OccurrenceAncestry": {
+      "path": "proof/PscVerif/PscVerif/OccurrenceAncestry.lean",
+      "git_blob": "c34932901eaffa84cc95c6e802070b0f850eac12",
+      "sha256": "1b4323181a2bac78235875750da7da558eecff02dee50fc2aded4ee26a9873e2"
+    }
+  },
+  "effective": {
+    "commit": "50113f2a02e14edd4bc5a9573eb54ec2651405a9",
+    "files": {
+      "archive/2026-12-13/renewal-effective-enumeration/NativeEnumeration.lean": {
+        "git_blob": "5396522528f1d833197a7546838c1db2976c7bb5",
+        "sha256": "4b1c742d492daab33774da258ce87f05fbefc21108ee329901e209141c3ebe0a"
+      },
+      "archive/2026-12-13/renewal-effective-enumeration/check_receipts.py": {
+        "git_blob": "23c56c4517c6d6cddc12d1769f6e4461c8e9c301",
+        "sha256": "e69dfdc0502b6421f0e8edaa61afbefe44d5d05b8b6334b1fec62595d9bbebed"
+      }
+    }
+  },
+  "ordered": {
+    "commit": "739ac6fdefaed41c42ed435ae86f10ea9f691a39",
+    "files": {
+      "archive/2026-12-13/renewal-lean-reflection/RenewalReflection.lean": {
+        "git_blob": "436fc957039f14d2d0edcbfac38b71af179fe726",
+        "sha256": "67d695e759f3efbbccda32f11aeace32aa5ac350f0115dcd6dbfbf400f53d977"
+      },
+      "archive/2026-12-13/renewal-lean-reflection/DecodeRenewal.lean": {
+        "git_blob": "d42fa35b1f5bb339ac1d1338721f9b13d8988d46",
+        "sha256": "705910ed0bedca9a38f9d3aa9337532344e0e8d63fcabb755510c3cff9a7927f"
+      },
+      "archive/2026-12-13/renewal-lean-reflection/check_receipts.py": {
+        "git_blob": "ae8ccebfe787562fae07dce895bdc0656dcab922",
+        "sha256": "744305bc34cacc2a2432d98304382019afb712818b5da185fe3425acd9a59b7a"
+      }
+    }
+  },
+  "field": {
+    "commit": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
+    "path": "oracles/python/best_peres_field_binding.py",
+    "git_blob": "5dd7392918711ac7482c22d48c32aca3ee61f001",
+    "sha256": "3a6095b4f9fb7cd8f7923bc4391bffe5035b8018e849506464ca1a844320559c"
+  },
+  "oracle": {
+    "commit": "dfc13b113f60560320f0aa0245b216c072be72e2",
+    "path": "oracles/python/renewal_certificate.py",
+    "git_blob": "cc977f7aa3da6c9f32e28dc10b1a9841dc4f15b8",
+    "sha256": "c58e46172a59efa9abffe7b3384b403f4c8669b70d9c639e56c89254bcbc611e"
+  }
+}

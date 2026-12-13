@@ -1,0 +1,134 @@
+name: Native packet-derived renewal length bound
+on:
+  pull_request:
+    paths:
+      - 'archive/2026-12-13/renewal-packet-length-bound/**'
+      - 'archive/2026-12-13/renewal-effective-enumeration/**'
+      - 'archive/2026-12-13/renewal-lean-reflection/**'
+      - 'proof/PscVerif/**'
+      - 'oracles/python/best_peres_field_binding.py'
+      - '.github/workflows/renewal-packet-length-bound.yml'
+      - 'tools/setup_lean.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  packet-length-bound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: larsbx/pisot-substitution-conjecture-research
+          ref: dfc13b113f60560320f0aa0245b216c072be72e2
+          path: pinned-fixture-source
+          sparse-checkout: oracles/python/renewal_certificate.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: larsbx/pisot-substitution-conjecture-research
+          ref: 739ac6fdefaed41c42ed435ae86f10ea9f691a39
+          path: pinned-ordered-source
+          sparse-checkout: archive/2026-12-13/renewal-lean-reflection
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: larsbx/pisot-substitution-conjecture-research
+          ref: 50113f2a02e14edd4bc5a9573eb54ec2651405a9
+          path: pinned-effective-source
+          sparse-checkout: archive/2026-12-13/renewal-effective-enumeration
+          persist-credentials: false
+      - name: Exact revision and source pins
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          a=pathlib.Path('archive/2026-12-13/renewal-packet-length-bound')
+          pins=json.loads((a/'source-pins.json').read_text())
+          def rev(root,ref):
+              return subprocess.check_output(['git','-C',str(root),'rev-parse',ref],text=True).strip()
+          def verify(root,path,row):
+              assert hashlib.sha256((root/path).read_bytes()).hexdigest()==row['sha256'],path
+              assert rev(root,'HEAD:'+path)==row['git_blob'],path
+          for row in pins['modules'].values():
+              verify(pathlib.Path('.'),row['path'],row)
+          verify(pathlib.Path('.'),pins['field']['path'],pins['field'])
+          for k in ('ordered','effective'):
+              root=pathlib.Path('pinned-'+k+'-source')
+              assert rev(root,'HEAD')==pins[k]['commit']
+              for path,row in pins[k]['files'].items():
+                  verify(root,path,row)
+          root=pathlib.Path('pinned-fixture-source')
+          assert rev(root,'HEAD')==pins['oracle']['commit']
+          verify(root,pins['oracle']['path'],pins['oracle'])
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install 'sympy==1.14.0'
+      - name: Independent exact field packet and literal BPA controls
+        run: |
+          set -euo pipefail
+          tmp="$RUNNER_TEMP/renewal-packet-bound"
+          mkdir -p "$tmp"
+          a=archive/2026-12-13/renewal-packet-length-bound
+          python3 "$a/packet_control.py" oracles/python/best_peres_field_binding.py             pinned-fixture-source/oracles/python/renewal_certificate.py "$tmp/fixtures" | tee "$tmp/packet-controls.log"
+          test "$(grep -c '^EXACT ' "$tmp/packet-controls.log")" = 2
+          test "$(grep -c '^REFUSE ' "$tmp/packet-controls.log")" = 6
+          for fixture in nonunit trib; do cmp "$a/fixtures/$fixture.json" "$tmp/fixtures/$fixture.json"; done
+      - name: Provision pinned Lean
+        run: |
+          set -euo pipefail
+          ./tools/setup_lean.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fresh native source build and complete bound replay
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          a="$root/archive/2026-12-13/renewal-packet-length-bound"
+          ordered="$root/pinned-ordered-source/archive/2026-12-13/renewal-lean-reflection"
+          effective="$root/pinned-effective-source/archive/2026-12-13/renewal-effective-enumeration"
+          tmp="$RUNNER_TEMP/renewal-packet-bound"
+          git rev-parse HEAD HEAD^{tree} > "$tmp/revision.txt"
+          cd proof/PscVerif
+          for name in ${!LEAN_@} ${!LAKE_@}; do unset "$name"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          test ! -d .lake/build/lib/lean/PscVerif
+          lake --no-cache build PscVerif.BHBoundedFactors PscVerif.Termination 2>&1 | tee "$tmp/native.log"
+          lake --no-cache env bash -c '
+            set -euo pipefail
+            export LEAN_PATH="$1:$LEAN_PATH"
+            for n in RenewalReflection DecodeRenewal; do
+              lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/$n.olean" "$3/$n.lean" | tee "$1/$n.log"
+            done
+            lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/NativeEnumeration.olean" "$4/NativeEnumeration.lean" | tee "$1/NativeEnumeration.log"
+            lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/PacketLengthBound.olean" "$2/PacketLengthBound.lean" | tee "$1/proof.log"
+            lean -j1 -DautoImplicit=false -DwarningAsError=true --run "$2/ReplayLengthBudget.lean" "$1/fixtures" | tee "$1/lean-controls.log"
+          ' _ "$tmp" "$a" "$ordered" "$effective"
+          python3 "$ordered/check_receipts.py" "$tmp/RenewalReflection.log" "$tmp/DecodeRenewal.log"
+          python3 "$effective/check_receipts.py" "$tmp/NativeEnumeration.log"
+          python3 "$a/check_receipts.py" "$tmp/proof.log"
+          test "$(grep -c '^LEAN-BUDGET ' "$tmp/lean-controls.log")" = 2
+          test "$(grep -c '^LEAN-REFUSE ' "$tmp/lean-controls.log")" = 2
+          cd "$root"
+          git rev-parse HEAD HEAD^{tree} > "$tmp/revision-after.txt"
+          cmp "$tmp/revision.txt" "$tmp/revision-after.txt"
+      - name: Retain exact-head receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: renewal-packet-bound-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/renewal-packet-bound/*.log
+            ${{ runner.temp }}/renewal-packet-bound/revision*.txt
+            ${{ runner.temp }}/renewal-packet-bound/fixtures/*.json
+          if-no-files-found: warn

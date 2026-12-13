@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
+  "target": "#46 P1.2: derive a numerical word-length and complete enumeration budget from exact finite ranked overlap packets and primitive incidence.",
+  "disposition": "extend",
+  "decision": "Compose existing actual literal packet cover propagation and bounded-gap geometry with #725, avoiding a separately supplied numeric Perron ratio by deriving it from positive integer incidence power.",
+  "reuse": "BHFiniteCarrier.covers_seed_iterates_of_closed, BHFiniteReachability.factor_bound_of_tileCuts, TileCut.pad, Incidence.count_iterate_subst, BHBoundedFactors.terminates_of_closed_diagonal_cover, exact #725 enumeration.",
+  "missing_lemma": "A finite ranked all-seed cover gives common padded rank depth D; exact primitive power K and maximum literal image length m give L=2*m^(D+K). Both early and late factors and productive selected hits are bound. Full serialized field/packet premise reflection remains.",
+  "negative_controls": "Exact independent cubic-field packet closure for nonunit and Tribonacci, compare actual literal BPA length, reject omitted edge, false rank, false primitive power, missing seed, forged L and strict-boundary packet; native numeric projection checks.",
+  "acceptance": "Eleven named standard-only recursive receipts, exact-source native replay and independent exact field/packet controls, hosted fresh source and original upstream receipts. No claim promotion.",
+  "status_boundary": "Finite actual seed-reachable ordered ternary scope, including nonunit; numeric bound conditional on complete ranked packet certificate and exact primitive/Perron premises; no arbitrary starting block or all-input producer/field reflection claim.",
+  "parallel_review": "Main includes merged #717/#722; #724 inventory repair pending. #725 exact enumeration, #721 graph and #718 oracle are pinned candidates. #719/#720 field/source bridge in separate lanes. Targeted native source and archived route consultation plus tree inventory; no new literature claim.",
+  "search_terms": [
+    "covers_seed_iterates_of_closed",
+    "factor_bound_of_tileCuts",
+    "count_iterate_subst",
+    "rank_reach",
+    "packetLength",
+    "bpaStatesNC"
+  ],
+  "scope": [
+    "archive/2026-12-13/renewal-packet-length-bound/",
+    ".github/workflows/renewal-packet-length-bound.yml",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Exact finite carrier and effective witness depth retained in #46."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/BHFiniteReachability.lean",
+        "needle": "theorem factor_bound_of_tileCuts",
+        "finding": "Actual factor length from uniform padded cuts, not an approximate point collision."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/BHFiniteCarrier.lean",
+        "needle": "theorem covers_seed_iterates_of_closed",
+        "finding": "Complete literal seed coverage plus closure implies every generation, not sampled depths."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Incidence.lean",
+        "needle": "theorem count_iterate_subst",
+        "finding": "Positive integer primitive power binds every letter occurrence in actual iterated words."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/BHBoundedFactors.lean",
+        "needle": "theorem terminates_of_closed_diagonal_cover",
+        "finding": "Use native labelled full integral diagonal productivity; no mere physical zero."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/README.md",
+        "needle": "37 named standard-only",
+        "finding": "Independent source-bound existential G1 transfer and separate full hosted gate."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Mojo is the default and canonical implementation language",
+        "finding": "Keep actual Mojo producer unchanged; Lean is deductive checker and Python only independent fixture oracle."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Exact base and scoped paths."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "oracles/python/best_peres_field_binding.py",
+        "needle": "def comparison",
+        "finding": "Reuse exact isolated-root signs for independent cubic controls only."
+      },
+      {
+        "path": "kernel/substitution_dynamics/balanced_pair_algorithm.mojo",
+        "needle": "def build_bounded(",
+        "finding": "Canonical producer remains separate from executable Lean reference bound."
+      }
+    ]
+  }
+}
