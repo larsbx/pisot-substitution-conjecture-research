@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
+  "base": "531c2f66e81d8fccd20367d8e99cb30d5f98ca43",
   "target": "#46 P1.2: derive a numerical word-length and complete enumeration budget from exact finite ranked overlap packets and primitive incidence.",
   "disposition": "extend",
   "decision": "Compose existing actual literal packet cover propagation and bounded-gap geometry with #725, avoiding a separately supplied numeric Perron ratio by deriving it from positive integer incidence power.",
@@ -9,7 +9,7 @@
   "negative_controls": "Exact independent cubic-field packet closure for nonunit and Tribonacci, compare actual literal BPA length, reject omitted edge, false rank, false primitive power, missing seed, forged L and strict-boundary packet; native numeric projection checks.",
   "acceptance": "Eleven named standard-only recursive receipts, exact-source native replay and independent exact field/packet controls, hosted fresh source and original upstream receipts. No claim promotion.",
   "status_boundary": "Finite actual seed-reachable ordered ternary scope, including nonunit; numeric bound conditional on complete ranked packet certificate and exact primitive/Perron premises; no arbitrary starting block or all-input producer/field reflection claim.",
-  "parallel_review": "Main includes merged #717/#722; #724 inventory repair pending. #725 exact enumeration, #721 graph and #718 oracle are pinned candidates. #719/#720 field/source bridge in separate lanes. Targeted native source and archived route consultation plus tree inventory; no new literature claim.",
+  "parallel_review": "Main includes merged #717/#722; #724 inventory repair pending. #725 exact enumeration, #721 graph and #718 oracle are pinned candidates. #719/#720 field/source bridge in separate lanes. Targeted native source and archived route consultation plus tree inventory; no new literature claim. Current-main conflict reconciliation: main now 531c2f66e81d8fccd20367d8e99cb30d5f98ca43 after independent #727, #729, #728, #715 and #720 changes. Only overlapping path is the append-only ledger: preserved all current main bytes and appended the branch-specific entry. #728 packet-premise reflection is present on main; it does not establish universal renewal termination. #729 external merge is not verified by its failed cross-source replay; #730 remains an unaccepted compatibility repair. No G1 or spectral endpoint presumed. Checked all 23 native module pins and all immutable upstream proof/fixture parcels; only Cyclicity proof-body blob changed, now pinned to actual current main; fresh native replay required. Historical receipts retained; new exact-head checks required.",
   "search_terms": [
     "covers_seed_iterates_of_closed",
     "factor_bound_of_tileCuts",

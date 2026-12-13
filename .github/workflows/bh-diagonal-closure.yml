@@ -18,6 +18,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'docs/proof-bank.md'
       - '.github/workflows/bh-diagonal-closure.yml'
       - 'proof/PscVerif/**'
       - 'proof/proof-bank.json'

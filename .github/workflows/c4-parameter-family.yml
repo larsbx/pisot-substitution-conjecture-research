@@ -3,6 +3,7 @@ name: C4 parameter family spectral inputs
 on:
   pull_request:
     paths:
+      - 'docs/proof-bank.md'
       - '.github/workflows/c4-parameter-family.yml'
       - 'proof/PscVerif/**'
       - 'proof/proof-bank.json'
