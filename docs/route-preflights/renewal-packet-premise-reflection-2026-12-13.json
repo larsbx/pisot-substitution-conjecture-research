@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "866aa58b91a2b2db1c7e3c5633c982be87387505",
+  "base": "da0b8fabd0f3655d2ddf92acd2fca9fb1052ef9d",
   "target": "#46 P1.2: reflect serialized exact field/packet premises into the #726 length and #725 enumeration endpoints",
   "disposition": "extend",
   "decision": "Extend #726 rather than replace literal geometry; use rational interval signs and native marks, coefficient scaling and IVT.",
@@ -9,7 +9,7 @@
   "negative_controls": "Independent exact reconstruction and adversarial field, polynomial, packet, rank, boundary, empty, primitive and budget mutations.",
   "acceptance": "Fresh exact-head native rebuild, named standard-only recursive receipts, both positive fixtures and eight independently generated Lean refusals, upstream acceptance and all applicable checks.",
   "status_boundary": "Conditional finite certificate only; no uniform producer, claim promotion or issue closure.",
-  "parallel_review": "Current main #724/#727 merged; #721/#725/#726 pending. This extends the existing reviewed route rather than a new mathematical conjecture.",
+  "parallel_review": "Main includes #724/#727 and #729. #729 adds an independent PaperLib/native intermediate-correspondence archive, workflow, route and ledger only; no native dependency sources change. #721/#725/#726 remain pending. Prior #728 head 8ffaca8 passed hosted packet replay, but route refused the moved main; require fresh exact-head review.",
   "search_terms": [
     "covers_seed_iterates_of_closed",
     "factor_bound_of_tileCuts",

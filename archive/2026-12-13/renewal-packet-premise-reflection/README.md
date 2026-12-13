@@ -57,3 +57,19 @@ source pins, proof obligations, fixtures, and receipt allowlist. Also bind
 checkout HEAD explicitly to the event and retain the tested revision/tree
 with the hosted logs. No native build, refusal, or upstream acceptance gate
 is relaxed.
+
+## Main reconciliation after #729 (2026-12-13)
+
+Main advanced to `da0b8fabd0f3655d2ddf92acd2fca9fb1052ef9d`
+with the independent intermediate-correspondence #729 archive and
+workflow. No native dependency sources changed. The immutable #721,
+#725 and #726 proof-source pins and exact fixture bytes are preserved.
+The previous repaired head `8ffaca8623064e0974b5488c0ba549e6fac7daea`
+passed the full dedicated hosted native rebuild, the fifteen named
+standard-only recursive receipts, both positive fixtures, eight Lean
+refusals and independent exact controls (run 49096399206). See
+`receipts/hosted-8ffaca8.md` for the historical receipt. Route preflight
+refused that head because the target moved. Both append-only ledger
+extensions and the new main files are retained; the current-target route
+receipt is refreshed. Fresh exact-head checks and actual upstream
+acceptance are still required before merge.
