@@ -37,14 +37,14 @@ See [the isolated source archive](../archive/2026-12-12/paperlib-native-g1/READM
 
 ### Non-claims / remaining gaps
 
-Provided the new exact-head proof passes, [#44](https://github.com/larsbx/pisot-substitution-conjecture-research/issues/44) can close at its mathematical ternary native G1/renewal finiteness statement. Transfer executable deliverables to [#46](https://github.com/larsbx/pisot-substitution-conjecture-research/issues/46), including:
+Provided the new exact-head proof passes, [#44](https://github.com/larsbx/pisot-substitution-conjecture-research/issues/44) can record acceptance of its mathematical ternary native G1/renewal finiteness component and transfer executable deliverables to [#46](https://github.com/larsbx/pisot-substitution-conjecture-research/issues/46), including:
 
 - canonical Mojo-first source-complete labelled ordered first-return enumeration from every actual seed;
 - exact finite support, every ordered child occurrence, deterministic least discovery/first-hit depths, length/cardinality bounds and source/ancestry identities;
 - versioned deterministic machine-readable witness export retaining long actual words, explicit incomplete/cap/out-of-range refusal and independently replayable certificates;
 - actual serialized Lean reflection and fair distinction of mathematical existence from computed witnesses.
 
-The full P0.2 native-hull dynamical conjugacy and wider proof-bank registration, independent C4 mechanisms, stronger global constructive uniformity, all-alphabet native generalization and nonstationary results remain separate. The exact proof and an executable enumerator are distinct achievements.
+The full P0.2 native-hull dynamical conjugacy and wider proof-bank registration, independent C4 mechanisms, stronger global constructive uniformity, all-alphabet native generalization and nonstationary results remain separate. Keep #44 open for P0.2 unless that obligation is explicitly preserved in a separate accepted tracker; do not close it merely from direct G1 acceptance. The exact proof and an executable enumerator are distinct achievements.
 
 ## Post-merge acceptance boundary
 
@@ -59,3 +59,10 @@ Regenerate both inventory outputs with the unchanged checked-in `python3 tools/m
 The subsequent exact #722-head replay [49049594494](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49049594494/job/150875194252) passed the PaperLib source build and refreshed source controls, then failed at the same pre-existing native exterior-square identity because Lean 4.36 left closed `Fin 3` vector lookups unreduced before `ring`. The successor repair changes only the definitionally equal representation of the two three-entry basis-pair lookup tables and pins that exact new source, retaining the theorem statement, upstream parcels and complete 37-receipt gate. This second failed receipt remains historical evidence, not acceptance.
 
 The first #727 candidate also failed the strict **complete native Cyclicity module**: the conditional representation introduced unreduced nested conditionals in the trace and determinant identities. The combined repair restores the public vector definitions and uses six explicit closed-entry kernel proofs in the four actual polynomial identities. Strict native module compilation and four standard-only identity receipts pass, while the independent full 4.36 source replay remains pending. Reconcile #724 on the same branch, regenerate both proof-bank outputs after the actual source change, and replay all existing gates. The separate same-head native geometry job now checks the nine conditional native geometry receipts; it cannot substitute for the 37-receipt cross-source gate. See the [combined repair evidence](../archive/2026-12-12/paperlib-native-g1/README.md#combined-source-and-inventory-repair).
+
+
+### Exact-main recovery after the external #727 merge
+
+[#727](https://github.com/larsbx/pisot-substitution-conjecture-research/pull/727) combined the closed-index Cyclicity repair with #724's generated-inventory and trigger repair, and was externally merged as main `866aa58b91a2b2db1c7e3c5633c982be87387505` from reviewed head `89f6b529929bee7507853677767266f9831841ef` before any exact-head workflow had succeeded. The merge carries the intended source, proof-bank and replay repairs, but merge state is not verification evidence. [Manual exact-main replay #9](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49096136013) was dispatched against `866aa58b91a2b2db1c7e3c5633c982be87387505` and remained queued at this reconciliation. Acceptance still requires that run to rebuild actual pinned PaperLib `c563da3cfb34c6d5f92a43ef54308b0029b3ff4e` under Lean 4.36.0, bind the actual native source at `866aa58b91a2b2db1c7e3c5633c982be87387505`, and emit all 37 declaration-keyed recursive receipts with only the standard axiom set and no project axiom or proof hole. The native-only Lean 4.34 replay is not a substitute.
+
+Issue #44 was reopened after the premature merge-time closure. If the exact-main replay and all applicable recovery checks pass, record the exact ternary finiteness component and the constructive handoff to #46; keep #46 open because it consolidates #138/#139/#442. Full native shift/hull/action/measure correspondence (P0.2) remains separately outstanding, so #44 remains open unless that obligation is explicitly preserved in another accepted tracker. No mathematical or canonical claim is promoted by this recovery note.
