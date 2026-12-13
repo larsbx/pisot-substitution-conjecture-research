@@ -28,6 +28,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'proof/proof-bank.json'
+      - 'docs/proof-bank.md'
       - '.github/workflows/class-a-plus-upper-cycles.yml'
       - 'kernel/psc/class_a_plus_upper_cycles.mojo'
       - 'kernel/tests/test_class_a_plus_upper_cycles.mojo'

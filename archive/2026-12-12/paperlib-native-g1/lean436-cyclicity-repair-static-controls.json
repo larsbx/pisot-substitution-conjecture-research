@@ -1,0 +1,33 @@
+{
+  "scope": "Static repair controls only; fresh Lean 4.36 replay and all 37 recursive axiom receipts remain required",
+  "base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
+  "failed_candidate_head": "7fcd2c381781611ba32227fcd83d64db1c2a892d",
+  "failed_run": 49049594494,
+  "failed_job": 150875194252,
+  "failed_artifact": 16653325820,
+  "failed_log": {
+    "path": "archive/2026-12-12/paperlib-native-g1/lean436-cyclicity-failure-49049594494.log.gz",
+    "uncompressed_sha256": "721d7828f96de9957111d1490b2172f06555deb47f1c8e7b8d9198388943d7cb",
+    "gzip_sha256": "29bf450e436b8ff448a6a105409fc16db45bb74f04e22b1eee2ea7d2105e1867",
+    "encoding": "deterministic gzip (-n) of the exact workflow artifact module log"
+  },
+  "compiler": "Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)",
+  "failure": "PscVerif.Cyclicity.wedge2_transpose_mul_mul left nine Fin-3 lookup-indexed polynomial goals after simp; ring could not close them",
+  "previous_cyclicity_blob": "a5e8f6577b58cc1ac9fbc051a39409491501b5e2",
+  "candidate_cyclicity_blob": "13df97e4710d0a35d646f1417bfb352502a534cf",
+  "candidate_cyclicity_sha256": "14ed33e11e95212d94a9bf6c235247dff6753b17eae4e8306793424d84e857ea",
+  "repair": "Replace the extensionally equal vector lookup definitions pairFst/pairSnd with closed Fin equality conditionals, so the existing fin_cases/simp/ring proof reduces every index before polynomial normalization",
+  "preserved": [
+    "wedge2 definition and theorem statement",
+    "all native and PaperLib mathematical hypotheses",
+    "pinned upstream proof parcels",
+    "37 named standard-only receipt requirement",
+    "historical failed and native-only evidence boundaries"
+  ],
+  "negative_controls": [
+    "reject historical pre-compatibility Cyclicity blob",
+    "reject first merged compatibility Cyclicity blob",
+    "require exact repaired Cyclicity blob from the candidate head",
+    "retain wrong-binder, altered-source, duplicate, forged, nonstandard-axiom and proof-bypass refusal"
+  ]
+}
