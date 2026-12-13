@@ -1,5 +1,5 @@
 {
-  "base": "531c2f66e81d8fccd20367d8e99cb30d5f98ca43",
+  "base": "26866bd23536d7214fe62707cd2fa851d2b0c400",
   "modules": {
     "PscVerif.Binomial": {
       "path": "proof/PscVerif/PscVerif/Binomial.lean",
