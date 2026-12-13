@@ -30,7 +30,7 @@ permissions:
   contents: read
 
 env:
-  BASE: ce761cb9b32f8fd6905454a1efb5386447e1e75e
+  BASE: 17a355f2ecebfda199a3eb16ef2b087bab74bec9
   EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
   ARCHIVE: archive/2026-12-12/best-peres-source-binding
   PYTHONDONTWRITEBYTECODE: '1'

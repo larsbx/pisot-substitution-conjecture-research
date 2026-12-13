@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "ce761cb9b32f8fd6905454a1efb5386447e1e75e",
+  "base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
   "target": "Close exact upstream metric-to-native SwapBound and integral packet termination correspondence for P0.5, retaining source literature boundary.",
   "disposition": "extend",
   "decision": "Reuse exact archived ordered-tag declarations and the literal balanced-packet consumer; separate original-source Lean 4.24 projection from native Lean 4.34 adapter. No canonical theorem promotion.",
@@ -86,11 +86,12 @@
   "negative_controls": "Reject unequal-size directed counts, nonpositive roofs, label-only equality, corrupted slice boundaries and changed pinned dependencies. Exact finite rational controls do not assert a universal bound.",
   "acceptance": "Fresh native 44-module replay with exactly four candidate modules and 17 matching unique axioms; original Lean 4.24 exact-source projection checks its four literature inputs; independent controls, route and applicable CI.",
   "status_boundary": "Archive only. No new canonical theorem-bank result, no unconditional native imported theorem, no general H4, no universal effective bound, no issue closure inferred.",
-  "parallel_review": "Pinned main includes #716. #717 native PaperLib G1, #718 renewal and #719 field repair pursue distinct obligations; refresh before PR publication or merge.",
+  "parallel_review": "Pinned main includes #716. #717 native PaperLib G1, #718 renewal and #719 field repair pursue distinct obligations; refresh before PR publication or merge. Reconciled the existing branch against actual main 17a355f2ecebfda199a3eb16ef2b087bab74bec9, the external #722 merge after #717. The only conflicting path is the append-only side-notes ledger; preserve all accepted main bytes then append the branch-only entry. #722 exact-head 37-receipt Lean 4.36 source replay 49049594494 remains queued, so neither merge establishes native G1 or #44 closure. Open #715, #718, #719, #720, #721 remain independent candidates; preserve historical unsuccessful receipts and all branch-specific acceptance gates. Current-base delta and all source anchors rechecked. The #720 workflow checks every reached native blob against its candidate head; refresh its full replay base/tree and workflow base together to current main, preserving the historical local receipts and unchanged endpoint proof statements.",
   "scope": [
     "archive/2026-12-12/best-peres-source-binding/",
     "docs/best-peres-source-binding-2026-12-12.md",
     "docs/side-notes-ledger.md",
-    "docs/route-preflights/best-peres-source-binding-2026-12-12.json"
+    "docs/route-preflights/best-peres-source-binding-2026-12-12.json",
+    ".github/workflows/best-peres-source-binding.yml"
   ]
 }

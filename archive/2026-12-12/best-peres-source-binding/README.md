@@ -98,3 +98,5 @@ receipts agree with `receipts/expected-axioms.json`.
 A complete clean source replay and original-toolchain projection remain
 acceptance gates. No canonical theorem-bank entries or issue closures
 are proposed by this archive.
+
+**Reconciliation after #722.** Historical local replay remains attributed to the original base above. The current hosted native source replay now pins main `17a355f2ecebfda199a3eb16ef2b087bab74bec9`, tree `d09e71c436b0f9a97f3fcb281b12750bf4c35a75`, containing the actual Cyclicity compatibility proof from #717. The exact-current-source comparison remains enforced and fresh 44-module/17-receipt replay is required; no old compiled receipt is relabelled.
