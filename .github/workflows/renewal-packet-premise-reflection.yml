@@ -1,0 +1,79 @@
+name: Native exact packet premise reflection
+on:
+  pull_request:
+    paths:
+      - 'archive/2026-12-13/renewal-packet-premise-reflection/**'
+      - 'proof/PscVerif/**'
+      - '.github/workflows/renewal-packet-premise-reflection.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-packet-premises:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Recover immutable upstream proof sources
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/psc46"
+          for pair in '739ac6fdefaed41c42ed435ae86f10ea9f691a39 renewal-lean-reflection RenewalReflection.lean DecodeRenewal.lean' '50113f2a02e14edd4bc5a9573eb54ec2651405a9 renewal-effective-enumeration NativeEnumeration.lean' 'ff1f41db73dfd17a0b62bd157fa9945ec8b38761 renewal-packet-length-bound PacketLengthBound.lean'; do
+            read -ra fields <<< "$pair"
+            git fetch origin "${fields[0]}"
+            for file in "${fields[@]:2}"; do
+              git show "${fields[0]}:archive/2026-12-13/${fields[1]}/$file" > "$RUNNER_TEMP/psc46/$file"
+            done
+          done
+      - name: Independent exact controls and source pins
+        run: |
+          set -euo pipefail
+          a=archive/2026-12-13/renewal-packet-premise-reflection
+          python3 "$a/exact_controls.py" "$a/fixtures" | tee "$RUNNER_TEMP/psc46/independent.log"
+          python3 "$a/replay_controls.py" "$a/fixtures" "$RUNNER_TEMP/psc46/refusals"
+          for name in nonunit trib; do
+            git show "ff1f41db73dfd17a0b62bd157fa9945ec8b38761:archive/2026-12-13/renewal-packet-length-bound/fixtures/$name.json" | cmp - "$a/fixtures/$name.json"
+          done
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/psc46/revision.txt"
+      - name: Provision pinned Lean
+        run: |
+          ./tools/setup_lean.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fresh native source build and proof-bearing replay
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          a="$root/archive/2026-12-13/renewal-packet-premise-reflection"
+          tmp="$RUNNER_TEMP/psc46"
+          cd proof/PscVerif
+          for name in ${!LEAN_@} ${!LAKE_@}; do unset "$name"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          test ! -d .lake/build/lib/lean/PscVerif
+          lake --no-cache build PscVerif.BHBoundedFactors PscVerif.Termination PscVerif.OccurrenceFinite 2>&1 | tee "$tmp/native.log"
+          lake --no-cache env bash -c '
+            set -euo pipefail
+            export LEAN_PATH="$1:$LEAN_PATH"
+            for n in RenewalReflection DecodeRenewal NativeEnumeration PacketLengthBound; do
+              lean -j1 -DautoImplicit=false -o "$1/$n.olean" "$1/$n.lean" | tee "$1/$n.log"
+            done
+            for n in PacketPremiseReflection Composition FieldInterval ClassifierBinding ScalingBinding RootCertificate; do
+              lean -j1 -DautoImplicit=false -o "$1/$n.olean" "$2/$n.lean" | tee "$1/$n.log"
+            done
+            lean -j1 -DautoImplicit=false --run "$2/ReplayPacket.lean" "$2/fixtures/nonunit.json" "$2/fixtures/trib.json" "$1"/refusals/*.json | tee "$1/replay.log"
+          ' _ "$tmp" "$a"
+          python3 "$a/check_receipts.py" "$tmp"
+          test "$(grep -c "^ACCEPT " "$tmp/replay.log")" = 2
+          test "$(grep -c "^REFUSE " "$tmp/replay.log")" = 8
+          grep -E "^ACCEPT .*nonunit.json 131072$" "$tmp/replay.log"
+          grep -E "^ACCEPT .*trib.json 256$" "$tmp/replay.log"
+          cd "$root"
+          git rev-parse HEAD HEAD^{tree} | cmp - "$tmp/revision.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-packet-premises-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/psc46/*.log
