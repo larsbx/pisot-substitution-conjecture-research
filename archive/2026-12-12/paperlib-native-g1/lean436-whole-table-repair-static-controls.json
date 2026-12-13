@@ -1,0 +1,19 @@
+{
+  "scope": "Successor to exact-main PaperLib 4.36 run 49096136013; 37-receipt exact-head replay remains required",
+  "actual_main_base": "da0b8fabd0f3655d2ddf92acd2fca9fb1052ef9d",
+  "failed_run_head": "866aa58b91a2b2db1c7e3c5633c982be87387505",
+  "failed_run": 49096136013,
+  "failed_job": 151023445683,
+  "failed_private_entry_blob": "880f5a47a139f565816efedc856a8628a6ad8973",
+  "candidate_whole_table_blob": "ec88f5785da75515e58ff02cab234cf6edc31363",
+  "candidate_sha256": "8098e06bd7bb4e15ec82b20b79609c20a0282ccfa824db68a3c540117eb7e7f1",
+  "native_compiler": "Lean 4.34.0-rc2",
+  "native_result": "complete Cyclicity module compiled with autoImplicit=false and warningAsError=true",
+  "failure": "Lean 4.36 left pairFst/pairSnd applications after matrix expansion, so ring received nine non-polynomial lookup goals in wedge2_transpose_mul_mul",
+  "failure_log": {
+    "path": "archive/2026-12-12/paperlib-native-g1/lean436-private-entry-failure-49096136013.log.gz",
+    "sha256": "636393d1b3584054866bb77d33fc87a906da203539190d02ed6c6d762f37fe9d",
+    "uncompressed_sha256": "daee8b0f05c25a47cadae6ae8e19f3a185fc9fc709f960ba19fc3d388e295573"
+  },
+  "repair": "Keep public vector definitions unchanged; prove private whole-function equalities; rewrite before polynomial normalization; explicitly reduce finite equalities and conditionals in later identities; bind all unchanged native predecessors to actual accepted main after PR #729; reject every earlier Cyclicity blob."
+}
