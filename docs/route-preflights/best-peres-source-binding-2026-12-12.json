@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "23b5101ca5f90628f5a59f67796b03cf3bb764ac",
+  "base": "8166b10e3991ffb10d02771dc6ae1518e61af01f",
   "target": "Close exact upstream metric-to-native SwapBound and integral packet termination correspondence for P0.5, retaining source literature boundary.",
   "disposition": "extend",
   "decision": "Reuse exact archived ordered-tag declarations and the literal balanced-packet consumer; separate original-source Lean 4.24 projection from native Lean 4.34 adapter. No canonical theorem promotion.",
@@ -18,7 +18,7 @@
     "roadmaps": [
       {
         "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
-        "needle": "Complete native `zipIdx`/source LCS correspondence",
+        "needle": "Bind upstream tagged LCS/zipIdx",
         "finding": "This exact interface is the remaining P0.5 dependency; P0.2 and constructive certificates stay separate."
       }
     ],
