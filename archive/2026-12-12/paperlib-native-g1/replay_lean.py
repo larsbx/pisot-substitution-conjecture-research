@@ -19,12 +19,15 @@ import sys
 
 # Historical pre-compatibility baseline: the native-only 4.34 evidence and
 # first 4.36 attempt remain attributed to that source tree.  The actual
-# merged #717 tree includes the reviewed Cyclicity proof compatibility fix.
+# merged #717 tree includes the first Cyclicity compatibility attempt.  The
+# repaired exact head replaces only that module's extensionally equal Fin-3
+# lookup representation after the 4.36 replay exposed incomplete reduction.
 HISTORICAL_BASE = "ce761cb9b32f8fd6905454a1efb5386447e1e75e"
-BASE = "65dad75a16c671f50be65e17d4c394611da0d524"
+BASE = "17a355f2ecebfda199a3eb16ef2b087bab74bec9"
 CYCLICITY = "proof/PscVerif/PscVerif/Cyclicity.lean"
 HISTORICAL_CYCLICITY = "de96945a8f40ecf2d0b47f9dfbc1775e5e701324"
 MERGED_CYCLICITY = "a5e8f6577b58cc1ac9fbc051a39409491501b5e2"
+FIXED_CYCLICITY = "13df97e4710d0a35d646f1417bfb352502a534cf"
 PAPERLIB = "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e"
 ARCHIVE = "archive/2026-12-12/paperlib-native-g1"
 STATIONARY = "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean"
@@ -248,18 +251,19 @@ def independent_controls(paperlib: Path, candidate: str, original: str, word: st
 
 
 def dependency_pin_control(psc: Path) -> None:
-    """The corrected native dependency must be used, not a stale predecessor."""
+    """The exact 4.36-compatible dependency must replace both stale versions."""
     need(git(psc, "rev-parse", f"{HISTORICAL_BASE}:{CYCLICITY}") == HISTORICAL_CYCLICITY,
          "historical Cyclicity source pin changed")
     need(git(psc, "rev-parse", f"{BASE}:{CYCLICITY}") == MERGED_CYCLICITY,
          "merged Cyclicity source pin mismatch")
-    read_tracked(psc, CYCLICITY, MERGED_CYCLICITY)
-    try:
-        read_tracked(psc, CYCLICITY, HISTORICAL_CYCLICITY)
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("accepted stale pre-compatibility Cyclicity source pin")
+    read_tracked(psc, CYCLICITY, FIXED_CYCLICITY)
+    for stale in (HISTORICAL_CYCLICITY, MERGED_CYCLICITY):
+        try:
+            read_tracked(psc, CYCLICITY, stale)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("accepted stale Cyclicity source pin")
     print("PAPERLIB_NATIVE_G1_COMPATIBILITY_SOURCE_PIN_VERIFIED")
 
 
@@ -326,7 +330,8 @@ def main() -> None:
         need(re.fullmatch(r"PscVerif(?:\.\w+)+", module) is not None,
              f"unrecognized native import {module}")
         p = "proof/PscVerif/" + module.replace(".", "/") + ".lean"
-        data = read_tracked(psc, p, git(psc, "rev-parse", f"{BASE}:{p}"))
+        pinned = FIXED_CYCLICITY if p == CYCLICITY else git(psc, "rev-parse", f"{BASE}:{p}")
+        data = read_tracked(psc, p, pinned)
         for dep in imports(data.decode()):
             if dep.startswith("PscVerif."):
                 visit(dep)

@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
+  "disposition": "repair",
+  "target": "Repair the exact Lean 4.36 closed-index reduction failure in the already integrated native ternary G1 source-bound replay.",
+  "decision": "Proceed with a scoped regression repair: preserve the exterior-square theorem and table values, replace only their Fin-3 lookup representation so the pinned Lean 4.36 simplifier closes the same polynomial identity.",
+  "reuse": "Reuse the #717/#722 source-bound replay, all four candidate modules, every PaperLib/native source pin, and the full 37-receipt audit. Preserve runs 49040796906, 49043748832 and 49049594494 as unsuccessful historical evidence.",
+  "missing_lemma": "No new mathematical lemma. The existing wedge2_transpose_mul_mul proof must reduce the six closed Fin-3 table values before ring normalization under Lean 4.36, after which the unchanged native closure must compile and emit 37 standard-only receipts.",
+  "negative_controls": "Reject the historical and first merged Cyclicity blobs; require the exact repaired blob from the candidate head. Retain binder, source-parcel, positive-rank, word-dictionary, duplicate, forged, nonstandard-axiom and proof-bypass refusal controls.",
+  "acceptance": "Fresh exact-head Lean 4.36 PaperLib/native source rebuild, all 31 native predecessors, 37 named standard-only recursive receipts, route/evidence and all applicable checks. No G1 or issue promotion before same-head success.",
+  "status_boundary": "This is a compatibility repair after a real hosted failure, not a proof promotion. Keep #44 open until acceptance; keep P0.2 native shift/hull/action/measure and #46 constructive/serialized obligations separate.",
+  "parallel_review": "Main is exactly 17a355f2 after external #722 merge. #715 remains open and mergeable but queued. No other open PR repairs run 49049594494 or the closed Fin-3 lookup reduction failure.",
+  "search_terms": [
+    "wedge2_transpose_mul_mul",
+    "pairFst",
+    "pairSnd",
+    "Lean 4.36 ring failed",
+    "native_stationary_G1"
+  ],
+  "scope": [
+    "proof/PscVerif/PscVerif/Cyclicity.lean",
+    "archive/2026-12-12/paperlib-native-g1/",
+    "docs/psc-native-g1-correspondence-2026-12-12.md",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P0.3 |",
+        "finding": "Native literal finite BPA transfer remains distinct from the external stationary theorem."
+      },
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Executable renewal enumeration, bounds and long-witness provenance remain constructive obligations."
+      },
+      {
+        "path": "docs/psc-native-g1-correspondence-2026-12-12.md",
+        "needle": "**Acceptance:**",
+        "finding": "Source attribution and finite native geometry are not complete cross-source proof acceptance."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/BHPisotFiniteBPA.lean",
+        "needle": "theorem terminates_of_pisot_all_source_exit",
+        "finding": "Native finite packet support and termination already proved under all-source labelled exits; discharge only that premise."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/ZeroFibreOverlap.lean",
+        "needle": "theorem edgeCoincident_iff_overlap_productive",
+        "finding": "Use native literal source-occurrence ancestry instead of guessed coordinate sequences."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Descendants.lean",
+        "needle": "theorem finite_bpaStates_iff",
+        "finding": "Use actual ordered full versus terminal carrier equivalence; side-normalization does not spoil finite images."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Cyclicity.lean",
+        "needle": "theorem wedge2_transpose_mul_mul",
+        "finding": "Run 49049594494 binds the merged source but Lean 4.36 leaves its vector-table applications unreduced; preserve the identity and make only the closed lookup representation cross-version reducible."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean",
+        "needle": "theorem iterate_agrees",
+        "finding": "Bind upstream actual iterated words to native substitution, not proxies."
+      },
+      {
+        "path": "archive/2026-12-12/c4-quantitative-realization/README.md",
+        "needle": "takes the native uniform",
+        "finding": "Preserve the conditional Best–Peres path; new direct PaperLib extraction has a distinct proof source."
+      },
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/PaperLibG1SmallCycle.lean",
+        "needle": "theorem psc_native_cycle_comparison",
+        "finding": "Upstream comparison body uses hℓ but the extracted binder is hl; restore the binder without editing the pinned proof parcel."
+      },
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/replay_lean.py",
+        "needle": "source pin drift:",
+        "finding": "Bind unchanged predecessors to exact current main, bind the repaired Cyclicity module to its candidate-head blob, and reject both historical failed source variants."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Never add a project-specific axiom",
+        "finding": "Keep external proof, native source compilation, and human mathematical review separate."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Use fresh current-base provenance, not old approval or compiled proof artifacts."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/overlap_seed_patch.mojo",
+        "needle": "Exact one-dimensional seed-patch overlap graph",
+        "finding": "Keep the canonical exact executable graph as later certificate producer; do not claim it has been completed by proof existence."
+      },
+      {
+        "path": "docs/best-peres-field-binding-2026-12-12.md",
+        "needle": "A JSON checker in Python is not a Lean reflection proof",
+        "finding": "The serialized renewal and reflection deliverables remain independent of mathematical finiteness."
+      }
+    ]
+  }
+}

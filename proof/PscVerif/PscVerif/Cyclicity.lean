@@ -143,11 +143,15 @@ section Wedge
 
 variable {R : Type*} [CommRing R]
 
-/-- First index of the basis pair: `0 ↦ (0,1)`, `1 ↦ (0,2)`, `2 ↦ (1,2)`. -/
-def pairFst : Fin 3 → Fin 3 := ![0, 0, 1]
+/-- First index of the basis pair: `0 ↦ (0,1)`, `1 ↦ (0,2)`, `2 ↦ (1,2)`.
+
+The conditional form is definitionally the same lookup table as `![0, 0, 1]`,
+but remains reducible by `simp` after `fin_cases` across the pinned native and
+PaperLib Lean versions. -/
+def pairFst (i : Fin 3) : Fin 3 := if i = 2 then 1 else 0
 
 /-- Second index of the basis pair: `0 ↦ (0,1)`, `1 ↦ (0,2)`, `2 ↦ (1,2)`. -/
-def pairSnd : Fin 3 → Fin 3 := ![1, 2, 2]
+def pairSnd (i : Fin 3) : Fin 3 := if i = 0 then 1 else 2
 
 /-- The exterior square `Λ²M` in the basis `(e₀∧e₁, e₀∧e₂, e₁∧e₂)`: entry
 `(I, J)` with `I ↔ (a,b)`, `J ↔ (c,e)` is the minor `M a c * M b e - M a e * M b c`. -/
