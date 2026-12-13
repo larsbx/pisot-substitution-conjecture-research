@@ -5,6 +5,8 @@ on:
       - '.github/workflows/psc-paperlib-native-g1.yml'
       - 'archive/2026-12-12/paperlib-native-g1/**'
       - 'archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean'
+      # Any actual native predecessor change must rerun its source-bound gate.
+      - 'proof/PscVerif/PscVerif/**'
       - 'docs/psc-native-g1-correspondence-2026-12-12.md'
   workflow_dispatch:
 permissions:

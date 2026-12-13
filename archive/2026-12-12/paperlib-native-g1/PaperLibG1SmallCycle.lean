@@ -141,7 +141,7 @@ end NativeTorusLift
 /-- Actual Pisot incidence supplies uniform closed-cycle norm comparison. -/
 theorem psc_native_cycle_comparison [Nat.AtLeastTwo AlphabetSize.card]
     (σ : Substitution) (β : ℝ) (ℓ : Letter → ℝ)
-    (hP : IsIrreduciblePisot σ β) (hl : IsPerronLength σ β ℓ) :
+    (hP : IsIrreduciblePisot σ β) (hℓ : IsPerronLength σ β ℓ) :
     CycleNormComparison σ := by
   intro C D hne hC hD
   have hsize : Fintype.card Letter - 1 + 1 = Fintype.card Letter := by
