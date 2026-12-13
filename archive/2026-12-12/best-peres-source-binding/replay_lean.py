@@ -21,8 +21,8 @@ import re
 import subprocess
 import sys
 
-BASE = "17a355f2ecebfda199a3eb16ef2b087bab74bec9"
-BASE_TREE = "d09e71c436b0f9a97f3fcb281b12750bf4c35a75"
+BASE = "23b5101ca5f90628f5a59f67796b03cf3bb764ac"
+BASE_TREE = "3553b2fd6b35dab0d80749c7e955e926d61baced"
 LEAN_VERSION = "4.34.0-rc2"
 LEAN_COMMIT = "6a10ac8c22beadecabdbb0919c2b50214762f91d"
 PROJECT = "proof/PscVerif/"

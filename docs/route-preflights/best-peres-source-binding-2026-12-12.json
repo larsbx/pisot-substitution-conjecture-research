@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
+  "base": "23b5101ca5f90628f5a59f67796b03cf3bb764ac",
   "target": "Close exact upstream metric-to-native SwapBound and integral packet termination correspondence for P0.5, retaining source literature boundary.",
   "disposition": "extend",
   "decision": "Reuse exact archived ordered-tag declarations and the literal balanced-packet consumer; separate original-source Lean 4.24 projection from native Lean 4.34 adapter. No canonical theorem promotion.",
@@ -32,6 +32,11 @@
         "path": "proof/PscVerif/PscVerif/BHPisotFiniteBPA.lean",
         "needle": "theorem terminates_of_pisot_all_source_exit",
         "finding": "Use actual finite Pisot packet cover and literal diagonal exit, preserving the fixed irreducible balanced block."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Cyclicity.lean",
+        "needle": "private theorem pairFst_zero",
+        "finding": "Merged #727 retains public vector definitions and uses kernel-checked small entry reductions; use actual current byte-bound source and do not reuse stale compiled proof objects."
       }
     ],
     "archives": [
@@ -49,6 +54,16 @@
         "path": "archive/2026-12-12/c4-quantitative-realization/C4PotentialQuantitative.lean",
         "needle": "theorem potential_productive_of_estimate",
         "finding": "Reuse integral packet completion and native positive-interior diagonal consumer."
+      },
+      {
+        "path": "docs/psc-paperlib-intermediate-correspondence-2026-12-13.md",
+        "needle": "native scattered counts and ordered children",
+        "finding": "Merged #729 intermediate correspondence concerns Laurent chains and native moments, not a replacement for the present exact tag-metric quantitative interface."
+      },
+      {
+        "path": "archive/2026-12-13/renewal-packet-premise-reflection/README.md",
+        "needle": "packet",
+        "finding": "Merged #728 reflection is independent finite serialized renewal evidence; do not conflate with universal explicit-source packet productivity."
       }
     ],
     "governance": [
@@ -86,7 +101,7 @@
   "negative_controls": "Reject unequal-size directed counts, nonpositive roofs, label-only equality, corrupted slice boundaries and changed pinned dependencies. Exact finite rational controls do not assert a universal bound.",
   "acceptance": "Fresh native 44-module replay with exactly four candidate modules and 17 matching unique axioms; original Lean 4.24 exact-source projection checks its four literature inputs; independent controls, route and applicable CI.",
   "status_boundary": "Archive only. No new canonical theorem-bank result, no unconditional native imported theorem, no general H4, no universal effective bound, no issue closure inferred.",
-  "parallel_review": "Pinned main includes #716. #717 native PaperLib G1, #718 renewal and #719 field repair pursue distinct obligations; refresh before PR publication or merge. Reconciled the existing branch against actual main 17a355f2ecebfda199a3eb16ef2b087bab74bec9, the external #722 merge after #717. The only conflicting path is the append-only side-notes ledger; preserve all accepted main bytes then append the branch-only entry. #722 exact-head 37-receipt Lean 4.36 source replay 49049594494 remains queued, so neither merge establishes native G1 or #44 closure. Open #715, #718, #719, #720, #721 remain independent candidates; preserve historical unsuccessful receipts and all branch-specific acceptance gates. Current-base delta and all source anchors rechecked. The #720 workflow checks every reached native blob against its candidate head; refresh its full replay base/tree and workflow base together to current main, preserving the historical local receipts and unchanged endpoint proof statements.",
+  "parallel_review": "Pinned main includes #716. #717 native PaperLib G1, #718 renewal and #719 field repair pursue distinct obligations; refresh before PR publication or merge. Reconciled the existing branch against actual main 17a355f2ecebfda199a3eb16ef2b087bab74bec9, the external #722 merge after #717. The only conflicting path is the append-only side-notes ledger; preserve all accepted main bytes then append the branch-only entry. #722 exact-head 37-receipt Lean 4.36 source replay 49049594494 remains queued, so neither merge establishes native G1 or #44 closure. Open #715, #718, #719, #720, #721 remain independent candidates; preserve historical unsuccessful receipts and all branch-specific acceptance gates. Current-base delta and all source anchors rechecked. The #720 workflow checks every reached native blob against its candidate head; refresh its full replay base/tree and workflow base together to current main, preserving the historical local receipts and unchanged endpoint proof statements. Second reconciliation against 23b5101ca5f90628f5a59f67796b03cf3bb764ac incorporates merged #727, #729, #728 without changing candidate proof bytes or extra literature hypotheses. Earlier exact head ca4ae320 had original source and controls success, with native and repository failures solely at stale generated proof bank inherited before #727. Full current-main bank check passed; fresh reached source plan and exact-head replay retained. Current target ledger bytes preserved, then original candidate note and reconciliation note appended. Parallel #731 higher moments and other constructive tracks remain independent.",
   "scope": [
     "archive/2026-12-12/best-peres-source-binding/",
     "docs/best-peres-source-binding-2026-12-12.md",
