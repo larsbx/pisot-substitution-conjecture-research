@@ -1,0 +1,33 @@
+{
+  "changed_native_pins": {},
+  "current_base": "531c2f66e81d8fccd20367d8e99cb30d5f98ca43",
+  "current_base_tree": "3f4bbdc95b9986e933b68bf3717302957196bce7",
+  "current_native_source_pins": {},
+  "ledger_preservation": {
+    "branch_only_append_sha256": "b56880fedb50fccd7acf287ae0c6b0417049ec4d1d84e1f00cdbe8986a8549d1",
+    "main_sha256": "13a97754e87341bd76bc051b6f8b2df283eaa3416fd83e00add0069f78081ebe",
+    "result_sha256": "d72b26871d0891589265c93dec3c1ed8948da985d423ad0295cbabf6a7e84533"
+  },
+  "overlapping_path": "docs/side-notes-ledger.md",
+  "pinned_upstream_parcels_checked": {},
+  "pr": 718,
+  "prior_base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
+  "prior_head": "cb0b894fbd3392e703c0d9be208e341d8b94f003",
+  "prior_head_tree": "8a1ebad6991cd1c305f3be56c3ca7af4c2a64944",
+  "prior_pin_base": null,
+  "scope": "Static conflict and source pin reconciliation, not fresh proof acceptance or issue closure.",
+  "source_anchor_check": "pass",
+  "unchanged_candidate_sources": {
+    ".github/workflows/renewal-certificate.yml": "bb207513ccf0d1bfc9cebb3ac0d9bb985e18c170",
+    "docs/renewal-certificate-2026-12-12.md": "50fe7f910d38f569fdb0ddd03c50c305cb1e5b92",
+    "evidence/renewal-certificate-2026-12-12/SHA256SUMS": "08a81732d56d15620bd995e59d2176e9c3fe517f",
+    "evidence/renewal-certificate-2026-12-12/long-witness.json": "529208f377dbd2bf58d4bc31ff2ff427ecc4fda8",
+    "kernel/psc/renewal_certificate.mojo": "89cbe4529f4fc3121103f6597f582cac26b243fd",
+    "kernel/renewal_certificate.mojo": "4aa4b2b2a58d79718121f006ab89a9b9f6d29c88",
+    "kernel/tests/test_renewal_certificate.mojo": "58894398f267aca8df3ea26703d11ca098974fb0",
+    "oracles/python/renewal_certificate.py": "cc977f7aa3da6c9f32e28dc10b1a9841dc4f15b8",
+    "tests/test_renewal_certificate_oracle.py": "3243ae92717a4ed6b969d51281f23e8a98db2fd7"
+  },
+  "verification_boundary": "Fresh exact-head CI remains mandatory; no native proof-bank edits, theorem/statement changes, or claim promotion.",
+  "whole_tree_scan": "completed; no competing replacement of branch-specific source"
+}
