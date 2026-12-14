@@ -114,6 +114,13 @@ stale-source refusal is retained as a successful control.  Acceptance still
 requires the new exact head to prepare the original source parcel, rebuild all
 44 reached modules, and produce all 17 unique standard-only native receipts.
 
+**Cyclicity successor verification.** Exact-head G1 runs 49183206187 and
+49251608045 showed that one-pass and two-pass numeral normalization both leave
+the closed `Fin 3` conditionals under PaperLib's Lean 4.36 toolchain. The
+successor uses a post-expansion simplifier before `ring`. The Best–Peres gate
+must replay from a source base containing that exact candidate rather than
+silently accepting the previous Cyclicity blob.
+
 **Post-merge exact-head verification.** #730 merged before the dependent
 Best–Peres source-bound job completed; main then advanced to
 `fd23f3c080c213cc4358dc2c8ba23f2926cde177`. The original source projection,

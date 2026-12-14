@@ -118,3 +118,14 @@ through the reviewed Cyclicity-repair commit and rerun the full 85-module,
 seven-audit, 102-standard-only-receipt gate on the same post-merge verification
 head; prior stale-plan refusals and queued/cancelled runs remain historical
 evidence rather than acceptance.
+
+### Cyclicity successor source base
+
+Exact-head C4 run 49251608109 correctly refused to replay the quantitative
+closure after the G1 candidate changed `PscVerif.Cyclicity`: the historical
+source plan at `542b1710…` no longer matched the exact candidate bytes. The
+successor pins source base `79e8964234a93b993b1932e05bec70bfd789ab87`,
+which contains the reviewed two-pass candidate and all previously accepted
+quantitative sources. This refresh does not waive the failed G1 proof or alter
+the C4 endpoints; it forces the full 85-module, 102-receipt replay to compile
+the current Cyclicity source rather than the historical blob.

@@ -91,3 +91,19 @@ separate predecessor pin; the failed one-pass blob is an explicit negative
 control. This is still only a compatibility candidate. Acceptance requires a
 fresh same-head PaperLib 4.36 replay producing exactly 37 named standard-only
 receipts, together with all applicable source, route and dependent checks.
+
+### Post-expansion simplifier after exact-head run 49251608045
+
+[Exact-head run 49251608045](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49251608045)
+confirmed that a second `norm_num` pass still leaves the nine closed `Fin 3`
+conditionals in Lean 4.36. The independent native-geometry job passed again;
+the cross-source job failed at the same freshly compiled Cyclicity theorem
+before any G1 endpoint receipt was produced. The run, job, artifact digest and
+failed two-pass blob are retained in the static controls rather than replaced.
+
+The next scoped candidate revisits the expanded goals with `simp`, whose
+purpose here is conditional reduction, and only then invokes `ring`. This is a
+one-token tactic-family change with no mathematical interface change. The G1,
+intermediate and higher-moment helper chain is repinned to those exact bytes.
+It remains unaccepted until the full PaperLib 4.36 replay reaches and audits all
+37 named standard-only endpoints on one reviewed exact head.
