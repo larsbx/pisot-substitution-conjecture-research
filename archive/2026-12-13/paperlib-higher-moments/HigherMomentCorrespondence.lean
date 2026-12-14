@@ -30,12 +30,16 @@ def higherMoment3 (a b e : Fin 3) (C : Chain) : ℝ :=
 theorem higherMoment3_wordChain (w : W) (a b e : Fin 3) :
     higherMoment3 a b e (wordChain 0 w) = symLast2 w a b e := by
   induction w using List.reverseRecOn with
-  | nil => simp [higherMoment3, wordChain_nil, symLast2]
+  | nil =>
+    unfold higherMoment3
+    rw [wordChain_nil, edgeScore_zero]
+    rfl
   | append_singleton w x ih =>
     unfold higherMoment3 at *
     rw [wordChain_append, edgeScore_add, ih, symLast2_snoc]
-    simp only [zero_add, wordChain_cons, wordChain_nil, add_zero, edgeScore_edge,
-      population_countVec, sym2_count]
+    congr 1
+    rw [wordChain_cons, wordChain_nil, add_zero, edgeScore_edge,
+      population_countVec]
 
 theorem higherMoment3_pair (u v : W) (a b e : Fin 3) :
     higherMoment3 a b e (wordChain 0 u - wordChain 0 v) =
@@ -73,12 +77,16 @@ def higherMoment4 (a b c e : Fin 3) (C : Chain) : ℝ :=
 theorem higherMoment4_wordChain (w : W) (a b c e : Fin 3) :
     higherMoment4 a b c e (wordChain 0 w) = symLast3 w a b c e := by
   induction w using List.reverseRecOn with
-  | nil => simp [higherMoment4, wordChain_nil, symLast3]
+  | nil =>
+    unfold higherMoment4
+    rw [wordChain_nil, edgeScore_zero]
+    rfl
   | append_singleton w x ih =>
     unfold higherMoment4 at *
     rw [wordChain_append, edgeScore_add, ih, symLast3_snoc]
-    simp only [zero_add, wordChain_cons, wordChain_nil, add_zero, edgeScore_edge,
-      population_countVec, sym3_count]
+    congr 1
+    rw [wordChain_cons, wordChain_nil, add_zero, edgeScore_edge,
+      population_countVec]
 
 theorem higherMoment4_pair (u v : W) (a b c e : Fin 3) :
     higherMoment4 a b c e (wordChain 0 u - wordChain 0 v) =
@@ -116,12 +124,16 @@ def higherMoment5 (a b c d e : Fin 3) (C : Chain) : ℝ :=
 theorem higherMoment5_wordChain (w : W) (a b c d e : Fin 3) :
     higherMoment5 a b c d e (wordChain 0 w) = symLast4 w a b c d e := by
   induction w using List.reverseRecOn with
-  | nil => simp [higherMoment5, wordChain_nil, symLast4]
+  | nil =>
+    unfold higherMoment5
+    rw [wordChain_nil, edgeScore_zero]
+    rfl
   | append_singleton w x ih =>
     unfold higherMoment5 at *
     rw [wordChain_append, edgeScore_add, ih, symLast4_snoc]
-    simp only [zero_add, wordChain_cons, wordChain_nil, add_zero, edgeScore_edge,
-      population_countVec, sym4_count]
+    congr 1
+    rw [wordChain_cons, wordChain_nil, add_zero, edgeScore_edge,
+      population_countVec]
 
 theorem higherMoment5_pair (u v : W) (a b c d e : Fin 3) :
     higherMoment5 a b c d e (wordChain 0 u - wordChain 0 v) =
