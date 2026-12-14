@@ -20,7 +20,7 @@ ad457e0ab75f9aceca9aafe86f5d0cab77e8edd2ae8a5e7f6d3b6d62d9449bcc  archive/2026-1
 8e9f8e16b2e515dda22321216e834bdd2d7da4168c9e73dd8f09c52f7f64e4a3  archive/2026-12-12/c4-quantitative-realization/C4StrictQuantitative.lean
 63bf0b4e82e8c9d145aa0e97b99969a0d77d11ea09d7ae2748a92fd723dbb0b1  archive/2026-12-12/c4-quantitative-realization/C4StrictSwapExclusion.lean
 011fea96f8aa58e7f44aa4801cd3f221a2797bcdb335eb7df76e5fd2963a4ecb  archive/2026-12-12/c4-quantitative-realization/HULL-BRIDGE.md
-c6aea3b9736820427b7c50ac6ba4fe330cde4d0446de42b5e358bb43e203dd48  archive/2026-12-12/c4-quantitative-realization/README.md
+f6066a25c3e1005c4eb89a0f91a5383d2ab8c9793f03cdcb09c3c39d518653ca  archive/2026-12-12/c4-quantitative-realization/README.md
 5397c0a5bad36a5ae7f9160bb0e2eb915061e37dd2d247fdf509d0df5491990a  archive/2026-12-12/c4-quantitative-realization/REPLAY-LEAN.md
 9d14cb97f276748eed8acd3fe5634b123c83d8b8d0c516256e2c6b5f7cdbe4ca  archive/2026-12-12/c4-quantitative-realization/STRICT-REALIZATION.md
 9c1553db725926ddabed3957adcc6c1751538e4a25a53d1c600392368838b096  archive/2026-12-12/c4-quantitative-realization/c4-native-pisot.expected.txt

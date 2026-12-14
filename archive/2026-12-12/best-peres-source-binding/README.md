@@ -113,3 +113,11 @@ closed-`Fin` equality normalization tactic; its Cyclicity blob is
 stale-source refusal is retained as a successful control.  Acceptance still
 requires the new exact head to prepare the original source parcel, rebuild all
 44 reached modules, and produce all 17 unique standard-only native receipts.
+
+**Post-merge exact-head verification.** #730 merged before the dependent
+Best–Peres source-bound job completed; main then advanced to
+`fd23f3c080c213cc4358dc2c8ba23f2926cde177`. The original source projection,
+four candidate modules and 17 named standard-only native receipts are
+unchanged. Rerun the exact original-toolchain projection, controls and fresh
+44-module native source closure on the same reviewed verification head; do not
+relabel the pre-merge queue or earlier stale-source refusal.

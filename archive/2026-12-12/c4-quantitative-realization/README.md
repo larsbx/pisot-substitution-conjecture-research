@@ -108,3 +108,13 @@ commit and tree `02339b5f53cd90f54a5325d7989360d2c2655369`; its
 `03dba144aa6e62780636daa4ad8780b99bbc7840`.  Historical stale-source
 refusals remain evidence rather than being relabelled.  The exact-head gate must
 still rebuild all 85 reached modules and emit all 102 standard-only receipts.
+
+### Post-merge exact-head verification
+
+#730 merged before its dependent source-closure jobs completed, and current
+main is now `fd23f3c080c213cc4358dc2c8ba23f2926cde177`. The quantitative theorem
+sources and explicit `SwapBound` premise are unchanged. Retain the source plan
+through the reviewed Cyclicity-repair commit and rerun the full 85-module,
+seven-audit, 102-standard-only-receipt gate on the same post-merge verification
+head; prior stale-plan refusals and queued/cancelled runs remain historical
+evidence rather than acceptance.
