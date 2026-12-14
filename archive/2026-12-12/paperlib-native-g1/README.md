@@ -140,3 +140,21 @@ resulting goal. Public declarations, hypotheses, endpoint inventories and
 permitted axioms are unchanged. Acceptance still requires the complete
 same-head native and PaperLib 4.36 source replays, including all 37 named
 standard-only G1 receipts.
+
+
+### Ring-first fallback after exact-head run 49282788727
+
+PaperLib 4.36 exact-head run 49282788727 reached the corrected sequencing
+boundary but showed that the optional simplifier still retained nine closed
+finite-index conditionals. The now-unconditionally executed `ring` correctly
+refused those non-polynomial terms. Preserve job 151629653467, artifact
+16753091462 and digest
+`dc120c8ede2d91fa1b76ac215d0d6c5dde0ce5d41d4c524c733bab0b5503a6a9`
+as a failed cross-source receipt.
+
+The successor handles the two observed normal forms explicitly for each finite
+case: first try `ring`, which closes the Lean 4.34 polynomial form; if it
+fails, run `simp` followed by `ring`, which targets the Lean 4.36 residual
+conditional form. The branch choice changes no declaration, hypothesis or
+mathematical endpoint. The complete same-head PaperLib 4.36 37-receipt replay
+remains the acceptance boundary.
