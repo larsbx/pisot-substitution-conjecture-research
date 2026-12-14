@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+  "base": "67d876192215b49a679d779de7902b9d5331c497",
   "disposition": "repair",
   "target": "Repair only failures reached by the exact-head PaperLib 4.36 native G1, intermediate, higher-moment and Best-Peres source replays.",
   "decision": "Make the omitted NativeTorusLift receiver explicit, repair strict Lean 4.36 intermediate tactics, and refresh only the dependent exact source pins.",

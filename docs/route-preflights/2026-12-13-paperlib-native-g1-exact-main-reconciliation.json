@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+  "base": "67d876192215b49a679d779de7902b9d5331c497",
   "disposition": "repair",
   "target": "Reconcile the native G1 Lean 4.36 compatibility repair with actual main after externally merged #715 and #720, preserving all concurrent documentation, proof and failed-replay evidence.",
   "decision": "Preserve #715 root-tracker consolidation and #720 Best–Peres source binding, resolve their native-correspondence paragraph chronologically, keep the public Cyclicity tables unchanged, and replay the whole-function compatibility proof against actual main.",
