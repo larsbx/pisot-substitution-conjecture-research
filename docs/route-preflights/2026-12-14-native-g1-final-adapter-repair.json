@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "base": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+  "disposition": "repair",
+  "target": "Finish only the exact failures reached after PaperLib 4.36 compiled the repaired G1 small-cycle source and advanced into the final native adapter and moment predecessors.",
+  "decision": "Normalize the two definitional Nat-cast handoffs, close the remaining explicit finite equality cases, and replace three version-sensitive matrix simplifications with explicit finite-sum goals.",
+  "reuse": "Reuse the unchanged 37-name G1 receipt contract, all passed PaperLib word, small-cycle and geometry modules, all public SignedIntertwiner statements, and the existing higher-moment candidate and controls.",
+  "missing_lemma": "No new mathematical lemma is required; every repair consumes the same existing irreducible-characteristic-polynomial, k2_rep, k3_rep and wedge2_mulVec_kw_rep theorems.",
+  "negative_controls": "Retain the exact failed runs and artifacts, preserve native and cross-source boundaries, reject stale Git blobs and proof objects, and continue refusing sorry, project axioms or altered upstream parcels.",
+  "acceptance": "Require one reviewed exact head with all 37 PaperLib G1 receipts, all 23 intermediate receipts, both higher-moment jobs, refreshed proof-bank and route gates, and every other applicable workflow successful.",
+  "status_boundary": "This compatibility repair alone does not close #44 or #46; P0.2 remains separately outstanding and #46 continues to include #138, #139 and #442.",
+  "parallel_review": "Actual main remains fd23f3c080c213cc4358dc2c8ba23f2926cde177 with #717 and #715 already merged. Preserve their accepted content, all concurrent #718/#719/#720/#731 work, and every historical unsuccessful verification receipt.",
+  "search_terms": [
+    "all_blocks_terminate",
+    "q2full_mul_ssign",
+    "q3_mul_ssign",
+    "q2_mul_ssign",
+    "prefixMoment_wordChain"
+  ],
+  "scope": [
+    "archive/2026-12-12/paperlib-native-g1/",
+    "archive/2026-12-13/paperlib-intermediate-correspondence/",
+    "archive/2026-12-13/paperlib-higher-moments/",
+    "docs/psc-paperlib-higher-moments-2026-12-13.md",
+    "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
+    "proof/proof-bank.json",
+    "docs/proof-bank.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-native-g1-correspondence-2026-12-12.md",
+        "needle": "P0.2",
+        "finding": "The repository explicitly separates direct ternary finiteness acceptance from the native shift, hull, action and measure correspondence obligation."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
+        "needle": "q2full_mul_ssign",
+        "finding": "The existing canonical theorem already states the exact degree-two signed matrix intertwining needed by the higher-moment replay."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/PaperLibG1Native.lean",
+        "needle": "all_blocks_terminate",
+        "finding": "The final adapter consumes the actual irreducible characteristic polynomial and conjugate bounds; only two definitionally equal cast presentations diverged under Lean 4.36."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Repository-first route preflight",
+        "finding": "This work remains a scoped repair of an existing route and must preserve exact source evidence, side findings and claim-status boundaries."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "archive/2026-12-13/paperlib-intermediate-correspondence/IntermediateCorrespondence.lean",
+        "needle": "prefixMoment_wordChain",
+        "finding": "The remaining intermediate failure is a finite equality-orientation case in the existing exact prefix-moment proof, not a missing correspondence theorem."
+      }
+    ]
+  }
+}

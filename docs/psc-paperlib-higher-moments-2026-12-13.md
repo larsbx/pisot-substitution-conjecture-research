@@ -241,3 +241,23 @@ counterevidence. The successor pins the actual G1 replay helper, the explicit
 complete intermediate replay helper. The higher-moment statements, 52 named
 receipts, native dependency base and unsuccessful historical controls are
 otherwise unchanged; both fresh jobs must rerun on the same exact head.
+
+### Cross-toolchain SignedIntertwiner repair after run 49332010597
+
+At exact head `0d3f8416e4d5746cd196c4413a7b25017a952dfe`, the native-counts job
+passed its complete fresh arithmetic build and recursive axiom audit. The
+PaperLib 4.36 job rebuilt the earlier native chain and then exposed implicit-
+transparency failures in the existing matrix-simplifier proofs of
+`q2full_mul_ssign`, `q3_mul_ssign` and `q2_mul_ssign`. Run 49332010597, job
+151803480555, artifact 16780922176 and SHA-256
+`d37c278a97178127a51d9365f054b81bbe2749ad701f90f986968836c0f72d20`
+remain the failed cross-source receipt. The successful native artifact is
+16779453624 with SHA-256
+`bba6daebded7b0cf45bcde857d41f2d2c8ac3eb87b3d088a70d6203975fc0050`.
+
+The successor replaces only version-sensitive matrix unfolding with explicit
+finite-sum goals and the same existing `k2_rep`, `k3_rep` and
+`wedge2_mulVec_kw_rep` theorems. Public definitions, statements and receipt
+names are unchanged. The higher-moment replay is source-bound to the exact
+commit containing that repair and the final intermediate candidate; both
+native 4.34 and PaperLib 4.36 jobs must rerun.

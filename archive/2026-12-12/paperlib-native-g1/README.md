@@ -209,3 +209,25 @@ theorem parameters. It changes no hypothesis or conclusion and leaves the
 pinned upstream history proof parcel byte-for-byte intact. The accompanying
 native geometry job passed at the failed head, but it is still not a substitute
 for a fresh full 37-receipt PaperLib 4.36 replay on the repaired exact head.
+
+### Final native-adapter cast repair after run 49332009943
+
+Exact head `0d3f8416e4d5746cd196c4413a7b25017a952dfe` rebuilt the pinned
+PaperLib 4.36 source closure, all native predecessors, the six word bindings,
+the five small-cycle endpoints and the nine native geometry endpoints. This
+confirms both the explicit exterior-square repair and the explicit
+`NativeTorusLift` receiver at the actual cross-source boundary. Compilation
+then reached the final `PaperLibG1Native.lean` adapter and exposed two
+function-coercion mismatches between `Nat.cast` and `Nat.castRingHom ℚ` in the
+irreducible-characteristic-polynomial handoff. Run 49332009943, job
+151803476900, artifact 16778172006 and SHA-256
+`8fe3a3abfe07701764ceda291fb80ba49d9f9b5f386422336e331794e5c77a38`
+remain the unsuccessful receipt; the independent native geometry job passed
+with artifact 16779080223 and SHA-256
+`e6d7611fa78f8db09186e82628e039106c152139a868d3d1d8a617714b9ef92a`.
+
+The successor states the definitional equality between those two coercions
+once and uses it in the two exact handoffs. No polynomial, root, Pisot,
+primitive, length, occurrence or finiteness hypothesis changes. A fresh
+same-head replay must still compile the final adapter and audit all 37 named
+standard-only receipts before acceptance.
