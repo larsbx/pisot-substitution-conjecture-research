@@ -141,3 +141,14 @@ successor pins source base `ae640c51eb70211cfb12e721e289b10c2c611c47`, where onl
 and `ring` is applied unconditionally. The quantitative theorem, its explicit
 `SwapBound` premise, the 85-module source closure and the 102-receipt
 acceptance boundary are unchanged.
+
+
+### Ring-first fallback source base
+
+PaperLib intermediate run 49282788727 showed that the parenthesized optional
+simplifier still retained closed finite-index conditionals under Lean 4.36.
+The successor source base is `a2db799081cf59e655757f5c5266cfef7068e23f`: each finite case first tries the native
+polynomial form and otherwise simplifies the cross-source conditional form
+before the same ring proof. The failed run, job and artifact digest remain
+historical evidence. The quantitative theorem, explicit `SwapBound` premise,
+85-module closure and 102-receipt acceptance boundary are unchanged.
