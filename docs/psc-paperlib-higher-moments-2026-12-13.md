@@ -261,3 +261,23 @@ finite-sum goals and the same existing `k2_rep`, `k3_rep` and
 names are unchanged. The higher-moment replay is source-bound to the exact
 commit containing that repair and the final intermediate candidate; both
 native 4.34 and PaperLib 4.36 jobs must rerun.
+
+### Degree-four explicit multiplication witness after run 49377158699
+
+Exact head `28af224492ac3fe7ae53691db0b82c79db5f27f2` completed a fresh 7,643-job
+PaperLib 4.36 source build, rebuilt the repaired `SignedIntertwiner`, and passed
+the independent native higher-count closure. The cross-source build then
+reached the canonical `Defect4.q4_mul_ssign` proof and exposed the same
+implicit-transparency failure one degree higher: rewriting the already
+elaborated matrix product could not match its opaque `Q4` presentation. Run
+49377158699, job 151965580279 and artifact 16805355010 (SHA-256
+`74fd7d89833b945abc426d25349471d0f8ee52614c1bf724a13dfb7d52860087`)
+preserve the exact failure.
+
+Source commit `6d939f09f2d7daf194f4820c8fdad1d0558a3ecf` replaces only that
+version-sensitive proof with fully typed `Matrix.mul_apply` witnesses and the
+existing `k4_rep` theorem. The public definition, theorem statement,
+hypotheses, negative controls and permitted-axiom contract are unchanged.
+The generated proof-bank inventories were regenerated from the same source.
+The higher replay is pinned to this source commit; native Lean 4.34 and
+PaperLib 4.36 exact-head jobs must both rerun before acceptance.
