@@ -221,3 +221,11 @@ Cyclicity source changed. The successor replay is source-bound to ancestor
 Lean 4.34/4.36 dual-normal-form proof. The five higher-moment declarations,
 strict-system exclusions, PaperLib source and standard-only axiom boundaries
 are unchanged.
+
+### Explicit exterior-square source refresh
+
+The successor source closure is pinned to
+`3a0a40efb656a272d0a9926236237b0a3d7dce66`. It materializes the nine
+`wedge2` minors before matrix multiplication, avoiding toolchain-sensitive
+lookup simplification while leaving the higher-moment and strict-exclusion
+declarations unchanged.

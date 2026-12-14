@@ -162,3 +162,11 @@ native polynomial branch to close and otherwise selects the explicit finite
 conditional simplification branch. This is source-plan maintenance only: the
 conditional quantitative theorem, `SwapBound` premise, 85-module closure and
 102 standard-only receipt contract are unchanged.
+
+### Explicit exterior-square source base
+
+PaperLib 4.36 rejected the prior fallback after tactic unfolding produced an
+implicit-transparency error. The successor replay pins source ancestor
+`3a0a40efb656a272d0a9926236237b0a3d7dce66`, where the nine minors are
+materialized before matrix multiplication. The C4 theorem, explicit
+`SwapBound` premise, 85-module closure and 102-receipt contract are unchanged.
