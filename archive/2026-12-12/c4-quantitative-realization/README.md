@@ -152,3 +152,13 @@ polynomial form and otherwise simplifies the cross-source conditional form
 before the same ring proof. The failed run, job and artifact digest remain
 historical evidence. The quantitative theorem, explicit `SwapBound` premise,
 85-module closure and 102-receipt acceptance boundary are unchanged.
+
+### Goal-closing Cyclicity source base
+
+The prior ring-first source still left nine conditional goals in PaperLib 4.36.
+The successor pins exact source commit
+`f589ff6245b115ff7ef9699fd13620b78bee8cb1`, where `solve` requires the
+native polynomial branch to close and otherwise selects the explicit finite
+conditional simplification branch. This is source-plan maintenance only: the
+conditional quantitative theorem, `SwapBound` premise, 85-module closure and
+102 standard-only receipt contract are unchanged.

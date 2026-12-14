@@ -212,3 +212,12 @@ main verification candidate, retain the malformed digest as a refusal
 control, and rerun against main
 `fd23f3c080c213cc4358dc2c8ba23f2926cde177`. The five higher-moment theorem
 sources, receipt inventory, and mathematical scope are unchanged.
+
+### Goal-closing Cyclicity source refresh
+
+Exact-head run 49294037056 correctly refused pin drift after the shared
+Cyclicity source changed. The successor replay is source-bound to ancestor
+`f589ff6245b115ff7ef9699fd13620b78bee8cb1`, which contains the goal-closing
+Lean 4.34/4.36 dual-normal-form proof. The five higher-moment declarations,
+strict-system exclusions, PaperLib source and standard-only axiom boundaries
+are unchanged.
