@@ -1,0 +1,148 @@
+{
+  "actual_intermediate_pin": "ae5e2ad8bccc744c929207d1450a58ddc76a9705",
+  "actual_project_pins": {
+    "archive/2026-12-12/paperlib-native-g1/PaperLibG1SmallCycle.lean": "8b9c68314e7f2a511d7dbed388b06483717c2e3d",
+    "archive/2026-12-12/paperlib-native-g1/PaperLibG1WordBinding.lean": "6e41ac559d0f486cc14d55f430c45b36fd192715",
+    "archive/2026-12-12/paperlib-native-g1/replay_lean.py": "802b54ad96a534b87243c7d86da2a274c73574e8",
+    "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean": "1fb9eb6f11cd76278c5b62bee7b73ba10fc2e276",
+    "archive/2026-12-13/paperlib-intermediate-correspondence/IntermediateCorrespondence.lean": "b3375618fba968a30604b21c9f2b3b00977fb87f",
+    "archive/2026-12-13/paperlib-intermediate-correspondence/replay.py": "ae5e2ad8bccc744c929207d1450a58ddc76a9705"
+  },
+  "base_tree": "c2cff4414af2a0a3cb43a664f67b38f351dc9cef",
+  "controls": {
+    "finite_calibration": "byte-identical",
+    "proof_extraction_and_negative_receipt_controls": "pass"
+  },
+  "current_base": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+  "external_pins_verified_from_pinned_revision": {
+    "LICENSE": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/Conjecture.lean": "273e6401329c87de92a11e237644d08fc8c7e61e",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/CycleComparisonGrowth.lean": "c817dff426445d0ad78ff708334ae4c4f5f916dd",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/GeneralConjecture.lean": "6b703cdeb42a23572b71ffbb11abede0543f0cbf",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/Native.lean": "eda8ca6bc4dcab3ebc7b9e258e23b1be9a8aa5c1",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativeFast.lean": "b109970a8a5cec95f18b80c2ed9e87c04a6bcbf3",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativeFastPairing.lean": "5eca0c1007ea1c20a99e7fad0eaa9febe4a78d4e",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativeFibres.lean": "df8aacc106717f3ea87993e1288ea1e65263a00c",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativeFiniteComparison.lean": "935eb341d9af3b5f552d78ef424c33ddc0b7bcac",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativeHistoryRank.lean": "88314eab2f77027d048e26e84ffbd66ceb423d7a",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativeIndependent.lean": "de88707c59bb78e993ec3cfdcab7be05a1e83953",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativeIterates.lean": "7217c253caeda0ab663a847ec274a5ebe3a8c863",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativeMarkedWords.lean": "bd66b8d67fae24dd74693953c4e9a120c3caad9e",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativeObservedCycle.lean": "3d9156f6631b582e8ede8705e42a7b113c11342a",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/NativePacketRank.lean": "2bdf7ee401d67a852ead523a4ae2ca9309ea7722",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/ObservationProjectedPackets.lean": "e547316ee58e88e95f62eae6f69bb30351c35860",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/ProjectedPacketRegular.lean": "f987ac97e9a9ac73b5abb0d1fa2830679f19c84d",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/Strip.lean": "75829576831a20facca3c2c7af353c0d9b138eac",
+    "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/Target.lean": "f4b238bcc96955838a53f77f812714b3fd819590",
+    "lake-manifest.json": "e479ef2b019d18bfda3b7efaea7d97f769c189a6",
+    "lean-toolchain": "00f848359b1cdaf7c12cd6b7acc5b4364752e154"
+  },
+  "external_revision": "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e",
+  "fresh_receipts_required": {
+    "native_arithmetic": 28,
+    "new_cross_source": 56,
+    "reused_cross_source": 11
+  },
+  "native_changes_since_initial_reconciliation": {
+    "PscVerif.Cyclicity": {
+      "git_blob": "03dba144aa6e62780636daa4ad8780b99bbc7840",
+      "path": "proof/PscVerif/PscVerif/Cyclicity.lean"
+    }
+  },
+  "native_modules": {
+    "PscVerif.Basic": {
+      "git_blob": "d224e19d5e22eb96b713705b6245a5ed2f583105",
+      "path": "proof/PscVerif/PscVerif/Basic.lean"
+    },
+    "PscVerif.Binomial": {
+      "git_blob": "28d582a281cb804291c572c006074e1c9a0dd205",
+      "path": "proof/PscVerif/PscVerif/Binomial.lean"
+    },
+    "PscVerif.ConcentrationAlgebra": {
+      "git_blob": "529c04fa0d619c44bdc0184f3bf1f4058627d6d9",
+      "path": "proof/PscVerif/PscVerif/ConcentrationAlgebra.lean"
+    },
+    "PscVerif.ConcentrationControls": {
+      "git_blob": "bf0d29bc067b8a8353f5fd5d3d81441327a90b8f",
+      "path": "proof/PscVerif/PscVerif/ConcentrationControls.lean"
+    },
+    "PscVerif.CountBridge": {
+      "git_blob": "74f2dd98dea4e8a4895e58c200eb60483b26c2df",
+      "path": "proof/PscVerif/PscVerif/CountBridge.lean"
+    },
+    "PscVerif.Cyclicity": {
+      "git_blob": "03dba144aa6e62780636daa4ad8780b99bbc7840",
+      "path": "proof/PscVerif/PscVerif/Cyclicity.lean"
+    },
+    "PscVerif.Defect4": {
+      "git_blob": "9473735700e1f8d5209ed78b893568cc6ce0ebee",
+      "path": "proof/PscVerif/PscVerif/Defect4.lean"
+    },
+    "PscVerif.Defect5": {
+      "git_blob": "8ced2c1d993af846cb95640f4c0d4e489a00cdae",
+      "path": "proof/PscVerif/PscVerif/Defect5.lean"
+    },
+    "PscVerif.Descendants": {
+      "git_blob": "6db75ee82addf1ac190e5b9e25ec351c696926b5",
+      "path": "proof/PscVerif/PscVerif/Descendants.lean"
+    },
+    "PscVerif.FixedPointLimit": {
+      "git_blob": "20a4437098a8f599ac4f25638901be212780b8f2",
+      "path": "proof/PscVerif/PscVerif/FixedPointLimit.lean"
+    },
+    "PscVerif.Incidence": {
+      "git_blob": "6c88148a0d0cbae42e4471a41218ef14f4506817",
+      "path": "proof/PscVerif/PscVerif/Incidence.lean"
+    },
+    "PscVerif.Intertwiner2": {
+      "git_blob": "5b7badf1e692297e558e952e01301577a742f538",
+      "path": "proof/PscVerif/PscVerif/Intertwiner2.lean"
+    },
+    "PscVerif.Intertwiner3": {
+      "git_blob": "1e49284ac0a73ac4155b5a6b6eba8af7acd9e9b7",
+      "path": "proof/PscVerif/PscVerif/Intertwiner3.lean"
+    },
+    "PscVerif.Lie3": {
+      "git_blob": "93d2e9314fb92b6658b1be9b56fc9f03e52fc156",
+      "path": "proof/PscVerif/PscVerif/Lie3.lean"
+    },
+    "PscVerif.ParikhIntertwiner": {
+      "git_blob": "b57b4b41c351887df60ebca04ed8d4a741190f3c",
+      "path": "proof/PscVerif/PscVerif/ParikhIntertwiner.lean"
+    },
+    "PscVerif.PerronCore": {
+      "git_blob": "f94a93db0ef0afa87f72a9aacd71223a1149e33b",
+      "path": "proof/PscVerif/PscVerif/PerronCore.lean"
+    },
+    "PscVerif.Reduction": {
+      "git_blob": "289875b384d6a70c8929b1f6fd28efb999380a67",
+      "path": "proof/PscVerif/PscVerif/Reduction.lean"
+    },
+    "PscVerif.SignedCocycle": {
+      "git_blob": "a9711db8f60c4dcf1deef95c4af00cb3b472edca",
+      "path": "proof/PscVerif/PscVerif/SignedCocycle.lean"
+    },
+    "PscVerif.SignedIntertwiner": {
+      "git_blob": "a5165bc082669bb11bf235f29247278c6669bf41",
+      "path": "proof/PscVerif/PscVerif/SignedIntertwiner.lean"
+    },
+    "PscVerif.StrictSystemCore": {
+      "git_blob": "c9cd1abf9f8c308882be5ce1043e1ba9fc9af57f",
+      "path": "proof/PscVerif/PscVerif/StrictSystemCore.lean"
+    }
+  },
+  "old_incorrect_intermediate_pin": "ae5e2ad8cb26230672b2ec847e3e35652ef0c200",
+  "parallel_merge": {
+    "pr": 719,
+    "scope": "Best\u2013Peres field cancellation archive and ledger; no reached native or higher-moment source changed"
+  },
+  "prior_reconciliation": "976033c8c959b0c9ddcd784a4401cdfbeee490ad",
+  "scope": "Post-merge exact-pin correction, static evidence only; no fresh Lean receipt.",
+  "unchanged_candidate_lean_files": {
+    "HigherMomentCorrespondence": "b67e6d4b0ce48a6cf697c2577c366c47a7d69dba",
+    "HigherPrefixCounts": "de50b924e8ebf770042b24c0b3b83bd6d7431a58",
+    "LiteralRecurrentExclusion": "52587f9e3d1a0944c1ad661863735cb867673a3e",
+    "MomentStrictTransfer": "62ccd2d7509a18ba5c599b9bdea7171e5eb9cf47",
+    "StationaryStrictExclusion": "28f71997a0a4ab0994886297754f0eec1f012356"
+  }
+}

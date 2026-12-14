@@ -13,7 +13,7 @@ import re
 import runpy
 import subprocess
 
-BASE = "542b17100d31e9621eb3c322afe89a0bf5b71b5c"
+BASE = "fd23f3c080c213cc4358dc2c8ba23f2926cde177"
 PAPERLIB = "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e"
 G1 = "archive/2026-12-12/paperlib-native-g1/"
 STATION = "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean"
@@ -26,7 +26,7 @@ PINS = {
  G1 + "PaperLibG1SmallCycle.lean": "8b9c68314e7f2a511d7dbed388b06483717c2e3d",
  STATION: "1fb9eb6f11cd76278c5b62bee7b73ba10fc2e276",
  PREVIOUS + "IntermediateCorrespondence.lean": "b3375618fba968a30604b21c9f2b3b00977fb87f",
- PREVIOUS + "replay.py": "ae5e2ad8cb26230672b2ec847e3e35652ef0c200",
+ PREVIOUS + "replay.py": "ae5e2ad8bccc744c929207d1450a58ddc76a9705",
 }
 
 # Fixed expected names, independent of #print commands in candidate sources.
