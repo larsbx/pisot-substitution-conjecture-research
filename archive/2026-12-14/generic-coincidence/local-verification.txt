@@ -1,0 +1,35 @@
+Local evidence; independent hosted exact-head replay remains mandatory.
+CoreRank strict local Lean 4.34.0-rc2:
+'Psc.GenericRank.ranked_paths' depends on axioms: [propext, Quot.sound]
+'Psc.GenericRank.rankBound' depends on axioms: [propext, Quot.sound]
+'Psc.GenericRank.occurrenceRows_complete' depends on axioms: [propext, Quot.sound]
+'Psc.GenericRank.checkRows_sound' depends on axioms: [propext, Quot.sound]
+'Psc.GenericRank.checkInput_sound' depends on axioms: [propext, Quot.sound]
+GenericSoundness strict local Lean 4.34.0-rc2 (against the unchanged original core rank declarations, before additive executable InputRow checker):
+'Psc.GenericCoincidence.residue_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericCoincidence.inverse_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericCoincidence.bounds_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericCoincidence.sign_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericCoincidence.length_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericCoincidence.literal_child_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericCoincidence.rankOK_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericCoincidence.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean executable selected-rank replay from the exact accepted Mojo output:
+LEAN RANK 2 6
+LEAN RANK 3 28
+LEAN RANK 4 76
+LEAN RANK 5 160
+LEAN RANK 10 1470
+LEAN RANK nonunit 144
+LEAN RANK REFUSALS 3
+Exact output SHA-256:
+10ea1205021e4f934e179ee41e11dc7e94675e94e5669cbf3ec8a4e612817ea9  /tmp/generic-mojo-opt.log
+7040371af15613c02e821ec0eecc1d1330f691ace4cef93a41bfa358822c4103  /tmp/generic-pytest.log
+Independent exact oracle summaries:
+CASE|2|[6,6,3,3,4]
+CASE|3|[18,28,4,7,8]
+CASE|4|[36,76,5,15,16]
+CASE|5|[60,160,6,31,32]
+CASE|10|[270,1470,11,1023,1024]
+CASE|nonunit|[18,144,6,31,32]
+Earlier replay failures kept distinct: initial Mathlib import/addition/rank, redundant field_simp/ring linter, generated monolithic array recursion limit and missing Inhabited. Split input arrays into separately defined 32-row chunks; no proof-policy weakening.

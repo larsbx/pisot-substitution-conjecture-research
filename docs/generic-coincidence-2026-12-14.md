@@ -54,10 +54,43 @@ not just summaries. The exact Lean archive gives field evaluation and inverse
 identities under the named root equation, sound rational Horner signs under
 root membership, literal prefix displacement, exhaustive occurrence indexing,
 rank descent for arbitrary finite graph rows, and normalized block inequality.
-The Lean theorem layer does not verify the compiled Mojo implementation or
-reflect the entire emitted row table into Lean; the executable replay and the
-formal semantics are separate. No automatic construction of a minimal
+The actual emitted row ranks and selected literal ordinals are replayed in Lean
+using a sound finite checker after the independent geometry replay. The full
+polynomial/root/row geometry is not yet a serialized Lean reflection of the
+compiled Mojo implementation; geometry replay and formal semantics remain
+separate acceptance surfaces. No automatic construction of a minimal
 polynomial/eigenrow or proof of global finite carrier/spectral consequence is
 asserted. Neither a near-unit cap nor a failed sign check is evidence of
 noncoincidence. Native C4/G1, arbitrary realized overlap coverage, and S-adic
 closure remain outside this contract.
+
+## Local execution at the candidate source
+
+The complete Mojo 1.0.0 run (available local compiler, not a substitute for the
+pinned hosted version) emitted 1,884 strict rows, 3,738 retained literal child
+occurrences and 136 loss rows. Independent row-by-row replay matched all six
+cases and ten adversarial pytest tests passed.
+
+| Case | Swap seeds | Strict packets | Block depth | Exact q |
+| --- | ---: | ---: | ---: | --- |
+| Degree 2 | 6 | 6 | 3 | 3/4 |
+| Degree 3 | 18 | 28 | 4 | 7/8 |
+| Degree 4 | 36 | 76 | 5 | 15/16 |
+| Degree 5 | 60 | 160 | 6 | 31/32 |
+| Degree 10 | 270 | 1470 | 11 | 1023/1024 |
+| Nonunit cubic | 18 | 144 | 6 | 31/32 |
+
+The original Mathlib elaboration failed at the unavailable algebraMap import,
+addition orientation and rank proof. The replacements use `Rat.castHom`,
+explicit add inequalities, and the separately checked core induction. All eight
+Mathlib declarations passed the pinned Lean 4.34.0-rc2 strict warning-as-error
+replay with the standard axiom set only. Fresh hosted acceptance is required.
+
+The added CoreRank finite selected-ordinal checker passed five named recursive
+receipts and the generated Lean replay accepted all six actual row tables
+(including 1,470 degree-ten rows) with three mutation refusals. The initial
+monolithic data definition hit recursion depth; separate 32-row data chunks
+preserve every row and avoid the elaborator limit. [Local receipts](../archive/2026-12-14/generic-coincidence/local-verification.txt).
+Thirteen named endpoints have standard-only local receipts; the combined
+fresh current-head replay, with the pinned Mojo toolchain and repository-wide
+checks, is still required before integration.

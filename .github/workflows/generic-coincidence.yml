@@ -47,6 +47,7 @@ jobs:
           name: degree-generic-literal-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/generic-*.log
   exact-generic-lean:
+    needs: exact-generic-kernel
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -54,6 +55,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: degree-generic-literal-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/generic-data
       - name: Provision pinned Lean and Mathlib
         run: |
           ./tools/setup_lean.sh
@@ -68,6 +73,7 @@ jobs:
           a="$PWD/archive/2026-12-14/generic-coincidence"
           o="$RUNNER_TEMP/generic-proof"
           mkdir -p "$o"
+          python3 "$a/make_rank_replay.py" "$RUNNER_TEMP/generic-data/generic-mojo.log" "$o/ReplayRanks.lean"
           cd proof/PscVerif
           for name in ${!LEAN_@} ${!LAKE_@}; do unset "$name"; done
           export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
@@ -76,8 +82,12 @@ jobs:
             export LEAN_PATH="$2:$LEAN_PATH"
             lean --root="$1" -j1 -DautoImplicit=false -DwarningAsError=true -o "$2/CoreRank.olean" "$1/CoreRank.lean" | tee "$2/CoreRank.log"
             lean --root="$1" -j1 -DautoImplicit=false -DwarningAsError=true "$1/GenericSoundness.lean" | tee "$2/GenericSoundness.log"
+            lean -j1 -DautoImplicit=false -DwarningAsError=true --run "$2/ReplayRanks.lean" | tee "$2/ReplayRanks.log"
           ' _ "$a" "$o"
           python3 "$a/check_receipts.py" "$o/CoreRank.log" "$o/GenericSoundness.log"
+          test "$(grep -c "^LEAN RANK [0-9a-z]" "$o/ReplayRanks.log")" = 6
+          grep -x "LEAN RANK 10 1470" "$o/ReplayRanks.log"
+          grep -x "LEAN RANK REFUSALS 3" "$o/ReplayRanks.log"
           git rev-parse HEAD HEAD^{tree} | cmp - "$RUNNER_TEMP/generic-revision.txt"
       - uses: actions/upload-artifact@v4
         if: always()
