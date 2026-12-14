@@ -13,7 +13,7 @@ import re
 import runpy
 import subprocess
 
-BASE = "6a1a237a499653f100fec80599ed53f7141b9af6"
+BASE = "67b657c5d5305910abaa37c63d1bea87a653aa56"
 PAPERLIB = "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e"
 G1 = "archive/2026-12-12/paperlib-native-g1/"
 STATION = "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean"
