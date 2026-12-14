@@ -18,9 +18,9 @@
   "failed_one_pass_cyclicity_sha256": "ea9838036014023ac9871bd85f7779f616aaedb39dca620f60fead02d2f704a6",
   "candidate_two_pass_cyclicity_blob": "efcf07c153d18dcd6e6e0f3dd31a09ffb443e3d7",
   "candidate_two_pass_cyclicity_sha256": "d7fd2dd6440227c204f229439ef94639ce3466dd2c164ef4accb9e93f3d1adb9",
-  "candidate_g1_replay_blob": "1299a8375afb4b8b6f83cf0df4c850b75a961ae5",
-  "candidate_intermediate_replay_blob": "dc87154f7d85762d643ff81597896de40aac5a76",
-  "candidate_higher_moments_replay_blob": "39542a5b90096babc45d29dea024b8828caa242d",
+  "candidate_g1_replay_blob": "327e3a7cf7c4bff41ccee81ded60e12eabadc8bc",
+  "candidate_intermediate_replay_blob": "e7b44e6bcb6767714c159b75a309de3db6230a30",
+  "candidate_higher_moments_replay_blob": "fc23be0c0c5766edd5c89f3c4454acc531f32167",
   "failure": "The first norm_num pass expanded the matrix expression and only then produced closed Fin-3 equality conditionals; ring received nine non-polynomial goals.",
   "repair": "Run numeral normalization again on the expanded goals before ring; keep public definitions and theorem statements unchanged; retain accepted-main and all prior failed blobs as separate pins.",
   "acceptance_boundary": "Candidate only. Require same-head PaperLib 4.36 source replay with exactly 37 named receipts using only propext, Classical.choice and Quot.sound, plus every applicable exact-head check.",
@@ -45,5 +45,42 @@
   "candidate_guarded_simp_cyclicity_blob": "b18ecd64e3b5b396a055166253d82eeb605ee774",
   "candidate_guarded_simp_cyclicity_sha256": "50f675b95bdbaa1ea21ca530bab41112dde4eb99aadbc11999a6fea67d298c1e",
   "native_failure": "Lean 4.34 warning-as-error tactic checking rejected unguarded simp when the first normalization had already closed a goal.",
-  "guarded_repair": "Use try simp so Lean 4.36 reduces remaining conditionals while Lean 4.34 accepts goals on which simplification has no work; ring remains final."
+  "guarded_repair": "Use try simp so Lean 4.36 reduces remaining conditionals while Lean 4.34 accepts goals on which simplification has no work; ring remains final.",
+  "failed_guarded_simp_head": "2603b773f5bc3927ee6fc79dc7942e3a474a10cc",
+  "failed_guarded_simp_cyclicity_blob": "b18ecd64e3b5b396a055166253d82eeb605ee774",
+  "failed_guarded_simp_cyclicity_sha256": "50f675b95bdbaa1ea21ca530bab41112dde4eb99aadbc11999a6fea67d298c1e",
+  "failed_guarded_simp_runs": [
+    {
+      "run": 49273225385,
+      "job": 151596601370,
+      "artifact": 16746428207,
+      "artifact_zip_sha256": "8ea32185dd48f5ef638183102b78cbbae52c3dcb153a96e1e448a539c5c64a7a",
+      "surface": "native exact packet premise replay, Lean 4.34"
+    },
+    {
+      "run": 49273225551,
+      "job": 151596607603,
+      "artifact": 16747704198,
+      "artifact_zip_sha256": "bd6e8e092b454c84a6bf0f2f22b4013709b31b53ce44aaacd1e938d667cf4fe1",
+      "surface": "archived C4 source replay, Lean 4.34"
+    },
+    {
+      "run": 49273225391,
+      "job": 151596602158,
+      "artifact": 16748577732,
+      "artifact_zip_sha256": "b7a569ddaf7c558bae6a4b652bd5bf2a2dd2d2352fe14af034abea0546b61439",
+      "surface": "PaperLib intermediate source correspondence, Lean 4.36"
+    },
+    {
+      "run": 49273225500,
+      "job": 151596602114,
+      "artifact": 16746994499,
+      "artifact_zip_sha256": "055f108087a52db42c096d26b283f31d87c9cf114ab7897fd219f7e51d368059",
+      "surface": "Barge–Diamond native source bridge, Lean 4.34"
+    }
+  ],
+  "candidate_parenthesized_guarded_simp_cyclicity_blob": "871e40a52632cf6a9fd4185de86cd5534504e513",
+  "candidate_parenthesized_guarded_simp_cyclicity_sha256": "8ae3e189d30485d5af118a8c1fb1532ad9fcbb0bf12bd81d099a6725132b627a",
+  "latest_native_failure": "Without parentheses, `try simp <;> ring` is parsed with the polynomial pass inside the guarded tactic; failure of that compound tactic can fall back without applying ring, leaving nine expanded polynomial goals.",
+  "parenthesized_repair": "Use `(try simp)` to guard only simplification, then apply `ring` unconditionally on every resulting goal."
 }

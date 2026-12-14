@@ -122,3 +122,21 @@ closed conditionals, while Lean 4.34 accepts the already-normalized cases.
 `ring` remains the final polynomial proof. No public declaration or hypothesis
 changes. Both the strict native source build and the complete PaperLib 4.36
 37-receipt replay remain mandatory on the same reviewed exact head.
+
+
+### Parenthesized guard after exact-head run 49273225391
+
+Exact-head native and PaperLib jobs at `2603b773…` exposed that the
+unparenthesized `try simp <;> ring` guards the compound tactic under Lean's
+sequencing precedence. If the compound tactic fails, `try` can fall back
+without applying `ring`, leaving the nine expanded polynomial identities.
+Preserve native runs 49273225385, 49273225551 and 49273225500 and PaperLib
+intermediate run 49273225391, with their jobs and artifact digests in the
+static-control record, as unsuccessful receipts.
+
+The scoped successor is `(try simp) <;> ring`: only the version-sensitive
+simplification is optional; the polynomial proof runs unconditionally on every
+resulting goal. Public declarations, hypotheses, endpoint inventories and
+permitted axioms are unchanged. Acceptance still requires the complete
+same-head native and PaperLib 4.36 source replays, including all 37 named
+standard-only G1 receipts.
