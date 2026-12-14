@@ -63,3 +63,9 @@ endpoints with standard-only axioms; the overall build failed on one unused
 simp argument and one reflexive equality after cases rewrote atPair.
 Both are repaired without changing statements. Clean exact-source replay
 is still required; the failed receipt is not acceptance evidence.
+Third elaboration: the previous two issues are fixed. Every other reflected
+endpoint emits standard-only receipts, but pairOK_sound still fails because
+simp turns Option.map target equality into an existential target witness.
+Bind that exact witness and transport it through Option.map explicitly.
+The consequent rowOK_pairs and rowOK_loss receipts are not yet accepted.
+No claim, premise, checker, or negative-control change.

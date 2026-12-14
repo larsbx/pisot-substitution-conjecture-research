@@ -274,7 +274,11 @@ theorem pairOK_sound (c : Context) (rows : Array Row) (r : Row) (ij : Nat × Nat
           cases tail with
           | nil =>
             simp [hm,hd',he] at hh
-            exact Or.inr ⟨hs.1,Or.inr ⟨hd',e,rfl,hh⟩⟩
+            obtain ⟨⟨t,ht,hp⟩,hl⟩ := hh
+            have ht' : rows[e.target]?.map Row.packet = some p := by
+              rw [ht]
+              exact congrArg some hp
+            exact Or.inr ⟨hs.1,Or.inr ⟨hd',e,rfl,ht',hl⟩⟩
           | cons e' rest => simp [hm,hd',he] at hh
 
 
