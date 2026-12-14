@@ -162,12 +162,38 @@ private theorem pairSnd_eq :
   funext i
   fin_cases i <;> decide
 
+-- Closed entry lemmas are kept in addition to the whole-table equalities.
+-- They let us materialize `wedge2` before matrix multiplication, so no
+-- toolchain has to simplify vector projections inside an expanded sum.
+private theorem pairFst_zero : pairFst 0 = 0 := by decide
+private theorem pairFst_one : pairFst 1 = 0 := by decide
+private theorem pairFst_two : pairFst 2 = 1 := by decide
+private theorem pairSnd_zero : pairSnd 0 = 1 := by decide
+private theorem pairSnd_one : pairSnd 1 = 2 := by decide
+private theorem pairSnd_two : pairSnd 2 = 2 := by decide
+
 /-- The exterior square `Λ²M` in the basis `(e₀∧e₁, e₀∧e₂, e₁∧e₂)`: entry
 `(I, J)` with `I ↔ (a,b)`, `J ↔ (c,e)` is the minor `M a c * M b e - M a e * M b c`. -/
 def wedge2 (M : Matrix (Fin 3) (Fin 3) R) : Matrix (Fin 3) (Fin 3) R :=
   Matrix.of fun I J =>
     M (pairFst I) (pairFst J) * M (pairSnd I) (pairSnd J) -
       M (pairFst I) (pairSnd J) * M (pairSnd I) (pairFst J)
+
+private theorem wedge2_explicit (M : Matrix (Fin 3) (Fin 3) R) :
+    wedge2 M =
+      !![M 0 0 * M 1 1 - M 0 1 * M 1 0,
+         M 0 0 * M 1 2 - M 0 2 * M 1 0,
+         M 0 1 * M 1 2 - M 0 2 * M 1 1;
+         M 0 0 * M 2 1 - M 0 1 * M 2 0,
+         M 0 0 * M 2 2 - M 0 2 * M 2 0,
+         M 0 1 * M 2 2 - M 0 2 * M 2 1;
+         M 1 0 * M 2 1 - M 1 1 * M 2 0,
+         M 1 0 * M 2 2 - M 1 2 * M 2 0,
+         M 1 1 * M 2 2 - M 1 2 * M 2 1] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [wedge2, pairFst_zero, pairFst_one, pairFst_two,
+      pairSnd_zero, pairSnd_one, pairSnd_two]
 
 /-- The pairing `Λ² × Λ¹ → Λ³`: `(e₀∧e₁)∧e₂ = 1`, `(e₀∧e₂)∧e₁ = -1`,
 `(e₁∧e₂)∧e₀ = 1`. -/
@@ -176,15 +202,12 @@ def wedgePairing : Matrix (Fin 3) (Fin 3) R :=
 
 theorem wedge2_transpose_mul_mul (M : Matrix (Fin 3) (Fin 3) R) :
     (wedge2 M)ᵀ * wedgePairing * M = M.det • wedgePairing := by
+  rw [wedge2_explicit]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    norm_num [wedge2, wedgePairing, pairFst_eq, pairSnd_eq, Matrix.mul_apply, Fin.sum_univ_three,
+    simp [wedgePairing, Matrix.mul_apply, Fin.sum_univ_three,
       Matrix.det_fin_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-      Fin.isValue, Fin.reduceEq, ↓reduceIte]
-  all_goals
-    solve
-    | ring
-    | (simp only [Fin.reduceEq, ↓reduceIte] <;> ring)
+      Fin.isValue] <;> ring
 
 /-- `Λ²` commutes with ring homomorphisms. -/
 theorem wedge2_map {R' : Type*} [CommRing R'] (f : R →+* R') (M : Matrix (Fin 3) (Fin 3) R) :

@@ -171,3 +171,21 @@ controls. The successor uses `solve`: native `ring` is accepted only if it
 closes the case; otherwise an explicit `Fin.reduceEq` / `reduceIte`
 simplification precedes the same ring proof. Public declarations, hypotheses
 and the 37-receipt standard-only acceptance boundary are unchanged.
+
+### Explicit exterior-square matrix successor
+
+Exact head `7edc651a8c84d2f2032477c9d0b40f2091fcac3f` again passed the
+independent native geometry replay, but PaperLib 4.36 run 49306050285 / job
+151710672580 rejected the `solve` fallback: earlier tactic unfolding left the
+conditional target ill-typed at implicit transparency, so the fallback
+simplifier could not make progress. Artifact 16768880281, zip SHA-256
+`190fb8cb3d255fa4ebbea3457331915ddc5d19e1d701fb3ea6bf9d372b0c12ad`,
+retains the exact failure. The intermediate run 49306049581 independently
+refused its stale G1-helper pin before compilation.
+
+The successor removes that tactic-state dependency. Six kernel-checked closed
+lookup lemmas first materialize `wedge2 M` as its literal nine-minor matrix;
+the determinant identity is then proved from that matrix, so expanded sums
+contain neither vector projections nor closed conditionals. Public definitions,
+theorem statements, hypotheses and the 37 named standard-only receipt contract
+remain unchanged.

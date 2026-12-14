@@ -18,7 +18,7 @@
   "failed_one_pass_cyclicity_sha256": "ea9838036014023ac9871bd85f7779f616aaedb39dca620f60fead02d2f704a6",
   "candidate_two_pass_cyclicity_blob": "efcf07c153d18dcd6e6e0f3dd31a09ffb443e3d7",
   "candidate_two_pass_cyclicity_sha256": "d7fd2dd6440227c204f229439ef94639ce3466dd2c164ef4accb9e93f3d1adb9",
-  "candidate_g1_replay_blob": "95c2f486187a643edebf41cea7338f968fb65f6a",
+  "candidate_g1_replay_blob": "a662dcbf97acd3db3fa7245ef31133f70ea3dce6",
   "candidate_intermediate_replay_blob": "e179cb4de4947b52352ba54ceee48fd458030bf5",
   "candidate_higher_moments_replay_blob": "5d195e0571e6e7d69be3e79c2e5f12054643247f",
   "failure": "The first norm_num pass expanded the matrix expression and only then produced closed Fin-3 equality conditionals; ring received nine non-polynomial goals.",
@@ -108,5 +108,18 @@
   "candidate_solve_fallback_cyclicity_blob": "eda23393dd0273c7248d00432eae3e7761d1dd48",
   "candidate_solve_fallback_cyclicity_sha256": "ea6002cd684a5d6bd5ccc84b1aceb2d4e43800bddef902372696c15cc6afb0ec",
   "latest_ring_first_failure": "Lean 4.36 ring emitted failure diagnostics and left nine residual conditional goals; first did not establish the required goal-closing fallback.",
-  "solve_fallback_repair": "Use solve rather than first so the native ring branch is accepted only when it closes the finite case; otherwise simplify Fin.reduceEq and reduceIte explicitly before ring."
+  "solve_fallback_repair": "Use solve rather than first so the native ring branch is accepted only when it closes the finite case; otherwise simplify Fin.reduceEq and reduceIte explicitly before ring.",
+  "failed_solve_fallback_head": "7edc651a8c84d2f2032477c9d0b40f2091fcac3f",
+  "failed_solve_fallback_g1_run": 49306050285,
+  "failed_solve_fallback_g1_job": 151710672580,
+  "failed_solve_fallback_g1_artifact": 16768880281,
+  "failed_solve_fallback_g1_artifact_zip_sha256": "190fb8cb3d255fa4ebbea3457331915ddc5d19e1d701fb3ea6bf9d372b0c12ad",
+  "failed_solve_fallback_intermediate_run": 49306049581,
+  "failed_solve_fallback_intermediate_job": 151710669642,
+  "failed_solve_fallback_cyclicity_blob": "eda23393dd0273c7248d00432eae3e7761d1dd48",
+  "failed_solve_fallback_cyclicity_sha256": "ea6002cd684a5d6bd5ccc84b1aceb2d4e43800bddef902372696c15cc6afb0ec",
+  "candidate_explicit_wedge_matrix_cyclicity_blob": "5f3552dfbf7fa2d46c2b5693e30e0c89686187f6",
+  "candidate_explicit_wedge_matrix_cyclicity_sha256": "d975ebf49667a26ac12e2436f446d89c890017f5e0fe26e1167ac93d4d19ebb5",
+  "latest_solve_failure": "Lean 4.36 rejected the fallback simplifier after prior tactic unfolding left an expression not type-correct at implicit transparency; native Lean 4.34 still passed.",
+  "explicit_matrix_repair": "Materialize the nine wedge2 minors in a private matrix equality before multiplication, using six kernel-checked closed lookup lemmas; prove the final identity from that explicit matrix so no vector lookup or conditional remains inside the expanded sum."
 }
