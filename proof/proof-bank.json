@@ -25700,7 +25700,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 467,
+      "line": 483,
       "declaration": "theorem tm3_eq :"
     },
     {
@@ -25708,7 +25708,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 472,
+      "line": 488,
       "declaration": "theorem equiv3_tm3 : Equiv3 tm3 tm3bar := by decide"
     },
     {
@@ -25716,7 +25716,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 476,
+      "line": 492,
       "declaration": "theorem k4_tm3 : K4 tm3 tm3bar 0 1 0 1 = 8 := by decide"
     },
     {
@@ -25724,7 +25724,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 480,
+      "line": 496,
       "declaration": "theorem k4_ternary :"
     },
     {
@@ -25732,7 +25732,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 489,
+      "line": 505,
       "declaration": "theorem k4_subst_needs_equiv3 :"
     },
     {
@@ -25740,7 +25740,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 502,
+      "line": 518,
       "declaration": "theorem k4_shuffle_left_needs_equiv3 :"
     },
     {
@@ -25748,7 +25748,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 514,
+      "line": 530,
       "declaration": "theorem k4_shuffle_two_needs_equiv3 :"
     },
     {
@@ -25756,7 +25756,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 523,
+      "line": 539,
       "declaration": "theorem k4_shuffle_two_binary (a b c d : Fin 2) :"
     },
     {
@@ -25764,7 +25764,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 532,
+      "line": 548,
       "declaration": "theorem k4_additive_needs_equiv3 :"
     },
     {
@@ -25772,7 +25772,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 555,
+      "line": 571,
       "declaration": "theorem w4_equiv3 : ∀ T ∈ w4.C, Equiv3 T.1 T.2 := by decide"
     },
     {
@@ -25780,7 +25780,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 557,
+      "line": 573,
       "declaration": "theorem w4_irreducible : w4Pair.1 ≠ w4Pair.2 ∧ IrreduciblePair w4Pair.1 w4Pair.2 := by"
     },
     {
@@ -25788,7 +25788,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 562,
+      "line": 578,
       "declaration": "theorem w4Norm_rep (i : w4Norm.Rep) : i = w4Rep :="
     },
     {
@@ -25796,7 +25796,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 566,
+      "line": 582,
       "declaration": "theorem w4_ssign (i j : w4Norm.Rep) : w4Norm.Ssign i j = 1 := by"
     },
     {
@@ -25804,7 +25804,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 571,
+      "line": 587,
       "declaration": "theorem w4_k4_ne : K4 w4Pair.1 w4Pair.2 0 1 0 1 = 8 := by decide"
     },
     {
@@ -25812,7 +25812,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 574,
+      "line": 590,
       "declaration": "theorem w4_k4 (a b e f : Fin 3) :"
     },
     {
@@ -25820,7 +25820,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 607,
+      "line": 623,
       "declaration": "theorem exT_equiv3 : ∀ T ∈ exT.C, Equiv3 T.1 T.2 := by decide"
     },
     {
@@ -25828,7 +25828,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 610,
+      "line": 626,
       "declaration": "theorem exT_reducible : ¬ IrreduciblePair exTPair.1 exTPair.2 := by decide"
     },
     {
@@ -25836,7 +25836,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 613,
+      "line": 629,
       "declaration": "theorem exT_not_red :"
     },
     {
@@ -25844,7 +25844,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 619,
+      "line": 635,
       "declaration": "theorem exTNorm_rep (i : exTNorm.Rep) : i = exTRep :="
     },
     {
@@ -25852,7 +25852,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 623,
+      "line": 639,
       "declaration": "theorem exT_ssign (i j : exTNorm.Rep) : exTNorm.Ssign i j = -1 := by"
     },
     {
@@ -25860,7 +25860,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 628,
+      "line": 644,
       "declaration": "theorem exT_k4_ne : K4 exTPair.1 exTPair.2 0 1 0 1 = 8 := by decide"
     },
     {
@@ -25868,7 +25868,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 631,
+      "line": 647,
       "declaration": "theorem exT_k4 (a b e f : Fin 3) :"
     },
     {
@@ -72590,7 +72590,7 @@
     "proof/PscVerif/PscVerif/CutPrefixControls.lean": "6d6ecf01da60338db6f1a364f3565db18cbe6407aaa03f7996754058c5f9f2c5",
     "proof/PscVerif/PscVerif/CutPrefixEmbedding.lean": "0f652300410b5a1fb9b8271d1b793d41dacc173f7faf3e106d4951e8256c45c3",
     "proof/PscVerif/PscVerif/Cyclicity.lean": "d975ebf49667a26ac12e2436f446d89c890017f5e0fe26e1167ac93d4d19ebb5",
-    "proof/PscVerif/PscVerif/Defect4.lean": "c9033863c13086fc26c8e43de294cea144702f1df36a379d0fa09dbebdb37d84",
+    "proof/PscVerif/PscVerif/Defect4.lean": "53642ae396a1aef3a97bba12e84449e501d3060aa6346c9dc151293bdbb4a4ed",
     "proof/PscVerif/PscVerif/Defect4Lie.lean": "edfd4b1eb95fb2ecc729712712643d8e5e544346c0c65a109d0991c5f2b76f37",
     "proof/PscVerif/PscVerif/Defect5.lean": "8ef3ed8261d8e6bf78acdb21794af46ee43a99448fb07728d4799c2de84bf4d2",
     "proof/PscVerif/PscVerif/Defect5Lie.lean": "bd238ad5fc7b8c85e2e67b2fecf10e7432abdbfb9248d02284ac5c2dddcb755f",
