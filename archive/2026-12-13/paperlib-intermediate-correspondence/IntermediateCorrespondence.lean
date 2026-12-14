@@ -152,6 +152,7 @@ weight, not a surrogate defect. Its values below equal exact integer casts. -/
 def prefixMoment (a b : Fin 3) (C : Chain) : ℝ :=
   edgeScore (fun e => if e.2 = b then (e.1 a : ℝ) else 0) C
 
+set_option maxRecDepth 10000 in
 theorem prefixMoment_wordChain (a b : Fin 3) (z : Population) (w : W) :
     prefixMoment a b (wordChain z w) =
       (n2 w a b : ℝ) + (z a : ℝ) * (w.count b : ℝ) := by
