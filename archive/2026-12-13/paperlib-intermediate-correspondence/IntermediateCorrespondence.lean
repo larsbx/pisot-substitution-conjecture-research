@@ -152,7 +152,6 @@ weight, not a surrogate defect. Its values below equal exact integer casts. -/
 def prefixMoment (a b : Fin 3) (C : Chain) : ℝ :=
   edgeScore (fun e => if e.2 = b then (e.1 a : ℝ) else 0) C
 
-set_option maxRecDepth 10000 in
 theorem prefixMoment_wordChain (a b : Fin 3) (z : Population) (w : W) :
     prefixMoment a b (wordChain z w) =
       (n2 w a b : ℝ) + (z a : ℝ) * (w.count b : ℝ) := by
@@ -164,15 +163,16 @@ theorem prefixMoment_wordChain (a b : Fin 3) (z : Population) (w : W) :
   | cons c w ih =>
     unfold prefixMoment at *
     rw [wordChain_cons, edgeScore_add, edgeScore_edge, ih]
-    have hs : step c a = if c = a then 1 else 0 := by
-      by_cases hc : c = a
+    by_cases ha : c = a
+    · subst c
+      by_cases hab : a = b
+      · subst b
+        simp [n2, step_def] <;> ring
+      · simp [n2, step_def, hab, Ne.symm hab] <;> ring
+    · by_cases hb : c = b
       · subst c
-        simp [step_def]
-      · simp [step_def, hc, Ne.symm hc]
-    simp only [n2, List.count_cons, Pi.add_apply, hs]
-    by_cases ha : c = a <;> by_cases hb : c = b <;>
-      by_cases hab : a = b <;> by_cases hba : b = a <;>
-      simp [ha, hb, hab, hba] <;> push_cast <;> ring
+        simp [n2, step_def, ha, Ne.symm ha] <;> ring
+      · simp [n2, step_def, ha, hb, Ne.symm ha, Ne.symm hb] <;> ring
 
 theorem prefixMoment_pairChain (a b : Fin 3) (z : Population) (u v : W)
     (h : Equiv1 u v) :
