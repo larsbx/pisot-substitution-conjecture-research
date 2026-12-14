@@ -229,3 +229,15 @@ The successor source closure is pinned to
 `wedge2` minors before matrix multiplication, avoiding toolchain-sensitive
 lookup simplification while leaving the higher-moment and strict-exclusion
 declarations unchanged.
+
+### Exact-head helper-chain maintenance after run 49317876049
+
+Both higher-moment jobs at exact head `3404b95b17bebd94f176767beae1b41162896839`
+refused the stale `paperlib-native-g1/replay_lean.py` Git-blob pin before any
+source compilation. Runs/jobs 49317876049/151752743740 and
+49317876049/151752744356 remain failed maintenance receipts, not mathematical
+counterevidence. The successor pins the actual G1 replay helper, the explicit
+`NativeTorusLift` receiver repair, the corrected intermediate candidate and the
+complete intermediate replay helper. The higher-moment statements, 52 named
+receipts, native dependency base and unsuccessful historical controls are
+otherwise unchanged; both fresh jobs must rerun on the same exact head.

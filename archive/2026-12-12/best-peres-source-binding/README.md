@@ -128,3 +128,15 @@ four candidate modules and 17 named standard-only native receipts are
 unchanged. Rerun the exact original-toolchain projection, controls and fresh
 44-module native source closure on the same reviewed verification head; do not
 relabel the pre-merge queue or earlier stale-source refusal.
+
+**Explicit-matrix source-plan refresh.** Exact-head run 49317874830 preserved
+the successful original-source projection and independent metric controls,
+but the fresh native job correctly refused the older source plan after
+`PscVerif/Cyclicity.lean` changed. Job 151752736893 and artifact 16772185395
+(SHA-256 `e4d147a9476672934dd5b6527f8164def2a620891ab84afd8fc0532be2f8f2ee`)
+are retained as that refusal. The successor pins commit
+`3a0a40efb656a272d0a9926236237b0a3d7dce66`, tree
+`e731e185a4fcda7d7b4caeef57a103fb96d9eced`, which contains the explicit
+nine-minor exterior-square source that passed the PaperLib 4.36 predecessor
+build. All four Best–Peres candidate modules and all 17 receipt names remain
+unchanged; a fresh exact-head 44-module replay is still required.

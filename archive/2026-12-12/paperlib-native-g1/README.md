@@ -189,3 +189,23 @@ the determinant identity is then proved from that matrix, so expanded sums
 contain neither vector projections nor closed conditionals. Public definitions,
 theorem statements, hypotheses and the 37 named standard-only receipt contract
 remain unchanged.
+
+### Downstream history-binder repair after run 49317875942
+
+Exact head `3404b95b17bebd94f176767beae1b41162896839` finally rebuilt
+`PscVerif.Cyclicity` successfully in PaperLib's Lean 4.36 source closure, so
+the explicit nine-minor matrix repair is no longer merely a native preflight.
+Compilation then reached `PaperLibG1SmallCycle.lean` and exposed a distinct
+candidate elaboration defect: the namespace-level `d : NativeTorusLift ...`
+was used only in the proof body, so Lean did not include it as a theorem
+parameter. Consequently `d.historyFactor` was unavailable and the later
+field-notation call had no receiver. Run 49317875942, job 151752742664,
+artifact 16772278774 and SHA-256
+`1a084f78cc61f81ea15d1e526141081c04c44c1df8fb95d55e27341661880d02`
+remain the unsuccessful cross-source receipt.
+
+The successor makes `d` and its two measurable-space instances explicit
+theorem parameters. It changes no hypothesis or conclusion and leaves the
+pinned upstream history proof parcel byte-for-byte intact. The accompanying
+native geometry job passed at the failed head, but it is still not a substitute
+for a fresh full 37-receipt PaperLib 4.36 replay on the repaired exact head.
