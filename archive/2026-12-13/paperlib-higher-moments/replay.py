@@ -13,7 +13,7 @@ import re
 import runpy
 import subprocess
 
-BASE = "550c9f44ae5311c73cdb0078d149e1e15148e0ce"
+BASE = "7c474a61a95dad89051470582135a332c8c8983e"
 PAPERLIB = "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e"
 G1 = "archive/2026-12-12/paperlib-native-g1/"
 STATION = "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean"
@@ -25,7 +25,7 @@ PINS = {
  G1 + "PaperLibG1WordBinding.lean": "6e41ac559d0f486cc14d55f430c45b36fd192715",
  G1 + "PaperLibG1SmallCycle.lean": "5911c98215b767a25e9d8a1f9b8654d9a85c6c79",
  STATION: "1fb9eb6f11cd76278c5b62bee7b73ba10fc2e276",
- PREVIOUS + "IntermediateCorrespondence.lean": "a59548d4584a8df1921070b459572d78a18d8659",
+ PREVIOUS + "IntermediateCorrespondence.lean": "3b81798c87108f9ec9bbecedafcd7265f23b1487",
  PREVIOUS + "replay.py": "ccedd75acacc20b7e312ef18fa2d356c436df9f1",
 }
 FAILED_INTERMEDIATE_PIN = "ae5e2ad8cb26230672b2ec847e3e35652ef0c200"
