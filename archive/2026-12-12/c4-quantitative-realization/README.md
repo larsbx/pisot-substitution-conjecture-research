@@ -124,8 +124,8 @@ evidence rather than acceptance.
 Exact-head C4 run 49251608109 correctly refused to replay the quantitative
 closure after the G1 candidate changed `PscVerif.Cyclicity`: the historical
 source plan at `542b1710…` no longer matched the exact candidate bytes. The
-successor pins source base `634c55900c95dd66032ef5f4696a106a9f6daa7e`,
-which contains the reviewed post-expansion-simplifier candidate and all previously accepted
+successor pins source base `09b48c030969844fdd83c1ed45f6ce87ad8e55d8`,
+which contains the reviewed guarded post-expansion-simplifier candidate and all previously accepted
 quantitative sources. This refresh does not waive the failed G1 proof or alter
 the C4 endpoints; it forces the full 85-module, 102-receipt replay to compile
 the current Cyclicity source rather than the historical blob.
