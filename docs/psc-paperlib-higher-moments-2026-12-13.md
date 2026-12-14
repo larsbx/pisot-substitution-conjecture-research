@@ -281,3 +281,17 @@ hypotheses, negative controls and permitted-axiom contract are unchanged.
 The generated proof-bank inventories were regenerated from the same source.
 The higher replay is pinned to this source commit; native Lean 4.34 and
 PaperLib 4.36 exact-head jobs must both rerun before acceptance.
+
+### Current-main reconciliation after #734
+
+Main advanced by eight commits to
+`67d876192215b49a679d779de7902b9d5331c497` through the independently scoped
+generic exact-arithmetic and coincidence-certificate work in #734. Its changed
+paths do not include any of the 20 native higher-moment predecessors, the six
+local theorem parcels, or the 21 pinned PaperLib source files. Merge commit
+`1dded8e1048c2907b2220db262fff64170a93707` preserved both append-only ledger
+entries; successor `556433bd8c5dde7065602306ce1f5c953e22249a` restores the complete ledger
+bytes after detecting a truncated connector upload. The replay is bound to
+that corrected merged tree. Refresh the route consultation and rerun all
+exact-head and prospective-merge gates; no #734 result is imported into the
+Laurent proof or used to widen its scope.
