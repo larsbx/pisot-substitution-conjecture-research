@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "base": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+  "disposition": "extend",
+  "target": "Dimension-generic exact power-basis quotient, integral literal overlap and contraction certificate at finite supplied seed scope.",
+  "decision": "Extend the reviewed #710/#712/#714 exact finite contract; preserve cubic path and #728 reflection independently. No general spectral theorem or arbitrary carrier extraction.",
+  "reuse": "Vendored finite_exact.Q/IQ, finite_linear_algebra.qpoly (division, gcd, Sturm), substitution_dynamics.Substitution.checked, checked_int and indexed backwards / verify_shortest_distance_bounds.",
+  "missing_lemma": "Degree-generic evaluation and sign soundness; literal prefix displacement and rank descent, cross-product block bound; generic finite replay with roots and length scaling explicitly checked.",
+  "negative_controls": "Wrong modulus/root, reducible nonunit inverse, malformed lengths, omitted edge, false rank, boundary-only overlap, resource cap, nonproductive cycle.",
+  "acceptance": "Canonical Mojo + independent oracle + named standard-only Lean source replay, all applicable hosted checks at exact head and prospective merge.",
+  "status_boundary": "Finite positive overlap certificate on supplied seeds (or generated swap seeds). Quotient is a field only under irreducibility; no arbitrary-field classification or global productivity from a cap. No G1/C4/PSC claim promotion.",
+  "parallel_review": "Exact main fd23f3c inspected; #712/#714 and #719 repair are cubic; #716 conditional estimate, #718 complete finite renewal, #728 cubic reflection and #725/#726 candidate bounds have separate premises. #732/#733 repair pending. No overlapping change to the new degree-generic files.",
+  "search_terms": [
+    "perron_field3",
+    "literal_rows",
+    "block_ok",
+    "PacketPremiseReflection",
+    "finite support",
+    "arbitrary alphabet"
+  ],
+  "scope": [
+    "kernel/psc/generic_perron.mojo",
+    "kernel/psc/generic_coincidence.mojo",
+    "kernel/tests/test_generic_coincidence.mojo",
+    "oracles/python/generic_coincidence.py",
+    "tests/test_generic_coincidence.py",
+    "archive/2026-12-14/generic-coincidence/",
+    "docs/generic-coincidence-2026-12-14.md",
+    "docs/side-notes-ledger.md",
+    ".github/workflows/generic-coincidence.yml"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.4 |",
+        "finding": "Retain complete strict support, exact rational/algebraic strict block loss and ordered literal reachability."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "docs/proof-bank.md",
+        "needle": "Psc.",
+        "finding": "Native proof bank distinct from archive, no promotion."
+      },
+      {
+        "path": "docs/mathematical-object-catalogue.md",
+        "needle": "Cubic Perron field element",
+        "finding": "Cubic representation is a specialization."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-13/renewal-packet-premise-reflection/FieldInterval.lean",
+        "needle": "theorem lower_sound",
+        "finding": "Existing cubic enclosure specializes to quadratic power-basis terms."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Mojo is the default",
+        "finding": "Canonical Mojo and independent oracle, separate proof layer."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Before implementation record a version-1 JSON receipt",
+        "finding": "Fresh pinned scoped preflight."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/best_peres_contraction.mojo",
+        "needle": "def literal_rows",
+        "finding": "Rebuild complete positive occurrence rows and subdivision mass."
+      },
+      {
+        "path": "kernel/finite_linear_algebra/qpoly.mojo",
+        "needle": "def divide",
+        "finding": "Reuse exact polynomial Euclidean division, no duplicate arithmetic."
+      },
+      {
+        "path": "kernel/psc/class_a_reversal_certificate.mojo",
+        "needle": "def verify_shortest_distance_bounds",
+        "finding": "Reuse full shortest-distance inequalities."
+      }
+    ]
+  }
+}

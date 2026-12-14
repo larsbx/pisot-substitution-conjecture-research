@@ -1,0 +1,86 @@
+name: Degree-generic coincidence certificate replay
+on:
+  pull_request:
+    paths:
+      - 'kernel/psc/generic_*.mojo'
+      - 'kernel/tests/test_generic_coincidence.mojo'
+      - 'kernel/finite_exact/**'
+      - 'kernel/finite_linear_algebra/**'
+      - 'kernel/substitution_dynamics/**'
+      - 'oracles/python/generic_coincidence.py'
+      - 'tests/test_generic_coincidence.py'
+      - 'archive/2026-12-14/generic-coincidence/**'
+      - '.github/workflows/generic-coincidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-generic-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@v0.9.1
+        with:
+          manifest-path: kernel/pixi.toml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e '.[dev]'
+      - name: Produce and independently replay all literal rows
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/generic-revision.txt"
+          (cd kernel && pixi run mojo run -I . tests/test_generic_coincidence.mojo) | tee "$RUNNER_TEMP/generic-mojo.log"
+          python oracles/python/generic_coincidence.py "$RUNNER_TEMP/generic-mojo.log" | tee "$RUNNER_TEMP/generic-oracle.log"
+          python -m pytest tests/test_generic_coincidence.py
+          git rev-parse HEAD HEAD^{tree} | cmp - "$RUNNER_TEMP/generic-revision.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: degree-generic-literal-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/generic-*.log
+  exact-generic-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Provision pinned Lean and Mathlib
+        run: |
+          ./tools/setup_lean.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile source and check recursive axiom receipts
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/generic-revision.txt"
+          a="$PWD/archive/2026-12-14/generic-coincidence"
+          o="$RUNNER_TEMP/generic-proof"
+          mkdir -p "$o"
+          cd proof/PscVerif
+          for name in ${!LEAN_@} ${!LAKE_@}; do unset "$name"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          lake --no-cache env bash -c '
+            set -euo pipefail
+            export LEAN_PATH="$2:$LEAN_PATH"
+            lean --root="$1" -j1 -DautoImplicit=false -DwarningAsError=true -o "$2/CoreRank.olean" "$1/CoreRank.lean" | tee "$2/CoreRank.log"
+            lean --root="$1" -j1 -DautoImplicit=false -DwarningAsError=true "$1/GenericSoundness.lean" | tee "$2/GenericSoundness.log"
+          ' _ "$a" "$o"
+          python3 "$a/check_receipts.py" "$o/CoreRank.log" "$o/GenericSoundness.log"
+          git rev-parse HEAD HEAD^{tree} | cmp - "$RUNNER_TEMP/generic-revision.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: degree-generic-proof-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/generic-proof/*.log
