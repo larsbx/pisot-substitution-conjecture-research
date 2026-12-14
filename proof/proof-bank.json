@@ -72592,7 +72592,7 @@
     "proof/PscVerif/PscVerif/Cyclicity.lean": "d975ebf49667a26ac12e2436f446d89c890017f5e0fe26e1167ac93d4d19ebb5",
     "proof/PscVerif/PscVerif/Defect4.lean": "53642ae396a1aef3a97bba12e84449e501d3060aa6346c9dc151293bdbb4a4ed",
     "proof/PscVerif/PscVerif/Defect4Lie.lean": "edfd4b1eb95fb2ecc729712712643d8e5e544346c0c65a109d0991c5f2b76f37",
-    "proof/PscVerif/PscVerif/Defect5.lean": "8ef3ed8261d8e6bf78acdb21794af46ee43a99448fb07728d4799c2de84bf4d2",
+    "proof/PscVerif/PscVerif/Defect5.lean": "5f2bd2849caccd572677619f526fde58a5e6fc77cc9c60174a4b67273eb20bdf",
     "proof/PscVerif/PscVerif/Defect5Lie.lean": "bd238ad5fc7b8c85e2e67b2fecf10e7432abdbfb9248d02284ac5c2dddcb755f",
     "proof/PscVerif/PscVerif/Degree2Sector.lean": "3adc084b817674fa4dfdb54cc2ac68dfdf6ff66bc198a316e834af435c7c19df",
     "proof/PscVerif/PscVerif/Degree3Catalogue.lean": "f582dbaaa9230b0110045b771db1087b240bdddcd576640c3373bc356b8be030",

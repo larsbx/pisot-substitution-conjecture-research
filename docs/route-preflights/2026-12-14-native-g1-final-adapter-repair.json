@@ -3,9 +3,9 @@
   "base": "67d876192215b49a679d779de7902b9d5331c497",
   "disposition": "repair",
   "target": "Finish only the exact failures reached after PaperLib 4.36 compiled the repaired G1 small-cycle source and advanced into the final native adapter and moment predecessors.",
-  "decision": "Normalize the final G1 casts, close the finite intermediate cases, and replace the reached degree-two through degree-four version-sensitive matrix simplifications with explicit typed multiplication witnesses.",
+  "decision": "Normalize the final G1 casts, close the finite intermediate cases, and replace the reached degree-two through degree-five version-sensitive matrix simplifications with explicit typed multiplication witnesses.",
   "reuse": "Reuse the unchanged 37-name G1 receipt contract, all passed PaperLib word, small-cycle and geometry modules, all public SignedIntertwiner statements, and the existing higher-moment candidate and controls.",
-  "missing_lemma": "No new mathematical lemma is required; every repair consumes the existing irreducible-characteristic-polynomial, k2_rep, k3_rep, wedge2_mulVec_kw_rep and k4_rep theorems.",
+  "missing_lemma": "No new mathematical lemma is required; every repair consumes the existing irreducible-characteristic-polynomial, k2_rep, k3_rep, wedge2_mulVec_kw_rep, k4_rep and k5_rep theorems.",
   "negative_controls": "Retain the exact failed runs and artifacts, preserve native and cross-source boundaries, reject stale Git blobs and proof objects, and continue refusing sorry, project axioms or altered upstream parcels.",
   "acceptance": "Require one reviewed exact head with all 37 PaperLib G1 receipts, all 23 intermediate receipts, both higher-moment jobs, refreshed proof-bank and route gates, and every other applicable workflow successful.",
   "status_boundary": "This compatibility repair alone does not close #44 or #46; P0.2 remains separately outstanding and #46 continues to include #138, #139 and #442.",
@@ -16,7 +16,8 @@
     "q3_mul_ssign",
     "q2_mul_ssign",
     "prefixMoment_wordChain",
-    "q4_mul_ssign"
+    "q4_mul_ssign",
+    "q5_mul_ssign"
   ],
   "scope": [
     "archive/2026-12-12/paperlib-native-g1/",
@@ -26,7 +27,8 @@
     "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
     "proof/proof-bank.json",
     "docs/proof-bank.md",
-    "proof/PscVerif/PscVerif/Defect4.lean"
+    "proof/PscVerif/PscVerif/Defect4.lean",
+    "proof/PscVerif/PscVerif/Defect5.lean"
   ],
   "sources": {
     "roadmaps": [
@@ -46,6 +48,11 @@
         "path": "proof/PscVerif/PscVerif/Defect4.lean",
         "needle": "q4_mul_ssign",
         "finding": "The reached degree-four endpoint already states the required matrix identity; the repair changes only its cross-toolchain elaboration witness."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Defect5.lean",
+        "needle": "q5_mul_ssign",
+        "finding": "The reached degree-five endpoint already states the required matrix identity; the repair changes only its cross-toolchain elaboration witness."
       }
     ],
     "archives": [
