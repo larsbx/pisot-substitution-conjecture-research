@@ -25364,7 +25364,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 186,
+      "line": 190,
       "declaration": "theorem wedge2_map {R' : Type*} [CommRing R'] (f : R →+* R') (M : Matrix (Fin 3) (Fin 3) R) :"
     },
     {
@@ -25372,7 +25372,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 192,
+      "line": 196,
       "declaration": "theorem charpoly_fin_three (M : Matrix (Fin 3) (Fin 3) R) :"
     },
     {
@@ -25380,7 +25380,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 201,
+      "line": 205,
       "declaration": "theorem trace_wedge2_wedge2 (M : Matrix (Fin 3) (Fin 3) R) :"
     },
     {
@@ -25388,7 +25388,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 208,
+      "line": 212,
       "declaration": "theorem det_wedge2 (M : Matrix (Fin 3) (Fin 3) R) : (wedge2 M).det = M.det ^ 2 := by"
     },
     {
@@ -25396,7 +25396,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 215,
+      "line": 219,
       "declaration": "theorem charpoly_wedge2 (M : Matrix (Fin 3) (Fin 3) R) :"
     },
     {
@@ -25404,7 +25404,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 229,
+      "line": 233,
       "declaration": "theorem not_isRoot_of_irreducible (A : Matrix (Fin 3) (Fin 3) F)"
     },
     {
@@ -25412,7 +25412,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 237,
+      "line": 241,
       "declaration": "theorem det_ne_zero_of_irreducible (A : Matrix (Fin 3) (Fin 3) F)"
     },
     {
@@ -25420,7 +25420,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 243,
+      "line": 247,
       "declaration": "theorem vecMul_wedgePairing_ne_zero (v : Fin 3 → F) (hv : v ≠ 0) :"
     },
     {
@@ -25428,7 +25428,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 254,
+      "line": 258,
       "declaration": "theorem irreducible_wedge2_of_field (M : Matrix (Fin 3) (Fin 3) F)"
     },
     {
@@ -25436,7 +25436,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 279,
+      "line": 283,
       "declaration": "theorem irreducible_wedge2 (M : Matrix (Fin 3) (Fin 3) ℚ)"
     },
     {
@@ -25444,7 +25444,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 287,
+      "line": 291,
       "declaration": "theorem eigenrow_wedge2 {K : Type*} [Field K] [Algebra ℚ K]"
     },
     {
