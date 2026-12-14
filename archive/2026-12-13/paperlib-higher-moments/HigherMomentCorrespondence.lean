@@ -33,13 +33,14 @@ theorem higherMoment3_wordChain (w : W) (a b e : Fin 3) :
   | nil =>
     unfold higherMoment3
     rw [wordChain_nil, edgeScore_zero]
-    rfl
+    simp [symLast2, Psc.Intertwiner3.n3]
   | append_singleton w x ih =>
     unfold higherMoment3 at *
     rw [wordChain_append, edgeScore_add, ih, symLast2_snoc]
     congr 1
-    rw [wordChain_cons, wordChain_nil, add_zero, edgeScore_edge,
-      population_countVec]
+    rw [wordChain_cons, wordChain_nil, add_zero, edgeScore_edge]
+    simp only [zero_add]
+    rw [population_countVec, ← sym2_count]
 
 theorem higherMoment3_pair (u v : W) (a b e : Fin 3) :
     higherMoment3 a b e (wordChain 0 u - wordChain 0 v) =
@@ -80,13 +81,14 @@ theorem higherMoment4_wordChain (w : W) (a b c e : Fin 3) :
   | nil =>
     unfold higherMoment4
     rw [wordChain_nil, edgeScore_zero]
-    rfl
+    simp [symLast3, Psc.Defect4.n4]
   | append_singleton w x ih =>
     unfold higherMoment4 at *
     rw [wordChain_append, edgeScore_add, ih, symLast3_snoc]
     congr 1
-    rw [wordChain_cons, wordChain_nil, add_zero, edgeScore_edge,
-      population_countVec]
+    rw [wordChain_cons, wordChain_nil, add_zero, edgeScore_edge]
+    simp only [zero_add]
+    rw [population_countVec, ← sym3_count]
 
 theorem higherMoment4_pair (u v : W) (a b c e : Fin 3) :
     higherMoment4 a b c e (wordChain 0 u - wordChain 0 v) =
@@ -127,13 +129,14 @@ theorem higherMoment5_wordChain (w : W) (a b c d e : Fin 3) :
   | nil =>
     unfold higherMoment5
     rw [wordChain_nil, edgeScore_zero]
-    rfl
+    simp [symLast4, Psc.Defect5.n5]
   | append_singleton w x ih =>
     unfold higherMoment5 at *
     rw [wordChain_append, edgeScore_add, ih, symLast4_snoc]
     congr 1
-    rw [wordChain_cons, wordChain_nil, add_zero, edgeScore_edge,
-      population_countVec]
+    rw [wordChain_cons, wordChain_nil, add_zero, edgeScore_edge]
+    simp only [zero_add]
+    rw [population_countVec, ← sym4_count]
 
 theorem higherMoment5_pair (u v : W) (a b c d e : Fin 3) :
     higherMoment5 a b c d e (wordChain 0 u - wordChain 0 v) =

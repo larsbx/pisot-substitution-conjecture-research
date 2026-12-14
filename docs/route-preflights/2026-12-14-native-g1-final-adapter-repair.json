@@ -3,7 +3,7 @@
   "base": "67d876192215b49a679d779de7902b9d5331c497",
   "disposition": "repair",
   "target": "Finish only the exact failures reached after PaperLib 4.36 compiled the repaired G1 small-cycle source and advanced into the final native adapter and moment predecessors.",
-  "decision": "Normalize the final G1 casts, close the finite intermediate cases, replace the reached degree-two through degree-five matrix simplifications with typed multiplication witnesses, and make the three reached wordChain base/singleton evaluations explicit.",
+  "decision": "Normalize the final G1 casts, close the finite intermediate cases, replace the reached degree-two through degree-five matrix simplifications with typed multiplication witnesses, and explicitly normalize the three reached wordChain empty/singleton evaluations through the existing symmetric-count correspondences.",
   "reuse": "Reuse the unchanged 37-name G1 receipt contract, all passed PaperLib word, small-cycle and geometry modules, all public SignedIntertwiner statements, and the existing higher-moment candidate and controls.",
   "missing_lemma": "No new mathematical lemma is required; the repairs consume the existing irreducible-characteristic-polynomial, signed-intertwiner, wordChain, edgeScore and symmetric-prefix identities.",
   "negative_controls": "Retain the exact failed runs and artifacts, preserve native and cross-source boundaries, reject stale Git blobs and proof objects, and continue refusing sorry, project axioms or altered upstream parcels.",
