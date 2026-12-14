@@ -36,7 +36,9 @@ HISTORICAL_CYCLICITY = "de96945a8f40ecf2d0b47f9dfbc1775e5e701324"
 MERGED_CYCLICITY = "a5e8f6577b58cc1ac9fbc051a39409491501b5e2"
 CONDITIONAL_CYCLICITY = "13df97e4710d0a35d646f1417bfb352502a534cf"
 PRIVATE_ENTRY_CYCLICITY = "880f5a47a139f565816efedc856a8628a6ad8973"
-FIXED_CYCLICITY = "03dba144aa6e62780636daa4ad8780b99bbc7840"
+BASE_CYCLICITY = "03dba144aa6e62780636daa4ad8780b99bbc7840"
+NORM_NUM_CYCLICITY = "03dba144aa6e62780636daa4ad8780b99bbc7840"
+FIXED_CYCLICITY = "efcf07c153d18dcd6e6e0f3dd31a09ffb443e3d7"
 PAPERLIB = "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e"
 ARCHIVE = "archive/2026-12-12/paperlib-native-g1"
 STATIONARY = "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean"
@@ -267,11 +269,11 @@ def dependency_pin_control(psc: Path) -> None:
          "merged Cyclicity source pin mismatch")
     need(git(psc, "rev-parse", f"{PRIVATE_ENTRY_BASE}:{CYCLICITY}") == PRIVATE_ENTRY_CYCLICITY,
          "private-entry Cyclicity source pin mismatch")
-    need(git(psc, "rev-parse", f"{BASE}:{CYCLICITY}") == FIXED_CYCLICITY,
+    need(git(psc, "rev-parse", f"{BASE}:{CYCLICITY}") == BASE_CYCLICITY,
          "accepted-main Cyclicity source pin mismatch")
     read_tracked(psc, CYCLICITY, FIXED_CYCLICITY)
     for stale in (HISTORICAL_CYCLICITY, MERGED_CYCLICITY, CONDITIONAL_CYCLICITY,
-                  PRIVATE_ENTRY_CYCLICITY):
+                  PRIVATE_ENTRY_CYCLICITY, NORM_NUM_CYCLICITY):
         try:
             read_tracked(psc, CYCLICITY, stale)
         except ValueError:

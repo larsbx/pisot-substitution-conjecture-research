@@ -69,3 +69,25 @@ that exact pin rather than waiving the dependent gate. No queued or cancelled
 pre-merge workflow is relabelled as acceptance: fresh same-head review, route
 evidence, the PaperLib 4.36 37-receipt replay, and all applicable dependent
 checks remain mandatory.
+
+### Second-pass normalization after exact-head run 49183206187
+
+[Exact-head run 49183206187](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49183206187)
+rebuilt the pinned PaperLib 4.36 source closure and passed the independent
+native-geometry job, but the cross-source job failed while freshly compiling
+`PscVerif.Cyclicity`. The first `norm_num` pass expanded the finite matrix
+expression and only then created nine closed conditional lookups, so `ring`
+still received non-polynomial goals. The intermediate and higher-moment
+source replays failed at the identical freshly compiled source boundary; none
+of those downstream endpoint receipts was reached. The failed head, job and
+artifact digests are retained in
+[`lean436-second-pass-normalization-static-controls.json`](lean436-second-pass-normalization-static-controls.json).
+
+The successor leaves every public definition, theorem statement and
+hypothesis unchanged. It adds a second numeral-normalization pass after matrix
+expansion, before `ring`, and binds the G1, intermediate and higher-moment
+replays to that exact source/helper chain. The accepted main tree remains a
+separate predecessor pin; the failed one-pass blob is an explicit negative
+control. This is still only a compatibility candidate. Acceptance requires a
+fresh same-head PaperLib 4.36 replay producing exactly 37 named standard-only
+receipts, together with all applicable source, route and dependent checks.

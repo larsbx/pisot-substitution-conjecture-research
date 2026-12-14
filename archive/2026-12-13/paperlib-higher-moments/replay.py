@@ -21,12 +21,12 @@ PREVIOUS = "archive/2026-12-13/paperlib-intermediate-correspondence/"
 HERE = "archive/2026-12-13/paperlib-higher-moments/"
 EXT = "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/"
 PINS = {
- G1 + "replay_lean.py": "c21a86e5c95c2f87f8269ca8d54fd4b66bdf8a29",
+ G1 + "replay_lean.py": "0372a382577abd94a4fb3077c6254c5b735fecbc",
  G1 + "PaperLibG1WordBinding.lean": "6e41ac559d0f486cc14d55f430c45b36fd192715",
  G1 + "PaperLibG1SmallCycle.lean": "8b9c68314e7f2a511d7dbed388b06483717c2e3d",
  STATION: "1fb9eb6f11cd76278c5b62bee7b73ba10fc2e276",
  PREVIOUS + "IntermediateCorrespondence.lean": "b3375618fba968a30604b21c9f2b3b00977fb87f",
- PREVIOUS + "replay.py": "9c8223aa2b30bdd5abfb425279da313f6fc8cfb8",
+ PREVIOUS + "replay.py": "07c4c959bd372437ddd9e2bdac7a522d8f811290",
 }
 FAILED_INTERMEDIATE_PIN = "ae5e2ad8cb26230672b2ec847e3e35652ef0c200"
 
