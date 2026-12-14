@@ -167,12 +167,15 @@ theorem prefixMoment_wordChain (a b : Fin 3) (z : Population) (w : W) :
     · subst c
       by_cases hab : a = b
       · subst b
-        simp [n2, step_def] <;> ring
-      · simp [n2, step_def, hab, Ne.symm hab] <;> ring
+        simp [n2, step_def]
+        ring
+      · simp [n2, step_def, hab]
+        ring
     · by_cases hb : c = b
       · subst c
-        simp [n2, step_def, ha, Ne.symm ha] <;> ring
-      · simp [n2, step_def, ha, hb, Ne.symm ha, Ne.symm hb] <;> ring
+        simp [n2, step_def, ha]
+        ring
+      · simp [n2, step_def, ha, hb]
 
 theorem prefixMoment_pairChain (a b : Fin 3) (z : Population) (u v : W)
     (h : Equiv1 u v) :

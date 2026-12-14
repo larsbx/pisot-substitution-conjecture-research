@@ -140,10 +140,18 @@ theorem q2full_mul_ssign (hbal : ∀ T ∈ S.C, Equiv1 T.1 T.2) :
       ((inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ (inc S.s).map (Nat.cast : ℕ → ℤ)) *
         Q2full P := by
   ext ⟨a, b⟩ j
-  change (∑ i : P.Rep, K2 i.1.1 i.1.2 a b * P.Ssign i j) =
-    ∑ c, ∑ d, (inc S.s a c : ℤ) * inc S.s b d * K2 j.1.1 j.1.2 c d
-  rw [k2_rep P hbal j a b]
-  exact Finset.sum_congr rfl fun i _ => mul_comm _ _
+  calc
+    (Q2full P * P.Ssign) (a, b) j =
+        ∑ i : P.Rep, K2 i.1.1 i.1.2 a b * P.Ssign i j := by
+      simp only [mul_apply, Q2full, of_apply]
+    _ = ∑ i : P.Rep, P.Ssign i j * K2 i.1.1 i.1.2 a b :=
+      Finset.sum_congr rfl fun i _ => mul_comm _ _
+    _ = ∑ c, ∑ d, (inc S.s a c : ℤ) * inc S.s b d * K2 j.1.1 j.1.2 c d :=
+      (k2_rep P hbal j a b).symm
+    _ = (((inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ
+          (inc S.s).map (Nat.cast : ℕ → ℤ)) * Q2full P) (a, b) j := by
+      simp only [mul_apply, Q2full, of_apply, kroneckerMap_apply, Matrix.map_apply,
+        Fintype.sum_prod_type]
 
 /-- For 2-binomially equivalent states, `M^{⊗3} K₃(T)` is the sum of the `K₃` of
 the raw ordered children of `T ∈ C` (`k3_subst` with `k3_children`). -/
@@ -175,11 +183,20 @@ theorem q3_mul_ssign (hbal : ∀ T ∈ S.C, Equiv2 T.1 T.2) :
         ((inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ (inc S.s).map (Nat.cast : ℕ → ℤ))) *
         Q3 P := by
   ext ⟨a, b, e⟩ j
-  change (∑ i : P.Rep, K3 i.1.1 i.1.2 a b e * P.Ssign i j) =
-    ∑ x, ∑ y, ∑ z, (inc S.s a x : ℤ) * inc S.s b y * inc S.s e z *
-      K3 j.1.1 j.1.2 x y z
-  rw [k3_rep P hbal j a b e]
-  exact Finset.sum_congr rfl fun i _ => mul_comm _ _
+  calc
+    (Q3 P * P.Ssign) (a, b, e) j =
+        ∑ i : P.Rep, K3 i.1.1 i.1.2 a b e * P.Ssign i j := by
+      simp only [mul_apply, Q3, of_apply]
+    _ = ∑ i : P.Rep, P.Ssign i j * K3 i.1.1 i.1.2 a b e :=
+      Finset.sum_congr rfl fun i _ => mul_comm _ _
+    _ = ∑ x, ∑ y, ∑ z, (inc S.s a x : ℤ) * inc S.s b y * inc S.s e z *
+        K3 j.1.1 j.1.2 x y z := (k3_rep P hbal j a b e).symm
+    _ = (((inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ
+          ((inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ
+            (inc S.s).map (Nat.cast : ℕ → ℤ))) * Q3 P) (a, b, e) j := by
+      simp only [mul_apply, Q3, of_apply, kroneckerMap_apply, Matrix.map_apply,
+        Fintype.sum_prod_type]
+      ring
 
 end General
 
@@ -207,13 +224,18 @@ states (no `Equiv2` hypothesis). -/
 theorem q2_mul_ssign (hbal : ∀ T ∈ S.C, Equiv1 T.1 T.2) :
     Q2 P * P.Ssign = wedge2 ((inc S.s).map (Nat.cast : ℕ → ℤ)) * Q2 P := by
   ext I j
-  have h := congrFun (wedge2_mulVec_kw_rep P hbal j) I
-  change (∑ k, wedge2 ((inc S.s).map (Nat.cast : ℕ → ℤ)) I k *
-      kw j.1.1 j.1.2 k) = ∑ i : P.Rep, P.Ssign i j * kw i.1.1 i.1.2 I at h
-  change (∑ i : P.Rep, kw i.1.1 i.1.2 I * P.Ssign i j) =
-    ∑ k, wedge2 ((inc S.s).map (Nat.cast : ℕ → ℤ)) I k * kw j.1.1 j.1.2 k
-  rw [h]
-  exact Finset.sum_congr rfl fun i _ => mul_comm _ _
+  calc
+    (Q2 P * P.Ssign) I j =
+        ∑ i : P.Rep, kw i.1.1 i.1.2 I * P.Ssign i j := by
+      simp only [mul_apply, Q2, of_apply]
+    _ = ∑ i : P.Rep, P.Ssign i j * kw i.1.1 i.1.2 I :=
+      Finset.sum_congr rfl fun i _ => mul_comm _ _
+    _ = (∑ i : P.Rep, P.Ssign i j • kw i.1.1 i.1.2) I := by
+      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    _ = (wedge2 ((inc S.s).map (Nat.cast : ℕ → ℤ)) *ᵥ kw j.1.1 j.1.2) I :=
+      congrFun (wedge2_mulVec_kw_rep P hbal j).symm I
+    _ = (wedge2 ((inc S.s).map (Nat.cast : ℕ → ℤ)) * Q2 P) I j := by
+      simp only [mul_apply, mulVec, dotProduct, Q2, of_apply]
 
 end Wedge
 
