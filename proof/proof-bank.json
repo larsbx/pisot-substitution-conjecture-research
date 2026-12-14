@@ -66452,7 +66452,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 158,
+      "line": 165,
       "declaration": "theorem k3_image_children (hbal : ∀ T ∈ S.C, Equiv2 T.1 T.2) {T : List α × List α}"
     },
     {
@@ -66460,7 +66460,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 168,
+      "line": 175,
       "declaration": "theorem k3_rep (hbal : ∀ T ∈ S.C, Equiv2 T.1 T.2) (j : P.Rep) (a b e : α) :"
     },
     {
@@ -66468,7 +66468,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 180,
+      "line": 187,
       "declaration": "theorem q3_mul_ssign (hbal : ∀ T ∈ S.C, Equiv2 T.1 T.2) :"
     },
     {
@@ -66476,7 +66476,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 211,
+      "line": 228,
       "declaration": "theorem wedge2_mulVec_kw_rep (hbal : ∀ T ∈ S.C, Equiv1 T.1 T.2) (j : P.Rep) :"
     },
     {
@@ -66484,7 +66484,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 224,
+      "line": 241,
       "declaration": "theorem q2_mul_ssign (hbal : ∀ T ∈ S.C, Equiv1 T.1 T.2) :"
     },
     {
@@ -66492,7 +66492,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 246,
+      "line": 269,
       "declaration": "theorem q3_col_mem_lie3 {S : ChildSystem (Fin 3)} (P : Normalisation S)"
     },
     {
@@ -66500,7 +66500,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 278,
+      "line": 301,
       "declaration": "theorem exA_balanced : ∀ T ∈ exA.C, Equiv1 T.1 T.2 := by"
     },
     {
@@ -66508,7 +66508,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 282,
+      "line": 305,
       "declaration": "theorem exA_red : ∀ T ∈ exA.C,"
     },
     {
@@ -66516,7 +66516,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 289,
+      "line": 312,
       "declaration": "theorem exANorm_rep (i : exANorm.Rep) : i = exARep :="
     },
     {
@@ -66524,7 +66524,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 293,
+      "line": 316,
       "declaration": "theorem exA_ssign (i j : exANorm.Rep) : exANorm.Ssign i j = 2 := by"
     },
     {
@@ -66532,7 +66532,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 299,
+      "line": 322,
       "declaration": "theorem exA_kw : kw exAPair.1 exAPair.2 = ![1, 0, 0] := by"
     },
     {
@@ -66540,7 +66540,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 303,
+      "line": 326,
       "declaration": "theorem exA_wedge :"
     },
     {
@@ -66548,7 +66548,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 328,
+      "line": 351,
       "declaration": "theorem wT_equiv2 : ∀ T ∈ wT.C, Equiv2 T.1 T.2 := by"
     },
     {
@@ -66556,7 +66556,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 331,
+      "line": 354,
       "declaration": "theorem wT_irreducible : IrreduciblePair wTPair.1 wTPair.2 := by decide"
     },
     {
@@ -66564,7 +66564,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 335,
+      "line": 358,
       "declaration": "theorem wTNorm_rep (i : wTNorm.Rep) : i = wTRep :="
     },
     {
@@ -66572,7 +66572,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 339,
+      "line": 362,
       "declaration": "theorem wT_ssign (i j : wTNorm.Rep) : wTNorm.Ssign i j = 1 := by"
     },
     {
@@ -66580,7 +66580,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 344,
+      "line": 367,
       "declaration": "theorem wT_k3_ne : K3 wTPair.1 wTPair.2 0 1 0 = 2 := by decide"
     },
     {
@@ -66588,7 +66588,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 347,
+      "line": 370,
       "declaration": "theorem wT_k3 (a b e : Fin 3) :"
     },
     {
@@ -66596,7 +66596,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 381,
+      "line": 404,
       "declaration": "theorem exB_equiv2 : ∀ T ∈ exB.C, Equiv2 T.1 T.2 := by"
     },
     {
@@ -66604,7 +66604,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 385,
+      "line": 408,
       "declaration": "theorem exB_reducible : ¬ IrreduciblePair exBPair.1 exBPair.2 := by decide"
     },
     {
@@ -66612,7 +66612,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 388,
+      "line": 411,
       "declaration": "theorem exB_not_red :"
     },
     {
@@ -66620,7 +66620,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 395,
+      "line": 418,
       "declaration": "theorem exBNorm_rep (i : exBNorm.Rep) : i = exBRep :="
     },
     {
@@ -66628,7 +66628,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 399,
+      "line": 422,
       "declaration": "theorem exB_ssign (i j : exBNorm.Rep) : exBNorm.Ssign i j = -1 := by"
     },
     {
@@ -66636,7 +66636,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 405,
+      "line": 428,
       "declaration": "theorem exB_k3_ne : K3 exBPair.1 exBPair.2 0 1 0 = 2 := by decide"
     },
     {
@@ -66644,7 +66644,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 408,
+      "line": 431,
       "declaration": "theorem exB_k3 (a b e : Fin 3) :"
     },
     {
@@ -72804,7 +72804,7 @@
     "proof/PscVerif/PscVerif/ShiftedRadixCycle.lean": "9e8d223b5589eb7a773fd9dd543f61f96ca1a4ab255b5d018f85cbd967b26034",
     "proof/PscVerif/PscVerif/Shuffle.lean": "fe99c7b71174cd665633b425c0f9d1e6f6893f541387e261fb5d945bba48614c",
     "proof/PscVerif/PscVerif/SignedCocycle.lean": "eccc753e1656cc949db13d50ff8d97883f084fe18ab32ef70226cded35237e7e",
-    "proof/PscVerif/PscVerif/SignedIntertwiner.lean": "b43397527d8bc553c9568cdb764735903cf5c5e91fabaf050be1e9b70e11872f",
+    "proof/PscVerif/PscVerif/SignedIntertwiner.lean": "26f170874cd3021e229da1392c914b1b670590521b38ace56c800455998b9be1",
     "proof/PscVerif/PscVerif/Spectral.lean": "f7a43295221c293c670593d4be8e916d87ce51f3241ec911456ef4a4ce0b39d3",
     "proof/PscVerif/PscVerif/StablePrefixWindow.lean": "f92a5899a583689f5bcab503b3e632641f7dc8a48492d573f4c87093c684f1ef",
     "proof/PscVerif/PscVerif/StrictCutCount.lean": "465d1ad883556eca80db059bde0564a425a6a62407cd307d728347bc558d62b1",
