@@ -34,7 +34,30 @@ def ints(xs: List[Int]) -> String:
     return out + "]"
 
 
-def emit(name: String, seeds: List[Packet], c: Certificate):
+def rationals(xs: List[Q]) -> String:
+    var out = String("[")
+    for i in range(len(xs)):
+        if i > 0:
+            out += ","
+        out += "\"" + q_string(xs[i]) + "\""
+    return out + "]"
+
+
+def emit(name: String, t: Tables, seeds: List[Packet], c: Certificate):
+    var words = String("[")
+    var lengths = String("[")
+    var seed_data = String("[")
+    for a in range(t.sigma.size):
+        if a > 0:
+            words += ","
+            lengths += ","
+        words += ints(t.sigma.images[a])
+        lengths += rationals(t.lengths[a])
+    for i in range(len(seeds)):
+        if i > 0:
+            seed_data += ","
+        seed_data += "[" + String(seeds[i].top) + "," + String(seeds[i].bottom) + "," + ints(seeds[i].delta) + "]"
+    print("FIELD|" + name + "|[" + rationals(t.f.modulus) + ",\"" + q_string(t.f.lo) + "\",\"" + q_string(t.f.hi) + "\"," + words + "]," + lengths + "]," + seed_data + "]]")
     print("CASE|" + name + "|" + ints([len(seeds),len(c.rows.states),c.depth,c.numerator,c.denominator]))
     for v in range(len(c.rows.states)):
         var s = c.rows.states[v].copy()
@@ -61,7 +84,7 @@ def main() raises:
         var seeds = swap_seeds(t)
         var c = produce(t,seeds)
         verify(t,seeds,c,20000,2000000)
-        emit(String(n),seeds,c)
+        emit(String(n),t,seeds,c)
         assert_true(len(c.rows.states)>0)
         var refused = False
         try:
@@ -79,7 +102,7 @@ def main() raises:
     var nonunit = Tables.checked(q_poly([-2,-2,-2,1]),Q.from_int(2),Q.from_int(3),[[1],[0,1,1,2],[0,0,1]], [q_poly([1]),q_poly([0,1]),q_poly([-1,-2,1])],40)
     var seeds = swap_seeds(nonunit)
     var c = produce(nonunit,seeds)
-    emit("nonunit",seeds,c)
+    emit("nonunit",nonunit,seeds,c)
     verify(nonunit,seeds,c,20000,2000000)
     var refused = False
     c.rows.adj[0].append(0)

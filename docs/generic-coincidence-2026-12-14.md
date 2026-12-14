@@ -55,8 +55,8 @@ identities under the named root equation, sound rational Horner signs under
 root membership, literal prefix displacement, exhaustive occurrence indexing,
 rank descent for arbitrary finite graph rows, and normalized block inequality.
 The actual emitted row ranks and selected literal ordinals are replayed in Lean
-using a sound finite checker after the independent geometry replay. The full
-polynomial/root/row geometry is not yet a serialized Lean reflection of the
+using a sound finite checker after the independent geometry replay. At the original rank-only head, the full
+polynomial/root/row geometry was not yet a serialized Lean reflection of the
 compiled Mojo implementation; geometry replay and formal semantics remain
 separate acceptance surfaces. No automatic construction of a minimal
 polynomial/eigenrow or proof of global finite carrier/spectral consequence is
@@ -94,3 +94,55 @@ preserve every row and avoid the elaborator limit. [Local receipts](../archive/2
 Thirteen named endpoints have standard-only local receipts; the combined
 fresh current-head replay, with the pinned Mojo toolchain and repository-wide
 checks, is still required before integration.
+
+## Serialized-field and literal-geometry reflection — follow-up candidate
+
+The original 13-receipt rank boundary is retained. The test driver now exports
+`FIELD|case|...` with the **actual** monic modulus, refined rational bracket,
+literal words, normalized lengths, and ordered seed packets. The independently
+written Python oracle checks these records against its fixed fixture inputs,
+endpoint signs and its independently refined bracket, as well as every existing
+CASE/ROW record. Six field-record mutation controls extend the original ten.
+
+Lean's `GenericExact` contains the same executable rational Horner bounds
+previously defined in `GenericSoundness`; the existing real-enclosure proof
+imports and proves those exact definitions. `GeometryChecks` is the
+degree- and alphabet-independent executable checker, using Lean's unbounded
+`Rat` and `Int`. `ReplayGeometry` parses the original log directly (no
+generated Lean expressions or trusted Python conversion). `ReflectedCertificate`
+proves soundness of that same executable checker, and `ReflectedRoot` proves
+root existence. These are separate from Mojo's canonical producer and its
+independent Python replay.
+
+* Polynomial reduction checks the unreduced identity p = q f + r before using
+  its remainder. The sign test refuses an unresolved enclosure; the soundness
+  theorem quantifies over **every** root inside the bracket.
+* Endpoint signs and continuity give an expanding root, even for a singleton
+  exact bracket. Positive length and literal expansion equations are recomputed.
+* Every original pair of child positions is tested. Literal Parikh child
+  coordinates and the evaluated displacement are regenerated. The checker
+  requires exactly one retained edge for a strict pair, no retained edge for
+  boundary-only or diagonal pairs, valid positions for every supplied edge,
+  and a positive integral-diagonal occurrence for the selected loss. It checks
+  parent mass and all-occurrence subdivision mass.
+* Every declared seed is contained in the supplied rows; rank evidence is
+  checked with the unchanged selected-rank consumer. Retained block mass is
+  recomputed as the row action with the original occurrence multiplicities.
+  Cross multiplication checks a strict rational factor 0 < q < 1.
+* The finite-input theorems use the checked context and declared seeds. They do
+  not prove arbitrary realized-carrier completeness, the Pisot property,
+  irreducibility, uniform complexity, or a semantics-preserving compilation
+  theorem for Mojo. The canonical Sturm count still checks isolation;
+  the Lean root theorem needs existence and works uniformly for all roots in
+  the exported interval rather than claiming uniqueness. The independent
+  oracle additionally checks the exact generated swap seed list and row order.
+
+Local calibration: prior complete Mojo CASE/ROW data, with field/seed metadata
+reconstructed independently from the fixed fixtures, passes the standalone
+Lean geometry consumer on 1,884 rows and nine mutations. Both the independently refined bracket and an independent reconstruction of
+the configured 40-step bracket pass. Sixteen Python regressions pass. This is **not** a fresh canonical FIELD export: local Mojo
+execution was blocked by a telemetry-related execution restriction. A generated
+constructor-term replay exceeded the local memory budget; the direct reader
+replaces it without dropping any rows. Fresh exact-head hosted producer replay,
+both Lean jobs' full named receipts and all repository/prospective-merge gates
+remain mandatory. No proof or claim promotion by this follow-up alone.

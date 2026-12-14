@@ -137,17 +137,28 @@ def fixture(name):
 
 def replay(log):
     expected={name:fixture(name) for name in ['2','3','4','5','10','nonunit']}
-    actual={name:[] for name in expected}; summaries={}
+    actual={name:[] for name in expected}; summaries={}; fields={}
     for line in log.splitlines():
         if line.startswith('ROW|'):
             _,name,body=line.split('|',2)
             if name not in actual:raise Refusal('unknown case')
             actual[name].append(json.loads(body))
+        elif line.startswith('FIELD|'):
+            _,name,body=line.split('|',2)
+            if name not in expected or name in fields:raise Refusal('unknown or duplicate field')
+            fields[name]=json.loads(body)
         elif line.startswith('CASE|'):
             _,name,body=line.split('|',2)
             if name not in actual or name in summaries:raise Refusal('duplicate case')
             summaries[name]=json.loads(body)
     for name,(o,seeds) in expected.items():
+        if name not in fields:raise Refusal(f'missing field {name}')
+        mod,lo,hi,words,lengths,ss=fields[name]
+        lo,hi=F(lo),F(hi)
+        def ev(x):return sum(a*x**i for i,a in enumerate(o.mod))
+        if tuple(map(F,mod))!=o.mod or words!=o.words or tuple(o.reduce(p) for p in lengths)!=o.lengths or not 1<lo<=hi or ev(lo)*ev(hi)>0 or hi<o.lo or o.hi<lo:
+            raise Refusal(f'field mismatch {name}')
+        if ss!=[[a,b,list(d)] for a,b,d in seeds]:raise Refusal(f'seed mismatch {name}')
         summary,rows=o.certificate(seeds)
         if summaries.get(name)!=summary or actual[name]!=rows:raise Refusal(f'row/summary mismatch {name}')
         print('EXACT REPLAY',name,*summary)

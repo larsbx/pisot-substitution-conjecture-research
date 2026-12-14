@@ -33,3 +33,33 @@ CASE|5|[60,160,6,31,32]
 CASE|10|[270,1470,11,1023,1024]
 CASE|nonunit|[18,144,6,31,32]
 Earlier replay failures kept distinct: initial Mathlib import/addition/rank, redundant field_simp/ring linter, generated monolithic array recursion limit and missing Inhabited. Split input arrays into separately defined 32-row chunks; no proof-policy weakening.
+
+Follow-up standalone executable checker, same definitions imported by the
+proposed ReflectedCertificate mathematical proofs. Local calibration uses
+previous actual Mojo CASE/ROW data and independently reconstructed FIELD
+metadata; not a new canonical Mojo FIELD export.
+LEAN GEOMETRY 2 6
+LEAN GEOMETRY 3 28
+LEAN GEOMETRY 4 76
+LEAN GEOMETRY 5 160
+LEAN GEOMETRY 10 1470
+LEAN GEOMETRY nonunit 144
+LEAN GEOMETRY REFUSALS 9
+Independent Python regressions: 16 passed.
+
+After factoring the exact interval definitions into GenericExact, all eight
+original GenericSoundness receipts again compiled warning-as-error with only
+the standard axiom set. First integrated reflection elaboration accepted
+fieldOK_root with standard-only axioms but failed on Lean Bool/Option/list
+proof API mismatches and the old sumP simplification. The candidate keeps
+all claims and checks and repairs the proofs; clean replay remains required.
+
+The direct-reader executable calibration also replays the independently
+reconstructed 40-step bracket and normalized length records. Independent
+exact replay and Lean both accept all six cases; Lean rejects nine mutations.
+Second strict full proof elaboration accepted the polynomial identity,
+signs, scaling, mass, offsets, subdivision, weighted block, seeds and rank
+endpoints with standard-only axioms; the overall build failed on one unused
+simp argument and one reflexive equality after cases rewrote atPair.
+Both are repaired without changing statements. Clean exact-source replay
+is still required; the failed receipt is not acceptance evidence.

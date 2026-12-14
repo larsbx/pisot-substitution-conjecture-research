@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Basic.Real.Basic
 import CoreRank
+import GenericExact
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
@@ -28,13 +29,6 @@ def horner (x : ℝ) : List ℚ → ℝ
 
 /-- Rational Horner interval, using sign-aware endpoint products (the same
 four-product envelope as the shared exact interval kernel). -/
-def bounds (lo hi : ℚ) : List ℚ → ℚ × ℚ
-  | [] => (0,0)
-  | a::p =>
-    let (l,u) := bounds lo hi p
-    (a + min (min (lo*l) (lo*u)) (min (hi*l) (hi*u)),
-     a + max (max (lo*l) (lo*u)) (max (hi*l) (hi*u)))
-
 private theorem product_bounds (l u lo hi x y : ℝ)
     (hl : l ≤ y) (hu : y ≤ u) (hx : lo ≤ x) (hy : x ≤ hi) :
     min (min (lo*l) (lo*u)) (min (hi*l) (hi*u)) ≤ x*y ∧
@@ -70,12 +64,6 @@ theorem bounds_sound (lo hi : ℚ) (x : ℝ) (hl : (lo:ℝ) ≤ x) (hh : x ≤ (
     simp only [bounds, horner]
     push_cast
     exact ⟨add_le_add (le_refl (a:ℝ)) h.1, add_le_add (le_refl (a:ℝ)) h.2⟩
-
-def sign (lo hi : ℚ) (p : List ℚ) : Option Int :=
-  if 0 < (bounds lo hi p).1 then some 1
-  else if (bounds lo hi p).2 < 0 then some (-1)
-  else if (bounds lo hi p).1 = 0 ∧ (bounds lo hi p).2 = 0 then some 0
-  else none
 
 theorem sign_sound (lo hi : ℚ) (x : ℝ) (hl : (lo:ℝ) ≤ x) (hh : x ≤ (hi:ℝ))
     (p : List ℚ) (v : Int) (h : sign lo hi p = some v) :

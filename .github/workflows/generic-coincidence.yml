@@ -81,13 +81,21 @@ jobs:
             set -euo pipefail
             export LEAN_PATH="$2:$LEAN_PATH"
             lean --root="$1" -j1 -DautoImplicit=false -DwarningAsError=true -o "$2/CoreRank.olean" "$1/CoreRank.lean" | tee "$2/CoreRank.log"
-            lean --root="$1" -j1 -DautoImplicit=false -DwarningAsError=true "$1/GenericSoundness.lean" | tee "$2/GenericSoundness.log"
+            lean --root="$1" -j1 -DautoImplicit=false -DwarningAsError=true -o "$2/GenericExact.olean" "$1/GenericExact.lean"
+            lean --root="$1" -j1 -DautoImplicit=false -DwarningAsError=true -o "$2/GeometryChecks.olean" "$1/GeometryChecks.lean"
+            lean --root="$1" -j1 -DautoImplicit=false -DwarningAsError=true -o "$2/GenericSoundness.olean" "$1/GenericSoundness.lean" | tee "$2/GenericSoundness.log"
+            lean --root="$1" -j1 -DautoImplicit=false -DwarningAsError=true -o "$2/ReflectedCertificate.olean" "$1/ReflectedCertificate.lean" | tee "$2/ReflectedCertificate.log"
+            lean --root="$1" -j1 -DautoImplicit=false -DwarningAsError=true "$1/ReflectedRoot.lean" | tee "$2/ReflectedRoot.log"
             lean -j1 -DautoImplicit=false -DwarningAsError=true --run "$2/ReplayRanks.lean" | tee "$2/ReplayRanks.log"
-          ' _ "$a" "$o"
-          python3 "$a/check_receipts.py" "$o/CoreRank.log" "$o/GenericSoundness.log"
+            lean -j1 -DautoImplicit=false -DwarningAsError=true --run "$1/ReplayGeometry.lean" "$3" | tee "$2/ReplayGeometry.log"
+          ' _ "$a" "$o" "$RUNNER_TEMP/generic-data/generic-mojo.log"
+          python3 "$a/check_receipts.py" "$o/CoreRank.log" "$o/GenericSoundness.log" "$o/ReflectedCertificate.log" "$o/ReflectedRoot.log"
           test "$(grep -c "^LEAN RANK [0-9a-z]" "$o/ReplayRanks.log")" = 6
           grep -x "LEAN RANK 10 1470" "$o/ReplayRanks.log"
           grep -x "LEAN RANK REFUSALS 3" "$o/ReplayRanks.log"
+          test "$(grep -c "^LEAN GEOMETRY [0-9a-z]" "$o/ReplayGeometry.log")" = 6
+          grep -x "LEAN GEOMETRY 10 1470" "$o/ReplayGeometry.log"
+          grep -x "LEAN GEOMETRY REFUSALS 9" "$o/ReplayGeometry.log"
           git rev-parse HEAD HEAD^{tree} | cmp - "$RUNNER_TEMP/generic-revision.txt"
       - uses: actions/upload-artifact@v4
         if: always()
