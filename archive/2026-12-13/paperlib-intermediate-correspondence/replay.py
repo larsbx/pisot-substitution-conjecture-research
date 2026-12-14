@@ -14,16 +14,16 @@ import sys
 # Actual main inspected for the native G1 compatibility repair.  Every
 # transitive native dependency remains bound to this accepted tree except the
 # one repaired Cyclicity source, which is named and pinned separately below.
-BASE = "8166b10e3991ffb10d02771dc6ae1518e61af01f"
+BASE = "fd23f3c080c213cc4358dc2c8ba23f2926cde177"
 CYCLICITY = "proof/PscVerif/PscVerif/Cyclicity.lean"
-BASE_CYCLICITY = "880f5a47a139f565816efedc856a8628a6ad8973"
+BASE_CYCLICITY = "03dba144aa6e62780636daa4ad8780b99bbc7840"
 FIXED_CYCLICITY = "03dba144aa6e62780636daa4ad8780b99bbc7840"
 PAPERLIB = "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e"
 G1 = "archive/2026-12-12/paperlib-native-g1/"
 STATION = "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean"
 HERE = "archive/2026-12-13/paperlib-intermediate-correspondence/"
 EXT = "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/"
-OLD_GATE = "802b54ad96a534b87243c7d86da2a274c73574e8"
+OLD_GATE = "c21a86e5c95c2f87f8269ca8d54fd4b66bdf8a29"
 WORD_PIN = "6e41ac559d0f486cc14d55f430c45b36fd192715"
 STATION_PIN = "1fb9eb6f11cd76278c5b62bee7b73ba10fc2e276"
 UPSTREAM = {

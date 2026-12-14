@@ -13,7 +13,7 @@ import re
 import runpy
 import subprocess
 
-BASE = "542b17100d31e9621eb3c322afe89a0bf5b71b5c"
+BASE = "fd23f3c080c213cc4358dc2c8ba23f2926cde177"
 PAPERLIB = "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e"
 G1 = "archive/2026-12-12/paperlib-native-g1/"
 STATION = "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean"
@@ -21,13 +21,14 @@ PREVIOUS = "archive/2026-12-13/paperlib-intermediate-correspondence/"
 HERE = "archive/2026-12-13/paperlib-higher-moments/"
 EXT = "PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution/PureDiscreteSpectrum/"
 PINS = {
- G1 + "replay_lean.py": "802b54ad96a534b87243c7d86da2a274c73574e8",
+ G1 + "replay_lean.py": "c21a86e5c95c2f87f8269ca8d54fd4b66bdf8a29",
  G1 + "PaperLibG1WordBinding.lean": "6e41ac559d0f486cc14d55f430c45b36fd192715",
  G1 + "PaperLibG1SmallCycle.lean": "8b9c68314e7f2a511d7dbed388b06483717c2e3d",
  STATION: "1fb9eb6f11cd76278c5b62bee7b73ba10fc2e276",
  PREVIOUS + "IntermediateCorrespondence.lean": "b3375618fba968a30604b21c9f2b3b00977fb87f",
- PREVIOUS + "replay.py": "ae5e2ad8cb26230672b2ec847e3e35652ef0c200",
+ PREVIOUS + "replay.py": "9c8223aa2b30bdd5abfb425279da313f6fc8cfb8",
 }
+FAILED_INTERMEDIATE_PIN = "ae5e2ad8cb26230672b2ec847e3e35652ef0c200"
 
 # Fixed expected names, independent of #print commands in candidate sources.
 def named(namespace, names):
@@ -150,6 +151,8 @@ def main():
          "tracked binary objects refused")
     for path, pin in PINS.items():
         tracked(psc, path, pin)
+    need(git(psc, "rev-parse", "HEAD:" + PREVIOUS + "replay.py") != FAILED_INTERMEDIATE_PIN,
+         "known truncated intermediate helper pin accepted")
     helper = runpy.run_path(str(psc / G1 / "replay_lean.py"))
     predecessor = runpy.run_path(str(psc / PREVIOUS / "replay.py"))
     upstream = {**helper["PINS"], **predecessor["UPSTREAM"]}

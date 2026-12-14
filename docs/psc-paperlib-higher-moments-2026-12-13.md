@@ -199,3 +199,16 @@ This is an integration risk, not a #731 Lean failure receipt. The original
 #731 run 49109772137 was queued at inspection. Preserve all actual attempt
 histories and require a fresh native and cross-source replay; do not
 substitute a patched extraction or rely on either prior final theorem.
+
+## Post-merge source-pin correction
+
+After #730 was externally merged from `62f8e3bb`, exact review established
+that the intermediate replay's actual blob was
+`ae5e2ad8bccc744c929207d1450a58ddc76a9705`; the merged higher-moment gate
+instead stored a different full digest sharing only the prefix. That gate
+therefore refused source binding before Lean compilation and produced no 67
+endpoint receipt set. Rebind both G1 helper layers to the new exact-current-
+main verification candidate, retain the malformed digest as a refusal
+control, and rerun against main
+`fd23f3c080c213cc4358dc2c8ba23f2926cde177`. The five higher-moment theorem
+sources, receipt inventory, and mathematical scope are unchanged.

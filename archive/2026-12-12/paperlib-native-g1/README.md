@@ -54,3 +54,18 @@ helper pin is refreshed to the actual reconciled candidate blob
 keeps both #731's entries and all historical failed G1 receipts.  Fresh review,
 route preflight, the actual Lean 4.36 37-receipt replay and every applicable
 exact-head job remain mandatory before acceptance or issue-status changes.
+
+### Post-merge verification after #730 and #719
+
+#730 was externally merged as `976033c8` from head `62f8e3bb` while its
+applicable exact-head jobs were still queued. Main then advanced through #719
+to `fd23f3c080c213cc4358dc2c8ba23f2926cde177`. Bind every reached native
+predecessor to this exact accepted tree, including the accepted Cyclicity blob
+`03dba144aa6e62780636daa4ad8780b99bbc7840`; retain the pre-repair
+`8166b10e` tree separately as the private-entry failure control. The adjacent
+higher-moment replay also retained a malformed full intermediate-helper hash
+despite matching its prefix, so it could not reach its source build. Correct
+that exact pin rather than waiving the dependent gate. No queued or cancelled
+pre-merge workflow is relabelled as acceptance: fresh same-head review, route
+evidence, the PaperLib 4.36 37-receipt replay, and all applicable dependent
+checks remain mandatory.

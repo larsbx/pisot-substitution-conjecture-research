@@ -26,11 +26,11 @@ import sys
 # current candidate rewrites kernel-proved whole-table equalities instead.
 HISTORICAL_BASE = "ce761cb9b32f8fd6905454a1efb5386447e1e75e"
 MERGED_BASE = "17a355f2ecebfda199a3eb16ef2b087bab74bec9"
-# Actual main inspected immediately before this compatibility repair. Imported
-# native predecessors are bound to the accepted tree after #731 (including
-# concurrent #718, #720, #729, #728 and #715 changes); only Cyclicity is
-# replaced below.
-BASE = "8166b10e3991ffb10d02771dc6ae1518e61af01f"
+PRIVATE_ENTRY_BASE = "8166b10e3991ffb10d02771dc6ae1518e61af01f"
+# Actual main inspected after the external #730 and #719 merges. Every reached
+# native predecessor, including the accepted Cyclicity repair, is bound to this
+# tree; the older failed Cyclicity variants remain separately pinned controls.
+BASE = "fd23f3c080c213cc4358dc2c8ba23f2926cde177"
 CYCLICITY = "proof/PscVerif/PscVerif/Cyclicity.lean"
 HISTORICAL_CYCLICITY = "de96945a8f40ecf2d0b47f9dfbc1775e5e701324"
 MERGED_CYCLICITY = "a5e8f6577b58cc1ac9fbc051a39409491501b5e2"
@@ -265,7 +265,9 @@ def dependency_pin_control(psc: Path) -> None:
          "historical Cyclicity source pin changed")
     need(git(psc, "rev-parse", f"{MERGED_BASE}:{CYCLICITY}") == MERGED_CYCLICITY,
          "merged Cyclicity source pin mismatch")
-    need(git(psc, "rev-parse", f"{BASE}:{CYCLICITY}") == PRIVATE_ENTRY_CYCLICITY,
+    need(git(psc, "rev-parse", f"{PRIVATE_ENTRY_BASE}:{CYCLICITY}") == PRIVATE_ENTRY_CYCLICITY,
+         "private-entry Cyclicity source pin mismatch")
+    need(git(psc, "rev-parse", f"{BASE}:{CYCLICITY}") == FIXED_CYCLICITY,
          "accepted-main Cyclicity source pin mismatch")
     read_tracked(psc, CYCLICITY, FIXED_CYCLICITY)
     for stale in (HISTORICAL_CYCLICITY, MERGED_CYCLICITY, CONDITIONAL_CYCLICITY,
