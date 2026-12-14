@@ -169,8 +169,9 @@ theorem prefixMoment_wordChain (a b : Fin 3) (z : Population) (w : W) :
         simp [step_def]
       · simp [step_def, hc, Ne.symm hc]
     simp only [n2, List.count_cons, Pi.add_apply, hs]
-    by_cases ha : c = a <;> by_cases hb : c = b <;> by_cases hab : a = b <;>
-      simp [ha, hb, hab] <;> push_cast <;> ring
+    by_cases ha : c = a <;> by_cases hb : c = b <;>
+      by_cases hab : a = b <;> by_cases hba : b = a <;>
+      simp [ha, hb, hab, hba] <;> push_cast <;> ring
 
 theorem prefixMoment_pairChain (a b : Fin 3) (z : Population) (u v : W)
     (h : Equiv1 u v) :
@@ -279,7 +280,6 @@ theorem zero_defect_nonzero_chain_control :
     simp only [pairChain, Pi.sub_apply, AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply,
       wordChain_coeff_indicator, Pi.zero_apply] at he
     simp [ht, hb] at he
-    norm_num at he
 
 theorem unbalanced_control : boundary (pairChain 0 ([0] : W) [1]) ≠ 0 := by
   intro h
