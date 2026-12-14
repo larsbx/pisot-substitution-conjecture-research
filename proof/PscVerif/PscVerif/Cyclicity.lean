@@ -182,9 +182,9 @@ theorem wedge2_transpose_mul_mul (M : Matrix (Fin 3) (Fin 3) R) :
       Matrix.det_fin_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
       Fin.isValue, Fin.reduceEq, ↓reduceIte]
   all_goals
-    first
+    solve
     | ring
-    | simp <;> ring
+    | (simp only [Fin.reduceEq, ↓reduceIte] <;> ring)
 
 /-- `Λ²` commutes with ring homomorphisms. -/
 theorem wedge2_map {R' : Type*} [CommRing R'] (f : R →+* R') (M : Matrix (Fin 3) (Fin 3) R) :

@@ -158,3 +158,16 @@ fails, run `simp` followed by `ring`, which targets the Lean 4.36 residual
 conditional form. The branch choice changes no declaration, hypothesis or
 mathematical endpoint. The complete same-head PaperLib 4.36 37-receipt replay
 remains the acceptance boundary.
+
+### Goal-closing dual-normal-form successor
+
+Exact head `efffdbc019b20400b5367384de2abbac8f2ecfa4` preserved the two
+observed normal forms, but PaperLib 4.36 runs 49294036653 / job
+151668591767 and 49294036762 / job 151668592545 showed that `first` did
+not enforce closure after the initial `ring` diagnostic: all nine finite cases
+still contained closed `Fin 3` conditionals. Artifacts 16755973979 and
+16754661670 retain those logs with zip SHA-256 digests recorded in the static
+controls. The successor uses `solve`: native `ring` is accepted only if it
+closes the case; otherwise an explicit `Fin.reduceEq` / `reduceIte`
+simplification precedes the same ring proof. Public declarations, hypotheses
+and the 37-receipt standard-only acceptance boundary are unchanged.

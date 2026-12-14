@@ -17,7 +17,7 @@ import sys
 BASE = "fd23f3c080c213cc4358dc2c8ba23f2926cde177"
 CYCLICITY = "proof/PscVerif/PscVerif/Cyclicity.lean"
 BASE_CYCLICITY = "03dba144aa6e62780636daa4ad8780b99bbc7840"
-FIXED_CYCLICITY = "b7658535c1ee20f2eeed386c652b3af7fd10acf9"
+FIXED_CYCLICITY = "eda23393dd0273c7248d00432eae3e7761d1dd48"
 PAPERLIB = "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e"
 G1 = "archive/2026-12-12/paperlib-native-g1/"
 STATION = "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean"

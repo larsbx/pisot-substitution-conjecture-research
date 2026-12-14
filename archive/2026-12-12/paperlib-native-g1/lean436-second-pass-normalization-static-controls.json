@@ -76,7 +76,7 @@
       "job": 151596602114,
       "artifact": 16746994499,
       "artifact_zip_sha256": "055f108087a52db42c096d26b283f31d87c9cf114ab7897fd219f7e51d368059",
-      "surface": "Barge–Diamond native source bridge, Lean 4.34"
+      "surface": "Barge\u2013Diamond native source bridge, Lean 4.34"
     }
   ],
   "candidate_parenthesized_guarded_simp_cyclicity_blob": "871e40a52632cf6a9fd4185de86cd5534504e513",
@@ -93,5 +93,20 @@
   "candidate_ring_first_fallback_cyclicity_blob": "b7658535c1ee20f2eeed386c652b3af7fd10acf9",
   "candidate_ring_first_fallback_cyclicity_sha256": "4d12ec346813516aebffacd231e397879edba86cd4029e4dcab55085a2ca7106",
   "latest_cross_source_failure": "Lean 4.36 ran ring after the parenthesized optional simplifier, but the simplifier still left nine closed if-then-else lookups; ring correctly refused those non-polynomial expressions.",
-  "ring_first_fallback_repair": "For each finite case, try ring first (the Lean 4.34 polynomial normal form); only if it fails, run simp followed by ring (the Lean 4.36 residual-conditional form)."
+  "ring_first_fallback_repair": "For each finite case, try ring first (the Lean 4.34 polynomial normal form); only if it fails, run simp followed by ring (the Lean 4.36 residual-conditional form).",
+  "failed_ring_first_fallback_head": "efffdbc019b20400b5367384de2abbac8f2ecfa4",
+  "failed_ring_first_fallback_g1_run": 49294036653,
+  "failed_ring_first_fallback_g1_job": 151668591767,
+  "failed_ring_first_fallback_g1_artifact": 16755973979,
+  "failed_ring_first_fallback_g1_artifact_zip_sha256": "c22215eb34602fbeff2757c7253f0f09fc481abadab893fa85fcd9800c262900",
+  "failed_ring_first_fallback_intermediate_run": 49294036762,
+  "failed_ring_first_fallback_intermediate_job": 151668592545,
+  "failed_ring_first_fallback_intermediate_artifact": 16754661670,
+  "failed_ring_first_fallback_intermediate_artifact_zip_sha256": "e3ec061af6e864075da67674c38c4f860bcb8ff40fa33f292c9151dbadc506ab",
+  "failed_ring_first_fallback_cyclicity_blob": "b7658535c1ee20f2eeed386c652b3af7fd10acf9",
+  "failed_ring_first_fallback_cyclicity_sha256": "4d12ec346813516aebffacd231e397879edba86cd4029e4dcab55085a2ca7106",
+  "candidate_solve_fallback_cyclicity_blob": "eda23393dd0273c7248d00432eae3e7761d1dd48",
+  "candidate_solve_fallback_cyclicity_sha256": "ea6002cd684a5d6bd5ccc84b1aceb2d4e43800bddef902372696c15cc6afb0ec",
+  "latest_ring_first_failure": "Lean 4.36 ring emitted failure diagnostics and left nine residual conditional goals; first did not establish the required goal-closing fallback.",
+  "solve_fallback_repair": "Use solve rather than first so the native ring branch is accepted only when it closes the finite case; otherwise simplify Fin.reduceEq and reduceIte explicitly before ring."
 }
