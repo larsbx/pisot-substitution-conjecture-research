@@ -129,3 +129,15 @@ which contains the reviewed guarded post-expansion-simplifier candidate and all 
 quantitative sources. This refresh does not waive the failed G1 proof or alter
 the C4 endpoints; it forces the full 85-module, 102-receipt replay to compile
 the current Cyclicity source rather than the historical blob.
+
+
+### Parenthesized-guard source base
+
+Exact-head runs 49273225385, 49273225551, 49273225391 and 49273225500
+showed that the unparenthesized guarded tactic could leave the expanded
+polynomial goals unsolved under both Lean 4.34 and PaperLib's Lean 4.36.
+Those unsuccessful receipts and artifact digests remain recorded. The
+successor pins source base `ae640c51eb70211cfb12e721e289b10c2c611c47`, where only simplification is guarded
+and `ring` is applied unconditionally. The quantitative theorem, its explicit
+`SwapBound` premise, the 85-module source closure and the 102-receipt
+acceptance boundary are unchanged.

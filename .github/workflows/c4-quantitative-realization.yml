@@ -33,7 +33,7 @@ permissions:
 
 env:
   # Exact source-plan base regenerated after the native G1 Cyclicity repair.
-  BASE: 09b48c030969844fdd83c1ed45f6ce87ad8e55d8
+  BASE: ae640c51eb70211cfb12e721e289b10c2c611c47
   EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
   ARCHIVE: archive/2026-12-12/c4-quantitative-realization
   PYTHONDONTWRITEBYTECODE: '1'
