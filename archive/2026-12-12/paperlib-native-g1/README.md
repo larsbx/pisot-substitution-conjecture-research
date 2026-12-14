@@ -107,3 +107,18 @@ one-token tactic-family change with no mathematical interface change. The G1,
 intermediate and higher-moment helper chain is repinned to those exact bytes.
 It remains unaccepted until the full PaperLib 4.36 replay reaches and audits all
 37 named standard-only endpoints on one reviewed exact head.
+
+### Guarded simplification after native run 49261718634
+
+The first applicable exact-head native build exposed a distinct toolchain
+boundary before the PaperLib job ran. Under Lean 4.34 with strict tactic
+checking, the unguarded post-expansion `simp` is an error on cases where the
+first normalization already left nothing for it to simplify (`simp made no
+progress`). Preserve [run 49261718634](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49261718634),
+job 151557114060 and its artifact digest as a failed native receipt.
+
+The scoped successor uses `try simp`: Lean 4.36 can simplify the residual
+closed conditionals, while Lean 4.34 accepts the already-normalized cases.
+`ring` remains the final polynomial proof. No public declaration or hypothesis
+changes. Both the strict native source build and the complete PaperLib 4.36
+37-receipt replay remain mandatory on the same reviewed exact head.

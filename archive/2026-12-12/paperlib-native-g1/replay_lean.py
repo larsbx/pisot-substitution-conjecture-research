@@ -39,7 +39,8 @@ PRIVATE_ENTRY_CYCLICITY = "880f5a47a139f565816efedc856a8628a6ad8973"
 BASE_CYCLICITY = "03dba144aa6e62780636daa4ad8780b99bbc7840"
 NORM_NUM_CYCLICITY = "03dba144aa6e62780636daa4ad8780b99bbc7840"
 TWO_PASS_NORM_NUM_CYCLICITY = "efcf07c153d18dcd6e6e0f3dd31a09ffb443e3d7"
-FIXED_CYCLICITY = "256cdf92057381ca33da93c18ebcd9290faf4248"
+POST_EXPANSION_SIMP_CYCLICITY = "256cdf92057381ca33da93c18ebcd9290faf4248"
+FIXED_CYCLICITY = "b18ecd64e3b5b396a055166253d82eeb605ee774"
 PAPERLIB = "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e"
 ARCHIVE = "archive/2026-12-12/paperlib-native-g1"
 STATIONARY = "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean"
@@ -274,7 +275,7 @@ def dependency_pin_control(psc: Path) -> None:
          "accepted-main Cyclicity source pin mismatch")
     read_tracked(psc, CYCLICITY, FIXED_CYCLICITY)
     for stale in (HISTORICAL_CYCLICITY, MERGED_CYCLICITY, CONDITIONAL_CYCLICITY,
-                  PRIVATE_ENTRY_CYCLICITY, NORM_NUM_CYCLICITY, TWO_PASS_NORM_NUM_CYCLICITY):
+                  PRIVATE_ENTRY_CYCLICITY, NORM_NUM_CYCLICITY, TWO_PASS_NORM_NUM_CYCLICITY, POST_EXPANSION_SIMP_CYCLICITY):
         try:
             read_tracked(psc, CYCLICITY, stale)
         except ValueError:
