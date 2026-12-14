@@ -76,7 +76,7 @@ theorem closed_iff_equiv1 (u v : W) : boundary (pairChain 0 u v) = 0 ↔ Equiv1 
       simpa only [sub_add_cancel] using congrArg (fun p : Laurent => p + monomial 0) he
     by_contra hne
     have hc := congrArg (fun p : Laurent => p.coeff (population u)) hm
-    simp [monomial_def, hne, Ne.symm hne] at hc
+    simp [monomial_def, hne] at hc
   · intro h
     rw [h, sub_self]
 
@@ -114,8 +114,8 @@ theorem pairChain_append (z : Population) (u v x y : W) (h : Equiv1 u v) :
     pairChain z (u ++ x) (v ++ y) =
       pairChain z u v + pairChain (z + parikhZ u) x y := by
   have he := (population_eq_iff_equiv1 u v).2 h
-  simp only [pairChain, wordChain_append]
-  rw [← he, population_parikhZ]
+  unfold pairChain
+  rw [wordChain_append, wordChain_append, ← he, population_parikhZ]
   abel
 
 /-- Translation remembers the actual ordered child prefix, even if two children
@@ -129,7 +129,7 @@ theorem orderedChainSum_eq (z : Population) (ts : List (W × W))
     orderedChainSum z ts =
       pairChain z (ts.map Prod.fst).flatten (ts.map Prod.snd).flatten := by
   induction ts generalizing z with
-  | nil => simp [orderedChainSum, pairChain, wordChain_nil]
+  | nil => simp [orderedChainSum, pairChain]
   | cons T ts ih =>
     have ht := h T (by simp)
     have hs : ∀ U ∈ ts, Equiv1 U.1 U.2 := fun U hU => h U (by simp [hU])
@@ -156,7 +156,10 @@ theorem prefixMoment_wordChain (a b : Fin 3) (z : Population) (w : W) :
     prefixMoment a b (wordChain z w) =
       (n2 w a b : ℝ) + (z a : ℝ) * (w.count b : ℝ) := by
   induction w generalizing z with
-  | nil => simp [prefixMoment, wordChain_nil, n2]
+  | nil =>
+      unfold prefixMoment
+      rw [wordChain_nil, edgeScore_zero]
+      simp [n2]
   | cons c w ih =>
     unfold prefixMoment at *
     rw [wordChain_cons, edgeScore_add, edgeScore_edge, ih]
@@ -166,8 +169,8 @@ theorem prefixMoment_wordChain (a b : Fin 3) (z : Population) (w : W) :
         simp [step_def]
       · simp [step_def, hc, Ne.symm hc]
     simp only [n2, List.count_cons, Pi.add_apply, hs]
-    by_cases ha : c = a <;> by_cases hb : c = b <;>
-      simp [ha, hb] <;> push_cast <;> ring
+    by_cases ha : c = a <;> by_cases hb : c = b <;> by_cases hab : a = b <;>
+      simp [ha, hb, hab] <;> push_cast <;> ring
 
 theorem prefixMoment_pairChain (a b : Fin 3) (z : Population) (u v : W)
     (h : Equiv1 u v) :
@@ -213,9 +216,10 @@ theorem literal_two_iterates_span (s : Fin 3 → W) (β : ℝ) (ℓ : Fin 3 → 
         algebraMap Laurent (FractionRing Laurent)
           (pairChain 0 ((subst s)^[t.val] u) ((subst s)^[t.val] v) i))) := by
   have hf := native_initial_iterates_fraction_independent s β ℓ hP hℓ (pairChain 0 u v) hne
+  have hcard : Fintype.card Letter - 1 = 2 := by decide
+  rw [hcard] at hf
   have hf' : LinearIndependent (FractionRing Laurent) (fun t : Fin 2 => fun i : Fin 3 =>
-      algebraMap Laurent (FractionRing Laurent) ((edgeSubstitution s)^[t.val] (pairChain 0 u v) i)) := by
-    simpa only [Fintype.card_fin] using hf
+      algebraMap Laurent (FractionRing Laurent) ((edgeSubstitution s)^[t.val] (pairChain 0 u v) i)) := hf
   have hs := native_closed_mem_fraction_iterate_span s 2 (by decide)
     (pairChain 0 u v) (pairChain 0 x y) ((closed_iff_equiv1 u v).2 huv)
     ((closed_iff_equiv1 x y).2 hxy) hf'
@@ -273,7 +277,8 @@ theorem zero_defect_nonzero_chain_control :
       decide
     have he := congrArg (fun C : Chain => (C 0).coeff 0) h
     simp only [pairChain, Pi.sub_apply, AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply,
-      wordChain_coeff_indicator, if_pos ht, if_neg hb, Pi.zero_apply] at he
+      wordChain_coeff_indicator, Pi.zero_apply] at he
+    simp [ht, hb] at he
     norm_num at he
 
 theorem unbalanced_control : boundary (pairChain 0 ([0] : W) [1]) ≠ 0 := by
