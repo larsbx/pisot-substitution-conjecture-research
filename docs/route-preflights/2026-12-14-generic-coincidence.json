@@ -3,13 +3,13 @@
   "base": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
   "disposition": "extend",
   "target": "Dimension-generic exact power-basis quotient, integral literal overlap and contraction certificate at finite supplied seed scope. Close the serialized row/field reflection gap on the same finite certificate.",
-  "decision": "Extend the reviewed #710/#712/#714 exact finite contract; preserve cubic path and #728 reflection independently. No general spectral theorem or arbitrary carrier extraction. Reuse the existing literal row producer; extend its export and check field/row semantics independently in Lean.",
+  "decision": "Extend the reviewed #710/#712/#714 exact finite contract; preserve cubic path and #728 reflection independently. No general spectral theorem or arbitrary carrier extraction. Reuse the existing literal row producer; extend its export and check field/row semantics independently in Lean. Preserve the append-only renewal reconciliation side-note by pinning it in its existing packet manifest; this is evidence-integrity repair only.",
   "reuse": "Vendored finite_exact.Q/IQ, finite_linear_algebra.qpoly (division, gcd, Sturm), substitution_dynamics.Substitution.checked, checked_int and indexed backwards / verify_shortest_distance_bounds.",
   "missing_lemma": "Degree-generic evaluation and sign soundness; literal prefix displacement and rank descent, cross-product block bound; generic finite replay with roots and length scaling explicitly checked. Exact executable polynomial equality/sign checks, root existence, full row geometry and weighted contraction reflection.",
   "negative_controls": "Wrong modulus/root, reducible nonunit inverse, malformed lengths, omitted edge, false rank, boundary-only overlap, resource cap, nonproductive cycle. Mutate serialized field, labels, coordinates, geometry, mass, edges, loss and block data.",
   "acceptance": "Canonical Mojo + independent oracle + named standard-only Lean source replay, all applicable hosted checks at exact head and prospective merge. Require all six actual geometry replays and adversarial controls; no proof of Mojo compiler semantics or global carrier is presumed.",
   "status_boundary": "Finite positive overlap certificate on supplied seeds (or generated swap seeds). Quotient is a field only under irreducibility; no arbitrary-field classification or global productivity from a cap. No G1/C4/PSC claim promotion.",
-  "parallel_review": "Exact main fd23f3c inspected; #712/#714 and #719 repair are cubic; #716 conditional estimate, #718 complete finite renewal, #728 cubic reflection and #725/#726 candidate bounds have separate premises. #732/#733 repair pending. No overlapping change to the new degree-generic files.",
+  "parallel_review": "Exact main fd23f3c inspected; #712/#714 and #719 repair are cubic; #716 conditional estimate, #718 complete finite renewal, #728 cubic reflection and #725/#726 candidate bounds have separate premises. #732/#733 repair pending. No overlapping change to the new degree-generic files. The renewed packet manifest entry covers the already-preserved #718 reconciliation side-note without changing renewal sources or claims.",
   "search_terms": [
     "perron_field3",
     "literal_rows",
@@ -27,7 +27,8 @@
     "archive/2026-12-14/generic-coincidence/",
     "docs/generic-coincidence-2026-12-14.md",
     "docs/side-notes-ledger.md",
-    ".github/workflows/generic-coincidence.yml"
+    ".github/workflows/generic-coincidence.yml",
+    "evidence/renewal-certificate-2026-12-12/SHA256SUMS"
   ],
   "sources": {
     "roadmaps": [
