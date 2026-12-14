@@ -140,7 +140,7 @@ theorem block_bound (β h retained : ℝ) (D : Nat) (num den : ℚ)
   have hcross : retained * (den:ℝ) ≤ (num:ℝ) * (β^D*h) := by simpa only [mul_comm retained] using hc
   calc
     retained ≤ ((num:ℝ) * (β^D*h)) / den := (le_div_iff₀ hd').2 hcross
-    _ = (num:ℝ) / den * h * β^D := by field_simp <;> ring
+    _ = (num:ℝ) / den * h * β^D := by field_simp
 
 #print axioms residue_eval
 #print axioms inverse_eval
