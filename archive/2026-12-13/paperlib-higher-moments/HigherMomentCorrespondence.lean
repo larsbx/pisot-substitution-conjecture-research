@@ -33,7 +33,7 @@ theorem higherMoment3_wordChain (w : W) (a b e : Fin 3) :
   | nil =>
     unfold higherMoment3
     rw [wordChain_nil, edgeScore_zero]
-    simp [symLast2, Psc.Intertwiner3.n3]
+    simp [symLast2, Psc.Incidence.n3]
   | append_singleton w x ih =>
     unfold higherMoment3 at *
     rw [wordChain_append, edgeScore_add, ih, symLast2_snoc]
