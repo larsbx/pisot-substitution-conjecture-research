@@ -1,0 +1,26 @@
+{
+  "changed_native_pins": {},
+  "current_base": "976033c8c959b0c9ddcd784a4401cdfbeee490ad",
+  "current_base_tree": "018bfddfa56161ed0a2cee3aa1ae0feaa257250d",
+  "ledger_preservation": {
+    "branch_only_append_sha256": "3c4be3516d02769d11b608dfcf49a4374d5b383c72b7b0312e533dff00016829",
+    "main_sha256": "639ce948cf101943b1077bd390a039f70bdbf5c05cfde92782951474f068b800",
+    "result_sha256": "59cca0aa1dd6679661a6ff22b31a5269a753a37282cf14a1a9fba41cecbbe98c"
+  },
+  "native_pins": {},
+  "overlap": "docs/side-notes-ledger.md",
+  "pr": 719,
+  "prior_base": "8166b10e3991ffb10d02771dc6ae1518e61af01f",
+  "prior_head": "048ba51e0d618d070ee2ef707275f9efeeaa1760",
+  "prior_head_tree": "cec3dce66d900ec493e77f5ec4d68230fc68eada",
+  "scope": "Static conflict reconciliation; not fresh proof acceptance.",
+  "source_anchors": "pass",
+  "unchanged_candidate_sources": {
+    "archive/2026-12-11/best-peres-reverse-quantitative/BestPeresFieldBinding.lean": "c39f3d80a02b8a8152daadd2bc7607bbf15b09e4",
+    "archive/2026-12-11/best-peres-reverse-quantitative/base-reconciliation-26866bd.json": "77adc031663c886c883e52d627344259b77b8085",
+    "archive/2026-12-11/best-peres-reverse-quantitative/base-reconciliation-8166b10.json": "5abc094e069feefe03aeacd4e86f65b33c263186",
+    "docs/best-peres-field-binding-2026-12-12.md": "f3ed92aa3d2e9a35559d467f780901fd65371fec"
+  },
+  "upstream_parcels_checked": {},
+  "verification_boundary": "Fresh exact-head verification required; no candidate theorem statements, axiom policy, receipt gates, canonical bank edits or claim promotion."
+}

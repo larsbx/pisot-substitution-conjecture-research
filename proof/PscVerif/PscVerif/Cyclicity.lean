@@ -149,6 +149,19 @@ def pairFst : Fin 3 → Fin 3 := ![0, 0, 1]
 /-- Second index of the basis pair: `0 ↦ (0,1)`, `1 ↦ (0,2)`, `2 ↦ (1,2)`. -/
 def pairSnd : Fin 3 → Fin 3 := ![1, 2, 2]
 
+-- Rewrite the whole finite table before expanding polynomial identities.
+-- This avoids relying on toolchain-specific simplification of vector notation
+-- while leaving the public definitions unchanged for downstream users.
+private theorem pairFst_eq :
+    pairFst = fun i => if i = (2 : Fin 3) then 1 else 0 := by
+  funext i
+  fin_cases i <;> decide
+
+private theorem pairSnd_eq :
+    pairSnd = fun i => if i = (0 : Fin 3) then 1 else 2 := by
+  funext i
+  fin_cases i <;> decide
+
 /-- The exterior square `Λ²M` in the basis `(e₀∧e₁, e₀∧e₂, e₁∧e₂)`: entry
 `(I, J)` with `I ↔ (a,b)`, `J ↔ (c,e)` is the minor `M a c * M b e - M a e * M b c`. -/
 def wedge2 (M : Matrix (Fin 3) (Fin 3) R) : Matrix (Fin 3) (Fin 3) R :=
@@ -165,9 +178,9 @@ theorem wedge2_transpose_mul_mul (M : Matrix (Fin 3) (Fin 3) R) :
     (wedge2 M)ᵀ * wedgePairing * M = M.det • wedgePairing := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [wedge2, wedgePairing, pairFst, pairSnd, Matrix.mul_apply, Fin.sum_univ_three,
+    norm_num [wedge2, wedgePairing, pairFst_eq, pairSnd_eq, Matrix.mul_apply, Fin.sum_univ_three,
       Matrix.det_fin_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-      Fin.isValue] <;> ring
+      Fin.isValue, Fin.reduceEq, ↓reduceIte] <;> ring
 
 /-- `Λ²` commutes with ring homomorphisms. -/
 theorem wedge2_map {R' : Type*} [CommRing R'] (f : R →+* R') (M : Matrix (Fin 3) (Fin 3) R) :
@@ -179,22 +192,22 @@ theorem wedge2_map {R' : Type*} [CommRing R'] (f : R →+* R') (M : Matrix (Fin 
 theorem charpoly_fin_three (M : Matrix (Fin 3) (Fin 3) R) :
     M.charpoly = X ^ 3 - C M.trace * X ^ 2 + C (wedge2 M).trace * X - C M.det := by
   simp only [Matrix.charpoly, Matrix.det_fin_three, Matrix.trace_fin_three, charmatrix_apply,
-    wedge2, pairFst, pairSnd, Matrix.of_apply, diagonal, Fin.isValue, ↓reduceIte, Fin.reduceEq,
-    zero_sub, mul_neg, neg_mul, neg_neg, zero_ne_one, one_ne_zero, map_add, map_sub, map_mul,
-    cons_val_zero, cons_val_one, cons_val]
+    wedge2, pairFst_eq, pairSnd_eq,
+    Matrix.of_apply, diagonal, Fin.isValue, ↓reduceIte, Fin.reduceEq,
+    zero_sub, mul_neg, neg_mul, neg_neg, zero_ne_one, one_ne_zero, map_add, map_sub, map_mul]
   ring
 
 /-- `tr(Λ²Λ²M) = det M · tr M`. -/
 theorem trace_wedge2_wedge2 (M : Matrix (Fin 3) (Fin 3) R) :
     (wedge2 (wedge2 M)).trace = M.det * M.trace := by
-  simp only [wedge2, pairFst, pairSnd, Fin.isValue, of_apply, trace_fin_three, det_fin_three,
-    cons_val_zero, cons_val_one, cons_val]
+  simp only [wedge2, pairFst_eq, pairSnd_eq,
+    of_apply, trace_fin_three, det_fin_three, Fin.reduceEq, ↓reduceIte]
   ring
 
 /-- `det Λ²M = (det M)²`. -/
 theorem det_wedge2 (M : Matrix (Fin 3) (Fin 3) R) : (wedge2 M).det = M.det ^ 2 := by
-  simp only [wedge2, pairFst, pairSnd, Fin.isValue, det_fin_three, of_apply, cons_val_zero,
-    cons_val_one, cons_val]
+  simp only [wedge2, pairFst_eq, pairSnd_eq,
+    det_fin_three, of_apply, Fin.reduceEq, ↓reduceIte]
   ring
 
 /-- **`thm:deg23` (i), the formula**: with `U = tr(Λ²M)` as in `charpoly_fin_three`,

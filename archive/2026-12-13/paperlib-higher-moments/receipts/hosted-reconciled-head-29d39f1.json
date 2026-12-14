@@ -1,0 +1,220 @@
+{
+  "base": "531c2f66e81d8fccd20367d8e99cb30d5f98ca43",
+  "head": "29d39f1a8411a09c580e5e5346d2d9517966a7f9",
+  "logs": {
+    "native-counts-49120406869-151100180181.log.gz": {
+      "decoded_sha256": "33216d65592a53b84b4f935cf5b263700ce02a5818f3d94e1d2afd68dab24486",
+      "gzip_sha256": "fa9cc409e533299623934654ff9f1159524e1d36a9cecccace7f0a3134918da3"
+    },
+    "paperlib-source-49120406869-151100179849.log.gz": {
+      "decoded_sha256": "5cfda02122c2d37f9bfdc97c3535961490973994e0171c3e295c0e27a60ae9f7",
+      "gzip_sha256": "4f30604e08264f49e334b221a644d8e513919768e7beb58ff0f6c29a95db7181"
+    }
+  },
+  "native_counts": {
+    "calibration": "pass",
+    "canonical_predecessor_warnings": [
+      "Defect5.lean:109:17 unused simp argument",
+      "Defect5.lean:164:46 unused simp argument",
+      "Defect5.lean:164:63 unused simp argument"
+    ],
+    "compiler": "Lean 4.34.0-rc2 6a10ac8c22beadecabdbb0919c2b50214762f91d",
+    "conclusion": "success",
+    "fresh_module_closure": [
+      "PscVerif.PerronCore",
+      "PscVerif.Binomial",
+      "PscVerif.ConcentrationAlgebra",
+      "PscVerif.FixedPointLimit",
+      "PscVerif.Incidence",
+      "PscVerif.Basic",
+      "PscVerif.Cyclicity",
+      "PscVerif.Intertwiner3",
+      "PscVerif.ConcentrationControls",
+      "PscVerif.ParikhIntertwiner",
+      "PscVerif.Intertwiner2",
+      "PscVerif.SignedCocycle",
+      "PscVerif.Reduction",
+      "PscVerif.CountBridge",
+      "PscVerif.Descendants",
+      "PscVerif.StrictSystemCore",
+      "PscVerif.Lie3",
+      "PscVerif.SignedIntertwiner",
+      "PscVerif.Defect4",
+      "PscVerif.Defect5"
+    ],
+    "job_id": 151100180181,
+    "proof_bank": "pass",
+    "receipt_count": 28,
+    "recursive_axiom_receipts": {
+      "Psc.HigherPrefixCounts.countVec_cons": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.fall2_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.fall3_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.fall4_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.project3_antisymmetric_prefix_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.project3_literal_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.project3_noninjective_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.project3_subst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.project4_literal_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.project4_subst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.project5_literal_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.project5_subst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.sym1_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.sym2_cons": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.sym2_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.sym3_cons": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.sym3_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.sym4_cons": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.sym4_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.symLast2_difference": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.symLast2_project": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.symLast2_snoc": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.symLast3_difference": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.symLast3_project": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.symLast3_snoc": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.symLast4_difference": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.symLast4_project": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Psc.HigherPrefixCounts.symLast4_snoc": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "paperlib_source": {
+    "compiler": "Lean 4.36.0 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "conclusion": "failure",
+    "expected_cross_source_receipts": 67,
+    "failing_declaration": "Psc.Cyclicity.wedge2_transpose_mul_mul",
+    "failing_module": "PscVerif.Cyclicity",
+    "failing_source_blob": "880f5a47a139f565816efedc856a8628a6ad8973",
+    "failure": "nine unsolved goals at line 175:61 with unreduced pairFst/pairSnd applications",
+    "fresh_upstream_build": "pass (7643 jobs)",
+    "job_id": 151100179849,
+    "native_modules_completed": [
+      "PscVerif.Binomial",
+      "PscVerif.Incidence",
+      "PscVerif.Basic",
+      "PscVerif.ConcentrationControls",
+      "PscVerif.ConcentrationAlgebra"
+    ],
+    "paperlib_pin": "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e",
+    "source_extraction_independent_controls": "pass",
+    "verified_cross_source_receipts": 0
+  },
+  "pending_compatibility_pr": 730,
+  "route_preflight": {
+    "conclusion": "success",
+    "run_id": 49120406845
+  },
+  "run_id": 49120406869,
+  "scope": "Actual hosted evidence at reconciled head; native pass, cross-source failure; not merge acceptance.",
+  "tree": "d2366e9cd465cfb7bd04b271d543d7a7b5e0c87d"
+}

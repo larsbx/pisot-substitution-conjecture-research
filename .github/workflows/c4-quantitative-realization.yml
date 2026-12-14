@@ -3,6 +3,8 @@ name: C4 quantitative realization replay
 on:
   pull_request:
     paths:
+      - 'proof/proof-bank.json'
+      - 'docs/proof-bank.md'
       - 'archive/2026-12-12/c4-quantitative-realization/**'
       - 'archive/2026-12-11/best-peres-native-transfer/**'
       - 'archive/2026-12-11/best-peres-reverse-quantitative/**'
@@ -14,6 +16,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'proof/proof-bank.json'
+      - 'docs/proof-bank.md'
       - 'archive/2026-12-12/c4-quantitative-realization/**'
       - 'archive/2026-12-11/best-peres-native-transfer/**'
       - 'archive/2026-12-11/best-peres-reverse-quantitative/**'
@@ -28,7 +32,8 @@ permissions:
   contents: read
 
 env:
-  BASE: 5c0212065a09741529cd8c1d6b4d6f6e497bbf83
+  # Exact source-plan base regenerated after the native G1 Cyclicity repair.
+  BASE: 542b17100d31e9621eb3c322afe89a0bf5b71b5c
   EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
   ARCHIVE: archive/2026-12-12/c4-quantitative-realization
   PYTHONDONTWRITEBYTECODE: '1'

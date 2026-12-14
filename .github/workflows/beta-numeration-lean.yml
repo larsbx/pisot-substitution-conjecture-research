@@ -3,6 +3,7 @@ name: Beta numeration Lean audit
 on:
   pull_request:
     paths:
+      - 'docs/proof-bank.md'
       - '.github/workflows/beta-numeration-lean.yml'
       - 'proof/PscVerif/**'
       - 'proof/proof-bank.json'
