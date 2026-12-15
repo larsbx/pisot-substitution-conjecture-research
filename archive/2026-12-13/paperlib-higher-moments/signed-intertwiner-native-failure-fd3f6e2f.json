@@ -1,0 +1,13 @@
+{
+  "barge_diamond_artifact": 16790692904,
+  "barge_diamond_artifact_sha256": "eba4eaa17164f34cce3dfcb2ed2622a1b68d1d53944070bbfa8afa43e51d1786",
+  "barge_diamond_job": 151872047656,
+  "barge_diamond_run": 49351029385,
+  "failed_head": "fd3f6e2f4c702768f3730fde4532c579d009af72",
+  "packet_square_artifact": 16791211438,
+  "packet_square_artifact_sha256": "0a70529af5e92621e7b99966d01b46168436d2618ba15c1c1e40a062f9908a57",
+  "packet_square_job": 151872037989,
+  "packet_square_run": 49351024110,
+  "reason": "the explicit-sum compatibility proof used change across opaque matrix definitions and was not definitionally equal under native Lean 4.34",
+  "status": "two independent native consumers failed at the same three SignedIntertwiner change steps"
+}

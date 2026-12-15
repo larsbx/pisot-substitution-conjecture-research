@@ -1,0 +1,12 @@
+{
+  "cross_source_artifact": 16815309963,
+  "cross_source_artifact_sha256": "30f11a074925b9e52808d42952dae3392ab4607aa860350e89d6c64501573ca1",
+  "failed_head": "0c48533a6d14cec55e63d87b0d530b8407af244a",
+  "job": 152064763018,
+  "native_job": 152064762582,
+  "native_status": "passed",
+  "reached_predecessors": ["PscVerif.SignedIntertwiner", "PscVerif.Defect4", "PscVerif.Defect5", "HigherPrefixCounts"],
+  "reason": "Lean 4.36 did not use the implicit reverse-induction singleton simplifications in the three higherMoment wordChain proofs after every canonical predecessor passed",
+  "run": 49405024040,
+  "status": "cross-source job failed in the HigherMomentCorrespondence candidate"
+}

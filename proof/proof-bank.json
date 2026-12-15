@@ -25352,11 +25352,67 @@
       "declaration": "private theorem pairSnd_eq :"
     },
     {
+      "name": "Psc.Cyclicity.pairFst_zero",
+      "module": "PscVerif.Cyclicity",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
+      "line": 168,
+      "declaration": "private theorem pairFst_zero : pairFst 0 = 0 := by decide"
+    },
+    {
+      "name": "Psc.Cyclicity.pairFst_one",
+      "module": "PscVerif.Cyclicity",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
+      "line": 169,
+      "declaration": "private theorem pairFst_one : pairFst 1 = 0 := by decide"
+    },
+    {
+      "name": "Psc.Cyclicity.pairFst_two",
+      "module": "PscVerif.Cyclicity",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
+      "line": 170,
+      "declaration": "private theorem pairFst_two : pairFst 2 = 1 := by decide"
+    },
+    {
+      "name": "Psc.Cyclicity.pairSnd_zero",
+      "module": "PscVerif.Cyclicity",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
+      "line": 171,
+      "declaration": "private theorem pairSnd_zero : pairSnd 0 = 1 := by decide"
+    },
+    {
+      "name": "Psc.Cyclicity.pairSnd_one",
+      "module": "PscVerif.Cyclicity",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
+      "line": 172,
+      "declaration": "private theorem pairSnd_one : pairSnd 1 = 2 := by decide"
+    },
+    {
+      "name": "Psc.Cyclicity.pairSnd_two",
+      "module": "PscVerif.Cyclicity",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
+      "line": 173,
+      "declaration": "private theorem pairSnd_two : pairSnd 2 = 2 := by decide"
+    },
+    {
+      "name": "Psc.Cyclicity.wedge2_explicit",
+      "module": "PscVerif.Cyclicity",
+      "private": true,
+      "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
+      "line": 182,
+      "declaration": "private theorem wedge2_explicit (M : Matrix (Fin 3) (Fin 3) R) :"
+    },
+    {
       "name": "Psc.Cyclicity.wedge2_transpose_mul_mul",
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 177,
+      "line": 203,
       "declaration": "theorem wedge2_transpose_mul_mul (M : Matrix (Fin 3) (Fin 3) R) :"
     },
     {
@@ -25364,7 +25420,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 186,
+      "line": 213,
       "declaration": "theorem wedge2_map {R' : Type*} [CommRing R'] (f : R →+* R') (M : Matrix (Fin 3) (Fin 3) R) :"
     },
     {
@@ -25372,7 +25428,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 192,
+      "line": 219,
       "declaration": "theorem charpoly_fin_three (M : Matrix (Fin 3) (Fin 3) R) :"
     },
     {
@@ -25380,7 +25436,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 201,
+      "line": 228,
       "declaration": "theorem trace_wedge2_wedge2 (M : Matrix (Fin 3) (Fin 3) R) :"
     },
     {
@@ -25388,7 +25444,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 208,
+      "line": 235,
       "declaration": "theorem det_wedge2 (M : Matrix (Fin 3) (Fin 3) R) : (wedge2 M).det = M.det ^ 2 := by"
     },
     {
@@ -25396,7 +25452,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 215,
+      "line": 242,
       "declaration": "theorem charpoly_wedge2 (M : Matrix (Fin 3) (Fin 3) R) :"
     },
     {
@@ -25404,7 +25460,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 229,
+      "line": 256,
       "declaration": "theorem not_isRoot_of_irreducible (A : Matrix (Fin 3) (Fin 3) F)"
     },
     {
@@ -25412,7 +25468,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 237,
+      "line": 264,
       "declaration": "theorem det_ne_zero_of_irreducible (A : Matrix (Fin 3) (Fin 3) F)"
     },
     {
@@ -25420,7 +25476,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 243,
+      "line": 270,
       "declaration": "theorem vecMul_wedgePairing_ne_zero (v : Fin 3 → F) (hv : v ≠ 0) :"
     },
     {
@@ -25428,7 +25484,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 254,
+      "line": 281,
       "declaration": "theorem irreducible_wedge2_of_field (M : Matrix (Fin 3) (Fin 3) F)"
     },
     {
@@ -25436,7 +25492,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 279,
+      "line": 306,
       "declaration": "theorem irreducible_wedge2 (M : Matrix (Fin 3) (Fin 3) ℚ)"
     },
     {
@@ -25444,7 +25500,7 @@
       "module": "PscVerif.Cyclicity",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "line": 287,
+      "line": 314,
       "declaration": "theorem eigenrow_wedge2 {K : Type*} [Field K] [Algebra ℚ K]"
     },
     {
@@ -25644,7 +25700,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 467,
+      "line": 483,
       "declaration": "theorem tm3_eq :"
     },
     {
@@ -25652,7 +25708,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 472,
+      "line": 488,
       "declaration": "theorem equiv3_tm3 : Equiv3 tm3 tm3bar := by decide"
     },
     {
@@ -25660,7 +25716,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 476,
+      "line": 492,
       "declaration": "theorem k4_tm3 : K4 tm3 tm3bar 0 1 0 1 = 8 := by decide"
     },
     {
@@ -25668,7 +25724,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 480,
+      "line": 496,
       "declaration": "theorem k4_ternary :"
     },
     {
@@ -25676,7 +25732,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 489,
+      "line": 505,
       "declaration": "theorem k4_subst_needs_equiv3 :"
     },
     {
@@ -25684,7 +25740,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 502,
+      "line": 518,
       "declaration": "theorem k4_shuffle_left_needs_equiv3 :"
     },
     {
@@ -25692,7 +25748,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 514,
+      "line": 530,
       "declaration": "theorem k4_shuffle_two_needs_equiv3 :"
     },
     {
@@ -25700,7 +25756,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 523,
+      "line": 539,
       "declaration": "theorem k4_shuffle_two_binary (a b c d : Fin 2) :"
     },
     {
@@ -25708,7 +25764,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 532,
+      "line": 548,
       "declaration": "theorem k4_additive_needs_equiv3 :"
     },
     {
@@ -25716,7 +25772,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 555,
+      "line": 571,
       "declaration": "theorem w4_equiv3 : ∀ T ∈ w4.C, Equiv3 T.1 T.2 := by decide"
     },
     {
@@ -25724,7 +25780,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 557,
+      "line": 573,
       "declaration": "theorem w4_irreducible : w4Pair.1 ≠ w4Pair.2 ∧ IrreduciblePair w4Pair.1 w4Pair.2 := by"
     },
     {
@@ -25732,7 +25788,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 562,
+      "line": 578,
       "declaration": "theorem w4Norm_rep (i : w4Norm.Rep) : i = w4Rep :="
     },
     {
@@ -25740,7 +25796,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 566,
+      "line": 582,
       "declaration": "theorem w4_ssign (i j : w4Norm.Rep) : w4Norm.Ssign i j = 1 := by"
     },
     {
@@ -25748,7 +25804,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 571,
+      "line": 587,
       "declaration": "theorem w4_k4_ne : K4 w4Pair.1 w4Pair.2 0 1 0 1 = 8 := by decide"
     },
     {
@@ -25756,7 +25812,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 574,
+      "line": 590,
       "declaration": "theorem w4_k4 (a b e f : Fin 3) :"
     },
     {
@@ -25764,7 +25820,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 607,
+      "line": 623,
       "declaration": "theorem exT_equiv3 : ∀ T ∈ exT.C, Equiv3 T.1 T.2 := by decide"
     },
     {
@@ -25772,7 +25828,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 610,
+      "line": 626,
       "declaration": "theorem exT_reducible : ¬ IrreduciblePair exTPair.1 exTPair.2 := by decide"
     },
     {
@@ -25780,7 +25836,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 613,
+      "line": 629,
       "declaration": "theorem exT_not_red :"
     },
     {
@@ -25788,7 +25844,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 619,
+      "line": 635,
       "declaration": "theorem exTNorm_rep (i : exTNorm.Rep) : i = exTRep :="
     },
     {
@@ -25796,7 +25852,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 623,
+      "line": 639,
       "declaration": "theorem exT_ssign (i j : exTNorm.Rep) : exTNorm.Ssign i j = -1 := by"
     },
     {
@@ -25804,7 +25860,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 628,
+      "line": 644,
       "declaration": "theorem exT_k4_ne : K4 exTPair.1 exTPair.2 0 1 0 1 = 8 := by decide"
     },
     {
@@ -25812,7 +25868,7 @@
       "module": "PscVerif.Defect4",
       "private": false,
       "source": "proof/PscVerif/PscVerif/Defect4.lean",
-      "line": 631,
+      "line": 647,
       "declaration": "theorem exT_k4 (a b e f : Fin 3) :"
     },
     {
@@ -66396,7 +66452,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 150,
+      "line": 164,
       "declaration": "theorem k3_image_children (hbal : ∀ T ∈ S.C, Equiv2 T.1 T.2) {T : List α × List α}"
     },
     {
@@ -66404,7 +66460,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 160,
+      "line": 174,
       "declaration": "theorem k3_rep (hbal : ∀ T ∈ S.C, Equiv2 T.1 T.2) (j : P.Rep) (a b e : α) :"
     },
     {
@@ -66412,7 +66468,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 172,
+      "line": 186,
       "declaration": "theorem q3_mul_ssign (hbal : ∀ T ∈ S.C, Equiv2 T.1 T.2) :"
     },
     {
@@ -66420,7 +66476,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 196,
+      "line": 223,
       "declaration": "theorem wedge2_mulVec_kw_rep (hbal : ∀ T ∈ S.C, Equiv1 T.1 T.2) (j : P.Rep) :"
     },
     {
@@ -66428,7 +66484,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 209,
+      "line": 236,
       "declaration": "theorem q2_mul_ssign (hbal : ∀ T ∈ S.C, Equiv1 T.1 T.2) :"
     },
     {
@@ -66436,7 +66492,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 223,
+      "line": 262,
       "declaration": "theorem q3_col_mem_lie3 {S : ChildSystem (Fin 3)} (P : Normalisation S)"
     },
     {
@@ -66444,7 +66500,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 255,
+      "line": 294,
       "declaration": "theorem exA_balanced : ∀ T ∈ exA.C, Equiv1 T.1 T.2 := by"
     },
     {
@@ -66452,7 +66508,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 259,
+      "line": 298,
       "declaration": "theorem exA_red : ∀ T ∈ exA.C,"
     },
     {
@@ -66460,7 +66516,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 266,
+      "line": 305,
       "declaration": "theorem exANorm_rep (i : exANorm.Rep) : i = exARep :="
     },
     {
@@ -66468,7 +66524,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 270,
+      "line": 309,
       "declaration": "theorem exA_ssign (i j : exANorm.Rep) : exANorm.Ssign i j = 2 := by"
     },
     {
@@ -66476,7 +66532,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 276,
+      "line": 315,
       "declaration": "theorem exA_kw : kw exAPair.1 exAPair.2 = ![1, 0, 0] := by"
     },
     {
@@ -66484,7 +66540,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 280,
+      "line": 319,
       "declaration": "theorem exA_wedge :"
     },
     {
@@ -66492,7 +66548,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 305,
+      "line": 344,
       "declaration": "theorem wT_equiv2 : ∀ T ∈ wT.C, Equiv2 T.1 T.2 := by"
     },
     {
@@ -66500,7 +66556,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 308,
+      "line": 347,
       "declaration": "theorem wT_irreducible : IrreduciblePair wTPair.1 wTPair.2 := by decide"
     },
     {
@@ -66508,7 +66564,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 312,
+      "line": 351,
       "declaration": "theorem wTNorm_rep (i : wTNorm.Rep) : i = wTRep :="
     },
     {
@@ -66516,7 +66572,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 316,
+      "line": 355,
       "declaration": "theorem wT_ssign (i j : wTNorm.Rep) : wTNorm.Ssign i j = 1 := by"
     },
     {
@@ -66524,7 +66580,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 321,
+      "line": 360,
       "declaration": "theorem wT_k3_ne : K3 wTPair.1 wTPair.2 0 1 0 = 2 := by decide"
     },
     {
@@ -66532,7 +66588,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 324,
+      "line": 363,
       "declaration": "theorem wT_k3 (a b e : Fin 3) :"
     },
     {
@@ -66540,7 +66596,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 358,
+      "line": 397,
       "declaration": "theorem exB_equiv2 : ∀ T ∈ exB.C, Equiv2 T.1 T.2 := by"
     },
     {
@@ -66548,7 +66604,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 362,
+      "line": 401,
       "declaration": "theorem exB_reducible : ¬ IrreduciblePair exBPair.1 exBPair.2 := by decide"
     },
     {
@@ -66556,7 +66612,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 365,
+      "line": 404,
       "declaration": "theorem exB_not_red :"
     },
     {
@@ -66564,7 +66620,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 372,
+      "line": 411,
       "declaration": "theorem exBNorm_rep (i : exBNorm.Rep) : i = exBRep :="
     },
     {
@@ -66572,7 +66628,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 376,
+      "line": 415,
       "declaration": "theorem exB_ssign (i j : exBNorm.Rep) : exBNorm.Ssign i j = -1 := by"
     },
     {
@@ -66580,7 +66636,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 382,
+      "line": 421,
       "declaration": "theorem exB_k3_ne : K3 exBPair.1 exBPair.2 0 1 0 = 2 := by decide"
     },
     {
@@ -66588,7 +66644,7 @@
       "module": "PscVerif.SignedIntertwiner",
       "private": false,
       "source": "proof/PscVerif/PscVerif/SignedIntertwiner.lean",
-      "line": 385,
+      "line": 424,
       "declaration": "theorem exB_k3 (a b e : Fin 3) :"
     },
     {
@@ -72533,10 +72589,10 @@
     "proof/PscVerif/PscVerif/CutAddress.lean": "49aaa210ed0c1bdf53fd7ce97f68d1378c102cff7b355407a28f89e1b53b76ad",
     "proof/PscVerif/PscVerif/CutPrefixControls.lean": "6d6ecf01da60338db6f1a364f3565db18cbe6407aaa03f7996754058c5f9f2c5",
     "proof/PscVerif/PscVerif/CutPrefixEmbedding.lean": "0f652300410b5a1fb9b8271d1b793d41dacc173f7faf3e106d4951e8256c45c3",
-    "proof/PscVerif/PscVerif/Cyclicity.lean": "ea9838036014023ac9871bd85f7779f616aaedb39dca620f60fead02d2f704a6",
-    "proof/PscVerif/PscVerif/Defect4.lean": "c9033863c13086fc26c8e43de294cea144702f1df36a379d0fa09dbebdb37d84",
+    "proof/PscVerif/PscVerif/Cyclicity.lean": "d975ebf49667a26ac12e2436f446d89c890017f5e0fe26e1167ac93d4d19ebb5",
+    "proof/PscVerif/PscVerif/Defect4.lean": "53642ae396a1aef3a97bba12e84449e501d3060aa6346c9dc151293bdbb4a4ed",
     "proof/PscVerif/PscVerif/Defect4Lie.lean": "edfd4b1eb95fb2ecc729712712643d8e5e544346c0c65a109d0991c5f2b76f37",
-    "proof/PscVerif/PscVerif/Defect5.lean": "8ef3ed8261d8e6bf78acdb21794af46ee43a99448fb07728d4799c2de84bf4d2",
+    "proof/PscVerif/PscVerif/Defect5.lean": "5f2bd2849caccd572677619f526fde58a5e6fc77cc9c60174a4b67273eb20bdf",
     "proof/PscVerif/PscVerif/Defect5Lie.lean": "bd238ad5fc7b8c85e2e67b2fecf10e7432abdbfb9248d02284ac5c2dddcb755f",
     "proof/PscVerif/PscVerif/Degree2Sector.lean": "3adc084b817674fa4dfdb54cc2ac68dfdf6ff66bc198a316e834af435c7c19df",
     "proof/PscVerif/PscVerif/Degree3Catalogue.lean": "f582dbaaa9230b0110045b771db1087b240bdddcd576640c3373bc356b8be030",
@@ -72748,7 +72804,7 @@
     "proof/PscVerif/PscVerif/ShiftedRadixCycle.lean": "9e8d223b5589eb7a773fd9dd543f61f96ca1a4ab255b5d018f85cbd967b26034",
     "proof/PscVerif/PscVerif/Shuffle.lean": "fe99c7b71174cd665633b425c0f9d1e6f6893f541387e261fb5d945bba48614c",
     "proof/PscVerif/PscVerif/SignedCocycle.lean": "eccc753e1656cc949db13d50ff8d97883f084fe18ab32ef70226cded35237e7e",
-    "proof/PscVerif/PscVerif/SignedIntertwiner.lean": "9db35d26a6a8d434ab893b31218fcc50ba73872a74a305da366d5f95543d5280",
+    "proof/PscVerif/PscVerif/SignedIntertwiner.lean": "8188b8d4fc004f4a7104c3c2a5db2abf000ea2549a247a45083acc13cfaa7098",
     "proof/PscVerif/PscVerif/Spectral.lean": "f7a43295221c293c670593d4be8e916d87ce51f3241ec911456ef4a4ce0b39d3",
     "proof/PscVerif/PscVerif/StablePrefixWindow.lean": "f92a5899a583689f5bcab503b3e632641f7dc8a48492d573f4c87093c684f1ef",
     "proof/PscVerif/PscVerif/StrictCutCount.lean": "465d1ad883556eca80db059bde0564a425a6a62407cd307d728347bc558d62b1",

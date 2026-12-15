@@ -1,0 +1,10 @@
+{
+  "artifact": 16790725499,
+  "artifact_sha256": "7351ddae4c878946a9c2128c93fcaa1a0119159b5e501d4439ab648b2635b788",
+  "failed_head": "b244fd38b579f1f0ff40e4944a82df9d65a97d04",
+  "job": 151862631704,
+  "progress": "PaperLib 4.36 rebuilt 7395 jobs; all native predecessors and all six word-dictionary endpoints compiled successfully",
+  "reason": "raising the local theorem recursion limit to 10000 did not make the exhaustive equality-branch simplification viable under Lean 4.36",
+  "run": 49348412248,
+  "status": "failed strict candidate compilation before the 23-receipt audit"
+}
