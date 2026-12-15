@@ -58,6 +58,16 @@ def main():
     built = []
     def compile_module(name, root, path, blob=None, run_args=None):
         data = read(root, path, blob)
+        original = data
+        if name == "RenewalReflection":
+            # Lean 4.36 names the strong-induction recursor alternative ind.
+            # Only these two exact case labels may differ from the pinned
+            # native 4.34 source. Keep both source identities in the receipt.
+            old = b"  induction n using Nat.strong_induction_on generalizing e with\n  | h n ih =>"
+            new = b"  induction n using Nat.strong_induction_on generalizing e with\n  | ind n ih =>"
+            need(data.count(old) == 2, "unexpected strong-induction source")
+            data = data.replace(old, new)
+            need(data.replace(new, old) == original, "non-label compatibility drift")
         g["check_candidate_code"](data.decode())
         source, out = a.paperlib / (name + ".lean"), build / (name + ".olean")
         need(not source.exists() and not out.exists(), "stale bridge source/artifact: " + name)
@@ -73,7 +83,9 @@ def main():
         result.check_returncode()
         if run_args is None:
             need(out.is_file(), "missing compiled module")
-        built.append({"module": name, "source": path, "git_blob": g["git_blob"](data),
+        built.append({"module": name, "source": path, "git_blob": g["git_blob"](original),
+                      "compiled_git_blob": g["git_blob"](data),
+                      "original_sha256": hashlib.sha256(original).hexdigest(),
                       "sha256": hashlib.sha256(data).hexdigest()})
         return log
     ref = compile_module("RenewalReflection", a.ordered, ORDERED + "/RenewalReflection.lean",

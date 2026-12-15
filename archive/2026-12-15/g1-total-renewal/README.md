@@ -7,3 +7,7 @@ The existing G1 source replay remains intact (37 named standard-only receipts). 
 #728 already provides a finite ranked packet-premise-to-length/scan composition; reuse it, do not duplicate it. Still needed: upstream #721/#723/#725/#726 acceptance, canonical indexed Mojo producer correspondence, proof-bearing all-field serialization, independent long-witness replay, A1′/BH/X-hub and full P0.2. No new canonical claim or issue closure. No local Lean replay performed; require exact-head hosted source replay and applicable CI before integration. Historical failed receipts unchanged.
 
 Source and route consultation: exact main tree and open PRs inspected; relevant native G1, terminal graph, enumeration and packet-composition source read. This is direct composition of existing endpoints, not a novel proof route or literature claim.
+
+## Lean 4.36 compatibility repair (December 15)
+
+Exact-head run 49600498971, job 152742160811, passed the original G1 replay but refused `RenewalReflection.lean` at lines 130 and 273: the strong-induction alternative is now `ind`, not `h`. Keep the original #721 blob pin and change precisely these two alternative names in the temporary 4.36 source copy, with a reversible exact transformation check and separate original/compiled digests. The native 4.34 source is unchanged. All 37+18+15+6 receipts and fixture controls remain mandatory. The failed receipt is retained at its original run; no fresh proof acceptance claimed.
