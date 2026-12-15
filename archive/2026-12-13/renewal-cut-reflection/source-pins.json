@@ -1,5 +1,5 @@
 {
-  "base": "976033c8c959b0c9ddcd784a4401cdfbeee490ad",
+  "base": "524c41fa4ced0cb2951faa54dccf8d5a879ffd26",
   "modules": {
     "PscVerif.Binomial": {
       "path": "proof/PscVerif/PscVerif/Binomial.lean",
@@ -13,8 +13,8 @@
     },
     "PscVerif.Cyclicity": {
       "path": "proof/PscVerif/PscVerif/Cyclicity.lean",
-      "git_blob": "03dba144aa6e62780636daa4ad8780b99bbc7840",
-      "sha256": "ea9838036014023ac9871bd85f7779f616aaedb39dca620f60fead02d2f704a6"
+      "git_blob": "5f3552dfbf7fa2d46c2b5693e30e0c89686187f6",
+      "sha256": "d975ebf49667a26ac12e2436f446d89c890017f5e0fe26e1167ac93d4d19ebb5"
     },
     "PscVerif.Descendants": {
       "path": "proof/PscVerif/PscVerif/Descendants.lean",

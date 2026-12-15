@@ -1,0 +1,13 @@
+{
+  "artifact": 16772185395,
+  "artifact_sha256": "e4d147a9476672934dd5b6527f8164def2a620891ab84afd8fc0532be2f8f2ee",
+  "failed_head": "3404b95b17bebd94f176767beae1b41162896839",
+  "job": 151752736893,
+  "old_base": "542b17100d31e9621eb3c322afe89a0bf5b71b5c",
+  "original_source_projection": "passed",
+  "independent_controls": "passed",
+  "reason": "exact source-plan refusal after the reached Cyclicity blob changed",
+  "run": 49317874830,
+  "status": "failed before fresh native compilation",
+  "successor_base": "3a0a40efb656a272d0a9926236237b0a3d7dce66"
+}

@@ -87,15 +87,15 @@ jobs:
             set -euo pipefail
             export LEAN_PATH="$1:$LEAN_PATH"
             for n in RenewalReflection DecodeRenewal; do
-              lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/$n.olean" "$3/$n.lean" | tee "$1/$n.log"
+              lean --root="$3" -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/$n.olean" "$3/$n.lean" | tee "$1/$n.log"
             done
             for n in MarkedCutReflection DecodeCutMetadata JoinedReflection; do
-              lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/$n.olean" "$2/$n.lean" | tee "$1/$n.log"
+              lean --root="$2" -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/$n.olean" "$2/$n.lean" | tee "$1/$n.log"
             done
             for n in ReplayControls ReplayJoined; do
-              lean -j1 -DautoImplicit=false -DwarningAsError=true --run "$2/$n.lean" "$1/fixtures" | tee "$1/$n.log"
+              lean --root="$2" -j1 -DautoImplicit=false -DwarningAsError=true --run "$2/$n.lean" "$1/fixtures" | tee "$1/$n.log"
             done
-            lean -j1 -DautoImplicit=false -DwarningAsError=true --run "$2/RunJoined.lean" "$1/fixtures/nonunit.jsonl" dfc13b113f60560320f0aa0245b216c072be72e2 1/0112/001 | tee "$1/RunJoined.log"
+            lean --root="$2" -j1 -DautoImplicit=false -DwarningAsError=true --run "$2/RunJoined.lean" "$1/fixtures/nonunit.jsonl" dfc13b113f60560320f0aa0245b216c072be72e2 1/0112/001 | tee "$1/RunJoined.log"
             grep -Fx "JOINED_ACCEPT states=136 cuts=844 productive=true" "$1/RunJoined.log"
           ' _ "$tmp" "$a" "$ordered"
           python3 "$ordered/check_receipts.py" "$tmp/RenewalReflection.log" "$tmp/DecodeRenewal.log"

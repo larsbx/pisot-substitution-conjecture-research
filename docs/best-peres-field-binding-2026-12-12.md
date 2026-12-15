@@ -48,3 +48,7 @@ theorems still require root membership and exact initial row/mass evaluation
 premises. Need source-bound exporter/decoder and verified reflection of
 these premises, then exact-head hosted replay and mutation checks.
 No global seed completeness, realizability, C4, S-adic or universal PSC claim.
+
+## December 12 post-merge replay repair candidate
+
+The [exact #714 hosted replay](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49007721947/job/150771447252) failed at `BestPeresFieldBinding.lean:112`: `mul_le_mul_right hpow` is not the equivalence expected by `.mp` in the pinned API. Its elaborated `block_of_cross_product` and `coefficient_block` receipts included `sorryAx` after the error; retain that historical failure. The repair changes only the proof of the normalized block inequality: explicitly rearrange the cross-multiplied inequality by ring identities, then cancel the strictly positive factor with `le_of_mul_le_mul_right hcross hpow`. The exact arithmetic subproof was compiled in isolation at Lean 4.34.0-rc2 and emitted only `propext`, `Classical.choice`, `Quot.sound`. This is not yet a complete module receipt: require the existing dedicated reverse replay with every declared endpoint on the repaired source. Root/row/initial-mass reflection and actual complete support remain distinct; no mathematical premise or canonical claim changes. Historic #714 route failure was target movement, not proof acceptance.

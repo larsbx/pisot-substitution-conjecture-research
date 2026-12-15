@@ -64,7 +64,7 @@ theorem common_origin_positive_overlap (s : Fin 3 → W) (β : ℝ)
   refine ⟨0, min (ℓ i) (ℓ j), lt_min (hℓ.1 i) (hℓ.1 j), le_rfl,
     min_le_left _ _, ?_, ?_⟩
   · simp
-  · simpa using min_le_right (ℓ i) (ℓ j)
+  · simp
 
 /-- The actual strict system provides an actual closed fast-growth cycle.
 This preliminary endpoint only needs positive expansion and Perron lengths. -/
