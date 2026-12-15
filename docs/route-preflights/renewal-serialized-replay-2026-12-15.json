@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "base": "524c41fa4ced0cb2951faa54dccf8d5a879ffd26",
+  "target": "#46 P1.2: direct original JSONL and remaining typed serialized fields",
+  "disposition": "extend",
+  "decision": "Reuse #737/#738 proof-bearing decoders and prefix tables; convert raw record layout in Lean, not another graph or producer.",
+  "reuse": "cachedResidual_eq, prefixDefects, AcceptedMarks, original Mojo JSONL and independent strict oracle.",
+  "missing_lemma": "Cached path equals actual native prefix path; accepted same carrier has normalized layout, exact totals and resource bounds.",
+  "negative_controls": "14 raw mutations, four actual canonical specimens, producer cap refusal, source pins and recursive receipt allowlist.",
+  "acceptance": "Six new named standard-only receipts, complete difficult exact summary, all refusals, exact-head and upstream gates.",
+  "status_boundary": "Candidate typed field checking; parser semantics, canonical BFS tie selection, actual Mojo execution refinement and #46 remain separate.",
+  "parallel_review": "Current main after #733/#734. Four foundational candidates passed dedicated hosted proof gates, broader checks pending. #735/#736/#737/#738 queued. #728 ranked-packet composition separate. Consulted tracked path inventory, native occurrence, indexed and marked archive sources, emitter, oracle, open PRs. No exhaustive full-text tree scan or new literature claim. Independent full integer metadata reconstruction performed.",
+  "search_terms": [
+    "prefixDefects",
+    "normalized_id",
+    "orientation",
+    "ordered_expansion_units",
+    "AcceptedMarks",
+    "renewal certificate"
+  ],
+  "scope": [
+    "archive/2026-12-15/renewal-serialized-replay/",
+    ".github/workflows/renewal-serialized-native-replay.yml",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Remaining exact serialized renewal evidence."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceTransport.lean",
+        "needle": "def residual",
+        "finding": "Native integral population semantics."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Descendants.lean",
+        "needle": "def bpaStatesNC",
+        "finding": "Actual terminal graph."
+      }
+    ],
+    "archives": [
+      {
+        "path": "docs/indexed-kernel-certificates-2026-11-30.md",
+        "needle": "Witnesses, not search",
+        "finding": "Existing indexed proof discipline."
+      },
+      {
+        "path": "docs/renewal-certificate-2026-12-12.md",
+        "needle": "16,424,208",
+        "finding": "Difficult specimen accounting."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Mojo is the default and canonical implementation language",
+        "finding": "No second producer; Lean decoder and proof only."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Current-source check."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/renewal_certificate.mojo",
+        "needle": "def emit(",
+        "finding": "Original canonical JSONL field order."
+      },
+      {
+        "path": "kernel/psc/target_packet_report.mojo",
+        "needle": "def ints_json",
+        "finding": "Compact integer-array emitter."
+      }
+    ]
+  }
+}
