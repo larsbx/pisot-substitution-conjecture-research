@@ -54,11 +54,11 @@ jobs:
           tmp="$RUNNER_TEMP/indexed-renewal"
           mkdir -p "$tmp/sources"
           ordered=f81b5b17246338a2238bbaecf56fd11fdda2489b
-          streaming=d512d80925199e0f2cda16de17e584e9ec1ad67f
+          streaming=8992e49fd2a3159f3b77b72ce715130356c18ad9
           op=archive/2026-12-13/renewal-lean-reflection/RenewalReflection.lean
           sp=archive/2026-12-15/renewal-long-replay/FastRenewal.lean
           test "$(git rev-parse "$ordered:$op")" = 436fc957039f14d2d0edcbfac38b71af179fe726
-          test "$(git rev-parse "$streaming:$sp")" = 156548df950ca37cf98b7b8a8723966fab1870c6
+          test "$(git rev-parse "$streaming:$sp")" = 94e2f4b793ec339bfa47430f604837c2adec69dc
           git show "$ordered:$op" > "$tmp/sources/RenewalReflection.lean"
           git show "$streaming:$sp" > "$tmp/sources/FastRenewal.lean"
           ./tools/setup_lean.sh

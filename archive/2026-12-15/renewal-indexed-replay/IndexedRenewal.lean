@@ -118,7 +118,7 @@ theorem indexed_valid {n : Nat} (s : Sigma) (t : Fin n → Row n) (roots : List 
       obtain ⟨j,hj,rfl⟩ := List.mem_map.mp hq
       exact ⟨entry t j,(mem_entries t _).mpr ⟨j,rfl⟩,rfl,hdepth j hj⟩
     · by_cases hz : (t i).depth = 0
-      · simp only [ParentLocal, entry, if_pos hz]
+      · simp only [ParentLocal, entry, ite_eq_left hz]
         cases hp : (t i).parent with
         | none =>
           simp only [parentOK,hp] at hpar
@@ -127,7 +127,7 @@ theorem indexed_valid {n : Nat} (s : Sigma) (t : Fin n → Row n) (roots : List 
           rcases p with ⟨p,j⟩
           simp only [parentOK,hp] at hpar
           omega
-      · simp only [ParentLocal, entry, if_neg hz]
+      · simp only [ParentLocal, entry, ite_eq_right hz]
         cases hp : (t i).parent with
         | none =>
           simp only [parentOK,hp] at hpar
