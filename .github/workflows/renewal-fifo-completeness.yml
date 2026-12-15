@@ -1,0 +1,73 @@
+name: Native renewal FIFO completeness
+on:
+  pull_request:
+    paths:
+      - 'archive/2026-12-15/renewal-fifo-completeness/**'
+      - '.github/workflows/renewal-fifo-completeness.yml'
+      - 'proof/PscVerif/**'
+      - 'kernel/substitution_dynamics/**'
+      - 'oracles/python/renewal_certificate.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fifo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exact source lease and independent finite FIFO controls
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          test "$(git rev-parse HEAD:kernel/substitution_dynamics/balanced_pair_algorithm.mojo)" = 9223a7b8018416c9e8fb2a0989b9930e50112b2a
+          test "$(git rev-parse HEAD:oracles/python/renewal_certificate.py)" = cc977f7aa3da6c9f32e28dc10b1a9841dc4f15b8
+          tmp="$RUNNER_TEMP/renewal-fifo"
+          mkdir -p "$tmp/sources"
+          git rev-parse HEAD HEAD^{tree} > "$tmp/revision.txt"
+          copy_pin() {
+            test "$(git rev-parse "$1:$2")" = "$3"
+            git show "$1:$2" > "$tmp/sources/$4"
+          }
+          copy_pin f81b5b17246338a2238bbaecf56fd11fdda2489b archive/2026-12-13/renewal-lean-reflection/RenewalReflection.lean 436fc957039f14d2d0edcbfac38b71af179fe726 RenewalReflection.lean
+          copy_pin e2e7827562a0d60953e400d2f6943a4db24a457b archive/2026-12-15/renewal-producer-refinement/ProducerRefinement.lean b4b1b1ac439e328420e72e82e38562bb22c5065d ProducerRefinement.lean
+          python3 archive/2026-12-15/renewal-fifo-completeness/fifo_controls.py oracles/python/renewal_certificate.py | tee "$tmp/controls.log"
+          test "$(grep -c '^FIFO_EXACT ' "$tmp/controls.log")" = 4
+          grep -qx 'FIFO_BOUNDARY_REFUSALS 12' "$tmp/controls.log"
+          ./tools/setup_lean.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fresh native build and FIFO proofs
+        run: |
+          set -euo pipefail
+          root="$PWD"; a="$root/archive/2026-12-15/renewal-fifo-completeness"; tmp="$RUNNER_TEMP/renewal-fifo"
+          cd proof/PscVerif
+          for name in ${!LEAN_@} ${!LAKE_@}; do unset "$name"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          test ! -d .lake/build/lib/lean/PscVerif
+          lake --no-cache --wfail build PscVerif.Termination
+          lake --no-cache env bash -c '
+            set -euo pipefail
+            export LEAN_PATH="$1:$LEAN_PATH"
+            for n in RenewalReflection ProducerRefinement; do
+              lean --root="$1/sources" -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/$n.olean" "$1/sources/$n.lean" | tee "$1/$n.log"
+            done
+            lean --root="$2" -j1 -DautoImplicit=false -DwarningAsError=true "$2/FIFOCompleteness.lean" | tee "$1/proof.log"
+          ' _ "$tmp" "$a"
+          python3 "$a/check_receipts.py" "$tmp/proof.log"
+          cd "$root"; git rev-parse HEAD HEAD^{tree} > "$tmp/revision-after.txt"
+          cmp "$tmp/revision.txt" "$tmp/revision-after.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renewal-fifo-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/renewal-fifo/*.log
+            ${{ runner.temp }}/renewal-fifo/revision*.txt
+          if-no-files-found: warn

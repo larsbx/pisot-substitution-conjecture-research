@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "base": "524c41fa4ced0cb2951faa54dccf8d5a879ffd26",
+  "target": "#46 P1.2: normalized FIFO worklist exactness and sufficient fuel/state/length caps",
+  "disposition": "extend",
+  "decision": "Reuse #740 normalized reachability and actual vendored FIFO; model complete-row discovery branch with explicit fuel, preserve early-refusal implementation boundary.",
+  "reuse": "normalizedCarrier, normRow, native terminal graph, existing literal row oracle and exact source-pinned builder.",
+  "missing_lemma": "Reachability/coverage invariant, empty-queue exactness, cardinal fuel bound and sufficient caps.",
+  "negative_controls": "Four exact normalized order comparisons and 12 separate one-short fuel/state/length refusals.",
+  "acceptance": "Eleven named standard-only recursive receipts, four exact independent controls, all refusal checks, exact source and upstream acceptance.",
+  "status_boundary": "Candidate reference proof only; no machine execution, general tie-order equality, streaming early-refusal refinement or #46 closure.",
+  "parallel_review": "Exact main after #733/#734. #721/#723/#725/#726 dedicated checks pass, broad checks pending. #736–#739 shared warning/deprecation failures repaired separately. #735 and #740 pending. Reuse #740 normalized graph and resource model, inspect actual vendored FIFO and independent oracle; no new literature route or exhaustive full-text scan. Exact independent four-specimen queue reconstruction completed.",
+  "search_terms": [
+    "build_bounded",
+    "normalizedCarrier",
+    "normRow",
+    "FIFO",
+    "queue",
+    "renewal certificate"
+  ],
+  "scope": [
+    "archive/2026-12-15/renewal-fifo-completeness/",
+    ".github/workflows/renewal-fifo-completeness.yml",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Exact constructive enumeration remains #46."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/Descendants.lean",
+        "needle": "def bpaStatesNC",
+        "finding": "Actual ordered seed-reachable terminal graph."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Reduction.lean",
+        "needle": "theorem red_swap",
+        "finding": "Reuse #740 normalized row correspondence."
+      }
+    ],
+    "archives": [
+      {
+        "path": "docs/renewal-certificate-2026-12-12.md",
+        "needle": "16,424,208",
+        "finding": "Difficult specimen reference counts."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Mojo is the default and canonical implementation language",
+        "finding": "Formal reference only; no new canonical producer."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Exact target consultation."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/substitution_dynamics/balanced_pair_algorithm.mojo",
+        "needle": "def build_bounded(",
+        "finding": "Actual FIFO dequeue deduplication and overlength marker."
+      },
+      {
+        "path": "oracles/python/renewal_certificate.py",
+        "needle": "class OrderedClosure",
+        "finding": "Existing independent enqueue-deduplication comparison."
+      }
+    ]
+  }
+}
