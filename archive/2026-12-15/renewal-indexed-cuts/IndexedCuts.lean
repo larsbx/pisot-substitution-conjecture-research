@@ -144,7 +144,7 @@ theorem cachedPositions_eq (s : Sigma) (p : Pair)
     cachedPositions s p = cutPositions s p := by
   by_cases hd : p.1 = p.2
   · simp [cachedPositions,cutPositions,hd]
-  · simp only [cachedPositions,cutPositions,if_neg hd]
+  · simp only [cachedPositions,cutPositions,ite_eq_right hd]
     apply List.filter_congr
     intro k hk
     have hu : k ≤ (subst s p.1).length := (List.mem_range.mp hk).le
