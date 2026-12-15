@@ -1,0 +1,4 @@
+LEAN-BUDGET nonunit (147, (6, (2, 131072)))
+LEAN-BUDGET trib (31, (4, (3, 256)))
+LEAN-REFUSE false-primitive-power: invalid primitive power
+LEAN-REFUSE forged-length-bound: length budget mismatch
