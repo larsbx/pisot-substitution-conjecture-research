@@ -102,10 +102,10 @@ namespace NativeTorusLift
 
 variable {σ : Substitution} {β : ℝ} {ℓ : Letter → ℝ}
   {hp : IsPrimitive σ} {hl : IsPerronLength σ β ℓ}
-  (d : NativeTorusLift σ β ℓ)
-  [MeasurableSpace d.historyGroup] [BorelSpace d.historyGroup]
 
 theorem psc_small_cycle_of_history [Nat.AtLeastTwo PaperLib.Pisot.Native.AlphabetSize.card]
+    (d : NativeTorusLift σ β ℓ)
+    [MeasurableSpace d.historyGroup] [BorelSpace d.historyGroup]
     (hP : IsIrreduciblePisot σ β)
     (o : NativeHistory hp hl) :
     ∃ C : Chain, C ≠ 0 ∧ boundary C = 0 ∧

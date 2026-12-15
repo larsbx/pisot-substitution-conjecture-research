@@ -54,3 +54,180 @@ helper pin is refreshed to the actual reconciled candidate blob
 keeps both #731's entries and all historical failed G1 receipts.  Fresh review,
 route preflight, the actual Lean 4.36 37-receipt replay and every applicable
 exact-head job remain mandatory before acceptance or issue-status changes.
+
+### Post-merge verification after #730 and #719
+
+#730 was externally merged as `976033c8` from head `62f8e3bb` while its
+applicable exact-head jobs were still queued. Main then advanced through #719
+to `fd23f3c080c213cc4358dc2c8ba23f2926cde177`. Bind every reached native
+predecessor to this exact accepted tree, including the accepted Cyclicity blob
+`03dba144aa6e62780636daa4ad8780b99bbc7840`; retain the pre-repair
+`8166b10e` tree separately as the private-entry failure control. The adjacent
+higher-moment replay also retained a malformed full intermediate-helper hash
+despite matching its prefix, so it could not reach its source build. Correct
+that exact pin rather than waiving the dependent gate. No queued or cancelled
+pre-merge workflow is relabelled as acceptance: fresh same-head review, route
+evidence, the PaperLib 4.36 37-receipt replay, and all applicable dependent
+checks remain mandatory.
+
+### Second-pass normalization after exact-head run 49183206187
+
+[Exact-head run 49183206187](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49183206187)
+rebuilt the pinned PaperLib 4.36 source closure and passed the independent
+native-geometry job, but the cross-source job failed while freshly compiling
+`PscVerif.Cyclicity`. The first `norm_num` pass expanded the finite matrix
+expression and only then created nine closed conditional lookups, so `ring`
+still received non-polynomial goals. The intermediate and higher-moment
+source replays failed at the identical freshly compiled source boundary; none
+of those downstream endpoint receipts was reached. The failed head, job and
+artifact digests are retained in
+[`lean436-second-pass-normalization-static-controls.json`](lean436-second-pass-normalization-static-controls.json).
+
+The successor leaves every public definition, theorem statement and
+hypothesis unchanged. It adds a second numeral-normalization pass after matrix
+expansion, before `ring`, and binds the G1, intermediate and higher-moment
+replays to that exact source/helper chain. The accepted main tree remains a
+separate predecessor pin; the failed one-pass blob is an explicit negative
+control. This is still only a compatibility candidate. Acceptance requires a
+fresh same-head PaperLib 4.36 replay producing exactly 37 named standard-only
+receipts, together with all applicable source, route and dependent checks.
+
+### Post-expansion simplifier after exact-head run 49251608045
+
+[Exact-head run 49251608045](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49251608045)
+confirmed that a second `norm_num` pass still leaves the nine closed `Fin 3`
+conditionals in Lean 4.36. The independent native-geometry job passed again;
+the cross-source job failed at the same freshly compiled Cyclicity theorem
+before any G1 endpoint receipt was produced. The run, job, artifact digest and
+failed two-pass blob are retained in the static controls rather than replaced.
+
+The next scoped candidate revisits the expanded goals with `simp`, whose
+purpose here is conditional reduction, and only then invokes `ring`. This is a
+one-token tactic-family change with no mathematical interface change. The G1,
+intermediate and higher-moment helper chain is repinned to those exact bytes.
+It remains unaccepted until the full PaperLib 4.36 replay reaches and audits all
+37 named standard-only endpoints on one reviewed exact head.
+
+### Guarded simplification after native run 49261718634
+
+The first applicable exact-head native build exposed a distinct toolchain
+boundary before the PaperLib job ran. Under Lean 4.34 with strict tactic
+checking, the unguarded post-expansion `simp` is an error on cases where the
+first normalization already left nothing for it to simplify (`simp made no
+progress`). Preserve [run 49261718634](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49261718634),
+job 151557114060 and its artifact digest as a failed native receipt.
+
+The scoped successor uses `try simp`: Lean 4.36 can simplify the residual
+closed conditionals, while Lean 4.34 accepts the already-normalized cases.
+`ring` remains the final polynomial proof. No public declaration or hypothesis
+changes. Both the strict native source build and the complete PaperLib 4.36
+37-receipt replay remain mandatory on the same reviewed exact head.
+
+
+### Parenthesized guard after exact-head run 49273225391
+
+Exact-head native and PaperLib jobs at `2603b773…` exposed that the
+unparenthesized `try simp <;> ring` guards the compound tactic under Lean's
+sequencing precedence. If the compound tactic fails, `try` can fall back
+without applying `ring`, leaving the nine expanded polynomial identities.
+Preserve native runs 49273225385, 49273225551 and 49273225500 and PaperLib
+intermediate run 49273225391, with their jobs and artifact digests in the
+static-control record, as unsuccessful receipts.
+
+The scoped successor is `(try simp) <;> ring`: only the version-sensitive
+simplification is optional; the polynomial proof runs unconditionally on every
+resulting goal. Public declarations, hypotheses, endpoint inventories and
+permitted axioms are unchanged. Acceptance still requires the complete
+same-head native and PaperLib 4.36 source replays, including all 37 named
+standard-only G1 receipts.
+
+
+### Ring-first fallback after exact-head run 49282788727
+
+PaperLib 4.36 exact-head run 49282788727 reached the corrected sequencing
+boundary but showed that the optional simplifier still retained nine closed
+finite-index conditionals. The now-unconditionally executed `ring` correctly
+refused those non-polynomial terms. Preserve job 151629653467, artifact
+16753091462 and digest
+`dc120c8ede2d91fa1b76ac215d0d6c5dde0ce5d41d4c524c733bab0b5503a6a9`
+as a failed cross-source receipt.
+
+The successor handles the two observed normal forms explicitly for each finite
+case: first try `ring`, which closes the Lean 4.34 polynomial form; if it
+fails, run `simp` followed by `ring`, which targets the Lean 4.36 residual
+conditional form. The branch choice changes no declaration, hypothesis or
+mathematical endpoint. The complete same-head PaperLib 4.36 37-receipt replay
+remains the acceptance boundary.
+
+### Goal-closing dual-normal-form successor
+
+Exact head `efffdbc019b20400b5367384de2abbac8f2ecfa4` preserved the two
+observed normal forms, but PaperLib 4.36 runs 49294036653 / job
+151668591767 and 49294036762 / job 151668592545 showed that `first` did
+not enforce closure after the initial `ring` diagnostic: all nine finite cases
+still contained closed `Fin 3` conditionals. Artifacts 16755973979 and
+16754661670 retain those logs with zip SHA-256 digests recorded in the static
+controls. The successor uses `solve`: native `ring` is accepted only if it
+closes the case; otherwise an explicit `Fin.reduceEq` / `reduceIte`
+simplification precedes the same ring proof. Public declarations, hypotheses
+and the 37-receipt standard-only acceptance boundary are unchanged.
+
+### Explicit exterior-square matrix successor
+
+Exact head `7edc651a8c84d2f2032477c9d0b40f2091fcac3f` again passed the
+independent native geometry replay, but PaperLib 4.36 run 49306050285 / job
+151710672580 rejected the `solve` fallback: earlier tactic unfolding left the
+conditional target ill-typed at implicit transparency, so the fallback
+simplifier could not make progress. Artifact 16768880281, zip SHA-256
+`190fb8cb3d255fa4ebbea3457331915ddc5d19e1d701fb3ea6bf9d372b0c12ad`,
+retains the exact failure. The intermediate run 49306049581 independently
+refused its stale G1-helper pin before compilation.
+
+The successor removes that tactic-state dependency. Six kernel-checked closed
+lookup lemmas first materialize `wedge2 M` as its literal nine-minor matrix;
+the determinant identity is then proved from that matrix, so expanded sums
+contain neither vector projections nor closed conditionals. Public definitions,
+theorem statements, hypotheses and the 37 named standard-only receipt contract
+remain unchanged.
+
+### Downstream history-binder repair after run 49317875942
+
+Exact head `3404b95b17bebd94f176767beae1b41162896839` finally rebuilt
+`PscVerif.Cyclicity` successfully in PaperLib's Lean 4.36 source closure, so
+the explicit nine-minor matrix repair is no longer merely a native preflight.
+Compilation then reached `PaperLibG1SmallCycle.lean` and exposed a distinct
+candidate elaboration defect: the namespace-level `d : NativeTorusLift ...`
+was used only in the proof body, so Lean did not include it as a theorem
+parameter. Consequently `d.historyFactor` was unavailable and the later
+field-notation call had no receiver. Run 49317875942, job 151752742664,
+artifact 16772278774 and SHA-256
+`1a084f78cc61f81ea15d1e526141081c04c44c1df8fb95d55e27341661880d02`
+remain the unsuccessful cross-source receipt.
+
+The successor makes `d` and its two measurable-space instances explicit
+theorem parameters. It changes no hypothesis or conclusion and leaves the
+pinned upstream history proof parcel byte-for-byte intact. The accompanying
+native geometry job passed at the failed head, but it is still not a substitute
+for a fresh full 37-receipt PaperLib 4.36 replay on the repaired exact head.
+
+### Final native-adapter cast repair after run 49332009943
+
+Exact head `0d3f8416e4d5746cd196c4413a7b25017a952dfe` rebuilt the pinned
+PaperLib 4.36 source closure, all native predecessors, the six word bindings,
+the five small-cycle endpoints and the nine native geometry endpoints. This
+confirms both the explicit exterior-square repair and the explicit
+`NativeTorusLift` receiver at the actual cross-source boundary. Compilation
+then reached the final `PaperLibG1Native.lean` adapter and exposed two
+function-coercion mismatches between `Nat.cast` and `Nat.castRingHom ℚ` in the
+irreducible-characteristic-polynomial handoff. Run 49332009943, job
+151803476900, artifact 16778172006 and SHA-256
+`8fe3a3abfe07701764ceda291fb80ba49d9f9b5f386422336e331794e5c77a38`
+remain the unsuccessful receipt; the independent native geometry job passed
+with artifact 16779080223 and SHA-256
+`e6d7611fa78f8db09186e82628e039106c152139a868d3d1d8a617714b9ef92a`.
+
+The successor states the definitional equality between those two coercions
+once and uses it in the two exact handoffs. No polynomial, root, Pisot,
+primitive, length, occurrence or finiteness hypothesis changes. A fresh
+same-head replay must still compile the final adapter and audit all 37 named
+standard-only receipts before acceptance.

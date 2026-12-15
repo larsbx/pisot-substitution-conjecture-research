@@ -132,14 +132,16 @@ theorem all_blocks_terminate (s : Fin 3 → Word) (β : ℝ) (ℓ : Fin 3 → �
     (hl : PaperLib.Pisot.Native.IsPerronLength s β ℓ)
     (T : WordPair) (hT : IsBlock T) :
     Psc.StrictSystem.TerminatesWithCoincidence s T := by
+  have hcast : (Nat.cast : ℕ → ℚ) = ⇑(Nat.castRingHom ℚ) := rfl
   apply Psc.NativeG1Geometry.all_blocks_terminate s β ℓ
     (zero_lt_one.trans hP.2.1) hl.1 (scaling_of_perron s β ℓ hl) ?_ ?_ ?_ T hT
-  · simpa only [Psc.ExternalStationary.charpoly_agrees] using hP.1
+  · rw [hcast, ← Psc.ExternalStationary.charpoly_agrees]
+    exact hP.1
   · intro z hz hzne
     have hz' : (PaperLib.Pisot.Native.rationalCharpoly s).eval₂
         (algebraMap ℚ ℂ) z = 0 := by
-      rw [Psc.ExternalStationary.charpoly_agrees]
-      simpa only [Polynomial.aeval_def] using hz
+      rw [Psc.ExternalStationary.charpoly_agrees, ← hcast, ← Polynomial.aeval_def]
+      exact hz
     exact (hP.2.2.2 z hz' hzne).2
   · exact all_parent_edges_coincident s β ℓ hp hP hl
 

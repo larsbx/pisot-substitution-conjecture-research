@@ -26,17 +26,25 @@ import sys
 # current candidate rewrites kernel-proved whole-table equalities instead.
 HISTORICAL_BASE = "ce761cb9b32f8fd6905454a1efb5386447e1e75e"
 MERGED_BASE = "17a355f2ecebfda199a3eb16ef2b087bab74bec9"
-# Actual main inspected immediately before this compatibility repair. Imported
-# native predecessors are bound to the accepted tree after #731 (including
-# concurrent #718, #720, #729, #728 and #715 changes); only Cyclicity is
-# replaced below.
-BASE = "8166b10e3991ffb10d02771dc6ae1518e61af01f"
+PRIVATE_ENTRY_BASE = "8166b10e3991ffb10d02771dc6ae1518e61af01f"
+# Actual main inspected after the external #730 and #719 merges. Every reached
+# native predecessor, including the accepted Cyclicity repair, is bound to this
+# tree; the older failed Cyclicity variants remain separately pinned controls.
+BASE = "fd23f3c080c213cc4358dc2c8ba23f2926cde177"
 CYCLICITY = "proof/PscVerif/PscVerif/Cyclicity.lean"
 HISTORICAL_CYCLICITY = "de96945a8f40ecf2d0b47f9dfbc1775e5e701324"
 MERGED_CYCLICITY = "a5e8f6577b58cc1ac9fbc051a39409491501b5e2"
 CONDITIONAL_CYCLICITY = "13df97e4710d0a35d646f1417bfb352502a534cf"
 PRIVATE_ENTRY_CYCLICITY = "880f5a47a139f565816efedc856a8628a6ad8973"
-FIXED_CYCLICITY = "03dba144aa6e62780636daa4ad8780b99bbc7840"
+BASE_CYCLICITY = "03dba144aa6e62780636daa4ad8780b99bbc7840"
+NORM_NUM_CYCLICITY = "03dba144aa6e62780636daa4ad8780b99bbc7840"
+TWO_PASS_NORM_NUM_CYCLICITY = "efcf07c153d18dcd6e6e0f3dd31a09ffb443e3d7"
+POST_EXPANSION_SIMP_CYCLICITY = "256cdf92057381ca33da93c18ebcd9290faf4248"
+GUARDED_SIMP_CYCLICITY = "b18ecd64e3b5b396a055166253d82eeb605ee774"
+PARENTHESIZED_GUARDED_SIMP_CYCLICITY = "871e40a52632cf6a9fd4185de86cd5534504e513"
+RING_FIRST_CYCLICITY = "b7658535c1ee20f2eeed386c652b3af7fd10acf9"
+SOLVE_FALLBACK_CYCLICITY = "eda23393dd0273c7248d00432eae3e7761d1dd48"
+FIXED_CYCLICITY = "5f3552dfbf7fa2d46c2b5693e30e0c89686187f6"
 PAPERLIB = "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e"
 ARCHIVE = "archive/2026-12-12/paperlib-native-g1"
 STATIONARY = "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean"
@@ -265,11 +273,15 @@ def dependency_pin_control(psc: Path) -> None:
          "historical Cyclicity source pin changed")
     need(git(psc, "rev-parse", f"{MERGED_BASE}:{CYCLICITY}") == MERGED_CYCLICITY,
          "merged Cyclicity source pin mismatch")
-    need(git(psc, "rev-parse", f"{BASE}:{CYCLICITY}") == PRIVATE_ENTRY_CYCLICITY,
+    need(git(psc, "rev-parse", f"{PRIVATE_ENTRY_BASE}:{CYCLICITY}") == PRIVATE_ENTRY_CYCLICITY,
+         "private-entry Cyclicity source pin mismatch")
+    need(git(psc, "rev-parse", f"{BASE}:{CYCLICITY}") == BASE_CYCLICITY,
          "accepted-main Cyclicity source pin mismatch")
     read_tracked(psc, CYCLICITY, FIXED_CYCLICITY)
     for stale in (HISTORICAL_CYCLICITY, MERGED_CYCLICITY, CONDITIONAL_CYCLICITY,
-                  PRIVATE_ENTRY_CYCLICITY):
+                  PRIVATE_ENTRY_CYCLICITY, NORM_NUM_CYCLICITY, TWO_PASS_NORM_NUM_CYCLICITY, POST_EXPANSION_SIMP_CYCLICITY, GUARDED_SIMP_CYCLICITY,
+                  PARENTHESIZED_GUARDED_SIMP_CYCLICITY, RING_FIRST_CYCLICITY,
+                  SOLVE_FALLBACK_CYCLICITY):
         try:
             read_tracked(psc, CYCLICITY, stale)
         except ValueError:

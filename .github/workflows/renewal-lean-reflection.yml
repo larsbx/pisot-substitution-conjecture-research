@@ -62,7 +62,7 @@ jobs:
           export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
           test ! -d .lake/build/lib/lean/PscVerif
           lake --no-cache --wfail build PscVerif.Termination
-          lake --no-cache env bash -c 'set -euo pipefail; export LEAN_PATH="$1:$LEAN_PATH"; lean -j1 -DwarningAsError=true -o "$1/RenewalReflection.olean" "$2/RenewalReflection.lean" | tee "$1/proof.log"; lean -j1 -DwarningAsError=true -o "$1/DecodeRenewal.olean" "$2/DecodeRenewal.lean" | tee "$1/decoder.log"; lean -j1 -DwarningAsError=true "$2/RunRenewal.lean"; lean -j1 -DwarningAsError=true --run "$2/ReplayControls.lean" "$1/fixtures" | tee "$1/controls.log"' _ "$tmp" "$a"
+          lake --no-cache env bash -c 'set -euo pipefail; export LEAN_PATH="$1:$LEAN_PATH"; lean --root="$2" -j1 -DwarningAsError=true -o "$1/RenewalReflection.olean" "$2/RenewalReflection.lean" | tee "$1/proof.log"; lean --root="$2" -j1 -DwarningAsError=true -o "$1/DecodeRenewal.olean" "$2/DecodeRenewal.lean" | tee "$1/decoder.log"; lean --root="$2" -j1 -DwarningAsError=true "$2/RunRenewal.lean"; lean --root="$2" -j1 -DwarningAsError=true --run "$2/ReplayControls.lean" "$1/fixtures" | tee "$1/controls.log"' _ "$tmp" "$a"
           python3 "$a/check_receipts.py" "$tmp/proof.log" "$tmp/decoder.log"
           test "$(grep -c '^ACCEPT ' "$tmp/controls.log")" = 3
           test "$(grep -c '^REFUSE ' "$tmp/controls.log")" = 14

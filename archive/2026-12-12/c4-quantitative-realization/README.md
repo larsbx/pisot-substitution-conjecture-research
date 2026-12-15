@@ -108,3 +108,65 @@ commit and tree `02339b5f53cd90f54a5325d7989360d2c2655369`; its
 `03dba144aa6e62780636daa4ad8780b99bbc7840`.  Historical stale-source
 refusals remain evidence rather than being relabelled.  The exact-head gate must
 still rebuild all 85 reached modules and emit all 102 standard-only receipts.
+
+### Post-merge exact-head verification
+
+#730 merged before its dependent source-closure jobs completed, and current
+main is now `fd23f3c080c213cc4358dc2c8ba23f2926cde177`. The quantitative theorem
+sources and explicit `SwapBound` premise are unchanged. Retain the source plan
+through the reviewed Cyclicity-repair commit and rerun the full 85-module,
+seven-audit, 102-standard-only-receipt gate on the same post-merge verification
+head; prior stale-plan refusals and queued/cancelled runs remain historical
+evidence rather than acceptance.
+
+### Cyclicity successor source base
+
+Exact-head C4 run 49251608109 correctly refused to replay the quantitative
+closure after the G1 candidate changed `PscVerif.Cyclicity`: the historical
+source plan at `542b1710…` no longer matched the exact candidate bytes. The
+successor pins source base `09b48c030969844fdd83c1ed45f6ce87ad8e55d8`,
+which contains the reviewed guarded post-expansion-simplifier candidate and all previously accepted
+quantitative sources. This refresh does not waive the failed G1 proof or alter
+the C4 endpoints; it forces the full 85-module, 102-receipt replay to compile
+the current Cyclicity source rather than the historical blob.
+
+
+### Parenthesized-guard source base
+
+Exact-head runs 49273225385, 49273225551, 49273225391 and 49273225500
+showed that the unparenthesized guarded tactic could leave the expanded
+polynomial goals unsolved under both Lean 4.34 and PaperLib's Lean 4.36.
+Those unsuccessful receipts and artifact digests remain recorded. The
+successor pins source base `ae640c51eb70211cfb12e721e289b10c2c611c47`, where only simplification is guarded
+and `ring` is applied unconditionally. The quantitative theorem, its explicit
+`SwapBound` premise, the 85-module source closure and the 102-receipt
+acceptance boundary are unchanged.
+
+
+### Ring-first fallback source base
+
+PaperLib intermediate run 49282788727 showed that the parenthesized optional
+simplifier still retained closed finite-index conditionals under Lean 4.36.
+The successor source base is `a2db799081cf59e655757f5c5266cfef7068e23f`: each finite case first tries the native
+polynomial form and otherwise simplifies the cross-source conditional form
+before the same ring proof. The failed run, job and artifact digest remain
+historical evidence. The quantitative theorem, explicit `SwapBound` premise,
+85-module closure and 102-receipt acceptance boundary are unchanged.
+
+### Goal-closing Cyclicity source base
+
+The prior ring-first source still left nine conditional goals in PaperLib 4.36.
+The successor pins exact source commit
+`f589ff6245b115ff7ef9699fd13620b78bee8cb1`, where `solve` requires the
+native polynomial branch to close and otherwise selects the explicit finite
+conditional simplification branch. This is source-plan maintenance only: the
+conditional quantitative theorem, `SwapBound` premise, 85-module closure and
+102 standard-only receipt contract are unchanged.
+
+### Explicit exterior-square source base
+
+PaperLib 4.36 rejected the prior fallback after tactic unfolding produced an
+implicit-transparency error. The successor replay pins source ancestor
+`3a0a40efb656a272d0a9926236237b0a3d7dce66`, where the nine minors are
+materialized before matrix multiplication. The C4 theorem, explicit
+`SwapBound` premise, 85-module closure and 102-receipt contract are unchanged.
