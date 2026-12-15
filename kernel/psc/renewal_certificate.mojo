@@ -78,10 +78,17 @@ def validate_source_revision(revision: String) raises:
             raise Error("source revision must be a lowercase 40-digit git SHA")
 
 
-def produce(sigma: List[List[Int]], state_cap: Int, length_cap: Int, expansion_cap: Int) raises -> RenewalReceipt:
-    """Return only complete ordered support; all caps raise instead of emitting."""
+def validate_certificate_caps(state_cap: Int, length_cap: Int, expansion_cap: Int) raises:
+    """The v1 serialized cap domain is exactly the positive eight-digit integers."""
     if state_cap <= 0 or length_cap <= 0 or expansion_cap <= 0:
         raise Error("renewal certificate budgets must be positive")
+    if state_cap > 99999999 or length_cap > 99999999 or expansion_cap > 99999999:
+        raise Error("renewal certificate budget outside v1 range")
+
+
+def produce(sigma: List[List[Int]], state_cap: Int, length_cap: Int, expansion_cap: Int) raises -> RenewalReceipt:
+    """Return only complete ordered support; all caps raise instead of emitting."""
+    validate_certificate_caps(state_cap, length_cap, expansion_cap)
     # Validate before using the canonical (abort-on-malformed) ternary adapter.
     if len(sigma) != 3:
         raise Error("renewal certificate needs exactly three images")
@@ -100,6 +107,19 @@ def produce(sigma: List[List[Int]], state_cap: Int, length_cap: Int, expansion_c
     if not bounded.complete():
         raise Error("balanced-pair carrier budget exhausted: no certificate")
     var g = bounded.graph.copy()
+    # Exact cost of the ordered orientation lift, before allocating its rows.
+    # The borrowed normalized builder has already completed; this is not
+    # a total resource limit on that earlier discovery process.
+    var expected_expansion = 0
+    for v in range(g.size()):
+        ref p = g.states[v]
+        if not p.is_coincidence():
+            var expanded = 0
+            for a in p.u:
+                expanded = checked_add(expanded, len(sigma[a]))
+            expected_expansion = checked_add(expected_expansion, checked_mul(2, expanded))
+            if expected_expansion > expansion_cap:
+                raise Error("ordered row replay budget exhausted: no certificate")
     var result = RenewalReceipt()
     var ids = Dict[String, Int]()
     for v in range(g.size()):
@@ -185,6 +205,9 @@ def produce(sigma: List[List[Int]], state_cap: Int, length_cap: Int, expansion_c
         result.rows.append(row^)
         result.cuts.append(bd^)
 
+    if result.expansion_units != expected_expansion:
+        raise Error("ordered expansion preflight/replay mismatch")
+
     # Actual ordered discovery tree: parent and literal ordinal, giving
     # replayable provenance to the least-depth seed containing each state.
     var n = len(result.states)
@@ -230,6 +253,7 @@ def produce(sigma: List[List[Int]], state_cap: Int, length_cap: Int, expansion_c
 def emit(sigma: List[List[Int]], source_revision: String, state_cap: Int, length_cap: Int, expansion_cap: Int, receipt: RenewalReceipt) raises:
     """The producer has returned successfully: emit the full ordered transcript."""
     validate_source_revision(source_revision)
+    validate_certificate_caps(state_cap, length_cap, expansion_cap)
     var sigma_json = String("[") + ints_json(sigma[0]) + "," + ints_json(sigma[1]) + "," + ints_json(sigma[2]) + "]"
     print(String('{"record":"header","schema":"psc-renewal-certificate-v1","scope":"one_literal_substitution_terminal_bpa","source_revision":"') + source_revision
           + '","sigma":' + sigma_json + ',"normalized_state_cap":' + String(state_cap)
