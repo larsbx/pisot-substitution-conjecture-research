@@ -38,20 +38,20 @@ jobs:
           mkdir -p "$tmp/sources"
           git rev-parse HEAD HEAD^{tree} > "$tmp/revision.txt"
           ordered=f81b5b17246338a2238bbaecf56fd11fdda2489b
-          stream=d512d80925199e0f2cda16de17e584e9ec1ad67f
-          indexed=da07e087623b7662a1a948f3b7cae6276ae2762a
+          stream=8992e49fd2a3159f3b77b72ce715130356c18ad9
+          indexed=0bc64e9763d331d1cb056e7b39509d3adf0486d5
           marked=48ab374ce4001e047efeb012396688ec54e24268
           copy_pin() {
             test "$(git rev-parse "$1:$2")" = "$3"
             git show "$1:$2" > "$tmp/sources/$4"
           }
           copy_pin "$ordered" archive/2026-12-13/renewal-lean-reflection/RenewalReflection.lean 436fc957039f14d2d0edcbfac38b71af179fe726 RenewalReflection.lean
-          copy_pin "$stream" archive/2026-12-15/renewal-long-replay/FastRenewal.lean 156548df950ca37cf98b7b8a8723966fab1870c6 FastRenewal.lean
-          copy_pin "$indexed" archive/2026-12-15/renewal-indexed-replay/IndexedRenewal.lean 04e7301fb5264926d7f0e82dfc075289a5fddfde IndexedRenewal.lean
+          copy_pin "$stream" archive/2026-12-15/renewal-long-replay/FastRenewal.lean 94e2f4b793ec339bfa47430f604837c2adec69dc FastRenewal.lean
+          copy_pin "$indexed" archive/2026-12-15/renewal-indexed-replay/IndexedRenewal.lean fbbd9f029f178309d30cd69df76908a891f5cf1b IndexedRenewal.lean
           copy_pin "$indexed" archive/2026-12-15/renewal-indexed-replay/ReplayIndexed.lean eab0d59eb5262f135c433a887d13895e1287d3bd ReplayIndexed.lean
           copy_pin "$marked" archive/2026-12-13/renewal-cut-reflection/MarkedCutReflection.lean 76cb81829d4a76426faac66f5abfb6c3c71d843d MarkedCutReflection.lean
-          full=b1eab746157eb6c42735e64d14e793b093301f50
-          copy_pin "$full" archive/2026-12-15/renewal-indexed-cuts/IndexedCuts.lean ba4a70b539bc128d5957a75824644f3722556c48 IndexedCuts.lean
+          full=ed59cc340490056110b1f14b5a146a6a9d9c830b
+          copy_pin "$full" archive/2026-12-15/renewal-indexed-cuts/IndexedCuts.lean 2c8d2656e8ab1431ef0c5df846d8c456d6a945f2 IndexedCuts.lean
           copy_pin "$full" archive/2026-12-15/renewal-indexed-cuts/ReplayMarks.lean 74bcfe9d0c7ffac9cdd337ccd108f3e0751268a5 ReplayMarks.lean
           python3 - "$tmp/sources" <<'PY'
           import pathlib,sys,hashlib
@@ -87,7 +87,9 @@ jobs:
           for name in ${!LEAN_@} ${!LAKE_@}; do unset "$name"; done
           export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
           test ! -d .lake/build/lib/lean/PscVerif
-          lake --no-cache --wfail build PscVerif.Termination PscVerif.OccurrenceTransport
+          # Reuse the accepted #723 native dependency build policy.
+          lake --no-cache build PscVerif.Termination PscVerif.OccurrenceTransport 2>&1 | tee "$tmp/native.log"
+          if grep -Eq 'declaration uses .sorry.|sorryAx' "$tmp/native.log"; then exit 1; fi
           lake --no-cache env bash -c '
             set -euo pipefail
             export LEAN_PATH="$1:$LEAN_PATH"
