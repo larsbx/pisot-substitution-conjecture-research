@@ -1,0 +1,11 @@
+{
+  "cross_source_artifact": 16820792187,
+  "cross_source_artifact_sha256": "cc831770f78a9802152524c2c0b5bf6bfd1606442eb5187c33560e58e84a1c0d",
+  "failed_head": "eed61f61d1fbe67985f3e52dc18172b6854fcb6b",
+  "job": 152099454396,
+  "native_job": 152099455190,
+  "native_status": "passed",
+  "reason": "all canonical predecessors compiled under PaperLib 4.36; the candidate empty degree-three branch used the wrong namespace qualifier for the existing Incidence.n3 definition",
+  "run": 49414812231,
+  "status": "cross-source job failed only at HigherMomentCorrespondence degree-three empty-chain normalization"
+}

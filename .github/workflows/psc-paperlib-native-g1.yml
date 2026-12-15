@@ -11,7 +11,7 @@ on:
       - 'proof/PscVerif/PscVerif/**'
       - 'docs/psc-native-g1-correspondence-2026-12-12.md'
   workflow_dispatch:
-# Exact-main reconciliation base: 531c2f66e81d8fccd20367d8e99cb30d5f98ca43
+# Exact-main post-merge verification base: fd23f3c080c213cc4358dc2c8ba23f2926cde177
 permissions:
   contents: read
 jobs:

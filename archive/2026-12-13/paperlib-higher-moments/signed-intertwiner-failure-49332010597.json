@@ -1,0 +1,12 @@
+{
+  "cross_source_artifact": 16780922176,
+  "cross_source_artifact_sha256": "d37c278a97178127a51d9365f054b81bbe2749ad701f90f986968836c0f72d20",
+  "failed_head": "0d3f8416e4d5746cd196c4413a7b25017a952dfe",
+  "job": 151803480555,
+  "native_artifact": 16779453624,
+  "native_artifact_sha256": "bba6daebded7b0cf45bcde857d41f2d2c8ac3eb87b3d088a70d6203975fc0050",
+  "native_status": "passed",
+  "reason": "Lean 4.36 implicit-transparency failures in version-sensitive matrix simplification inside SignedIntertwiner",
+  "run": 49332010597,
+  "status": "cross-source job failed while rebuilding a native predecessor"
+}

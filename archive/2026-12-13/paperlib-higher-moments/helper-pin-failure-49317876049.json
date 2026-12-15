@@ -1,0 +1,7 @@
+{
+  "failed_head": "3404b95b17bebd94f176767beae1b41162896839",
+  "jobs": [151752743740, 151752744356],
+  "reason": "stale Git-blob pin for archive/2026-12-12/paperlib-native-g1/replay_lean.py",
+  "run": 49317876049,
+  "status": "both jobs failed before source compilation"
+}

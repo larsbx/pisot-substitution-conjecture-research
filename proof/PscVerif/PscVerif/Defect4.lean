@@ -446,13 +446,29 @@ theorem q4_mul_ssign (hbal : ∀ T ∈ S.C, Equiv3 T.1 T.2) :
         ((inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ (inc S.s).map (Nat.cast : ℕ → ℤ)))) *
         Q4 P := by
   ext ⟨a, b, e, f⟩ j
-  simp only [mul_apply, Q4, of_apply, kroneckerMap_apply, Matrix.map_apply,
-    Fintype.sum_prod_type]
-  refine (Finset.sum_congr rfl fun i _ => mul_comm _ _).trans ?_
-  rw [← k4_rep P hbal j a b e f]
-  refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ =>
-    Finset.sum_congr rfl fun z _ => Finset.sum_congr rfl fun t _ => ?_
-  ring
+  calc
+    (Q4 P * P.Ssign) (a, b, e, f) j =
+        ∑ i : P.Rep, K4 i.1.1 i.1.2 a b e f * P.Ssign i j := by
+      simpa only [Q4, of_apply] using
+        (Matrix.mul_apply (M := Q4 P) (N := P.Ssign) (i := (a, b, e, f)) (k := j))
+    _ = ∑ i : P.Rep, P.Ssign i j * K4 i.1.1 i.1.2 a b e f :=
+      Finset.sum_congr rfl fun i _ => mul_comm _ _
+    _ = ∑ x, ∑ y, ∑ z, ∑ t,
+        (inc S.s a x : ℤ) * inc S.s b y * inc S.s e z * inc S.s f t *
+          K4 j.1.1 j.1.2 x y z t := (k4_rep P hbal j a b e f).symm
+    _ = (((inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ
+          ((inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ
+            ((inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ
+              (inc S.s).map (Nat.cast : ℕ → ℤ)))) * Q4 P) (a, b, e, f) j := by
+      symm
+      simpa only [Q4, of_apply, kroneckerMap_apply, Matrix.map_apply,
+        Fintype.sum_prod_type, mul_assoc] using
+        (Matrix.mul_apply
+          (M := (inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ
+            ((inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ
+              ((inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ
+                (inc S.s).map (Nat.cast : ℕ → ℤ))))
+          (N := Q4 P) (i := (a, b, e, f)) (k := j))
 
 end Signed
 
