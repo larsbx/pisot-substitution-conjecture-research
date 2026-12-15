@@ -27,7 +27,7 @@ def bump (d : Counts) (a : Fin 3) : Counts :=
 
 theorem count_cons (a : Fin 3) (w : Word) :
     countWord (a :: w) = bump (countWord w) a := by
-  fin_cases a <;> simp [countWord, bump, List.count_cons, Nat.add_comm]
+  fin_cases a <;> simp [countWord, bump, Nat.add_comm]
 
 theorem count_reverse (w : Word) : countWord w.reverse = countWord w := by
   simp [countWord, List.count_reverse]
@@ -76,11 +76,11 @@ theorem fastAux_eq (u v ru rv : Word) (d e : Counts)
           ← count_eq_iff_perm, count_reverse, count_reverse]
       rw [fastAux, redAux_cons_cons]
       by_cases h : bump d a = bump e b
-      · rw [if_pos h, if_pos (hP.mp h)]
+      · rw [ite_eq_left h, ite_eq_left (hP.mp h)]
         have h0 : zeroCounts = countWord [] := rfl
         rw [ih v [] [] zeroCounts zeroCounts h0 h0]
         simp [List.reverse_cons]
-      · rw [if_neg h, if_neg (fun hp => h (hP.mpr hp))]
+      · rw [ite_eq_right h, ite_eq_right (fun hp => h (hP.mpr hp))]
         rw [ih v (a :: ru) (b :: rv) (bump d a) (bump e b) hdu hev]
         simp [List.reverse_cons]
 
@@ -116,7 +116,7 @@ theorem step_sound (s : Sigma) (p q : Pair) (c : Cut)
       have h' : (if ((row.take c.ordinal).map fun t => t.1.length).sum = c.lo ∧
         ((row.take c.ordinal).map fun t => t.1.length).sum + child.1.length = c.hi
         then some child else none) = some q := by
-        simpa only [step, if_neg hp, ← show row = fastRed (subst s p.1) (subst s p.2) from rfl, hget] using h
+        simpa only [step, ite_eq_right hp, ← show row = fastRed (subst s p.1) (subst s p.2) from rfl, hget] using h
       split at h'
       · have hc : child = q := Option.some.inj h'
         have hm : child ∈ row := List.mem_of_getElem? hget
