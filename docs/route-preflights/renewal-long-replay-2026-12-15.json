@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "base": "524c41fa4ced0cb2951faa54dccf8d5a879ffd26",
+  "target": "#46 P1.2: exact ordered streaming native reduction and retained long witness",
+  "disposition": "extend",
+  "decision": "Reuse native red and existing literal producer; prove streaming equality and replay one actual ancestry, not a second certificate generator.",
+  "reuse": "redAux, redAux_cons_cons, redAux_of_nil, ChildNC, bpaStatesNC, #718 oracle and retained witness.",
+  "missing_lemma": "Fixed-count reverse accumulation equals ordered red; selected original ordinal/span yields actual ChildNC; successful seed ancestry yields native membership.",
+  "negative_controls": "14,641 small ordered word comparisons, nine corrupt witness mutations, exact source pins and receipt allowlist.",
+  "acceptance": "Fresh native source build, nine standard-only named recursive receipts, all small/long checks and all refusals; no merge before applicable CI.",
+  "status_boundary": "Candidate witness-only Lean verifier, not whole indexed carrier or all-field reflection; no claim promotion.",
+  "parallel_review": "Current main after #733/#734; #721 and #723 dedicated hosted proofs pass, broader checks pending; #725/#726/#735 pending. #728 already supplies ranked-packet premise composition. Inspected complete tracked path inventory and relevant existing native reduction, certificate producer, oracle, docs and open PRs. No exhaustive full-text tree search or new literature claim. Independent exact integer streaming check and sort-based small reference succeeded; Lean not locally available.",
+  "search_terms": [
+    "redAux",
+    "fastRed",
+    "streaming reduction",
+    "bpaStatesNC",
+    "long-witness",
+    "renewal_certificate"
+  ],
+  "scope": [
+    "archive/2026-12-15/renewal-long-replay/",
+    ".github/workflows/renewal-long-native-replay.yml",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Long witness and exact carrier remain #46."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/Reduction.lean",
+        "needle": "def redAux",
+        "finding": "Reuse exact ordered reduction, replace runtime only in archive."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Descendants.lean",
+        "needle": "def bpaStatesNC",
+        "finding": "Actual seed-reachable native graph."
+      }
+    ],
+    "archives": [
+      {
+        "path": "docs/renewal-certificate-2026-12-12.md",
+        "needle": "48,020-letter words",
+        "finding": "Retained literal source and ancestry."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Mojo is the default and canonical implementation language",
+        "finding": "Existing Mojo producer unchanged, Lean verifier only."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Pinned base and strict source scope."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/renewal_certificate.mojo",
+        "needle": "def produce(",
+        "finding": "Canonical producer already retains literal rows and marks."
+      }
+    ]
+  }
+}
