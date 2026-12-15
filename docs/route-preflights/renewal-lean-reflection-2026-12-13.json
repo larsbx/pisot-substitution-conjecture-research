@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "base": "524c41fa4ced0cb2951faa54dccf8d5a879ffd26",
+  "target": "#46: native finite ordered renewal transcript state/row/rank projection and exact selected depth reflection.",
+  "disposition": "extend",
+  "decision": "Reuse the canonical terminal ChildNC and actual red list; extend the independent #718 transcript rather than another producer or stationary argument.",
+  "reuse": "Descendants.bpaStatesNC_subset, mem_seeds, Reduction.red, native StrictSystem.Termination, existing TableDiscovery and the exact #718 schema/oracle.",
+  "missing_lemma": "Verified typed checker equivalence to exact native carrier, actual length paths, rank minimality and nonproductivity, then direct JSONL projection binding. Full cut, defect/field/mass and strict schema reflection remain separate.",
+  "negative_controls": "Three actual oracle controls including nonunit and finite nonproductive identity; omitted/duplicate literal occurrences with repaired counts, wrong rank/source/seed/child/ordinal/letter, truncated and extra records.",
+  "acceptance": "18 exact recursive standard-only receipts, three positive and fourteen rejecting controls, pinned ten reached native source bytes, exact hosted fresh native replay and applicable CI. Local source-matched cached dependencies; no full fresh local build claimed.",
+  "status_boundary": "Finite literal state/row/rank projection only, no producer acceptance, all-fields decoder, universal finiteness, or spectral/claim promotion.",
+  "parallel_review": "Main contains merged #717 with exact replay still pending; #718 covers producer/full oracle and #719/#720 cover separate field and quantitative bridges. Do not change their branches or proof claims. Targeted relevant source and archive crosswalk plus tracked-tree inventory inspected; exhaustive content scan of the partial clone is constrained by storage. This is a direct existing-route extension, not a new literature claim. Reconciled the existing branch against actual main 17a355f2ecebfda199a3eb16ef2b087bab74bec9, the external #722 merge after #717. The only conflicting path is the append-only side-notes ledger; preserve all accepted main bytes then append the branch-only entry. #722 exact-head 37-receipt Lean 4.36 source replay 49049594494 remains queued, so neither merge establishes native G1 or #44 closure. Open #715, #718, #719, #720, #721 remain independent candidates; preserve historical unsuccessful receipts and all branch-specific acceptance gates. Current-base delta and all source anchors rechecked. All ten actual native source blob pins in the historical reflection replay remain identical at current main; the pinned original #718 fixture source stays unchanged. Current-main conflict reconciliation: main now 531c2f66e81d8fccd20367d8e99cb30d5f98ca43 after independent #727, #729, #728, #715 and #720 changes. Only overlapping path is the append-only ledger: preserved all current main bytes and appended the branch-specific entry. #728 packet-premise reflection is present on main; it does not establish universal renewal termination. #729 external merge is not verified by its failed cross-source replay; #730 remains an unaccepted compatibility repair. No G1 or spectral endpoint presumed. Checked all 10 native module pins and all immutable upstream proof/fixture parcels; native module blobs are unchanged. Historical receipts retained; new exact-head checks required. Current-base reconciliation after #718 merge at 26866bd23536d7214fe62707cd2fa851d2b0c400. The only overlapping textual path is the append-only ledger; all current-main bytes and the candidate-only entry are preserved. #718 commits literal certificate producer/oracle and long witness; it does not establish the native reflection, effective enumeration, or universal renewal theorem. No canonical source changed in #718. Rechecked 10 exact native predecessor module pins and immutable upstream parcel pins. Fresh exact-head and prospective-merge checks remain required; no theorem statements, proof policy or proof-bank promotion changed. Current-base reconciliation after the external #731 merge at 8166b10e3991ffb10d02771dc6ae1518e61af01f. The only overlapping textual path is the append-only ledger; all current-main bytes and the candidate-only entry are preserved. #731 added higher Laurent moment candidates, historical native/cross-source evidence, and a distinct source replay. Its external merge does not establish verification or a constructive renewal theorem. No canonical source changed in #731. Rechecked 10 exact native predecessor module pins and immutable upstream parcel pins. Fresh exact-head and prospective-merge checks remain required; no theorem statements, proof policy or proof-bank promotion changed. Current-base reconciliation after the external #730 merge at 976033c8c959b0c9ddcd784a4401cdfbeee490ad. Only the append-only ledger overlaps; preserve all main and branch-specific entries. #730 revised the canonical Cyclicity proof bodies while retaining public theorem statements and regenerated the bank; its merge does not by itself establish cross-source verification. Rechecked 10 exact native module pins and immutable upstream parcels. No pinned native predecessor change for this branch. No unverified G1/Laurent endpoint is assumed. Fresh exact-head verification remains mandatory; no new claim promotion. Current-target reconciliation on 2026-12-15: accepted #733 at 524c41fa closes direct G1 at its stated hypotheses; #734 adds dimension-generic arithmetic. Compared 78 main-side changed paths since the previous base: only the append-only side-notes ledger overlaps this candidate. All ten pinned native predecessor Git blobs and all nine route source anchors checked against current main. Preserve accepted main manifest repair and original historical fixtures. Exact failed run 49178527430 built all 2150 native dependencies, then rejected archived input outside the Lean root. Explicit archive root per standalone Lean invocation is a workflow-only repair; all source, receipt counts and negative controls remain unchanged. No fresh local build or exhaustive new route search claimed; this is an existing route reconciliation, not new mathematical work. Fresh hosted checks required.",
+  "search_terms": [
+    "bpaStatesNC",
+    "ChildNC",
+    "TableDiscovery",
+    "renewal certificate",
+    "Productive",
+    "red",
+    "rank"
+  ],
+  "scope": [
+    "archive/2026-12-13/renewal-lean-reflection/",
+    ".github/workflows/renewal-lean-reflection.yml",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Exact finite carrier and effective witness depth retained in #46."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/Descendants.lean",
+        "needle": "theorem bpaStatesNC_subset",
+        "finding": "Actual inclusion via seed coverage and child closure."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Termination.lean",
+        "needle": "def TerminatesWithCoincidence",
+        "finding": "Native terminal-path finiteness and productivity, not arbitrary initial blocks."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceGraphBinding.lean",
+        "needle": "def TableDiscovery",
+        "finding": "Reuse principle of real literal rows and decreasing discovery ranks."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/README.md",
+        "needle": "37 named standard-only",
+        "finding": "Independent source-bound existential G1 transfer and separate full hosted gate."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Mojo is the default and canonical implementation language",
+        "finding": "Keep actual Mojo producer unchanged; Lean is deductive checker and Python only independent fixture oracle."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Exact base and scoped paths."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/substitution_dynamics/balanced_pair_algorithm.mojo",
+        "needle": "def build_bounded(",
+        "finding": "Canonical capped enumeration; refusal is not a certificate."
+      },
+      {
+        "path": "kernel/psc/renewal_address.mojo",
+        "needle": "def certified_renewal_cut_from_state",
+        "finding": "Full marked interior cut addresses still need Lean reflection."
+      }
+    ]
+  }
+}
