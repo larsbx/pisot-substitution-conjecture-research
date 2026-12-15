@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "base": "524c41fa4ced0cb2951faa54dccf8d5a879ffd26",
+  "target": "#46 P1.2: indexed complete marked cut/address reflection",
+  "disposition": "extend",
+  "decision": "Reuse #723 Cut.Valid and native occurrence results, #737 indexed graph and #736 fast reduction; cache prefix populations and length instead of rescanning.",
+  "reuse": "parikhZ_append, subst_append, residual_inflate, address_locate, cut_zero_return, mem_cutPositions, native indexed carrier and canonical Mojo.",
+  "missing_lemma": "Exact prefix table lookup; cached address/full integral vector and positions imply original marked validity/completeness on actual reachable states.",
+  "negative_controls": "Ten mutations of cut positions, duplicate/omitted cuts, source index, digit, signed index, full vectors and ordered span; four canonical specimens; raw strict oracle and exact source pins.",
+  "acceptance": "15 new named standard-only receipts, exact difficult specimen 3002/60762/57762, ten refusals, fresh exact-head and upstream acceptance.",
+  "status_boundary": "Candidate indexed marked projection; no all-field raw Lean reflection, producer totality or tracker closure.",
+  "parallel_review": "Exact main after #733/#734; dedicated #721/#723/#725/#726 replays pass, wider checks pending; #735/#736/#737 pending. #728 ranked packet-premise composition separate. Inspected tracked tree path inventory, relevant native occurrence, indexed and marked archive interfaces, open PRs and producer/oracle. No exhaustive full-text tree scan or new literature claim. Independent exact full marked audit compared binary prefix lookup and sequential occurrence cursor.",
+  "search_terms": [
+    "Cut.Valid",
+    "prefixLength",
+    "residual_inflate",
+    "cutPositions",
+    "indexed",
+    "renewal certificate"
+  ],
+  "scope": [
+    "archive/2026-12-15/renewal-indexed-cuts/",
+    ".github/workflows/renewal-indexed-cuts.yml",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Exact renewal carrier and effective witness certificate."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceTransport.lean",
+        "needle": "theorem residual_inflate",
+        "finding": "Actual integral affine prefix equation."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceAddress.lean",
+        "needle": "def prefixLength",
+        "finding": "Original literal source prefix length."
+      }
+    ],
+    "archives": [
+      {
+        "path": "docs/indexed-kernel-certificates-2026-11-30.md",
+        "needle": "Witnesses, not search",
+        "finding": "Existing indexed certificate discipline."
+      },
+      {
+        "path": "docs/renewal-certificate-2026-12-12.md",
+        "needle": "57,762",
+        "finding": "Full difficult specimen marked cut count."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Mojo is the default and canonical implementation language",
+        "finding": "No second producer; native verifier only."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Exact target source checks."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/renewal_certificate.mojo",
+        "needle": "def produce(",
+        "finding": "Canonical complete literal producer stays unchanged."
+      }
+    ]
+  }
+}
