@@ -1,0 +1,11 @@
+{
+  "cross_source_artifact": 16805355010,
+  "cross_source_artifact_sha256": "74fd7d89833b945abc426d25349471d0f8ee52614c1bf724a13dfb7d52860087",
+  "failed_head": "28af224492ac3fe7ae53691db0b82c79db5f27f2",
+  "job": 151965580279,
+  "native_job": 151965579335,
+  "native_status": "passed",
+  "reason": "Lean 4.36 retained an implicit-transparency type mismatch in the canonical q4_mul_ssign matrix expansion after the repaired SignedIntertwiner predecessor passed",
+  "run": 49377158699,
+  "status": "cross-source job failed while rebuilding the canonical Defect4 predecessor"
+}
