@@ -1,0 +1,11 @@
+{
+  "cross_source_artifact": 16817877092,
+  "cross_source_artifact_sha256": "af98f105318eb3406243b3e67c3c8ca5ad83c6731a41356a331f84a204ca80db",
+  "failed_head": "8789234ea27d71e5ea0477126628a38953e1bc56",
+  "job": 152074069078,
+  "native_job": 152074069543,
+  "native_status": "passed",
+  "reason": "the explicit chain rewrites reached only the remaining empty symmetric counts and the syntactic zero-plus-population wrapper before the count-vector correspondence could match",
+  "run": 49407650242,
+  "status": "cross-source job failed in three finite HigherMomentCorrespondence end goals"
+}

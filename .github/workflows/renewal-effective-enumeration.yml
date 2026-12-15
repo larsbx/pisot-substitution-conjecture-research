@@ -85,10 +85,10 @@ jobs:
             set -euo pipefail
             export LEAN_PATH="$1:$LEAN_PATH"
             for n in RenewalReflection DecodeRenewal; do
-              lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/$n.olean" "$3/$n.lean" | tee "$1/$n.log"
+              lean --root="$3" -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/$n.olean" "$3/$n.lean" | tee "$1/$n.log"
             done
-            lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/NativeEnumeration.olean" "$2/NativeEnumeration.lean" | tee "$1/proof.log"
-            lean -j1 -DautoImplicit=false -DwarningAsError=true --run "$2/ReplayEnumeration.lean" "$1/fixtures" | tee "$1/controls.log"
+            lean --root="$2" -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/NativeEnumeration.olean" "$2/NativeEnumeration.lean" | tee "$1/proof.log"
+            lean --root="$2" -j1 -DautoImplicit=false -DwarningAsError=true --run "$2/ReplayEnumeration.lean" "$1/fixtures" | tee "$1/controls.log"
           ' _ "$tmp" "$a" "$ordered"
           python3 "$ordered/check_receipts.py" "$tmp/RenewalReflection.log" "$tmp/DecodeRenewal.log"
           python3 "$a/check_receipts.py" "$tmp/proof.log"

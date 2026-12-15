@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "base": "67d876192215b49a679d779de7902b9d5331c497",
+  "disposition": "repair",
+  "target": "Repair only failures reached by the exact-head PaperLib 4.36 native G1, intermediate, higher-moment and Best-Peres source replays.",
+  "decision": "Make the omitted NativeTorusLift receiver explicit, repair strict Lean 4.36 intermediate tactics, and refresh only the dependent exact source pins.",
+  "reuse": "Reuse the accepted explicit nine-minor Cyclicity source, all unchanged theorem statements, pinned PaperLib source, 37-receipt G1 contract, and existing dependent replay architectures.",
+  "missing_lemma": "No mathematical lemma is missing at this boundary; the reached failures are candidate binder elaboration, cross-version tactic strictness, and exact helper/source-plan pin maintenance.",
+  "negative_controls": "Preserve every unsuccessful receipt and continue refusing stale source blobs, project proof objects, sorry or project axioms, altered upstream parcels, and incomplete receipt inventories.",
+  "acceptance": "Require a same-head PaperLib 4.36 replay with all 37 named standard-only G1 receipts plus every applicable intermediate, higher-moment, Best-Peres, route and repository check.",
+  "status_boundary": "No issue closure or claim promotion follows from this repair alone; P0.2 remains separate and #46 retains the consolidated constructive obligations from #138, #139 and #442.",
+  "parallel_review": "Current main fd23f3c080c213cc4358dc2c8ba23f2926cde177 already contains externally merged #717, #715, #730 and #719. Preserve those accepted concurrent changes and the historical failures; do not substitute native 4.34 geometry receipts for the cross-source theorem.",
+  "search_terms": [
+    "psc_small_cycle_of_history",
+    "PAPERLIB_NATIVE_G1_STANDARD_ONLY_RECEIPTS",
+    "literal_two_iterates_span",
+    "wedge2_transpose_mul_mul",
+    "P0.2"
+  ],
+  "scope": [
+    "archive/2026-12-12/paperlib-native-g1/",
+    "archive/2026-12-12/best-peres-source-binding/",
+    "archive/2026-12-13/paperlib-intermediate-correspondence/",
+    "archive/2026-12-13/paperlib-higher-moments/",
+    "docs/psc-paperlib-higher-moments-2026-12-13.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-native-g1-correspondence-2026-12-12.md",
+        "needle": "P0.2",
+        "finding": "The direct ternary G1 finiteness candidate does not discharge the separate native shift, hull, action and measure correspondence boundary."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/Cyclicity.lean",
+        "needle": "wedge2_transpose_mul_mul",
+        "finding": "The canonical predecessor theorem and its public mathematical interface must remain unchanged while only its compatible proof source is replayed."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/replay_lean.py",
+        "needle": "PAPERLIB_NATIVE_G1_STANDARD_ONLY_RECEIPTS",
+        "finding": "The existing gate already enforces actual PaperLib source binding, fresh native compilation, exact endpoint inventory and standard-only recursive axioms."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Repository-first route preflight",
+        "finding": "This is a repair of the existing route rather than a new research route, and exact current-base consultation and side-finding preservation remain mandatory."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "archive/2026-12-13/paperlib-intermediate-correspondence/IntermediateCorrespondence.lean",
+        "needle": "literal_two_iterates_span",
+        "finding": "The intermediate candidate already supplies the intended exact finite-dimensional bridge; the observed errors are elaboration and strict tactic compatibility, not a changed theorem target."
+      }
+    ]
+  }
+}

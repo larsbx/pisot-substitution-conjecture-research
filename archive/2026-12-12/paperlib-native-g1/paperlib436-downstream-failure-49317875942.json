@@ -1,0 +1,13 @@
+{
+  "artifact": 16772278774,
+  "artifact_sha256": "1a084f78cc61f81ea15d1e526141081c04c44c1df8fb95d55e27341661880d02",
+  "failed_head": "3404b95b17bebd94f176767beae1b41162896839",
+  "job": 151752742664,
+  "native_geometry_artifact": 16769587348,
+  "native_geometry_artifact_sha256": "4958ae45f3ec8e0b482bc4af1ddcaa78a95e64632add6e45d978b91ecb599dee",
+  "native_geometry_status": "passed",
+  "paperlib_predecessor_boundary": "PscVerif.Cyclicity compiled successfully under Lean 4.36",
+  "reason": "NativeTorusLift receiver was not included as a theorem parameter because it occurred only in the proof body",
+  "run": 49317875942,
+  "status": "failed before candidate receipt audit"
+}

@@ -1,0 +1,23 @@
+{
+  "current_base": "26866bd23536d7214fe62707cd2fa851d2b0c400",
+  "current_base_tree": "2824a4ea4aa553b562fd3a9cb29aa1e969112b6e",
+  "ledger_preservation": {
+    "branch_only_append_sha256": "3c4be3516d02769d11b608dfcf49a4374d5b383c72b7b0312e533dff00016829",
+    "main_sha256": "d72b26871d0891589265c93dec3c1ed8948da985d423ad0295cbabf6a7e84533",
+    "result_sha256": "b89ccc7d7433761a73a94166b2dd5907c6f77f7bbbfcc0033040275a4da15776"
+  },
+  "native_pins": {},
+  "overlap": "docs/side-notes-ledger.md",
+  "pr": 719,
+  "prior_base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
+  "prior_head": "828b00a5ff6f699bee92a4e4ca62933b91e9407a",
+  "prior_head_tree": "7b16c0e694074476032ed69aef8b284bdd507827",
+  "scope": "Static conflict reconciliation only, not fresh proof acceptance.",
+  "source_anchors": "pass",
+  "unchanged_candidate_sources": {
+    "archive/2026-12-11/best-peres-reverse-quantitative/BestPeresFieldBinding.lean": "c39f3d80a02b8a8152daadd2bc7607bbf15b09e4",
+    "docs/best-peres-field-binding-2026-12-12.md": "f3ed92aa3d2e9a35559d467f780901fd65371fec"
+  },
+  "upstream_parcels_checked": {},
+  "verification_boundary": "Fresh exact-head verification remains mandatory; no proof-bank edits, statements or claim promotion."
+}

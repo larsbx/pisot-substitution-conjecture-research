@@ -199,3 +199,99 @@ This is an integration risk, not a #731 Lean failure receipt. The original
 #731 run 49109772137 was queued at inspection. Preserve all actual attempt
 histories and require a fresh native and cross-source replay; do not
 substitute a patched extraction or rely on either prior final theorem.
+
+## Post-merge source-pin correction
+
+After #730 was externally merged from `62f8e3bb`, exact review established
+that the intermediate replay's actual blob was
+`ae5e2ad8bccc744c929207d1450a58ddc76a9705`; the merged higher-moment gate
+instead stored a different full digest sharing only the prefix. That gate
+therefore refused source binding before Lean compilation and produced no 67
+endpoint receipt set. Rebind both G1 helper layers to the new exact-current-
+main verification candidate, retain the malformed digest as a refusal
+control, and rerun against main
+`fd23f3c080c213cc4358dc2c8ba23f2926cde177`. The five higher-moment theorem
+sources, receipt inventory, and mathematical scope are unchanged.
+
+### Goal-closing Cyclicity source refresh
+
+Exact-head run 49294037056 correctly refused pin drift after the shared
+Cyclicity source changed. The successor replay is source-bound to ancestor
+`f589ff6245b115ff7ef9699fd13620b78bee8cb1`, which contains the goal-closing
+Lean 4.34/4.36 dual-normal-form proof. The five higher-moment declarations,
+strict-system exclusions, PaperLib source and standard-only axiom boundaries
+are unchanged.
+
+### Explicit exterior-square source refresh
+
+The successor source closure is pinned to
+`3a0a40efb656a272d0a9926236237b0a3d7dce66`. It materializes the nine
+`wedge2` minors before matrix multiplication, avoiding toolchain-sensitive
+lookup simplification while leaving the higher-moment and strict-exclusion
+declarations unchanged.
+
+### Exact-head helper-chain maintenance after run 49317876049
+
+Both higher-moment jobs at exact head `3404b95b17bebd94f176767beae1b41162896839`
+refused the stale `paperlib-native-g1/replay_lean.py` Git-blob pin before any
+source compilation. Runs/jobs 49317876049/151752743740 and
+49317876049/151752744356 remain failed maintenance receipts, not mathematical
+counterevidence. The successor pins the actual G1 replay helper, the explicit
+`NativeTorusLift` receiver repair, the corrected intermediate candidate and the
+complete intermediate replay helper. The higher-moment statements, 52 named
+receipts, native dependency base and unsuccessful historical controls are
+otherwise unchanged; both fresh jobs must rerun on the same exact head.
+
+### Cross-toolchain SignedIntertwiner repair after run 49332010597
+
+At exact head `0d3f8416e4d5746cd196c4413a7b25017a952dfe`, the native-counts job
+passed its complete fresh arithmetic build and recursive axiom audit. The
+PaperLib 4.36 job rebuilt the earlier native chain and then exposed implicit-
+transparency failures in the existing matrix-simplifier proofs of
+`q2full_mul_ssign`, `q3_mul_ssign` and `q2_mul_ssign`. Run 49332010597, job
+151803480555, artifact 16780922176 and SHA-256
+`d37c278a97178127a51d9365f054b81bbe2749ad701f90f986968836c0f72d20`
+remain the failed cross-source receipt. The successful native artifact is
+16779453624 with SHA-256
+`bba6daebded7b0cf45bcde857d41f2d2c8ac3eb87b3d088a70d6203975fc0050`.
+
+The successor replaces only version-sensitive matrix unfolding with explicit
+finite-sum goals and the same existing `k2_rep`, `k3_rep` and
+`wedge2_mulVec_kw_rep` theorems. Public definitions, statements and receipt
+names are unchanged. The higher-moment replay is source-bound to the exact
+commit containing that repair and the final intermediate candidate; both
+native 4.34 and PaperLib 4.36 jobs must rerun.
+
+### Degree-four explicit multiplication witness after run 49377158699
+
+Exact head `28af224492ac3fe7ae53691db0b82c79db5f27f2` completed a fresh 7,643-job
+PaperLib 4.36 source build, rebuilt the repaired `SignedIntertwiner`, and passed
+the independent native higher-count closure. The cross-source build then
+reached the canonical `Defect4.q4_mul_ssign` proof and exposed the same
+implicit-transparency failure one degree higher: rewriting the already
+elaborated matrix product could not match its opaque `Q4` presentation. Run
+49377158699, job 151965580279 and artifact 16805355010 (SHA-256
+`74fd7d89833b945abc426d25349471d0f8ee52614c1bf724a13dfb7d52860087`)
+preserve the exact failure.
+
+Source commit `6d939f09f2d7daf194f4820c8fdad1d0558a3ecf` replaces only that
+version-sensitive proof with fully typed `Matrix.mul_apply` witnesses and the
+existing `k4_rep` theorem. The public definition, theorem statement,
+hypotheses, negative controls and permitted-axiom contract are unchanged.
+The generated proof-bank inventories were regenerated from the same source.
+The higher replay is pinned to this source commit; native Lean 4.34 and
+PaperLib 4.36 exact-head jobs must both rerun before acceptance.
+
+### Current-main reconciliation after #734
+
+Main advanced by eight commits to
+`67d876192215b49a679d779de7902b9d5331c497` through the independently scoped
+generic exact-arithmetic and coincidence-certificate work in #734. Its changed
+paths do not include any of the 20 native higher-moment predecessors, the six
+local theorem parcels, or the 21 pinned PaperLib source files. Merge commit
+`1dded8e1048c2907b2220db262fff64170a93707` preserved both append-only ledger
+entries; successor `556433bd8c5dde7065602306ce1f5c953e22249a` restores the complete ledger
+bytes after detecting a truncated connector upload. The replay is bound to
+that corrected merged tree. Refresh the route consultation and rerun all
+exact-head and prospective-merge gates; no #734 result is imported into the
+Laurent proof or used to widen its scope.
