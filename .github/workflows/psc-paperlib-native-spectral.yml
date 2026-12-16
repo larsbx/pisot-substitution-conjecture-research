@@ -35,6 +35,10 @@ jobs:
           set -euo pipefail
           test "$(git -C ../psc rev-parse HEAD)" = "$EXPECTED_HEAD"
           test -z "$(git -C ../psc status --porcelain)"
+          # Reuse the existing consultation checker and preserve the whole-tree scan.
+          mkdir -p "$RUNNER_TEMP/native-spectral-receipts"
+          (cd ../psc && python3 tools/route_preflight.py scan --base 524c41fa4ced0cb2951faa54dccf8d5a879ffd26 pureDiscrete_translation itineraryHomeomorph physical_injOn compL2_surjective_of_ae_leftInverse native_hull_purePoint stationary_psc_incidence P0.2 roofRelation) > "$RUNNER_TEMP/native-spectral-receipts/route-scan.log"
+          (cd ../psc && python3 tools/route_preflight.py check --base 524c41fa4ced0cb2951faa54dccf8d5a879ffd26 --head "$EXPECTED_HEAD")
           # Fail early before the expensive PaperLib build if the checked-in inventory drifted.
           python3 ../psc/tools/make_proof_bank.py --check
           test "$(git rev-parse HEAD)" = c563da3cfb34c6d5f92a43ef54308b0029b3ff4e
