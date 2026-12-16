@@ -384,6 +384,11 @@ Result (3 min 48 s):
   the offsets shown. Those estimates came from `uhan.py`, now archived with
   its output, and are withdrawn; the exact counts above replace them.
 
+*Update 2026-12-16.* With the imported stationary theorem, `K_V` has an
+explicit a-priori bound of order `(1 − mu)^(−2)`; see
+[the effective depth note](ppvc-effective-depth-bound-2026-12-16.md). UH asks
+for one power less.
+
 ### 5.5b Targeted search where contraction is slowest (exploratory sample)
 
 A strict zipper, and with it a counterexample to the Pisot substitution

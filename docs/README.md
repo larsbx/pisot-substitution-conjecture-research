@@ -6,6 +6,8 @@
 
 **2026-12-12 — External stationary PSC theorem.** [Liu–Liu / PaperLib closure and source correspondence](psc-external-closure-2026-12-12.md) records the December 9 standard-axiom-only theorem for arbitrary finite irreducible Pisot substitutions (symbolic shift and positive Perron-length suspension, including nonunits). The classical spectral assertion is accepted as an external theorem for project progression; the separate native constructive obligations and independent human validation retain their exact statuses. The December 11 Best–Peres audit and older priority snapshots are historical where superseded. No assertion of native proof-bank closure, arbitrary-source witnesses, C4, or nonstationary generalization.
 
+**2026-12-16 — Effective vertex-coincidence depth.** [Theorem E](ppvc-effective-depth-bound-2026-12-16.md): under the imported theorem (native status conditional on P0.2), `K_V(sigma) <= N(sigma) − 1` with an explicit box-graph size bound `N(sigma) ≍ (1 − mu)^(−2)`; restates Conjecture UH as the gap. No claim promotion.
+
 This directory separates live proof status, source provenance, mathematical
 exposition, exact finite certificates, and historical snapshots. Start with
 the section matching the question you are asking.
