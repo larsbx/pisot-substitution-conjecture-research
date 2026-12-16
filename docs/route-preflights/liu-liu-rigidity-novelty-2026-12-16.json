@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "base": "524c41fa4ced0cb2951faa54dccf8d5a879ffd26",
+  "target": "Integrate the completed Liu–Liu rigidity and irreducibility audit, and distinguish prior art, the upstream proof mechanism, repository correspondence work and unresolved novelty candidates.",
+  "disposition": "reuse",
+  "decision": "Proceed with source-attributed documentation only. Reuse the existing imported stationary theorem, direct G1 bridge and intermediate cycle/moment correspondence. The general spectral theorem and cycle comparison are not new repository contributions. Compare the closest Best–Peres construction before any novelty claim.",
+  "search_terms": ["cycle comparison", "Liu", "novelty", "irreducibility"],
+  "scope": [
+    "docs/README.md",
+    "docs/liu-liu-rigidity-audit-2026-12-16.md",
+    "docs/liu-liu-novelty-contribution-audit-2026-12-16.md",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "Do not continue a general stationary spectral novelty race.",
+        "finding": "The live programme already redirects from the imported stationary theorem to native correspondence, effective constructions, ordered structure and nonstationary questions."
+      },
+      {
+        "path": "docs/psc-successor-repository-register-2026-12-12.md",
+        "needle": "rigidity and classification",
+        "finding": "A successor rigidity programme already exists; this audit does not create a competing programme or assert that its research targets have been proved."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "docs/psc-external-closure-2026-12-12.md",
+        "needle": "15 exact standard-only receipts",
+        "finding": "The actual source-bound import replay and its endpoint/semantic boundary are already recorded; explaining its proof is not an additional kernel verification."
+      },
+      {
+        "path": "docs/mathematical-object-catalogue.md",
+        "needle": "Seed-patch overlap automaton",
+        "finding": "Existing finite-state objects distinguish seed-patch carriers and finite certificates from a general spectral or classification theorem."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-13/paperlib-intermediate-correspondence/IntermediateCorrespondence.lean",
+        "needle": "literal_cycle_comparison_native",
+        "finding": "The native literal pair-chain comparison already applies upstream cyclicity/comparison; it must retain attribution and cannot support a new independent-rigidity claim."
+      },
+      {
+        "path": "docs/psc-paperlib-higher-moments-2026-12-13.md",
+        "needle": "strict-system-to-fast-cycle obstruction",
+        "finding": "A separately scoped strict-system/fast-cycle and symmetric-moment bridge exists; the present explanation reuses its scope rather than duplicating the proof route."
+      },
+      {
+        "path": "docs/side-notes-ledger.md",
+        "needle": "Classical stationary theorem and research redirect",
+        "finding": "Historical source attribution and failed/pending replay records are append-only; the new side finding will preserve those records."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "targeted literature stop/go check",
+        "finding": "The audit performs the required primary-literature comparison and documents a narrowed contribution claim before any new mathematical implementation."
+      },
+      {
+        "path": "docs/proof-bank.md",
+        "needle": "Standard axioms: `propext`, `Classical.choice`, `Quot.sound`.",
+        "finding": "An axiom receipt establishes a formal dependency boundary, not historical novelty or an independent human review; no proof-bank status is promoted."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/tests/test_c4_reducible_pisot_controls.mojo",
+        "needle": "C-D1 = 011/120/2012",
+        "finding": "The canonical repository already includes reducible irrational-Pisot controls with extra rational eigenvalues; preserve their explicit finite-carrier and refusal scopes."
+      },
+      {
+        "path": "tools/route_preflight.py",
+        "needle": "all five consultation groups required",
+        "finding": "Use the existing source-bound consultation gate and Markdown/proof-bank checks; no new executable mathematics or duplicate checker is introduced."
+      }
+    ]
+  },
+  "reuse": "Reuse the pinned Liu–Liu manuscript df590834239dcfa8c9e170946674a1c7f51c48e6, PaperLib c563da3cfb34c6d5f92a43ef54308b0029b3ff4e, the existing Best–Peres audit, native G1 and intermediate/higher-moment correspondences, and existing reducible controls.",
+  "missing_lemma": "No new lemma is proposed in this documentation change. Full native P0.2 correspondence and #46 effective producer/serialization obligations remain independently tracked; historical priority requires evidence beyond the inspected manuscripts and release dates.",
+  "negative_controls": "Retain the exact Thue–Morse failure of cycle comparison, the invertible twisted-Fibonacci boundary, and the distinction between deleting an explicit irreducibility conjunct and retaining equivalent nonzero full-spectrum assumptions. Reject full-spectrum classification, effective-budget and original-PSC claims.",
+  "acceptance": "Read pinned primary sources and exact theorem scopes; independently review mathematical exposition and contribution attribution; run current-base route preflight, Markdown integrity, proof-bank consistency and all applicable PR checks before merge. No new Lean replay is claimed by this source audit.",
+  "status_boundary": "Documentation and source/dependency audit only. Imported stationary theorem, accepted archived direct ternary G1, governed native claims, constructive certificates, literature priority and independent human validation remain distinct.",
+  "parallel_review": "At the pinned main, open #745 records #733 acceptance in the G1 status documents; #744/#742 handle P0.2, #743 effective PPVC and #735–#741 constructive #46 work. Do not duplicate or mark those open branches accepted. Current #44/#46 issue headers record #733 acceptance and preserve their remaining obligations."
+}
