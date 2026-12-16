@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "base": "524c41fa4ced0cb2951faa54dccf8d5a879ffd26",
+  "base": "261ecebb340ea1e4da22a700e568e49348aa424f",
   "target": "Integrate the completed Liu–Liu rigidity and irreducibility audit, and distinguish prior art, the upstream proof mechanism, repository correspondence work and unresolved novelty candidates.",
   "disposition": "reuse",
-  "decision": "Proceed with source-attributed documentation only. Reuse the existing imported stationary theorem, direct G1 bridge and intermediate cycle/moment correspondence. The general spectral theorem and cycle comparison are not new repository contributions. Compare the closest Best–Peres construction before any novelty claim.",
-  "search_terms": ["cycle comparison", "Liu", "novelty", "irreducibility"],
+  "decision": "Proceed with source-attributed documentation only. Reuse the existing imported stationary theorem, direct G1 bridge, merged #744 P0.2 correspondence and intermediate cycle/moment correspondence. The general spectral theorem and cycle comparison are not new repository contributions. Compare the closest Best–Peres construction before any novelty claim.",
+  "search_terms": ["cycle comparison", "Liu", "novelty", "irreducibility", "stationary_native_pair", "P0.2"],
   "scope": [
     "docs/README.md",
     "docs/liu-liu-rigidity-audit-2026-12-16.md",
@@ -37,6 +37,11 @@
       }
     ],
     "archives": [
+      {
+        "path": "archive/2026-12-16/p02/PaperLibNativeConclusion.lean",
+        "needle": "theorem stationary_native_pair",
+        "finding": "Merged #744 supplies the native legal-shift and ordinary Perron-hull spectral conclusion through the imported stationary theorem. Its 169-module, 51-receipt hosted replay is separately accepted; this correspondence does not supply an independent rigidity discovery or complete constructive #46."
+      },
       {
         "path": "archive/2026-12-13/paperlib-intermediate-correspondence/IntermediateCorrespondence.lean",
         "needle": "literal_cycle_comparison_native",
@@ -78,10 +83,10 @@
       }
     ]
   },
-  "reuse": "Reuse the pinned Liu–Liu manuscript df590834239dcfa8c9e170946674a1c7f51c48e6, PaperLib c563da3cfb34c6d5f92a43ef54308b0029b3ff4e, the existing Best–Peres audit, native G1 and intermediate/higher-moment correspondences, and existing reducible controls.",
-  "missing_lemma": "No new lemma is proposed in this documentation change. Full native P0.2 correspondence and #46 effective producer/serialization obligations remain independently tracked; historical priority requires evidence beyond the inspected manuscripts and release dates.",
+  "reuse": "Reuse the pinned Liu–Liu manuscript df590834239dcfa8c9e170946674a1c7f51c48e6, PaperLib c563da3cfb34c6d5f92a43ef54308b0029b3ff4e, the existing Best–Peres audit, native G1, merged #744 P0.2 and intermediate/higher-moment correspondences, and existing reducible controls.",
+  "missing_lemma": "No new lemma is proposed in this documentation change. Reuse #744's native P0.2 correspondence at its exact archived spectral scope; #44 remains open for its acceptance/review boundary and #46 effective producer/serialization obligations remain separate. Historical priority requires evidence beyond the inspected manuscripts and release dates.",
   "negative_controls": "Retain the exact Thue–Morse failure of cycle comparison, the invertible twisted-Fibonacci boundary, and the distinction between deleting an explicit irreducibility conjunct and retaining equivalent nonzero full-spectrum assumptions. Reject full-spectrum classification, effective-budget and original-PSC claims.",
   "acceptance": "Read pinned primary sources and exact theorem scopes; independently review mathematical exposition and contribution attribution; run current-base route preflight, Markdown integrity, proof-bank consistency and all applicable PR checks before merge. No new Lean replay is claimed by this source audit.",
-  "status_boundary": "Documentation and source/dependency audit only. Imported stationary theorem, accepted archived direct ternary G1, governed native claims, constructive certificates, literature priority and independent human validation remain distinct.",
-  "parallel_review": "At the pinned main, open #745 records #733 acceptance in the G1 status documents; #744/#742 handle P0.2, #743 effective PPVC and #735–#741 constructive #46 work. Do not duplicate or mark those open branches accepted. Current #44/#46 issue headers record #733 acceptance and preserve their remaining obligations."
+  "status_boundary": "Documentation and source/dependency audit only. Imported stationary theorem, accepted archived direct ternary G1 and P0.2 transport, governed native claims, constructive certificates, literature priority and independent human validation remain distinct.",
+  "parallel_review": "Refreshed after #744 merged as 261ecebb340ea1e4da22a700e568e49348aa424f. Its exact reviewed head 5d983f1e4a68b98e0bd44f500e3dd425435d6715 passed 61 check records; run 49828932338 recorded 169 modules and 51 standard-only receipts. Draft #742 is its incorporated conditional predecessor. Open #745 owns the G1 status-document repair; #743 effective PPVC and #735–#741 constructive #46 work remain separate. #44/#46 remain open; their older headers are not evidence that the merged P0.2 correspondence is unproved."
 }
