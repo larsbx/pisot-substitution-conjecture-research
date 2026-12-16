@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "base": "524c41fa4ced0cb2951faa54dccf8d5a879ffd26",
+  "disposition": "reuse",
+  "target": "Conditional measured and spectral transport for the actual native legal shift and physical placed hull in #44, without asserting the geometric conjugacy.",
+  "decision": "Retrospective reconciliation of the already prepared candidate, not a claim of a pre-implementation scan. Reuse the pinned generic Hilbert transport, native family inverse argument, and existing actual carrier definitions. Keep the draft conditional and do not promote any claim.",
+  "reuse": "PaperLib FinalSpectralTransport.pull_intertwines and dense_eigenfunctions_pullback, SpectralFlowNative measure roundtrip, native C4FamilyMeasuredSpectrum.compL2_surjective_of_ae_leftInverse, actual GenericSymbolicLanguage.SymbolicHull and LocalHull; existing G1 source audit parser only, not its proof receipts.",
+  "missing_lemma": "The candidate requires actual Borel homeomorphisms intertwining the signed shift and all real physical translation times; their source-specific construction and unconditional stationary assembly remain separate. The present gate must first verify all seventeen conditional endpoints.",
+  "negative_controls": "Exact independent finite controls exercise unequal invariant masses, zero weights, inverse transport, reversed time, nonconjugate relabeling, noninvariant mass, noninjective factor and nonuniqueness. They do not test legality or physical Perron roof correspondence.",
+  "acceptance": "Fresh exact-head Lean 4.36 source build, recursive native dependency rebuild, seventeen individually keyed standard-only receipts, no proof bypass, independent finite controls, actual current-base route scan and applicable exact-head CI. Pending full consultation review; no merge while required evidence is missing.",
+  "status_boundary": "Conditional transport only. Existing #733 accepted at its own scope; #44 and #46 remain open. No unit-roof substitution, determinant restriction, canonical claim promotion, or independently reviewed theorem asserted.",
+  "parallel_review": "Current main still 524c41fa. Issue #44 records accepted #733 and remaining P0.2. Reviewed recent PRs #731–742; #735–741 concern #46, #734 is arithmetic, #732 higher moments. Connector code searches are bounded and not equivalent to a complete local git grep. GitHub DNS unavailable in the container; full tracked-tree scan and local route gate not yet executed.",
+  "search_terms": [
+    "pureDiscrete_translation",
+    "itineraryHomeomorph",
+    "physical_injOn",
+    "compL2_surjective_of_ae_leftInverse",
+    "native_hull_purePoint",
+    "stationary_psc_incidence",
+    "P0.2",
+    "roofRelation"
+  ],
+  "scope": [
+    "archive/2026-12-15/paperlib-native-spectral/",
+    "docs/side-notes-ledger.md",
+    ".github/workflows/psc-paperlib-native-spectral.yml"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P0.2 |",
+        "finding": "Actual native topology, action and invariant probabilities remain distinct from direct G1."
+      },
+      {
+        "path": "docs/psc-external-closure-2026-12-12.md",
+        "needle": "## 1. Primary sources and verification boundary",
+        "finding": "Imported stationary theorem already accepted at pinned upstream scope; retain separate trust boundary."
+      },
+      {
+        "path": "docs/proof-bank.md",
+        "needle": "Psc.C4FamilyCanonicalSpectrum.pureDiscrete_shift_of_invariant_probability",
+        "finding": "Existing family-specific invariant probability consumer is distinct from the general conditional transport."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/C4FamilyMeasuredSpectrum.lean",
+        "needle": "private theorem compL2_surjective_of_ae_leftInverse",
+        "finding": "Reuse the actual representative-level inverse argument for surjectivity across distinct carriers."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/PeriodicPartnerLocalTopology.lean",
+        "needle": "def translateHomeomorph",
+        "finding": "Use actual ordinary-hull translation rather than exact-agreement or symbolic proxy."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/C4FamilyMeasuredRealization.lean",
+        "needle": "localHullMeasurableSpace",
+        "finding": "Existing scoped Borel structure must be reconciled rather than silently replaced."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/c4-family-nonconjugacy/C4GenericSymbolicLanguage.lean",
+        "needle": "noncomputable def itineraryHomeomorph",
+        "finding": "Reuse the actual legal two-sided carrier and shift; the geometric bridge remains explicit."
+      },
+      {
+        "path": "archive/2026-12-12/c4-family-nonconjugacy/C4GenericSymbolicSuspension.lean",
+        "needle": "no roof coboundary",
+        "finding": "Unit suspension topological comparison is not physical time spectral conjugacy."
+      },
+      {
+        "path": "archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean",
+        "needle": "theorem stationary_psc_incidence",
+        "finding": "Imported theorem still concludes on actual PaperLib spaces."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Never add a project-specific axiom",
+        "finding": "Preserve source rebuilding across versions and no unchecked proof promotions."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Current-base check validates anchors only, not exhaustive consultation or mathematical truth."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/replay_lean.py",
+        "needle": "def audit_receipts",
+        "finding": "Reuse fixed declaration-keyed axiom auditor, with independent conditional replay."
+      },
+      {
+        "path": "docs/mathematical-object-catalogue.md",
+        "needle": "Mojo is canonical",
+        "finding": "No new production computation; Python is a finite calibration of existing abstract identities only."
+      },
+      {
+        "path": "docs/c4-family-canonical-measure-2026-11-23.md",
+        "needle": "a minimal almost-one-to-one extension",
+        "finding": "Do not infer uniqueness from merely dense singleton fibres; actual inverse transport or conull inverse is needed."
+      }
+    ]
+  }
+}
