@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "base": "524c41fa4ced0cb2951faa54dccf8d5a879ffd26",
+  "target": "P1.2/P1.4: explicit a-priori bound on the Proposition V box graph and the PPVC depth K_V from the imported stationary theorem",
+  "disposition": "extend",
+  "decision": "Extend Proposition V and Theorem S with an invariant-cylinder size count and a shortest-path depth bound. Proof note only; no kernel, Lean or governance change.",
+  "reuse": "Proposition V radii and closure, Theorem S first arrow (PDS => PPVC), imported Liu-Liu theorem, first_left_aligned_depths semantics, pinned K_V and recurrent counts as model check.",
+  "missing_lemma": "Invariant cylinder |sigma_k(t)| <= A_k for the whole closure, a lattice-volume count of it, and the shortest-path bound delta(v) <= |B \\ Z_0| under PPVC.",
+  "negative_controls": "Probe must reproduce pinned recurrent counts and K_V (Tribonacci 14/3, golden pump 716/15, cube 1166/17, plastic K_V 14); a closure above N(sigma) or K_V above N(sigma)-1 is recorded as a defect, not a verdict.",
+  "acceptance": "Note proofs reviewed; markdown source check passes; route preflight passes at this base; no ledger, proof-bank or claim-governance diff.",
+  "status_boundary": "Mathematical corollary conditional natively on P0.2 identification; floating probe is provenance only; no claim promotion, issue closure or UH claim.",
+  "parallel_review": "Open #725 and #741 (#46) bound the renewal/BPA carrier by a word-length envelope W(L)^2 with the same shortest-path principle; that carrier differs from the overlap box graph, so no overlap. #742 (#44, P0.2 measured correspondence) is the native gate this note names; no file overlap with any open PR.",
+  "search_terms": [
+    "K_V",
+    "Conjecture UH",
+    "first_left_aligned_depths",
+    "Proposition V",
+    "uniform hitting",
+    "PDSImpliesSeedwiseTermination"
+  ],
+  "scope": [
+    "docs/ppvc-effective-depth-bound-2026-12-16.md",
+    "docs/route-preflights/ppvc-effective-depth-bound-2026-12-16.json",
+    "docs/psc-post-stationary-obligations-2026-12-12.md",
+    "docs/p1b-vertex-coincidence-box-2026-10-02.md",
+    "docs/README.md",
+    "archive/2026-12-16/ppvc-effective-depth-probe/"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Explicit discovery depth and bounds are live P1 goals; the register asks to work backward from the imported theorem."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "docs/p1b-vertex-coincidence-box-2026-10-02.md",
+        "needle": "*Conjecture UH (uniform hitting scale).*",
+        "finding": "UH and E7 are empirical; no a-priori bound on box size or K_V exists in the note. Proposition V Remarks give finiteness only."
+      },
+      {
+        "path": "docs/g1-pds-necessity-status-2026-10-23.md",
+        "needle": "PDSImpliesSeedwiseTermination",
+        "finding": "PDS consequences are repository-proved implications; the box-graph input is Theorem S's first arrow, not seedwise BPA termination."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-10-04/session-probes/README.md",
+        "needle": "They are **provenance, not",
+        "finding": "Precedent for archiving floating Python probes as labelled provenance with SHA256SUMS."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Prioritize genuinely nonstationary generalizations and effective constructions",
+        "finding": "Effective construction from the imported theorem is the sanctioned direction; no axiom, no claim promotion."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Receipt pinned at the consulted main SHA with exact scoped paths."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/overlap_seed_patch.mojo",
+        "needle": "def first_left_aligned_depths",
+        "finding": "Depth semantics used by Theorem E; exact N(sigma) emission is a later kernel follow-up, not part of this change."
+      },
+      {
+        "path": "kernel/psc/vertex_coincidence.mojo",
+        "needle": "A capped closure is reported as capped",
+        "finding": "Cap refusal stays; Lemma 2 gives a sufficient cap N(sigma) without changing the kernel."
+      }
+    ]
+  }
+}
