@@ -794,6 +794,16 @@ by deleting it.
 
 - 2026-12-03 · Archived #681/#683 Lean replay first failed at a `/-!` module documentation command before imports (jobs 143941526497 and 143959449716); use ordinary comments before imports or move module docs after imports. Four header-only corrections proposed, without weakening audits; fresh Lean replay pending. #679's native research checks passed (run 47005255300). · `archive/2026-12-02/nonunit-galois-refresh/` and `archive/2026-12-02/padded-obstruction/`.
 
+- 2026-12-19 · The hosted `lean-proofs` job needs more memory than its 4-core,
+  16 GB runner has. On #747 the proof-bank build peaked at 19.8 and 22.5 GB
+  (RAM plus swap), with `NamedForwardCarrierData0` alone near 10.7 GB. Without
+  swap, 12 of 41 runs from Dec 14 to 16 lost the runner 50-90 minutes in
+  ("lost communication" / "shutdown signal") instead of reporting; a rerun of
+  the same commit often passed. `ci.yml` is byte-frozen by the class-D
+  integration audit, so the headroom job is admitted only through the
+  digest-pinned `added_lean_runner_headroom_only`; any further edit to that job
+  needs a new digest there. · PR #747, jobs 155534068813 and 155534216725
+
 ## 7. Review outcomes
 
 - 2026-10-04 · Independent status audit (`audit-2026-10-04.md`) re-derived
