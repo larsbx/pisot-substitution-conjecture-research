@@ -794,6 +794,16 @@ by deleting it.
 
 - 2026-12-03 · Archived #681/#683 Lean replay first failed at a `/-!` module documentation command before imports (jobs 143941526497 and 143959449716); use ordinary comments before imports or move module docs after imports. Four header-only corrections proposed, without weakening audits; fresh Lean replay pending. #679's native research checks passed (run 47005255300). · `archive/2026-12-02/nonunit-galois-refresh/` and `archive/2026-12-02/padded-obstruction/`.
 
+- 2026-12-19 · The hosted `lean-proofs` job needs more memory than its 4-core,
+  16 GB runner has. On #747 the proof-bank build peaked at 19.8 and 22.5 GB
+  (RAM plus swap), with `NamedForwardCarrierData0` alone near 10.7 GB. Without
+  swap, 12 of 41 runs from Dec 14 to 16 lost the runner 50-90 minutes in
+  ("lost communication" / "shutdown signal") instead of reporting; a rerun of
+  the same commit often passed. `ci.yml` is byte-frozen by the class-D
+  integration audit, so the headroom job is admitted only through the
+  digest-pinned `added_lean_runner_headroom_only`; any further edit to that job
+  needs a new digest there. · PR #747, jobs 155534068813 and 155534216725
+
 ## 7. Review outcomes
 
 - 2026-10-04 · Independent status audit (`audit-2026-10-04.md`) re-derived
@@ -3767,3 +3777,8 @@ claim-ledger promotion. Evidence: `docs/occurrence-path-replay-2026-10-16.md`,
 - **2026-12-14 — Degree-generic serialized geometry reflection (follow-up candidate).** Export the actual modulus, bracket, words, lengths and seed packets; directly parse all FIELD/CASE/ROW data in a standalone exact Lean checker, with mathematical soundness in a separate import of the very same checker. Prior emitted rows with independently reconstructed field data pass all six geometry replays and nine refusals; fresh canonical export and clean exact-head proof receipts are still required. Root existence is not uniqueness, irreducibility or Pisot certification; no global realized-carrier or native G1/C4/Best–Peres promotion. [Scope and controls](generic-coincidence-2026-12-14.md#serialized-field-and-literal-geometry-reflection--follow-up-candidate).
 
 - **2026-12-15 — Indexed ordered renewal carrier (candidate).** Reuse #721 Valid and #736 streaming row proof; checked lookup inverse, actual child ordinal, root ancestry and all-edge hit/depth inequalities. Independent reconstruction of 3,002 ordered states / 60,762 edges / 57,762 cuts; six computational mutation refusals. Actual canonical Mojo and seven new Lean receipts required; raw schema/mark proof and #46 closure separate. [Scope](../archive/2026-12-15/renewal-indexed-replay/README.md).
+
+
+- **2026-12-16 — Native dynamical correspondence (#44).** [P0.2 replay](../archive/2026-12-16/p02/README.md) integrates #742. The inverse legal-row map and forward physical Perron suspension map supply its two conjugacies. Local 4.36 replay checked 51 named reports, including the imported incidence adapter. The final native pair depends on the imported stationary proof. Independent review remains pending. No change to #733 or constructive #46.
+
+- **2026-12-16 — Liu–Liu rigidity and novelty boundary.** The all-degree mechanism is arbitrary-seed cyclicity from the omitted-conjugate/minor/Taylor obstruction, uniform finite-cycle norm comparison, then a fixed slow cycle versus the fast growth forced by persistent noncoincidence. Perron-height/frequency independence and full-degree conjugacy consume irreducibility. Exact Thue–Morse annihilation and invertible reducible controls reject weaker hypotheses; retaining the primitive nonzero full-spectrum contraction condition can already imply irreducibility. Best–Peres also proves bounded-height denominator removal, while finite ancestral fibres and coincidence-to-spectrum criteria predate both routes. Reuse the existing native G1 and chain/moment bridges; the present audit is source/hypothesis analysis, not a new PSC proof or a historical priority finding. The newly located S-adic manuscript is a separately unverified candidate to consult before proposing that extension. [Mechanism and controls](liu-liu-rigidity-audit-2026-12-16.md) · [Novelty and repository contributions](liu-liu-novelty-contribution-audit-2026-12-16.md).
