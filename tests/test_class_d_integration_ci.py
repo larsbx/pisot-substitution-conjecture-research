@@ -258,7 +258,8 @@ def test_only_the_pinned_lean_runner_headroom_job_preserves_an_accepted_workflow
     assert ci.added_lean_runner_headroom_only(accepted, with_concurrency)
     assert not ci.added_lean_runner_headroom_only(accepted, accepted)
     for changed in [
-        current.replace(b'run: |\n          set -euo pipefail\n          # One line', b'run: |\n          true\n          # One line'),
+        current.replace(b'run: |\n          set -euo pipefail\n          # Swap alone', b'run: |\n          true\n          # Swap alone'),
+        current.replace(b'echo 12G', b'echo max'),
         current.replace(b'./tools/check_lean.sh\n      - name: Show', b'true\n      - name: Show'),
         current.replace(b'./tools/setup_lean.sh', b'./tools/setup_lean.sh --toolchain-only'),
         current.replace(b'runs-on: ubuntu-latest\n    steps:', b'runs-on: self-hosted\n    steps:'),
