@@ -243,3 +243,30 @@ def test_pdf_provenance_job_update_refuses_other_execution_changes():
         with_concurrency.replace(b'./tools/verify_all.sh provenance', b'true'),
     ]:
         assert not ci.updated_pypdf_ci_dependency_only(before, changed)
+
+
+def test_only_the_pinned_lean_runner_headroom_job_preserves_an_accepted_workflow():
+    live = (ROOT/'.github/workflows/ci.yml').read_bytes()
+    headroom = live[live.index(b'  lean-proofs:\n'):]
+    before = b'name: checks\non: push\njobs:\n  provenance:\n    steps:\n      - name: Install parser\n        run: python -m pip install "pypdf==6.19.0"\n'
+    accepted = before + b'\n' + ci.LEAN_PROOFS_ACCEPTED_JOB
+    current = before + b'\n' + headroom
+    with_pdf = current.replace(b'pypdf==6.19.0', b'pypdf==6.21.4')
+    with_concurrency = with_pdf.replace(b'jobs:\n', b'concurrency:\n  group: checks\n  cancel-in-progress: true\njobs:\n')
+    assert ci.added_lean_runner_headroom_only(accepted, current)
+    assert ci.added_lean_runner_headroom_only(accepted, with_pdf)
+    assert ci.added_lean_runner_headroom_only(accepted, with_concurrency)
+    assert not ci.added_lean_runner_headroom_only(accepted, accepted)
+    for changed in [
+        current.replace(b'run: |\n          set -euo pipefail\n          # One line', b'run: |\n          true\n          # One line'),
+        current.replace(b'./tools/check_lean.sh\n      - name: Show', b'true\n      - name: Show'),
+        current.replace(b'./tools/setup_lean.sh', b'./tools/setup_lean.sh --toolchain-only'),
+        current.replace(b'runs-on: ubuntu-latest\n    steps:', b'runs-on: self-hosted\n    steps:'),
+        current.replace(b'"pypdf==6.19.0"', b'"pypdf==6.19.0" unrelated-package'),
+        current.replace(b'on: push', b'on: workflow_dispatch'),
+        current + b'      - run: extra\n',
+        current + b'\n' + headroom,
+        current + b'  later:\n    runs-on: ubuntu-latest\n',
+    ]:
+        assert not ci.added_lean_runner_headroom_only(accepted, changed)
+
