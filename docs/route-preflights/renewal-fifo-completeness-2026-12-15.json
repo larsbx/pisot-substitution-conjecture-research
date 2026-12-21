@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "base": "524c41fa4ced0cb2951faa54dccf8d5a879ffd26",
+  "base": "4228462d02eeb9a2b6f80fe49ce494a64df48b15",
   "target": "#46 P1.2: normalized FIFO worklist exactness and sufficient fuel/state/length caps",
   "disposition": "extend",
   "decision": "Reuse #740 normalized reachability and actual vendored FIFO; model complete-row discovery branch with explicit fuel, preserve early-refusal implementation boundary.",
   "reuse": "normalizedCarrier, normRow, native terminal graph, existing literal row oracle and exact source-pinned builder.",
   "missing_lemma": "Reachability/coverage invariant, empty-queue exactness, cardinal fuel bound and sufficient caps.",
   "negative_controls": "Four exact normalized order comparisons and 12 separate one-short fuel/state/length refusals.",
-  "acceptance": "Eleven named standard-only recursive receipts, four exact independent controls, all refusal checks, exact source and upstream acceptance.",
+  "acceptance": "Eleven named standard-only recursive receipts, four exact independent controls, all refusal checks, exact source and upstream acceptance. Require all seventeen named receipts after the accounting increment.",
   "status_boundary": "Candidate reference proof only; no machine execution, general tie-order equality, streaming early-refusal refinement or #46 closure.",
-  "parallel_review": "Exact main after #733/#734. #721/#723/#725/#726 dedicated checks pass, broad checks pending. #736–#739 shared warning/deprecation failures repaired separately. #735 and #740 pending. Reuse #740 normalized graph and resource model, inspect actual vendored FIFO and independent oracle; no new literature route or exhaustive full-text scan. Exact independent four-specimen queue reconstruction completed.",
+  "parallel_review": "Exact main after #733/#734. #721/#723/#725/#726 dedicated checks pass, broad checks pending. #736–#739 shared warning/deprecation failures repaired separately. #735 and #740 pending. Reuse #740 normalized graph and resource model, inspect actual vendored FIFO and independent oracle; no new literature route or exhaustive full-text scan. Exact independent four-specimen queue reconstruction completed. Historical consultation base 524c41fa4ced0cb2951faa54dccf8d5a879ffd26. Refreshed against 4228462d02eeb9a2b6f80fe49ce494a64df48b15; all recorded source anchors rechecked. Hosted FIFO run 50921696463 passed four exact controls and twelve refusals but failed upstream terminalRow_swap; repaired #740 candidate 8faf469570cf70a70bda49ee1458a53465a72c89, fresh replay required. Six new FIFO receipts extend the original eleven.",
   "search_terms": [
     "build_bounded",
     "normalizedCarrier",
