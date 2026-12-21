@@ -204,7 +204,7 @@ LEAN_PROOFS_ACCEPTED_JOB = b'''  lean-proofs:
         run: ./tools/check_lean.sh
 '''
 # SHA-256 of the whole headroom job, from its `  lean-proofs:` line to the next job or end of file.
-LEAN_PROOFS_HEADROOM_JOB_SHA256 = '8ea302069d676d75de03751ac9646d95fab77c6f5057bbb48e28ab5a395e5ff0'
+LEAN_PROOFS_HEADROOM_JOB_SHA256 = 'f792f13ff43f84eca069712674f9f24660ae4425e7173d19ec228bafef4853a1'
 
 
 def added_lean_runner_headroom_only(accepted: bytes, current: bytes) -> bool:
@@ -213,8 +213,10 @@ def added_lean_runner_headroom_only(accepted: bytes, current: bytes) -> bool:
 
     The proof-bank build needs more memory than the 16 GB hosted runner has,
     and runs that ran out lost the runner instead of reporting (PR #747). The
-    pinned job adds swap, exempts the runner from the OOM killer, logs memory
-    and prints OOM kills on failure. It provisions with the same
+    pinned job adds swap, exempts the runner from the OOM killer, confines the
+    build to a cgroup with a memory.high and cpu.weight cap so swapping cannot
+    starve the runner, logs memory and prints OOM kills on failure. It
+    provisions with the same
     `tools/setup_lean.sh` and builds with the same `tools/check_lean.sh`.
     `lean-proofs` is not a class-D acceptance job. Restoring the accepted job
     must give back bytes the pypdf and concurrency rules accept, so no other
