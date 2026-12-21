@@ -567,9 +567,11 @@ jobs:
     # the end of the build the heaviest `decide +kernel` modules overlap, and
     # runs that exhausted memory lost the runner itself ("lost communication
     # with the server" / "shutdown signal") instead of reporting a result.
-    # Swap carries the build through that peak; if memory still runs out, the
-    # kernel kills a Lean process rather than the runner, so the job fails
-    # with a reported error. Nothing here changes what is built or credited.
+    # Swap carries the build through that peak, and a cgroup caps the build's
+    # resident memory and CPU share so the runner itself stays responsive. If
+    # memory still runs out, the kernel kills a Lean process rather than the
+    # runner, so the job fails with a reported error. Nothing here changes
+    # what is built or credited.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -603,13 +605,23 @@ jobs:
       - name: Build the complete proof bank and replay its axiom audit
         run: |
           set -euo pipefail
+          # Swap alone still lost runners to thrashing. Confine the build to its
+          # own cgroup: above 12 GB its pages go to swap, and it gets a fifth of
+          # the CPU weight, so the runner keeps its memory and its CPU.
+          cg=/sys/fs/cgroup/psc-lean-build
+          echo '+memory +cpu' | sudo tee /sys/fs/cgroup/cgroup.subtree_control >/dev/null
+          sudo mkdir -p "$cg"
+          echo 12G | sudo tee "$cg/memory.high" >/dev/null
+          echo 20 | sudo tee "$cg/cpu.weight" >/dev/null
+          echo "$$" | sudo tee "$cg/cgroup.procs" >/dev/null
           # One line a minute, so a starved runner leaves a trace of the peak.
           (
             while sleep 60; do
               mem=$(free -m | awk '/^Mem:/{u=$3; a=$7} /^Swap:/{s=$3} END{printf "mem_used=%dM avail=%dM swap_used=%dM", u, a, s}')
+              build=$(awk '/^high /{h=$2} END{printf " build=%dM high_events=%d", c / 1048576, h}' c="$(cat "$cg/memory.current")" "$cg/memory.events")
               disk=$(df -BG --output=used / | tail -1 | tr -d ' ')
               top=$(ps -eo rss=,args= --sort=-rss | awk '$2 ~ /(^|\/)lean$/ && n++ < 4 {f="?"; for (i = 3; i <= NF; i++) if ($i ~ /\.lean$/) f = $i; sub(/.*\//, "", f); printf " %s:%dM", f, $1 / 1024}')
-              echo "[resources] $(date -u +%H:%M:%S) $mem disk_used=$disk$top"
+              echo "[resources] $(date -u +%H:%M:%S) $mem$build disk_used=$disk$top"
             done
           ) &
           sampler=$!
