@@ -241,6 +241,124 @@ theorem sufficient_caps (s : Sigma) (D : Finset Pair) (S L B : Nat)
     hD hS hL hB (initial_inv s) (by simp [initial,roots])
   exact ⟨out,ho,(run_exact s S L _ out ho).1⟩
 
+
+/-- Stable first-occurrence filtering, with the already visited set as input. -/
+def stableUnseen (V : Finset Pair) : List Pair → List Pair
+  | [] => []
+  | p :: tail =>
+    if p ∈ V then stableUnseen V tail
+    else p :: stableUnseen (insert p V) tail
+
+theorem stableUnseen_append (V : Finset Pair) (a b : List Pair) :
+    stableUnseen V (a ++ b) =
+      stableUnseen V a ++ stableUnseen (V ∪ a.toFinset) b := by
+  induction a generalizing V with
+  | nil => simp [stableUnseen]
+  | cons p tail ih =>
+    by_cases hp : p ∈ V
+    · have he : V ∪ (p :: tail).toFinset = V ∪ tail.toFinset := by
+        ext x
+        simp only [Finset.mem_union, List.toFinset_cons, Finset.mem_insert]
+        constructor
+        · rintro (hx | hx | hx)
+          · exact Or.inl hx
+          · exact Or.inl (hx ▸ hp)
+          · exact Or.inr hx
+        · intro hx
+          rcases hx with hx | hx
+          · exact Or.inl hx
+          · exact Or.inr (Or.inr hx)
+      simp [stableUnseen, hp, ih, he]
+    · have he : V ∪ (p :: tail).toFinset = insert p V ∪ tail.toFinset := by
+        ext x
+        simp only [Finset.mem_union, List.toFinset_cons, Finset.mem_insert]
+        tauto
+      simp [stableUnseen, hp, ih, he]
+
+theorem duplicate_pop_stutter (V : Finset Pair) (p : Pair) (tail : List Pair)
+    (hp : p ∈ V) :
+    stableUnseen V (p :: tail) = stableUnseen V tail := by
+  simp [stableUnseen, hp]
+
+theorem fresh_pop_simulation (s : Sigma) (V : Finset Pair) (p : Pair)
+    (tail : List Pair) (hp : p ∉ V) :
+    stableUnseen V (p :: tail) = p :: stableUnseen (insert p V) tail ∧
+    stableUnseen (insert p V) (tail ++ normRow s p) =
+      stableUnseen (insert p V) tail ++
+        stableUnseen (insert p V ∪ tail.toFinset) (normRow s p) := by
+  exact ⟨by simp [stableUnseen, hp], stableUnseen_append _ _ _⟩
+
+/-- Count literal child slots using the reverse first-visit list. -/
+def appendedSlots (s : Sigma) (w : Work) : Nat :=
+  (w.revOrder.map fun p => (normRow s p).length).sum
+
+/-- Exact accounting for a successful run, recording actual pops rather
+than the supplied (possibly excessive) fuel. -/
+inductive Counted (s : Sigma) : Work → Nat → Work → Prop
+  | done (w : Work) (hq : w.queue = []) : Counted s w 0 w
+  | duplicate (w : Work) (p : Pair) (tail : List Pair) (k : Nat) (out : Work)
+      (hq : w.queue = p :: tail) (hp : p ∈ w.seen)
+      (next : Counted s (skip w tail) k out) : Counted s w (k+1) out
+  | fresh (w : Work) (p : Pair) (tail : List Pair) (k : Nat) (out : Work)
+      (hq : w.queue = p :: tail) (hp : p ∉ w.seen)
+      (next : Counted s (visit s w p tail) k out) : Counted s w (k+1) out
+
+theorem counted_accounting (s : Sigma) (w out : Work) (k : Nat)
+    (h : Counted s w k out) :
+    k + out.queue.length + appendedSlots s w =
+      w.queue.length + appendedSlots s out := by
+  induction h with
+  | done w hq => simp
+  | duplicate w p tail k out hq hp next ih =>
+    simp only [skip, appendedSlots] at ih
+    rw [hq]
+    simp only [List.length_cons]
+    unfold appendedSlots
+    omega
+  | fresh w p tail k out hq hp next ih =>
+    simp only [visit, appendedSlots, List.length_append, List.map_cons,
+      List.sum_cons] at ih
+    rw [hq]
+    simp only [List.length_cons]
+    unfold appendedSlots
+    omega
+
+theorem run_counted (s : Sigma) (S L f : Nat) (w out : Work)
+    (hr : run s S L f w = some out) :
+    ∃ k ≤ f, Counted s w k out := by
+  induction f generalizing w with
+  | zero =>
+    cases hq : w.queue with
+    | nil =>
+      have he : w = out := by simpa [run,hq] using hr
+      subst out
+      exact ⟨0, Nat.le_refl _, .done w hq⟩
+    | cons p tail => simp [run,hq] at hr
+  | succ f ih =>
+    cases hq : w.queue with
+    | nil =>
+      have he : w = out := by simpa [run,hq] using hr
+      subst out
+      exact ⟨0, Nat.zero_le _, .done w hq⟩
+    | cons p tail =>
+      by_cases hp : p ∈ w.seen
+      · obtain ⟨k,hk,ht⟩ := ih (skip w tail) (by simpa [run,hq,hp] using hr)
+        exact ⟨k+1, Nat.succ_le_succ hk, .duplicate w p tail k out hq hp ht⟩
+      · by_cases hb : w.seen.card < S ∧ p.1.length ≤ L
+        · obtain ⟨k,hk,ht⟩ := ih (visit s w p tail)
+            (by simpa [run,hq,hp,hb] using hr)
+          exact ⟨k+1, Nat.succ_le_succ hk, .fresh w p tail k out hq hp ht⟩
+        · simp [run,hq,hp,hb] at hr
+
+theorem exact_dequeue_budget (s : Sigma) (S L f : Nat) (out : Work)
+    (hr : run s S L f initial = some out) :
+    ∃ k ≤ f, Counted s initial k out ∧ k = 3 + appendedSlots s out := by
+  obtain ⟨k,hk,ht⟩ := run_counted s S L f initial out hr
+  have hc : Caps S L initial := by simp [Caps,initial]
+  obtain ⟨_,_,hq⟩ := run_sound s S L f initial out (initial_inv s) hc hr
+  have ha := counted_accounting s initial out k ht
+  exact ⟨k,hk,ht,by simpa [initial,roots,appendedSlots,hq] using ha⟩
+
 end Psc.RenewalFIFO
 
 #print axioms Psc.RenewalFIFO.root_iff
@@ -254,3 +372,9 @@ end Psc.RenewalFIFO
 #print axioms Psc.RenewalFIFO.run_exact
 #print axioms Psc.RenewalFIFO.run_complete
 #print axioms Psc.RenewalFIFO.sufficient_caps
+#print axioms Psc.RenewalFIFO.stableUnseen_append
+#print axioms Psc.RenewalFIFO.duplicate_pop_stutter
+#print axioms Psc.RenewalFIFO.fresh_pop_simulation
+#print axioms Psc.RenewalFIFO.counted_accounting
+#print axioms Psc.RenewalFIFO.run_counted
+#print axioms Psc.RenewalFIFO.exact_dequeue_budget
