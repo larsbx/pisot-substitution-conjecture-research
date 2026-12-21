@@ -803,6 +803,12 @@ by deleting it.
   integration audit, so the headroom job is admitted only through the
   digest-pinned `added_lean_runner_headroom_only`; any further edit to that job
   needs a new digest there. · PR #747, jobs 155534068813 and 155534216725
+  - Correction 2026-12-20: swap alone was not enough. After #747, 2 of 10
+    hosted runs (#721 job 156357693510, #726 job 156357715588) still lost the
+    runner about 63 minutes in, with 35 GB of RAM plus swap and no log kept.
+    Earlier peaks were 20-24 GB, so the likely cause is thrashing that
+    starved the runner, not exhaustion. The job now also confines the build
+    to a cgroup (memory.high 12G, cpu.weight 20). · follow-up PR to #747
 
 ## 7. Review outcomes
 
