@@ -32,7 +32,10 @@ theorem terminalRow_swap (s : Sigma) (p : Pair) :
   by_cases h : u = v
   · subst v
     simp [terminalRow]
-  · simp [terminalRow,h,Ne.symm h,red_swap]
+  · change (if v = u then [] else red (subst s v) (subst s u)) =
+      (if u = v then [] else red (subst s u) (subst s v)).map Prod.swap
+    rw [if_neg (Ne.symm h), if_neg h]
+    exact red_swap (subst s u) (subst s v)
 
 def normRow (s : Sigma) (p : Pair) : List Pair := (terminalRow s p).map normalize
 
