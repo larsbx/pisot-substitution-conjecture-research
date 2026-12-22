@@ -34,7 +34,7 @@ theorem terminalRow_swap (s : Sigma) (p : Pair) :
     simp [terminalRow]
   · change (if v = u then [] else red (subst s v) (subst s u)) =
       (if u = v then [] else red (subst s u) (subst s v)).map Prod.swap
-    rw [if_neg (Ne.symm h), if_neg h]
+    rw [ite_eq_right (Ne.symm h), ite_eq_right h]
     exact red_swap (subst s u) (subst s v)
 
 def normRow (s : Sigma) (p : Pair) : List Pair := (terminalRow s p).map normalize
