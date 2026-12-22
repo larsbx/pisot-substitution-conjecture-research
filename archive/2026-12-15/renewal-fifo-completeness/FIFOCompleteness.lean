@@ -359,6 +359,73 @@ theorem exact_dequeue_budget (s : Sigma) (S L f : Nat) (out : Work)
   have ha := counted_accounting s initial out k ht
   exact ⟨k,hk,ht,by simpa [initial,roots,appendedSlots,hq] using ha⟩
 
+
+/-- Abstract enqueue-deduplicated execution: only fresh visits consume
+a step. Pending slots are stable-filtered before appending new children. -/
+inductive EnqueueTrace (s : Sigma) :
+    Finset Pair → List Pair → List Pair → List Pair → Prop
+  | done (V : Finset Pair) (O : List Pair) :
+      EnqueueTrace s V O [] O
+  | fresh (V : Finset Pair) (O : List Pair) (p : Pair) (tail : List Pair)
+      (out : List Pair) (hp : p ∉ V)
+      (next : EnqueueTrace s (insert p V) (p :: O)
+        (tail ++ stableUnseen (insert p V ∪ tail.toFinset) (normRow s p)) out) :
+      EnqueueTrace s V O (p :: tail) out
+
+theorem stableUnseen_union (V : Finset Pair) (q : List Pair) :
+    V ∪ (stableUnseen V q).toFinset = V ∪ q.toFinset := by
+  induction q generalizing V with
+  | nil => simp [stableUnseen]
+  | cons p tail ih =>
+    by_cases hp : p ∈ V
+    · have he : V ∪ (p :: tail).toFinset = V ∪ tail.toFinset := by
+        ext x
+        simp only [Finset.mem_union, List.toFinset_cons, Finset.mem_insert]
+        constructor
+        · rintro (hx | hx | hx)
+          · exact Or.inl hx
+          · subst x
+            exact Or.inl hp
+          · exact Or.inr hx
+        · rintro (hx | hx)
+          · exact Or.inl hx
+          · exact Or.inr (Or.inr hx)
+      simp [stableUnseen, hp, ih, he]
+    · simp only [stableUnseen, hp, ite_false, List.toFinset_cons]
+      have assoc (A : Finset Pair) :
+          V ∪ insert p A = insert p V ∪ A := by
+        ext x
+        simp only [Finset.mem_union, Finset.mem_insert]
+        tauto
+      rw [assoc, ih, assoc]
+
+theorem counted_enqueue_trace (s : Sigma) (w out : Work) (k : Nat)
+    (h : Counted s w k out) :
+    EnqueueTrace s w.seen w.revOrder (stableUnseen w.seen w.queue) out.revOrder := by
+  induction h with
+  | done w hq =>
+    rw [hq]
+    exact .done w.seen w.revOrder
+  | duplicate w p tail k out hq hp next ih =>
+    rw [hq, duplicate_pop_stutter _ _ _ hp]
+    exact ih
+  | fresh w p tail k out hq hp next ih =>
+    rw [hq, (fresh_pop_simulation s w.seen p tail hp).1]
+    apply EnqueueTrace.fresh _ _ _ _ _ hp
+    change EnqueueTrace s (insert p w.seen) (p :: w.revOrder)
+      (stableUnseen (insert p w.seen) tail ++
+        stableUnseen (insert p w.seen ∪
+          (stableUnseen (insert p w.seen) tail).toFinset) (normRow s p)) out.revOrder
+    rw [stableUnseen_union, ← stableUnseen_append]
+    exact ih
+
+theorem successful_enqueue_trace (s : Sigma) (S L f : Nat) (out : Work)
+    (hr : run s S L f initial = some out) :
+    EnqueueTrace s initial.seen initial.revOrder
+      (stableUnseen initial.seen initial.queue) out.revOrder := by
+  obtain ⟨k,_,ht⟩ := run_counted s S L f initial out hr
+  exact counted_enqueue_trace s initial out k ht
+
 end Psc.RenewalFIFO
 
 #print axioms Psc.RenewalFIFO.root_iff
@@ -378,3 +445,6 @@ end Psc.RenewalFIFO
 #print axioms Psc.RenewalFIFO.counted_accounting
 #print axioms Psc.RenewalFIFO.run_counted
 #print axioms Psc.RenewalFIFO.exact_dequeue_budget
+#print axioms Psc.RenewalFIFO.stableUnseen_union
+#print axioms Psc.RenewalFIFO.counted_enqueue_trace
+#print axioms Psc.RenewalFIFO.successful_enqueue_trace

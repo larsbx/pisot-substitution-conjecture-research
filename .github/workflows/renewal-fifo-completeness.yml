@@ -37,7 +37,7 @@ jobs:
             git show "$1:$2" > "$tmp/sources/$4"
           }
           copy_pin f81b5b17246338a2238bbaecf56fd11fdda2489b archive/2026-12-13/renewal-lean-reflection/RenewalReflection.lean 436fc957039f14d2d0edcbfac38b71af179fe726 RenewalReflection.lean
-          copy_pin 8faf469570cf70a70bda49ee1458a53465a72c89 archive/2026-12-15/renewal-producer-refinement/ProducerRefinement.lean 2d8edc8d58c0ee5adcfe1042335fcbc73159c61a ProducerRefinement.lean
+          copy_pin 04e70d6143baecc1535365b533792ac7fe590e55 archive/2026-12-15/renewal-producer-refinement/ProducerRefinement.lean 3dc29ce8dea1a3212ed8b1402bfabaa1111b1cd0 ProducerRefinement.lean
           python3 archive/2026-12-15/renewal-fifo-completeness/fifo_controls.py oracles/python/renewal_certificate.py | tee "$tmp/controls.log"
           test "$(grep -c '^FIFO_EXACT ' "$tmp/controls.log")" = 4
           grep -qx 'FIFO_BOUNDARY_REFUSALS 12' "$tmp/controls.log"
