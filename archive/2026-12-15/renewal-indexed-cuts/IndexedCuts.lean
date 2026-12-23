@@ -79,7 +79,8 @@ def atStat (t : Array Stat) (i : Nat) : Stat := t[i]?.getD zeroStat
 theorem atStat_table (s : Sigma) (w : Word) (i : Nat) (hi : i ≤ w.length) :
     atStat (table s w) i = ⟨(subst s (w.take i)).length,ofFn (parikhZ (w.take i))⟩ := by
   have h := scan_at s w zeroStat i hi
-  simp [atStat,table,h,advance,zeroStat,zeroPop,plus,ofFn]
+  simp only [atStat,table,List.getElem?_toArray,h,Option.getD_some]
+  simp [advance,zeroStat,zeroPop,plus,ofFn]
 
 def addressOK (s : Sigma) (w : Word) (t : Array Stat) (c : Nat) (a : Address) : Prop :=
   a.index < w.length ∧ w.toArray[a.index]? = some a.letter ∧
@@ -102,7 +103,7 @@ theorem cachedResidual_eq (s : Sigma) (p : Pair) (i j : Nat)
     cachedResidual (table s p.1) (table s p.2) i j =
       residual (p.1.take i) (p.2.take j) := by
   simp [cachedResidual,atStat_table s p.1 i hi,atStat_table s p.2 j hj,
-    asFn_ofFn,residual]
+    asFn_ofFn,Psc.OccurrenceTransport.residual]
 
 def cutOK (s : Sigma) (p : Pair) (t b : Array Stat) (lu lv : Nat) (c : Cut) : Prop :=
   let z := cachedResidual t b c.top.index c.bottom.index
