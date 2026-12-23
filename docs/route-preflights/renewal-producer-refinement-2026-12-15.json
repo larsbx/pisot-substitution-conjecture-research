@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "524c41fa4ced0cb2951faa54dccf8d5a879ffd26",
+  "base": "bc24950352d06d1f5f6eb40ea9ecbc6d470d1e2a",
   "target": "#46 P1.2: normalized producer reachability refinement and exact expansion-cap contract",
   "disposition": "extend",
   "decision": "Reuse native red_swap and actual terminal reachability; retain vendored builder, repair canonical producer cap domain and preflight.",
@@ -9,7 +9,7 @@
   "negative_controls": "Exact and one-short individual caps, oversized direct API caps, existing producer cap refusal and full independent replay.",
   "acceptance": "18 standard-only recursive receipts plus exact runtime cap controls and full canonical independent replay; exact head and upstream acceptance.",
   "status_boundary": "Candidate mathematical refinement; no universal Mojo execution or global resource limit, no #46 closure.",
-  "parallel_review": "Exact main after #733/#734. #721/#723/#725/#726 dedicated proof gates passed; broader checks incomplete. #735 cross-toolchain alternative labels repaired separately after failed hosted run. #736–#739 pending. Existing normalized vendored builder and native swap lemmas inspected, existing full certificate workflow reused. No exhaustive full-text tree scan or new literature claim; existing route refinement.",
+  "parallel_review": "Exact main after #733/#734. #721/#723/#725/#726 dedicated proof gates passed; broader checks incomplete. #735 cross-toolchain alternative labels repaired separately after failed hosted run. #736–#739 pending. Existing normalized vendored builder and native swap lemmas inspected, existing full certificate workflow reused. No exhaustive full-text tree scan or new literature claim; existing route refinement. Current-target reconciliation on 2026-12-23: main now bc24950352d06d1f5f6eb40ea9ecbc6d470d1e2a, including merged #721, #723, #725, #726 and #736-#739; #723, #725, #726, #738 and #739 were merged with hosted checks pending and are not cited as accepted evidence. Compared all 121 main-side changed paths since base 524c41fa: only the append-only side-notes ledger overlaps; both sides' entries preserved. No proof/PscVerif or kernel source changed. All 9 route source anchors rechecked. The pinned #721 RenewalReflection blob equals this main. Reconciliation and receipt refresh only: this candidate's proof, kernel, tests and workflow are unchanged, and no fresh local Lean or Mojo run is claimed. Open #741 pins this candidate's ProducerRefinement source, which keeps its blob. Fresh hosted checks required.",
   "search_terms": [
     "red_swap",
     "bpaStatesNC",
