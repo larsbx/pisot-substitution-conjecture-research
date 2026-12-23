@@ -1,0 +1,118 @@
+{
+  "current_base": "26866bd23536d7214fe62707cd2fa851d2b0c400",
+  "current_base_tree": "2824a4ea4aa553b562fd3a9cb29aa1e969112b6e",
+  "ledger_preservation": {
+    "branch_only_append_sha256": "e23a4a050ddb13e7df0422a063742524a789ae32e42c7881e52c9502392d8e6c",
+    "main_sha256": "d72b26871d0891589265c93dec3c1ed8948da985d423ad0295cbabf6a7e84533",
+    "result_sha256": "62904d9ef9fb58909e3bc71a8dd76a86902424b1935ab07c67593490d3fb3908"
+  },
+  "native_pins": {
+    "PscVerif.Binomial": {
+      "git_blob": "28d582a281cb804291c572c006074e1c9a0dd205",
+      "path": "proof/PscVerif/PscVerif/Binomial.lean",
+      "sha256": "9aa1afee2d53a4f89cf47e26940b0a6f661f3469a04b4ce15cfa1100950771a8"
+    },
+    "PscVerif.ConcentrationAlgebra": {
+      "git_blob": "529c04fa0d619c44bdc0184f3bf1f4058627d6d9",
+      "path": "proof/PscVerif/PscVerif/ConcentrationAlgebra.lean",
+      "sha256": "301a1a13eca8a554d1313afc96e0a374dfc0774dfa8d2a2e8e60b97345c921b2"
+    },
+    "PscVerif.Cyclicity": {
+      "git_blob": "880f5a47a139f565816efedc856a8628a6ad8973",
+      "path": "proof/PscVerif/PscVerif/Cyclicity.lean",
+      "sha256": "44043a7c92d3c34f9e579df025d24795f207684a5560d2f55855027da5a8e3b9"
+    },
+    "PscVerif.Descendants": {
+      "git_blob": "6db75ee82addf1ac190e5b9e25ec351c696926b5",
+      "path": "proof/PscVerif/PscVerif/Descendants.lean",
+      "sha256": "6641b65d81d90be34c13937b6ab8ebc029fcce91babd7c2ce398738dac783a40"
+    },
+    "PscVerif.FixedPointLimit": {
+      "git_blob": "20a4437098a8f599ac4f25638901be212780b8f2",
+      "path": "proof/PscVerif/PscVerif/FixedPointLimit.lean",
+      "sha256": "cd4a824f288d4c1072fd375e0e7b9014f56028e23e00cb4336fd678a210b7bbe"
+    },
+    "PscVerif.Incidence": {
+      "git_blob": "6c88148a0d0cbae42e4471a41218ef14f4506817",
+      "path": "proof/PscVerif/PscVerif/Incidence.lean",
+      "sha256": "b0c865d4177dac9485a2ddbd35201143ee3d263ad735af05785b077e1f6bd6ff"
+    },
+    "PscVerif.OccurrenceAddress": {
+      "git_blob": "a374d158168ebddf4c966178aead9bbace52a458",
+      "path": "proof/PscVerif/PscVerif/OccurrenceAddress.lean",
+      "sha256": "fd8d4020fc3f720c8a81d23c9811056802c901eec35a48efcbb40954c5a375ad"
+    },
+    "PscVerif.OccurrenceNewborn": {
+      "git_blob": "9624c5e96106c03a61ec2d4e49e6546ea9689db8",
+      "path": "proof/PscVerif/PscVerif/OccurrenceNewborn.lean",
+      "sha256": "7afaf823023d45cc6d1d4d9b6d08e2b3d6e74dce165d77174de86d7cd23dd1d0"
+    },
+    "PscVerif.OccurrenceTransport": {
+      "git_blob": "e2b1606b9da19690a085971ef77d64733ebe6dcc",
+      "path": "proof/PscVerif/PscVerif/OccurrenceTransport.lean",
+      "sha256": "3ef9fcb7df8c395c36879b63933eb626f57437f1b813e03ad429148b47d09fe0"
+    },
+    "PscVerif.ParikhIntertwiner": {
+      "git_blob": "b57b4b41c351887df60ebca04ed8d4a741190f3c",
+      "path": "proof/PscVerif/PscVerif/ParikhIntertwiner.lean",
+      "sha256": "bc7120433f0c103c966fc6faf41407b969537fd0881971a5d36b98169b220d96"
+    },
+    "PscVerif.PerronCore": {
+      "git_blob": "f94a93db0ef0afa87f72a9aacd71223a1149e33b",
+      "path": "proof/PscVerif/PscVerif/PerronCore.lean",
+      "sha256": "1f06da1e0b57e74b31fc03d753bd314f25561a37e512b3a8f7f05fda0d75458c"
+    },
+    "PscVerif.Reduction": {
+      "git_blob": "289875b384d6a70c8929b1f6fd28efb999380a67",
+      "path": "proof/PscVerif/PscVerif/Reduction.lean",
+      "sha256": "357fa49ab6991513e07f249b8a4d74caabad75f68db76ce501395b3a0af87d2d"
+    },
+    "PscVerif.SignedCocycle": {
+      "git_blob": "a9711db8f60c4dcf1deef95c4af00cb3b472edca",
+      "path": "proof/PscVerif/PscVerif/SignedCocycle.lean",
+      "sha256": "eccc753e1656cc949db13d50ff8d97883f084fe18ab32ef70226cded35237e7e"
+    },
+    "PscVerif.Termination": {
+      "git_blob": "1589508fbfef3899100cd4015475b83dcb06a849",
+      "path": "proof/PscVerif/PscVerif/Termination.lean",
+      "sha256": "bdc24ad4fddd5d01aee6f986c8d5476aead0655902db7a129e14c1921d364196"
+    }
+  },
+  "overlap": "docs/side-notes-ledger.md",
+  "pr": 723,
+  "prior_base": "531c2f66e81d8fccd20367d8e99cb30d5f98ca43",
+  "prior_head": "d2331dd729d7c6b3b9e0dd995d11ce6d9cc5b675",
+  "prior_head_tree": "1475a7b12e42ca4b2e60081d309dd4f31aacb6a7",
+  "scope": "Static conflict reconciliation only, not fresh proof acceptance.",
+  "source_anchors": "pass",
+  "unchanged_candidate_sources": {
+    ".github/workflows/renewal-cut-reflection.yml": "f06dd44f293b2d75e635bc8facfc3340e57b15f3",
+    "archive/2026-12-13/renewal-cut-reflection/DecodeCutMetadata.lean": "592ab07e2a44cc192927f0288c57a3d416c75fab",
+    "archive/2026-12-13/renewal-cut-reflection/JoinedReflection.lean": "4271e19b3c2c14a0ea2983f58c9f70d20742662a",
+    "archive/2026-12-13/renewal-cut-reflection/MarkedCutReflection.lean": "76cb81829d4a76426faac66f5abfb6c3c71d843d",
+    "archive/2026-12-13/renewal-cut-reflection/README.md": "fbf25626b0283b5811235ac6ed45023063aadfed",
+    "archive/2026-12-13/renewal-cut-reflection/ReplayControls.lean": "bbca06ecca376f0d2d0a20df69a3c6c4d74910f9",
+    "archive/2026-12-13/renewal-cut-reflection/ReplayJoined.lean": "3c526b30b2f05632b813198847575ca254943d4b",
+    "archive/2026-12-13/renewal-cut-reflection/RunJoined.lean": "aad7742c90fffbb792807a7e60bab63dd745777f",
+    "archive/2026-12-13/renewal-cut-reflection/base-reconciliation-531c2f6.json": "b779df8e8e75f75bab8f8f6274c4c33dc4617580",
+    "archive/2026-12-13/renewal-cut-reflection/check_receipts.py": "9ce3b6a3e49e881d7afb2d77a9f20f1ec9ce97ac",
+    "archive/2026-12-13/renewal-cut-reflection/make_controls.py": "b39a19b389f195d32f8e1df898c5100294aca1d0",
+    "archive/2026-12-13/renewal-cut-reflection/receipts/initial-controls.log": "6bb22f2d003535f50e16b809506db82de137ea8a",
+    "archive/2026-12-13/renewal-cut-reflection/receipts/initial-decoder.log": "3c7ac85a0dbdfa8cedeae84d5aa595c06052795c",
+    "archive/2026-12-13/renewal-cut-reflection/receipts/initial-join.log": "6001effc47fec2fdd36f16b93111ec61b9f4aa3e",
+    "archive/2026-12-13/renewal-cut-reflection/receipts/initial-joined-controls.log": "5f689982189153a55572d5f845e964b9681c1990",
+    "archive/2026-12-13/renewal-cut-reflection/receipts/initial-proof.log": "6f479257f1f75e66ca79dbc6989f7fc1921b2ed7"
+  },
+  "upstream_parcels_checked": {
+    "oracle": {
+      "commit": "dfc13b113f60560320f0aa0245b216c072be72e2",
+      "git_blob": "cc977f7aa3da6c9f32e28dc10b1a9841dc4f15b8",
+      "path": "oracles/python/renewal_certificate.py"
+    },
+    "ordered_projection": {
+      "commit": "739ac6fdefaed41c42ed435ae86f10ea9f691a39",
+      "files": 3
+    }
+  },
+  "verification_boundary": "Fresh exact-head verification remains mandatory; no proof-bank edits, statements or claim promotion."
+}
