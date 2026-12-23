@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "524c41fa4ced0cb2951faa54dccf8d5a879ffd26",
+  "base": "7f6843f32cc57448065773d553cc09f8afe61c9d",
   "target": "#46 P1.2: complete indexed native carrier and exact rank reflection",
   "disposition": "extend",
   "decision": "Reuse #721 Valid semantics, BetaFamilyIndexed design and #736 streaming reduction, not a new enumeration or producer.",
@@ -9,7 +9,7 @@
   "negative_controls": "Actual canonical four specimens, eight corrupt indexed projections and cap refusal; independent raw verification and exact source/receipt pins.",
   "acceptance": "Seven named standard-only receipts, full difficult carrier summary, all eight native refusals, exact source replay and upstream acceptance.",
   "status_boundary": "Candidate graph/rank projection; not whole raw schema, marked cut proof, PIP screening, or #46 closure.",
-  "parallel_review": "Current main after #733/#734. Open #721/#723/#725 dedicated proof gates succeeded; broader checks pending. #726/#735/#736 not accepted. #728 conditional packet-premise composition reused separately. Consulted entire tracked path inventory and relevant source and docs including existing BetaFamilyIndexed; no exhaustive full-text tree scan claimed. Existing route extension, not new mathematical literature claim. Hosted 49603438548 rebuilt native Termination and checked #721 source, then failed at #736 deprecated tactics; pin repaired #736 exact head 8992e49f and remove analogous deprecated tactic names in local proof. No statement or checker change.",
+  "parallel_review": "Current main after #733/#734. Open #721/#723/#725 dedicated proof gates succeeded; broader checks pending. #726/#735/#736 not accepted. #728 conditional packet-premise composition reused separately. Consulted entire tracked path inventory and relevant source and docs including existing BetaFamilyIndexed; no exhaustive full-text tree scan claimed. Existing route extension, not new mathematical literature claim. Hosted 49603438548 rebuilt native Termination and checked #721 source, then failed at #736 deprecated tactics; pin repaired #736 exact head 8992e49f and remove analogous deprecated tactic names in local proof. No statement or checker change. Current-target reconciliation on 2026-12-23: main now 7f6843f32cc57448065773d553cc09f8afe61c9d after #744, #746, #747, #748 and #721. Compared all 41 main-side changed paths since base 524c41fa: only the append-only side-notes ledger overlaps this candidate; both sides' entries preserved. #721 is merged; its RenewalReflection.lean blob on main equals the 436fc957 blob pinned by this workflow. No proof/PscVerif or kernel source changed since the previous base. All eight route source anchors rechecked at this main. IndexedRenewal.lean proof repaired at 826aa3dd with statements and checker unchanged; the hosted indexed-replay job succeeded on that head. Open #723, #725, #726, #735, #736 and #738-#741 remain separate #46 candidates; #738 and #739 pin this repaired source. Reconciliation and receipt refresh only; no new literature search claimed. Fresh hosted checks required.",
   "search_terms": [
     "closedIdxB",
     "bpaStatesNC",
