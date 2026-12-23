@@ -3784,6 +3784,10 @@ claim-ledger promotion. Evidence: `docs/occurrence-path-replay-2026-10-16.md`,
 
 - **2026-12-15 — Streaming native long renewal witness (candidate).** Fixed ternary counters and reversed prefix lists target exact ordered `red` equality, original selected ordinal/span and actual native seed reachability. Independent exact streaming replay recovered both 48,020-letter tracks in 47 steps, defect 12; 14,641 small ordered comparisons passed. Fresh Lean source replay and nine refusal controls required. Not whole-carrier or #46 closure. [Scope](../archive/2026-12-15/renewal-long-replay/README.md).
 
+- **2026-12-13 — Native ordered renewal projection reflection (candidate).** Actual terminal `red` row equality, ordered seed coverage, decreasing discovery parents and rank inequalities give exact finite carrier and minimal hit/discovery paths; 18 local standard-only Lean receipts and 14 refusal controls. This does not certify cut metadata or the full JSON schema. [Scope and replay](../archive/2026-12-13/renewal-lean-reflection/README.md).
+
+- **2026-12-15 — Renewal reflection replay root repair (candidate).** Failed exact-head run 49178527430 completed native dependency build before rejecting the archive input outside Lean's source root. Explicit archive root, unchanged theorem sources and strict receipt/refusal gates; current-main manifest and consultation anchors preserved. Fresh exact-head acceptance required; no #46 closure.
+
 
 - **2026-12-16 — Native dynamical correspondence (#44).** [P0.2 replay](../archive/2026-12-16/p02/README.md) integrates #742. The inverse legal-row map and forward physical Perron suspension map supply its two conjugacies. Local 4.36 replay checked 51 named reports, including the imported incidence adapter. The final native pair depends on the imported stationary proof. Independent review remains pending. No change to #733 or constructive #46.
 
