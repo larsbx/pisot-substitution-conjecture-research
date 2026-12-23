@@ -6,6 +6,7 @@ on:
       - 'docs/proof-bank.md'
       - '.github/workflows/psc-paperlib-native-g1.yml'
       - 'archive/2026-12-12/paperlib-native-g1/**'
+      - 'archive/2026-12-15/g1-total-renewal/**'
       - 'archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean'
       # Any actual native predecessor change must rerun its source-bound gate.
       - 'proof/PscVerif/PscVerif/**'
@@ -89,6 +90,39 @@ jobs:
           python3 psc/archive/2026-12-12/paperlib-native-g1/replay_lean.py \
             --psc psc --paperlib paperlib --expected-head "$EXPECTED_HEAD" \
             --receipts "$RUNNER_TEMP/native-g1-receipts"
+      - name: Checkout immutable ordered reflection candidate
+        uses: actions/checkout@v4
+        with:
+          repository: larsbx/pisot-substitution-conjecture-research
+          ref: f81b5b17246338a2238bbaecf56fd11fdda2489b
+          path: ordered-renewal
+          persist-credentials: false
+      - name: Checkout immutable effective enumeration candidate
+        uses: actions/checkout@v4
+        with:
+          repository: larsbx/pisot-substitution-conjecture-research
+          ref: 63b409d2da66bce971d2504fa84603ce3523d781
+          path: effective-renewal
+          persist-credentials: false
+      - name: Compose actual G1 with executable renewal enumeration in Lean 4.36
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 psc/archive/2026-12-15/g1-total-renewal/replay_bridge.py \
+            --psc psc --paperlib paperlib --ordered ordered-renewal \
+            --enumeration effective-renewal --expected-head "$EXPECTED_HEAD" \
+            --g1-receipts "$RUNNER_TEMP/native-g1-receipts" \
+            --receipts "$RUNNER_TEMP/g1-total-renewal-receipts"
+      - name: Retain bridge receipts independently
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: g1-total-renewal-source-replay
+          path: ${{ runner.temp }}/g1-total-renewal-receipts/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Preserve exact module and axiom receipts
         if: always()
         uses: actions/upload-artifact@v4
