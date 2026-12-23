@@ -16,3 +16,7 @@ Insufficient fuel, state cap, and word length cap separately on all four specime
 
 ### Non-claims / remaining gaps
 This is a formal reference model candidate, not an all-input proof that the vendored streaming overlength marker and queue/dictionary machine execution refine it. Deterministic first-visit order is represented by the executable reference; the equality of enqueue/dequeue deduplication is bounded computational evidence, not a new general Lean theorem. A finite envelope is required for the fuel bound; native G1 supplies existence, not a representable v1 cap. No issue closure. Upstream #721/#740 acceptance and fresh exact-head checks required.
+
+## Lint repair (December 23)
+
+The hosted warning-as-error build refused three unused `simp` arguments and one no-op `change`. Removed those and the three local union facts that only fed the unused arguments, in `stableUnseen_append`, `stableUnseen_union` and `counted_enqueue_trace`. Statements, receipts checker, workflow and pins are unchanged. A local replay with the pinned Lean 4.34.0-rc2 and the workflow's flags compiled the pinned #721 and #740 sources and this file, with all 20 named receipts standard-only; the four exact controls and twelve refusals also passed locally. Hosted replay is still required.

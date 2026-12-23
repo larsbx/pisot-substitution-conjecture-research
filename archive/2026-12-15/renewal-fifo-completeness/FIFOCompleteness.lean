@@ -256,24 +256,8 @@ theorem stableUnseen_append (V : Finset Pair) (a b : List Pair) :
   | nil => simp [stableUnseen]
   | cons p tail ih =>
     by_cases hp : p ∈ V
-    · have he : V ∪ (p :: tail).toFinset = V ∪ tail.toFinset := by
-        ext x
-        simp only [Finset.mem_union, List.toFinset_cons, Finset.mem_insert]
-        constructor
-        · rintro (hx | hx | hx)
-          · exact Or.inl hx
-          · exact Or.inl (hx ▸ hp)
-          · exact Or.inr hx
-        · intro hx
-          rcases hx with hx | hx
-          · exact Or.inl hx
-          · exact Or.inr (Or.inr hx)
-      simp [stableUnseen, hp, ih, he]
-    · have he : V ∪ (p :: tail).toFinset = insert p V ∪ tail.toFinset := by
-        ext x
-        simp only [Finset.mem_union, List.toFinset_cons, Finset.mem_insert]
-        tauto
-      simp [stableUnseen, hp, ih, he]
+    · simp [stableUnseen, hp, ih]
+    · simp [stableUnseen, hp, ih]
 
 theorem duplicate_pop_stutter (V : Finset Pair) (p : Pair) (tail : List Pair)
     (hp : p ∈ V) :
@@ -378,19 +362,7 @@ theorem stableUnseen_union (V : Finset Pair) (q : List Pair) :
   | nil => simp [stableUnseen]
   | cons p tail ih =>
     by_cases hp : p ∈ V
-    · have he : V ∪ (p :: tail).toFinset = V ∪ tail.toFinset := by
-        ext x
-        simp only [Finset.mem_union, List.toFinset_cons, Finset.mem_insert]
-        constructor
-        · rintro (hx | hx | hx)
-          · exact Or.inl hx
-          · subst x
-            exact Or.inl hp
-          · exact Or.inr hx
-        · rintro (hx | hx)
-          · exact Or.inl hx
-          · exact Or.inr (Or.inr hx)
-      simp [stableUnseen, hp, ih, he]
+    · simp [stableUnseen, hp, ih]
     · simp only [stableUnseen, hp, ite_false, List.toFinset_cons]
       have assoc (A : Finset Pair) :
           V ∪ insert p A = insert p V ∪ A := by
@@ -412,10 +384,6 @@ theorem counted_enqueue_trace (s : Sigma) (w out : Work) (k : Nat)
   | fresh w p tail k out hq hp next ih =>
     rw [hq, (fresh_pop_simulation s w.seen p tail hp).1]
     apply EnqueueTrace.fresh _ _ _ _ _ hp
-    change EnqueueTrace s (insert p w.seen) (p :: w.revOrder)
-      (stableUnseen (insert p w.seen) tail ++
-        stableUnseen (insert p w.seen ∪
-          (stableUnseen (insert p w.seen) tail).toFinset) (normRow s p)) out.revOrder
     rw [stableUnseen_union, ← stableUnseen_append]
     exact ih
 
