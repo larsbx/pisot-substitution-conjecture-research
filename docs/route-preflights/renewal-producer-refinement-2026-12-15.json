@@ -74,7 +74,7 @@
       {
         "path": "kernel/substitution_dynamics/balanced_pairs.mojo",
         "needle": "def normalise(",
-        "finding": "Track orientation."
+        "finding": "Identifies (u, v) with (v, u) by lexicographic order, so normalized states drop orientation; the ordered lift must track it separately."
       },
       {
         "path": "kernel/psc/renewal_certificate.mojo",
