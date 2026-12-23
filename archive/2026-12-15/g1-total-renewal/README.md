@@ -11,3 +11,7 @@ Source and route consultation: exact main tree and open PRs inspected; relevant 
 ## Lean 4.36 compatibility repair (December 15)
 
 Exact-head run 49600498971, job 152742160811, passed the original G1 replay but refused `RenewalReflection.lean` at lines 130 and 273: the strong-induction alternative is now `ind`, not `h`. Keep the original #721 blob pin and change precisely these two alternative names in the temporary 4.36 source copy, with a reversible exact transformation check and separate original/compiled digests. The native 4.34 source is unchanged. All 37+18+15+6 receipts and fixture controls remain mandatory. The failed receipt is retained at its original run; no fresh proof acceptance claimed.
+
+## Receipt-checker pin correction (December 23)
+
+The next hosted replay compiled `RenewalReflection`, `DecodeRenewal` and `NativeEnumeration`, then stopped with `source pin drift` on #721's `check_receipts.py`. The file had not drifted: the blob recorded in `replay_bridge.py` was mistyped. It now names the actual blob at the pinned #721 commit, `ae8ccebfe787562fae07dce895bdc0656dcab922`, which also equals merged main. All other blob pins in the script were rechecked and are unchanged. The steps after that check, including the first compilation of `G1TotalRenewal.lean`, have not yet run in any replay; the hosted source replay remains mandatory.

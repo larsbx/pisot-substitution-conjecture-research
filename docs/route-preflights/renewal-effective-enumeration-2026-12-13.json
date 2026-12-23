@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "base": "e4b03fd0fe90bd373f058a695f589588809df87c",
+  "target": "#46 P1.2: effective complete seed-reachable terminal BPA enumeration and numerical cardinal/discovery/selected coincidence depth bounds.",
+  "disposition": "extend",
+  "decision": "Reuse existing actual terminal row and exact carrier/rank reflection from #721, and prove finite closure iteration and a total proof-parameterized enumerator rather than derive another spectral sufficient condition.",
+  "reuse": "Native Descendants.ChildNC, bpaStatesNC_subset, six seeds; exact #721 terminalRow, PathN and decoder for independent #718 comparisons. The native G1 finiteness assumption is a proof argument only, not enumeration data.",
+  "missing_lemma": "Executable fixed-point closure terminates under finite actual carrier; explicit N-6 discovery-round and N-1 selected-hit bounds and ternary length envelope. An a priori length bound from substitution data remains separate.",
+  "negative_controls": "Compare complete literal sets and every least discovery rank against exact independent #718 transcripts; reject one-short fuel, retain finite nonproductive identity, exercise six exact word-envelope counts.",
+  "acceptance": "15 named standard-only recursive receipts, executable total and capped iteration and independent positive/negative controls, exact-source pins and fresh hosted replay. No theorem status promotion pending integration.",
+  "status_boundary": "Ternary literal seed-reachable terminal closure. Total given proof of native finiteness, numeric length envelope conditional on certified length bound, selected hit conditional on productivity. No all-arbitrary-block bound, inevitability, field/root/mass or long-witness performance claim.",
+  "parallel_review": "Main includes merged #717 and #722 but replay repair #724 remains pending. #718/#721/#723 are exact upstream executable/reflection candidates; use pinned #718/#721 source without mutating them. #719/#720 address separate quantitative/field obligations. Targeted source anchor, relevant archive and tracked-tree inventory consulted; no new literature claim. Current-main conflict reconciliation: main now 531c2f66e81d8fccd20367d8e99cb30d5f98ca43 after independent #727, #729, #728, #715 and #720 changes. Only overlapping path is the append-only ledger: preserved all current main bytes and appended the branch-specific entry. #728 packet-premise reflection is present on main; it does not establish universal renewal termination. #729 external merge is not verified by its failed cross-source replay; #730 remains an unaccepted compatibility repair. No G1 or spectral endpoint presumed. Checked all 10 native module pins and all immutable upstream proof/fixture parcels; native module blobs are unchanged. Historical receipts retained; new exact-head checks required. Current-base reconciliation after #718 merge at 26866bd23536d7214fe62707cd2fa851d2b0c400. The only overlapping textual path is the append-only ledger; all current-main bytes and the candidate-only entry are preserved. #718 commits literal certificate producer/oracle and long witness; it does not establish the native reflection, effective enumeration, or universal renewal theorem. No canonical source changed in #718. Rechecked 10 exact native predecessor module pins and immutable upstream parcel pins. Fresh exact-head and prospective-merge checks remain required; no theorem statements, proof policy or proof-bank promotion changed. Current-base reconciliation after the external #731 merge at 8166b10e3991ffb10d02771dc6ae1518e61af01f. The only overlapping textual path is the append-only ledger; all current-main bytes and the candidate-only entry are preserved. #731 added higher Laurent moment candidates, historical native/cross-source evidence, and a distinct source replay. Its external merge does not establish verification or a constructive renewal theorem. No canonical source changed in #731. Rechecked 10 exact native predecessor module pins and immutable upstream parcel pins. Fresh exact-head and prospective-merge checks remain required; no theorem statements, proof policy or proof-bank promotion changed. Current-base reconciliation after the external #730 merge at 976033c8c959b0c9ddcd784a4401cdfbeee490ad. Only the append-only ledger overlaps; preserve all main and branch-specific entries. #730 revised the canonical Cyclicity proof bodies while retaining public theorem statements and regenerated the bank; its merge does not by itself establish cross-source verification. Rechecked 10 exact native module pins and immutable upstream parcels. No pinned native predecessor change for this branch. No unverified G1/Laurent endpoint is assumed. Fresh exact-head verification remains mandatory; no new claim promotion. Current-target reconciliation 2026-12-15: accepted #733 at 524c41fa closes direct G1 at its stated hypotheses; #734 provides dimension-generic arithmetic. Compared main-side changed paths; only append-only side-notes ledger overlaps. All ten pinned native predecessor Git blobs and all nine route source anchors checked at current main. Preserve current main manifest repair and original pinned upstream parcels. Exact failed run 49178552600 reached the archived RenewalReflection source and refused the out-of-root input. Explicit root for each pinned/local standalone Lean invocation repairs only that failure; theorem sources and strict receipt and refusal checks unchanged. No fresh local build or exhaustive new route search claimed. Existing route reconciliation, not new mathematical work. #721 and fresh hosted checks remain prerequisites. Current-target reconciliation on 2026-12-23: main now e4b03fd0fe90bd373f058a695f589588809df87c after #744, #746, #747, #748, #721, #736, #737, #723, #738 and #739. Compared all 90 main-side changed paths since base 524c41fa: only the append-only side-notes ledger overlaps this candidate; both sides' entries preserved. No proof/PscVerif or kernel source changed. All 10 native module pins (Git blob and SHA-256), the oracle blob and all nine route source anchors rechecked at this main; all pinned #721 files equal main. #721 is merged. #723, #738 and #739 were merged with hosted checks pending and are not used as accepted evidence here. Open #726, #735, #740 and #741 remain separate #46 candidates. Reconciliation and receipt refresh only: no theorem, workflow, pin or control changed, and no fresh local Lean build or new literature search claimed. Fresh hosted checks required.",
+  "search_terms": [
+    "bpaStatesNC_subset",
+    "ChildNC",
+    "fixed point",
+    "cardinality bound",
+    "word length",
+    "renewal certificate"
+  ],
+  "scope": [
+    "archive/2026-12-13/renewal-effective-enumeration/",
+    ".github/workflows/renewal-effective-enumeration.yml",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Exact finite carrier and effective witness depth retained in #46."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/Descendants.lean",
+        "needle": "theorem bpaStatesNC_subset",
+        "finding": "Exact least native terminal child-closed seed carrier, not an arbitrary closed graph."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Descendants.lean",
+        "needle": "def seeds",
+        "finding": "Use actual six ordered seed pairs and deduplicate only carrier membership."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/BHFiniteReachability.lean",
+        "needle": "theorem bounded_late_factors_of_finite_packet_hits",
+        "finding": "Existing physical length consequences motivate separate future explicit numerical length binding."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/README.md",
+        "needle": "37 named standard-only",
+        "finding": "Independent source-bound existential G1 transfer and separate full hosted gate."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Mojo is the default and canonical implementation language",
+        "finding": "Keep actual Mojo producer unchanged; Lean is deductive checker and Python only independent fixture oracle."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Exact base and scoped paths."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/substitution_dynamics/balanced_pair_algorithm.mojo",
+        "needle": "def build_bounded(",
+        "finding": "Canonical bounded Mojo enumerator; this Lean reference model is not a replacement."
+      },
+      {
+        "path": "kernel/psc/renewal.mojo",
+        "needle": "def strict_first_return_word",
+        "finding": "Retain actual first-return literal semantics."
+      }
+    ]
+  }
+}

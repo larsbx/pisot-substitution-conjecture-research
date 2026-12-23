@@ -95,7 +95,7 @@ def main():
     en = compile_module("NativeEnumeration", a.enumeration, ENUM + "/NativeEnumeration.lean",
                         "5396522528f1d833197a7546838c1db2976c7bb5")
     for root, path, blob, logs in (
-        (a.ordered, ORDERED + "/check_receipts.py", "ae8ccebfe787562fae07dce367cb4c0656dcab922", (ref, dec)),
+        (a.ordered, ORDERED + "/check_receipts.py", "ae8ccebfe787562fae07dce895bdc0656dcab922", (ref, dec)),
         (a.enumeration, ENUM + "/check_receipts.py", "23c56c4517c6d6cddc12d1769f6e4461c8e9c301", (en,))):
         read(root, path, blob)
         subprocess.run(["python3", str(root / path), *map(str, logs)], check=True)
