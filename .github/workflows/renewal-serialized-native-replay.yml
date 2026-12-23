@@ -50,8 +50,8 @@ jobs:
           copy_pin "$indexed" archive/2026-12-15/renewal-indexed-replay/IndexedRenewal.lean cf903f9fb7de003fe48426c304ff55ca67df477f IndexedRenewal.lean
           copy_pin "$indexed" archive/2026-12-15/renewal-indexed-replay/ReplayIndexed.lean eab0d59eb5262f135c433a887d13895e1287d3bd ReplayIndexed.lean
           copy_pin "$marked" archive/2026-12-13/renewal-cut-reflection/MarkedCutReflection.lean 76cb81829d4a76426faac66f5abfb6c3c71d843d MarkedCutReflection.lean
-          full=ed59cc340490056110b1f14b5a146a6a9d9c830b
-          copy_pin "$full" archive/2026-12-15/renewal-indexed-cuts/IndexedCuts.lean 2c8d2656e8ab1431ef0c5df846d8c456d6a945f2 IndexedCuts.lean
+          full=e144665993311aa0c3c1ec49191b5d0f0cb88b18
+          copy_pin "$full" archive/2026-12-15/renewal-indexed-cuts/IndexedCuts.lean a7c3c8bad8902947c44f62a65a2f205b0b150639 IndexedCuts.lean
           copy_pin "$full" archive/2026-12-15/renewal-indexed-cuts/ReplayMarks.lean 74bcfe9d0c7ffac9cdd337ccd108f3e0751268a5 ReplayMarks.lean
           python3 - "$tmp/sources" <<'PY'
           import pathlib,sys,hashlib
