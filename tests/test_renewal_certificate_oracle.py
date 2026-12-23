@@ -141,3 +141,17 @@ def test_retained_actual_long_words_and_literal_ancestry():
     assert forged["words"][0] != fixture["words"][0]
     with pytest.raises(ValueError, match="retained words"):
         replay_long_witness(forged, REV, sigma)
+
+@pytest.mark.parametrize("literal,n,length,expansion,ordered", [
+    ("01/02/0",6,4,44,11), ("1/0112/001",69,53,5764,136),
+    ("0/1/2",3,2,12,6),
+])
+def test_exact_individual_cap_thresholds(literal,n,length,expansion,ordered):
+    sigma = literal_sigma(literal)
+    graph = OrderedClosure(sigma,n,length,expansion)
+    assert graph.summary()["ordered_state_count"] == ordered
+    assert graph.summary()["ordered_expansion_units"] == expansion
+    assert graph.summary()["max_first_return_length"] == length
+    for caps in ((n-1,length,expansion),(n,length-1,expansion),(n,length,expansion-1)):
+        with pytest.raises(ValueError):
+            OrderedClosure(sigma,*caps)
