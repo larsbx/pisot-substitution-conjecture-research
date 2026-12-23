@@ -9040,10 +9040,10 @@ These are apparent statement openings, including open targets, imported results 
 | [docs/p1b-vertex-coincidence-box-2026-10-02.md:1072](../docs/p1b-vertex-coincidence-box-2026-10-02.md#L1072) | *Lemma B (obstruction, proved).* Let \|det M\| = 2 and sigma catch-up-free |
 | [docs/pds-certificate-from-the-box-automaton-2026-10-07.md:74](../docs/pds-certificate-from-the-box-automaton-2026-10-07.md#L74) | ## 3. Lemma Ω1 (finite descent, and cycles in the box) |
 | [docs/pds-certificate-from-the-box-automaton-2026-10-07.md:112](../docs/pds-certificate-from-the-box-automaton-2026-10-07.md#L112) | ## 4. Theorem Ω (formal productivity is one automaton property) |
-| [docs/ppvc-effective-depth-bound-2026-12-16.md:66](../docs/ppvc-effective-depth-bound-2026-12-16.md#L66) | **Lemma 1 (invariant cylinder).** Every vertex (i, j, t) of 𝔅 satisfies |
-| [docs/ppvc-effective-depth-bound-2026-12-16.md:76](../docs/ppvc-effective-depth-bound-2026-12-16.md#L76) | **Lemma 2 (two counts).** Write K for the cylinder of Lemma 1 in Minkowski |
-| [docs/ppvc-effective-depth-bound-2026-12-16.md:122](../docs/ppvc-effective-depth-bound-2026-12-16.md#L122) | **Lemma 3 (shortest path).** If every vertex of 𝔅 has an offset-zero |
-| [docs/ppvc-effective-depth-bound-2026-12-16.md:131](../docs/ppvc-effective-depth-bound-2026-12-16.md#L131) | **Theorem E (effective vertex-coincidence depth).** Assume (a)–(d) of §1. For |
+| [docs/ppvc-effective-depth-bound-2026-12-16.md:67](../docs/ppvc-effective-depth-bound-2026-12-16.md#L67) | **Lemma 1 (invariant cylinder).** Every vertex (i, j, t) of 𝔅 satisfies |
+| [docs/ppvc-effective-depth-bound-2026-12-16.md:77](../docs/ppvc-effective-depth-bound-2026-12-16.md#L77) | **Lemma 2 (two counts).** Write K for the cylinder of Lemma 1 in Minkowski |
+| [docs/ppvc-effective-depth-bound-2026-12-16.md:123](../docs/ppvc-effective-depth-bound-2026-12-16.md#L123) | **Lemma 3 (shortest path).** If every vertex of 𝔅 has an offset-zero |
+| [docs/ppvc-effective-depth-bound-2026-12-16.md:132](../docs/ppvc-effective-depth-bound-2026-12-16.md#L132) | **Theorem E (effective vertex-coincidence depth).** Assume (a)–(d) of §1. For |
 | [docs/prefix-translation-normal-form-2026-09-18.md:47](../docs/prefix-translation-normal-form-2026-09-18.md#L47) | **Proposition 2.1 (characteristic-recurrence normal form).** For every |
 | [docs/proof-ladder.md:346](../docs/proof-ladder.md#L346) | **Imported theorem:** Barge–Štimac–Williams supplies the dense-eventual-coincidence-to-PDS implication in the precise one-dimensional Pisot-family setting checked in manuscript Imported Theorem 5.37. Hence Theorem 5.38 has no G1 hypothesis. |
 | [docs/sink-scc-reduction.md:19](../docs/sink-scc-reduction.md#L19) | ### Lemma 1 |

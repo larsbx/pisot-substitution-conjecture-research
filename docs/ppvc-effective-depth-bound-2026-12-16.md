@@ -2,7 +2,8 @@
 
 **Status:** research note, proved here and not reviewed. The bound is a
 mathematical corollary of the imported Liu–Liu / PaperLib theorem. It is
-conditional at the native level on the open P0.2 correspondence (§1). Nothing
+conditional at the native level on the P0.2 correspondence, merged in #744 with
+independent review pending (§1). Nothing
 here is promoted to the ledger, the proof bank, the claim governance surfaces
 or the manuscript. Register: [post-stationary obligations](psc-post-stationary-obligations-2026-12-12.md),
 P1.2 / P1.4 (effective depth, certificate size).
@@ -21,7 +22,7 @@ gap between this graph-size bound and Conjecture UH's `c / log(1/mu)`.
 | Step | Statement | Status |
 | --- | --- | --- |
 | (a) | Liu–Liu: pure discrete spectrum of the legal two-sided shift and of its suspension for **every** positive Perron length vector | Imported external theorem, P0.0 ([audit](psc-external-closure-2026-12-12.md)) |
-| (b) | (a) is the pure discrete spectrum of the self-similar tiling space with natural tile lengths `ell`, the notion that Theorem S uses | Standard mathematically: the suspension under roof `ell` is the tiling `R`-action. Native/formal identification is **P0.2, open** |
+| (b) | (a) is the pure discrete spectrum of the self-similar tiling space with natural tile lengths `ell`, the notion that Theorem S uses | Standard mathematically: the suspension under roof `ell` is the tiling `R`-action. Native/formal identification is **P0.2**: [#744](https://github.com/larsbx/pisot-substitution-conjecture-research/pull/744) merged a [native shift and placed-hull correspondence](../archive/2026-12-16/p02/README.md) whose hosted replay passed; independent review is pending, and its match to the notion used by Theorem S is not checked here |
 | (c) | Theorem S, first arrow: PDS ⇒ PPVC(`sigma`) | Repository-proved ([§5.1](p1b-vertex-coincidence-box-2026-10-02.md#51-a-sandwich-proved-imports-audited-2026-10-04)); Barge 2013/2015 imports audited 2026-10-04, non-unit included |
 | (d) | Proposition V(2): PPVC(`sigma`) ⇒ every vertex of `𝔅` has an offset-zero descendant | Repository-proved, unreviewed ([§2](p1b-vertex-coincidence-box-2026-10-02.md#2-proposition-v-the-box-graph)) |
 | (e) | Lemmas 1–3 below | Proved here, unreviewed. Lemmas 1–2 use **no** spectral input |
@@ -213,8 +214,8 @@ which validates the model of `𝔅` that it uses.
   shortest-path principle. The geometric envelope here applies to the overlap
   box `𝔅` only.
 - Not Conjecture UH, not E7, and not a uniform constant over infinite families.
-- The (b) identification is mathematically standard but natively open (P0.2).
-  Until it is accepted, Theorem E is a mathematical corollary, not a native
+- The (b) identification is mathematically standard. Its native form (P0.2) is
+  merged in #744, but independent review is pending. Until it is accepted, Theorem E is a mathematical corollary, not a native
   receipt.
 
 **Literature.** The finite-graph-plus-contraction principle is that of the
