@@ -209,7 +209,7 @@ which validates the model of `𝔅` that it uses.
   `psc.real_root_sign`, as §3 of the box note does for `R_m`, to emit
   `N(sigma)` beside `K_V` in `vertex_coincidence_census.mojo`, and to check
   controls 2–3 over the corpus.
-- Not a bound on the balanced-pair or renewal carriers of P0.3 / #46. Open PRs
+- Not a bound on the balanced-pair or renewal carriers of P0.3 / #46. Merged PRs
   #725 and #741 bound those by a word-length envelope `W(L)^2` with the same
   shortest-path principle. The geometric envelope here applies to the overlap
   box `𝔅` only.
