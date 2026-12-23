@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "base": "07cfb4d26cca51d5dfb1ed9586c3ba49549173ce",
+  "target": "#46 P1.2: complete indexed native carrier and exact rank reflection",
+  "disposition": "extend",
+  "decision": "Reuse #721 Valid semantics, BetaFamilyIndexed design and #736 streaming reduction, not a new enumeration or producer.",
+  "reuse": "RenewalReflection.Valid and exact_carrier, BetaFamilyIndexed.closedIdxB, canonical #718 Mojo emitter, strict independent oracle, #736 fastRed_eq.",
+  "missing_lemma": "Checked indexed rows, left inverse, seed ancestry, local hit witnesses and all-edge inequalities imply existing native Valid.",
+  "negative_controls": "Actual canonical four specimens, eight corrupt indexed projections and cap refusal; independent raw verification and exact source/receipt pins.",
+  "acceptance": "Seven named standard-only receipts, full difficult carrier summary, all eight native refusals, exact source replay and upstream acceptance.",
+  "status_boundary": "Candidate graph/rank projection; not whole raw schema, marked cut proof, PIP screening, or #46 closure.",
+  "parallel_review": "Current main after #733/#734. Open #721/#723/#725 dedicated proof gates succeeded; broader checks pending. #726/#735/#736 not accepted. #728 conditional packet-premise composition reused separately. Consulted entire tracked path inventory and relevant source and docs including existing BetaFamilyIndexed; no exhaustive full-text tree scan claimed. Existing route extension, not new mathematical literature claim. Hosted 49603438548 rebuilt native Termination and checked #721 source, then failed at #736 deprecated tactics; pin repaired #736 exact head 8992e49f and remove analogous deprecated tactic names in local proof. No statement or checker change. Current-target reconciliation on 2026-12-23: main now 7f6843f32cc57448065773d553cc09f8afe61c9d after #744, #746, #747, #748 and #721. Compared all 41 main-side changed paths since base 524c41fa: only the append-only side-notes ledger overlaps this candidate; both sides' entries preserved. #721 is merged; its RenewalReflection.lean blob on main equals the 436fc957 blob pinned by this workflow. No proof/PscVerif or kernel source changed since the previous base. All eight route source anchors rechecked at this main. IndexedRenewal.lean proof repaired at 826aa3dd with statements and checker unchanged; the hosted indexed-replay job succeeded on that head. Open #723, #725, #726, #735, #736 and #738-#741 remain separate #46 candidates; #738 and #739 pin this repaired source. Reconciliation and receipt refresh only; no new literature search claimed. Fresh hosted checks required. Second reconciliation on 2026-12-23: main now 07cfb4d26cca51d5dfb1ed9586c3ba49549173ce after #736 merged. Its eight changed paths overlap this candidate only in the append-only side-notes ledger; both sides' entries preserved. FastRenewal.lean on main equals the 94e2f4b7 blob pinned by this workflow, so both pinned upstream sources (#721, #736) are now on main. #736 was merged while its mojo-kernel job was still running; its native long replay had passed. All eight route source anchors rechecked. Hosted indexed-replay succeeded on the previous head 211eb2bc. No proof, checker or workflow change.",
+  "search_terms": [
+    "closedIdxB",
+    "bpaStatesNC",
+    "renewal certificate",
+    "indexed",
+    "fastRed",
+    "Valid"
+  ],
+  "scope": [
+    "archive/2026-12-15/renewal-indexed-replay/",
+    ".github/workflows/renewal-indexed-native-replay.yml",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Exact carrier and effective witnesses remain #46."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/Descendants.lean",
+        "needle": "def bpaStatesNC",
+        "finding": "Actual ordered terminal carrier."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/BetaFamilyIndexed.lean",
+        "needle": "def closedIdxB",
+        "finding": "Existing indexed row proof pattern."
+      }
+    ],
+    "archives": [
+      {
+        "path": "docs/indexed-kernel-certificates-2026-11-30.md",
+        "needle": "Witnesses, not search",
+        "finding": "Reuse indexed closure discipline."
+      },
+      {
+        "path": "docs/renewal-certificate-2026-12-12.md",
+        "needle": "60,762",
+        "finding": "Retained long-specimen finite scope."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Mojo is the default and canonical implementation language",
+        "finding": "Existing canonical producer unchanged."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Pinned current target."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/renewal_certificate.mojo",
+        "needle": "def produce(",
+        "finding": "Use actual canonical producer not a new oracle graph."
+      }
+    ]
+  }
+}
