@@ -1,0 +1,8 @@
+EXACT nonunit packets=147 D=6 K=2 m=4 L=131072 observed=53
+REFUSE omitted-edge
+REFUSE false-rank
+REFUSE false-primitive-power
+REFUSE missing-seed
+REFUSE forged-length-bound
+REFUSE boundary-only
+EXACT trib packets=31 D=4 K=3 m=2 L=256 observed=4
