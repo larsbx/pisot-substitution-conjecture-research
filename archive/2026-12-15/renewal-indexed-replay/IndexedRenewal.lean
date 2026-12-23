@@ -89,7 +89,7 @@ theorem index_injective {n : Nat} (t : Fin n → Row n) (idx : Pair → Option (
     Function.Injective (fun i => (t i).value) := by
   intro i j he
   apply Option.some.inj
-  rw [← h i, ← h j, he]
+  exact (h i).symm.trans ((congrArg idx he).trans (h j))
 
 theorem indexed_valid {n : Nat} (s : Sigma) (t : Fin n → Row n) (roots : List (Fin n))
     (idx : Pair → Option (Fin n)) (h : IndexedValid s t roots idx) : Valid s (entries t) := by
@@ -104,7 +104,7 @@ theorem indexed_valid {n : Nat} (s : Sigma) (t : Fin n → Row n) (roots : List 
       exact ⟨i,hi,rfl⟩
   refine ⟨?_, ?_, ?_⟩
   · simp only [entries, List.map_map, Function.comp_def, entry]
-    exact List.Nodup.map hinj (by simp)
+    exact List.Nodup.map hinj (List.nodup_finRange n)
   · intro r hr
     rw [← h.1, List.mem_map] at hr
     obtain ⟨i,_,rfl⟩ := hr
@@ -118,16 +118,18 @@ theorem indexed_valid {n : Nat} (s : Sigma) (t : Fin n → Row n) (roots : List 
       obtain ⟨j,hj,rfl⟩ := List.mem_map.mp hq
       exact ⟨entry t j,(mem_entries t _).mpr ⟨j,rfl⟩,rfl,hdepth j hj⟩
     · by_cases hz : (t i).depth = 0
-      · simp only [ParentLocal, entry, ite_eq_left hz]
+      · unfold ParentLocal
+        rw [ite_eq_left (show (entry t i).depth = 0 from hz)]
         cases hp : (t i).parent with
         | none =>
           simp only [parentOK,hp] at hpar
-          simp [hp,hpar.2]
+          simp [entry,hp,hpar.2]
         | some p =>
           rcases p with ⟨p,j⟩
           simp only [parentOK,hp] at hpar
           omega
-      · simp only [ParentLocal, entry, ite_eq_right hz]
+      · unfold ParentLocal
+        rw [ite_eq_right (show (entry t i).depth ≠ 0 from hz)]
         cases hp : (t i).parent with
         | none =>
           simp only [parentOK,hp] at hpar
