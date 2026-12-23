@@ -794,6 +794,22 @@ by deleting it.
 
 - 2026-12-03 · Archived #681/#683 Lean replay first failed at a `/-!` module documentation command before imports (jobs 143941526497 and 143959449716); use ordinary comments before imports or move module docs after imports. Four header-only corrections proposed, without weakening audits; fresh Lean replay pending. #679's native research checks passed (run 47005255300). · `archive/2026-12-02/nonunit-galois-refresh/` and `archive/2026-12-02/padded-obstruction/`.
 
+- 2026-12-19 · The hosted `lean-proofs` job needs more memory than its 4-core,
+  16 GB runner has. On #747 the proof-bank build peaked at 19.8 and 22.5 GB
+  (RAM plus swap), with `NamedForwardCarrierData0` alone near 10.7 GB. Without
+  swap, 12 of 41 runs from Dec 14 to 16 lost the runner 50-90 minutes in
+  ("lost communication" / "shutdown signal") instead of reporting; a rerun of
+  the same commit often passed. `ci.yml` is byte-frozen by the class-D
+  integration audit, so the headroom job is admitted only through the
+  digest-pinned `added_lean_runner_headroom_only`; any further edit to that job
+  needs a new digest there. · PR #747, jobs 155534068813 and 155534216725
+  - Correction 2026-12-20: swap alone was not enough. After #747, 2 of 10
+    hosted runs (#721 job 156357693510, #726 job 156357715588) still lost the
+    runner about 63 minutes in, with 35 GB of RAM plus swap and no log kept.
+    Earlier peaks were 20-24 GB, so the likely cause is thrashing that
+    starved the runner, not exhaustion. The job now also confines the build
+    to a cgroup (memory.high 12G, cpu.weight 20). · follow-up PR to #747
+
 ## 7. Review outcomes
 
 - 2026-10-04 · Independent status audit (`audit-2026-10-04.md`) re-derived
@@ -3765,3 +3781,36 @@ claim-ledger promotion. Evidence: `docs/occurrence-path-replay-2026-10-16.md`,
 - **2026-12-14 — Dimension-generic finite coincidence contract.** Extend the reviewed cubic contraction interface using vendored rational polynomial division and interval signs; keep full signed Parikh vectors for arbitrary alphabet sizes and all literal occurrence ordinals. A sign-changing root bracket does not prove irreducibility; the inverse check certifies units only, and unresolved signs refuse. Full exact replay and independent Lean semantics have separate acceptance surfaces. [Contract and controls](generic-coincidence-2026-12-14.md). No spectral or governed claim promotion.
 
 - **2026-12-14 — Degree-generic serialized geometry reflection (follow-up candidate).** Export the actual modulus, bracket, words, lengths and seed packets; directly parse all FIELD/CASE/ROW data in a standalone exact Lean checker, with mathematical soundness in a separate import of the very same checker. Prior emitted rows with independently reconstructed field data pass all six geometry replays and nine refusals; fresh canonical export and clean exact-head proof receipts are still required. Root existence is not uniqueness, irreducibility or Pisot certification; no global realized-carrier or native G1/C4/Best–Peres promotion. [Scope and controls](generic-coincidence-2026-12-14.md#serialized-field-and-literal-geometry-reflection--follow-up-candidate).
+
+- **2026-12-15 — Native FIFO completeness (candidate).** Actual normalized reachable rows, dequeue-time deduplication, visited/pending coverage and finite fuel 3+NB; exact four-specimen order comparisons and separate one-short cap controls. Eleven standard-only receipts required. Streaming early-refusal and machine execution refinement remain separate. [Scope](../archive/2026-12-15/renewal-fifo-completeness/README.md).
+
+- **2026-12-15 — Normalized renewal producer refinement (candidate).** Actual normalized reachability image and ordered lift, exact doubled nonterminal expansion cost; v1 direct API cap domain and preflight before ordered allocation. Exact individual cap boundary controls, 18 native receipts required. Borrowed normalized discovery remains outside the ordered expansion preflight; no machine-execution proof or #46 closure. [Scope](../archive/2026-12-15/renewal-producer-refinement/README.md).
+
+- **2026-12-13 — Integer packet-derived renewal length envelope (route extension).** Use actual ranked diagonal paths, padded cut depth and positive primitive incidence power to eliminate numerical Perron ratio from the bound: L = 2 m^(D+K). Cover early generations as well as late factors; compose the actual selected-hit theorem with numeric enumeration. Serialized packet/field proof reflection is separate. [Derivation](../archive/2026-12-13/renewal-packet-length-bound/README.md). No claim promotion.
+
+- **2026-12-15 — Packet length bound replay root and source pin repair (candidate).** Failed run 49178565852 refused pinned archived input outside Lean root. Explicit archive roots and accepted #733 Cyclicity pin; unchanged theorem bodies and strict gates. Fresh exact-head replay and upstream acceptance required. No #46 closure.
+
+- **2026-12-13 — Effective literal renewal enumeration (route extension).** Finiteness of the actual native seed-reachable terminal carrier supplies a well-founded, proof-erased saturation loop; every strict round contributes a new state. A certified length bound yields numerical finite-envelope budgets without constructing the envelope in the executable loop. A priori length certification and long-witness scalable replay remain independent. [Derivation and replay](../archive/2026-12-13/renewal-effective-enumeration/README.md). No claim promotion.
+
+- **2026-12-15 — Effective renewal enumeration replay root repair (candidate).** Failed run 49178552600 refused the pinned ordered reflection source outside the Lean root. Explicit source roots, unchanged native theorem bodies and receipt/refusal gates. Require fresh exact-head replay and #721 acceptance. No #46 closure.
+
+- **2026-12-15 — Direct raw serialized renewal reflection (candidate).** Native cached prefix paths, normalized ordered layout and exact summary/caps; direct original JSONL layout in Lean reuses #737/#738 checkers, independent strict oracle retained. Full computational metadata reconstruction matches 7,236,338 labels and 21,718,020 signed prefix coordinates. Six new receipts and 14 raw refusals required; parser theorem, canonical BFS ties and #46 closure separate. [Scope](../archive/2026-12-15/renewal-serialized-replay/README.md).
+
+- **2026-12-15 — Indexed marked renewal cut reflection (candidate).** Cache exact prefix length and full population counts; bind #723 marked validity and proper zero returns to #737's indexed carrier. Independent full 57,762-cut reconstruction agrees across two lookup methods, 53,346 asynchronous source indices. Fresh canonical producer and fifteen named Lean receipts required; no raw schema or #46 closure. [Scope](../archive/2026-12-15/renewal-indexed-cuts/README.md).
+
+- **2026-12-13 — Joined literal renewal cut projection (route extension).** Check actual source address, signed affine defect and ordered zero returns on the same carrier as the pinned ordered-graph projection, not an independently asserted cut list. Full strict serialization and effective large-witness replay remain open. [Derivation and controls](../archive/2026-12-13/renewal-cut-reflection/README.md). No theorem-status promotion.
+
+- **2026-12-15 — Joined renewal reflection replay root and source pin repair (candidate).** Failed run 49178539519 refused pinned archived input outside Lean root. Explicit archive roots and accepted #733 Cyclicity source pin; unchanged theorem bodies and strict gates. Fresh exact-head replay and #721 acceptance required. No #46 closure.
+
+- **2026-12-15 — Indexed ordered renewal carrier (candidate).** Reuse #721 Valid and #736 streaming row proof; checked lookup inverse, actual child ordinal, root ancestry and all-edge hit/depth inequalities. Independent reconstruction of 3,002 ordered states / 60,762 edges / 57,762 cuts; six computational mutation refusals. Actual canonical Mojo and seven new Lean receipts required; raw schema/mark proof and #46 closure separate. [Scope](../archive/2026-12-15/renewal-indexed-replay/README.md).
+
+- **2026-12-15 — Streaming native long renewal witness (candidate).** Fixed ternary counters and reversed prefix lists target exact ordered `red` equality, original selected ordinal/span and actual native seed reachability. Independent exact streaming replay recovered both 48,020-letter tracks in 47 steps, defect 12; 14,641 small ordered comparisons passed. Fresh Lean source replay and nine refusal controls required. Not whole-carrier or #46 closure. [Scope](../archive/2026-12-15/renewal-long-replay/README.md).
+
+- **2026-12-13 — Native ordered renewal projection reflection (candidate).** Actual terminal `red` row equality, ordered seed coverage, decreasing discovery parents and rank inequalities give exact finite carrier and minimal hit/discovery paths; 18 local standard-only Lean receipts and 14 refusal controls. This does not certify cut metadata or the full JSON schema. [Scope and replay](../archive/2026-12-13/renewal-lean-reflection/README.md).
+
+- **2026-12-15 — Renewal reflection replay root repair (candidate).** Failed exact-head run 49178527430 completed native dependency build before rejecting the archive input outside Lean's source root. Explicit archive root, unchanged theorem sources and strict receipt/refusal gates; current-main manifest and consultation anchors preserved. Fresh exact-head acceptance required; no #46 closure.
+
+
+- **2026-12-16 — Native dynamical correspondence (#44).** [P0.2 replay](../archive/2026-12-16/p02/README.md) integrates #742. The inverse legal-row map and forward physical Perron suspension map supply its two conjugacies. Local 4.36 replay checked 51 named reports, including the imported incidence adapter. The final native pair depends on the imported stationary proof. Independent review remains pending. No change to #733 or constructive #46.
+
+- **2026-12-16 — Liu–Liu rigidity and novelty boundary.** The all-degree mechanism is arbitrary-seed cyclicity from the omitted-conjugate/minor/Taylor obstruction, uniform finite-cycle norm comparison, then a fixed slow cycle versus the fast growth forced by persistent noncoincidence. Perron-height/frequency independence and full-degree conjugacy consume irreducibility. Exact Thue–Morse annihilation and invertible reducible controls reject weaker hypotheses; retaining the primitive nonzero full-spectrum contraction condition can already imply irreducibility. Best–Peres also proves bounded-height denominator removal, while finite ancestral fibres and coincidence-to-spectrum criteria predate both routes. Reuse the existing native G1 and chain/moment bridges; the present audit is source/hypothesis analysis, not a new PSC proof or a historical priority finding. The newly located S-adic manuscript is a separately unverified candidate to consult before proposing that extension. [Mechanism and controls](liu-liu-rigidity-audit-2026-12-16.md) · [Novelty and repository contributions](liu-liu-novelty-contribution-audit-2026-12-16.md).
