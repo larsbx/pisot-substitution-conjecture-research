@@ -1,0 +1,21 @@
+JOINED_ACCEPT nonunit states=136 cuts=844 productive=true
+JOINED_ACCEPT trib states=11 cuts=14 productive=true
+JOINED_ACCEPT identity states=6 cuts=0 productive=false
+JOINED_REFUSE label: native literal prefix/cut/affine reflection refused
+JOINED_REFUSE prefix: native literal prefix/cut/affine reflection refused
+JOINED_REFUSE span: native literal prefix/cut/affine reflection refused
+JOINED_REFUSE source_index: native literal prefix/cut/affine reflection refused
+JOINED_REFUSE index_delta: native literal prefix/cut/affine reflection refused
+JOINED_REFUSE source_defect: native literal prefix/cut/affine reflection refused
+JOINED_REFUSE scaled: native literal prefix/cut/affine reflection refused
+JOINED_REFUSE correction: native literal prefix/cut/affine reflection refused
+JOINED_REFUSE offset: native literal prefix/cut/affine reflection refused
+JOINED_REFUSE label_digit: native literal prefix/cut/affine reflection refused
+JOINED_REFUSE boundary: native literal prefix/cut/affine reflection refused
+JOINED_REFUSE wrong_owner: invalid parent index 1960
+JOINED_REFUSE source_revision: source mismatch
+JOINED_REFUSE missing_cut: native literal prefix/cut/affine reflection refused
+JOINED_REFUSE duplicate_cut: native literal prefix/cut/affine reflection refused
+JOINED_REFUSE reordered_cuts: native literal prefix/cut/affine reflection refused
+JOINED_REFUSE graph_child: native literal row/reachability/rank reflection refused
+JOINED_REFUSE graph_rank: native literal row/reachability/rank reflection refused

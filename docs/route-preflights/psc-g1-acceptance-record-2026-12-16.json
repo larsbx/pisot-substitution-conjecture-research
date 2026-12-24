@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "base": "524c41fa4ced0cb2951faa54dccf8d5a879ffd26",
+  "base": "b2d3b497eb533a565cb7bfbed745ac8544153dd9",
   "target": "#44/P0.3 status record: register #733's exact-head 37-receipt PaperLib 4.36 acceptance of direct ternary G1 in the obligation register and G1 correspondence note",
   "disposition": "repair",
   "decision": "Repair stale 'pending' status text only; append dated acceptance notes, keep all historical failure and queued-run text verbatim.",
   "reuse": "#733 exact-head acceptance record (run 49431355890 / job 152157034275, artifact 16831443014) and the existing #711/#717 archive contracts; no new source.",
-  "missing_lemma": "None introduced. P0.2 native shift/hull/action/measure correspondence remains the next open bridge for #44.",
+  "missing_lemma": "None introduced. #744 has since merged a native P0.2 correspondence; its independent review is pending and #44 stays open.",
   "negative_controls": "No receipt contract, theorem statement, workflow, proof-bank entry or governed claim changes; make_proof_bank --check and Markdown integrity pass unchanged.",
   "acceptance": "Route preflight, Markdown integrity, proof-bank consistency and the path-triggered PaperLib native G1 replay succeed on the exact head.",
   "status_boundary": "Documentation of an already-accepted scoped result only; no claim promotion, no #44/#46 closure, human validation (#3) separate.",
-  "parallel_review": "Main at 524c41f is the #733 merge itself; no intervening commits. Open #44/#46/#461 work untouched.",
+  "parallel_review": "Main at 524c41f is the #733 merge itself; no intervening commits. Open #44/#46/#461 work untouched. Reconciliation on 2026-12-24: main is now b2d3b497eb533a565cb7bfbed745ac8544153dd9. Compared all 140 main-side paths changed since 524c41fa; none overlaps this PR. #744 merged a native P0.2 correspondence after this record was written, so the two acceptance notes now cite it with independent review pending. All 5 source anchors rechecked on the new base.",
   "search_terms": [
     "37 named standard-only",
     "wedge2_transpose_mul_mul",
