@@ -20,6 +20,7 @@ on:
       - 'proof/PscVerif/lake-manifest.json'
       - 'tools/setup_lean.sh'
       - 'tools/check_lean.sh'
+      - 'tools/lean_headroom.sh'
       - 'tools/make_proof_bank.py'
       - 'tools/replay_overlap_lean_packets.py'
       - 'tests/test_overlap_lean_packet_replay.py'
@@ -69,6 +70,7 @@ on:
       - 'proof/PscVerif/lake-manifest.json'
       - 'tools/setup_lean.sh'
       - 'tools/check_lean.sh'
+      - 'tools/lean_headroom.sh'
       - 'tools/make_proof_bank.py'
       - 'tools/replay_overlap_lean_packets.py'
       - 'tests/test_overlap_lean_packet_replay.py'
@@ -137,7 +139,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          ./tools/check_lean.sh --overlap-packets /tmp/c4-overlap-lean-export /tmp/c4-overlap-lean-packets | tee /tmp/c4-overlap-lean-audit.log
+          ./tools/lean_headroom.sh ./tools/check_lean.sh --overlap-packets /tmp/c4-overlap-lean-export /tmp/c4-overlap-lean-packets | tee /tmp/c4-overlap-lean-audit.log
       - name: Retain the exact-head audit receipt
         if: always()
         uses: actions/upload-artifact@v4
