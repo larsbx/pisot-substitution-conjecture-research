@@ -810,6 +810,12 @@ by deleting it.
     Earlier peaks were 20-24 GB, so the likely cause is thrashing that
     starved the runner, not exhaustion. The job now also confines the build
     to a cgroup (memory.high 12G, cpu.weight 20). · follow-up PR to #747
+  - Extension 2026-12-24: four other workflows run the same full build without
+    that headroom. `physical-mass-kernel.yml` lost its runner twice on #743
+    (jobs 158782901971 and 159444636402, "shutdown signal" at modules 9,214 and
+    9,203 of 9,311, no Lean error) while `lean-proofs` passed on the same
+    commit. They now build inside `tools/lean_headroom.sh`, which uses the same
+    limits; `ci.yml` and its pinned digest are unchanged.
 
 ## 7. Review outcomes
 
