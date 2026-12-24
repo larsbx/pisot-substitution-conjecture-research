@@ -49,8 +49,12 @@ and its conjugate. For each `k`, `mu_k = |sigma_k(beta)| < 1`,
 `𝔅` is the closure under children of the start set
 `S_0 = {(i, j, w) overlap : |w_m| <= R_m}`.
 
-If an implementation starts from a superset with radii `R̃_m >= R_m`, put
-`R̃` for `R` throughout. Proposition V's verdicts do not change.
+If an implementation starts from a superset, let `R̃_m >= R_m` be radii of a
+box that holds its start vertices, and put `R̃` for `R` throughout. Proposition
+V's verdicts do not change. The kernel is such an implementation: on the
+coordinate with the largest radius it starts from the whole slab
+`|t| < ell_max`, not from `|w_m| <= R_m`. `start_box` in
+`kernel/psc/box_size_bound.mojo` computes `R̃` for it.
 
 Define, for `k = 1, 2`,
 
@@ -120,6 +124,9 @@ descendant at depth `m`. This is the first left-aligned depth of
 `first_left_aligned_depths`. Let `Z_0` be the set of offset-zero vertices of
 `𝔅`, those with `w = 0`; there are at most 9.
 
+Lemma 3 is Akiyama–Lee's Lemma 3.9 with offset zero in place of coincidence
+([literature note](ppvc-effective-depth-stop-go-2026-12-24.md), §2).
+
 **Lemma 3 (shortest path).** If every vertex of `𝔅` has an offset-zero
 descendant, then `delta(v) <= |𝔅 \ Z_0| <= |𝔅| − 1` for every `v ∈ 𝔅`.
 
@@ -173,11 +180,36 @@ which validates the model of `𝔅` that it uses.
 | golden pump `1, 021, 001` | 0.9387 | 716 | 15 | 29 | 25,557 | 402,251 | 5,009,121 |
 | cube `1, 222, 0222` | 0.9565 | 1,166 | 17 | 44 | 67,337 | 1,098,466 | 30,527,865 |
 
-*Reading.*
+**Exact values.** `psc.box_size_bound` computes rational upper enclosures of the
+two counts, rounded down to integers. `states` is the kernel's own graph, whose
+start set is larger than the probe's, so it is compared with the bound for its
+own box `R̃`. The columns for `R` give `N(sigma)` of the Proposition V box; they
+differ from the probe where the kernel's `R_m` is rounded up differently. The
+bounds are pinned in `kernel/tests/test_box_size_bound.mojo`. These four
+specimens all have a complex pair, so the test also pins two with real
+conjugates, `1, 02, 022` and `01, 112, 011`, where the exact counts for `R`
+equal the probe's.
 
-- `|𝔅| / N_vol` stays between 0.045 and 0.064. The graph really does grow like
-  the lattice volume, `(1 − mu)^(−2)`, so Lemma 2 is essentially sharp for the
-  size of the box graph.
+| specimen | `N_vol` for `R` | states | `N_vol` for `R̃` | `N_box` for `R̃` |
+| --- | --- | --- | --- | --- |
+| Tribonacci | 14,036 | 743 | 17,866 | 28,215 |
+| plastic | 71,178 | 9,913 | 217,343 | 2,500,875 |
+| golden pump | 412,784 | 61,337 | 1,027,694 | 21,692,853 |
+| cube | 1,159,843 | 85,287 | 1,527,120 | 50,394,555 |
+
+**Corpus.** `kernel/box_size_bound_census.mojo`, run on 2026-12-24 over the
+4,554 standing specimens, found `states <= N(sigma)` and
+`K_V <= N(sigma) − 1` (with `R̃`) on every one. No graph was capped, and
+`N_vol < N_box` throughout. The ratio `states / N(sigma)` runs from
+3,779 / 190,045 (about 0.020) to 2,493 / 30,444 (about 0.082). This was a local
+run; CI runs the 13-specimen slice of the test, not the full census.
+
+*Reading* (probe table).
+
+- `|𝔅| / N_vol` stays between 0.045 and 0.064 on these four specimens. That is
+  consistent with growth like the lattice volume, `(1 − mu)^(−2)`, with Lemma 2
+  losing a constant factor of about 16 to 22. Finite data does not show that
+  the order is sharp.
 - The depth does not grow that way. `K_V / |𝔅|` falls from about `5·10^(−3)` to
   `2.5·10^(−4)`, while `K_V log(1/mu)` stays between 0.76 and 1.97, inside
   envelope E7 of [§5.5a](p1b-vertex-coincidence-box-2026-10-02.md#55a-depth-laws-checked-exactly-on-images-of-length-at-most-4).
@@ -204,11 +236,8 @@ which validates the model of `𝔅` that it uses.
 - No native Lean statement, no proof-bank entry, no change to the ledger,
   `claim_governance.toml` or the TLA surfaces. Independent human review is
   pending.
-- No exact Mojo computation of `N(sigma)`. The follow-up is to enclose `A_k`,
-  `R'_m` and `covol` by the exact rational sign tests already in
-  `psc.real_root_sign`, as §3 of the box note does for `R_m`, to emit
-  `N(sigma)` beside `K_V` in `vertex_coincidence_census.mojo`, and to check
-  controls 2–3 over the corpus.
+- The exact Mojo check covers the listed specimens and corpus only. It tests
+  Lemmas 1–3 on finite data; it does not prove them.
 - Not a bound on the balanced-pair or renewal carriers of P0.3 / #46. Merged PRs
   #725 and #741 bound those by a word-length envelope `W(L)^2` with the same
   shortest-path principle. The geometric envelope here applies to the overlap
@@ -220,7 +249,9 @@ which validates the model of `𝔅` that it uses.
 
 **Literature.** The finite-graph-plus-contraction principle is that of the
 Akiyama–Lee overlap algorithm, already credited in Proposition V's Remarks.
-The cylinder invariance and the lattice-point count are elementary. No new
-literature is relied on, and the note claims no novelty beyond the explicit
-constants and the restated gap. A targeted literature check for prior explicit
-overlap-graph size bounds should precede any promotion.
+Their Lemma 3.2 is a count of the same kind as Lemma 2, and their Lemma 3.9 is
+Lemma 3. The cylinder invariance and the lattice-point count are elementary.
+The note claims no novelty beyond the explicit constants for the cubic box
+graph and the restated gap. The [literature stop/go
+note](ppvc-effective-depth-stop-go-2026-12-24.md) was written on 2026-12-24,
+after this one, and records what was read.

@@ -71803,22 +71803,22 @@
     },
     {
       "source": "docs/ppvc-effective-depth-bound-2026-12-16.md",
-      "line": 67,
+      "line": 71,
       "statement_heading": "**Lemma 1 (invariant cylinder).** Every vertex `(i, j, t)` of `𝔅` satisfies"
     },
     {
       "source": "docs/ppvc-effective-depth-bound-2026-12-16.md",
-      "line": 77,
+      "line": 81,
       "statement_heading": "**Lemma 2 (two counts).** Write `K` for the cylinder of Lemma 1 in Minkowski"
     },
     {
       "source": "docs/ppvc-effective-depth-bound-2026-12-16.md",
-      "line": 123,
+      "line": 130,
       "statement_heading": "**Lemma 3 (shortest path).** If every vertex of `𝔅` has an offset-zero"
     },
     {
       "source": "docs/ppvc-effective-depth-bound-2026-12-16.md",
-      "line": 132,
+      "line": 139,
       "statement_heading": "**Theorem E (effective vertex-coincidence depth).** Assume (a)–(d) of §1. For"
     },
     {

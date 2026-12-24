@@ -656,6 +656,7 @@ by deleting it.
   `replay.expected.txt` in that archive.
 
 - 2026-12-03 · Literal signed-run binding after #683: positive-length runs by construction, reconstruction by prepend induction, reducedness implies adjacent distinct labels, unit evaluation respects append and powers. Independent bounded replay enumerates 9,331 signed ternary words through length five (4,687 reduced including empty, 4,644 refused), 135,727 contiguous partitions, 14,058 two-sided generator unit checks, 4,686 literal matrix bindings and nonzero corners. Twenty Lean endpoints proposed, not compiled locally; free-group quotient binding, leading coefficient and tensor/hull composition remain open. No claim promotion. · `archive/2026-12-02/padded-obstruction/LiteralRunBindingDraft.lean`, `check_literal_binding.py`, `literal-binding.expected.txt`.
+- **2026-12-24 — Box-graph size bound: two of three steps are in print, and the kernel's start set is not the `R_m` box.** Akiyama–Lee Lemmas 3.2 and 3.9 already give a count of potential overlaps and "coincidence before `#G` iterations"; only the explicit cubic constant is ours. `box_start_states` obeys `|w_m| <= R_m` on two coordinates and takes the whole slab on the third, so a size bound computed from `box_radii` does not cover the kernel's graph, although the comparison passes. Use `start_box`. No claim promotion. [Stop/go note](ppvc-effective-depth-stop-go-2026-12-24.md).
 
 ## 6. Tooling pitfalls
 
