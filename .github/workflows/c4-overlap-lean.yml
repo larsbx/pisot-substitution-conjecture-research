@@ -12,6 +12,7 @@ on:
       - 'evidence/c4-overlap-lean-2026-11-05/**'
       - 'tools/setup_lean.sh'
       - 'tools/check_lean.sh'
+      - 'tools/lean_headroom.sh'
       - 'tools/make_proof_bank.py'
       - 'tools/make_ledger.py'
       - 'tools/claim_governance/**'
@@ -43,7 +44,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          ./tools/check_lean.sh | tee /tmp/c4-overlap-lean-audit.log
+          ./tools/lean_headroom.sh ./tools/check_lean.sh | tee /tmp/c4-overlap-lean-audit.log
       - name: Retain the exact-head audit receipt
         if: always()
         uses: actions/upload-artifact@v4
