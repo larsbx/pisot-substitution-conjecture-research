@@ -1,0 +1,106 @@
+name: Indexed native renewal carrier replay
+on:
+  pull_request:
+    paths:
+      - 'archive/2026-12-15/renewal-indexed-replay/**'
+      - '.github/workflows/renewal-indexed-native-replay.yml'
+      - 'proof/PscVerif/**'
+      - 'kernel/psc/renewal_certificate.mojo'
+      - 'kernel/renewal_certificate.mojo'
+      - 'kernel/substitution_dynamics/**'
+      - 'kernel/pixi.*'
+      - 'oracles/python/renewal_certificate.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  indexed-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@v0.9.1
+        with:
+          manifest-path: kernel/pixi.toml
+      - name: Exact-head canonical producer and independent projection
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse HEAD:oracles/python/renewal_certificate.py)" = cc977f7aa3da6c9f32e28dc10b1a9841dc4f15b8
+          tmp="$RUNNER_TEMP/indexed-renewal"
+          mkdir -p "$tmp"
+          git rev-parse HEAD HEAD^{tree} > "$tmp/revision.txt"
+          for sigma in 01/02/0 1/0112/001 0/1/2 01/22/100; do
+            name="${sigma//\//_}"
+            (cd kernel && pixi run mojo run -I . renewal_certificate.mojo "$sigma" "$EXPECTED_HEAD") > "$tmp/$name.jsonl"
+            args=()
+            if [ "$sigma" = 1/0112/001 ]; then args+=(--mutations); fi
+            python3 archive/2026-12-15/renewal-indexed-replay/project.py "$tmp/$name.jsonl" "$EXPECTED_HEAD" "$sigma" oracles/python/renewal_certificate.py "$tmp/$name.json" "${args[@]}"
+            gzip "$tmp/$name.jsonl"
+          done
+          if (cd kernel && pixi run mojo run -I . renewal_certificate.mojo 1/0112/001 "$EXPECTED_HEAD" 1 10 100) > "$tmp/cap.jsonl"; then
+            echo "cap refusal failed" >&2; exit 1
+          fi
+          if grep -q '"record":"summary"' "$tmp/cap.jsonl"; then exit 1; fi
+      - name: Bind immutable proof sources and provision native Lean
+        run: |
+          set -euo pipefail
+          tmp="$RUNNER_TEMP/indexed-renewal"
+          mkdir -p "$tmp/sources"
+          ordered=f81b5b17246338a2238bbaecf56fd11fdda2489b
+          streaming=8992e49fd2a3159f3b77b72ce715130356c18ad9
+          op=archive/2026-12-13/renewal-lean-reflection/RenewalReflection.lean
+          sp=archive/2026-12-15/renewal-long-replay/FastRenewal.lean
+          test "$(git rev-parse "$ordered:$op")" = 436fc957039f14d2d0edcbfac38b71af179fe726
+          test "$(git rev-parse "$streaming:$sp")" = 94e2f4b793ec339bfa47430f604837c2adec69dc
+          git show "$ordered:$op" > "$tmp/sources/RenewalReflection.lean"
+          git show "$streaming:$sp" > "$tmp/sources/FastRenewal.lean"
+          ./tools/setup_lean.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fresh native source build and indexed proof-bearing replay
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          root="$PWD"; a="$root/archive/2026-12-15/renewal-indexed-replay"; tmp="$RUNNER_TEMP/indexed-renewal"
+          cd proof/PscVerif
+          for name in ${!LEAN_@} ${!LAKE_@}; do unset "$name"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          test ! -d .lake/build/lib/lean/PscVerif
+          lake --no-cache --wfail build PscVerif.Termination
+          lake --no-cache env bash -c '
+            set -euo pipefail
+            export LEAN_PATH="$1:$LEAN_PATH"
+            for n in RenewalReflection FastRenewal; do
+              lean --root="$1/sources" -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/$n.olean" "$1/sources/$n.lean" | tee "$1/$n.log"
+            done
+            lean --root="$2" -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/IndexedRenewal.olean" "$2/IndexedRenewal.lean" | tee "$1/proof.log"
+            for sigma in 01/02/0 1/0112/001 0/1/2 01/22/100; do
+              name="${sigma//\//_}"
+              lean --root="$2" -j1 -DautoImplicit=false -DwarningAsError=true --run "$2/ReplayIndexed.lean" "$1/$name.json" "$3" "$sigma" accept | tee "$1/replay-$name.log"
+            done
+            for f in "$1"/bad-*.json; do
+              lean --root="$2" -j1 -DautoImplicit=false -DwarningAsError=true --run "$2/ReplayIndexed.lean" "$f" "$3" 1/0112/001 refuse | tee "$f.log"
+            done
+          ' _ "$tmp" "$a" "$EXPECTED_HEAD"
+          python3 "$a/check_receipts.py" "$tmp/proof.log" "$tmp/replay-01_02_0.log"
+          grep -qx 'ACCEPT 01/22/100 states=3002 edges=60762 cuts=57762 depth=55 hit=6 length=48020 nonproductive=0' "$tmp/replay-01_22_100.log"
+          test "$(grep -h '^REFUSE ' "$tmp"/bad-*.json.log | wc -l)" = 8
+          cd "$root"; git rev-parse HEAD HEAD^{tree} > "$tmp/revision-after.txt"
+          cmp "$tmp/revision.txt" "$tmp/revision-after.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: indexed-native-renewal-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/indexed-renewal/*.log
+            ${{ runner.temp }}/indexed-renewal/*.provenance.json
+            ${{ runner.temp }}/indexed-renewal/revision*.txt
+            ${{ runner.temp }}/indexed-renewal/*.jsonl.gz
+          if-no-files-found: warn
