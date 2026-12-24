@@ -71748,47 +71748,47 @@
     },
     {
       "source": "docs/p1b-vertex-coincidence-box-2026-10-02.md",
-      "line": 414,
+      "line": 419,
       "statement_heading": "*Lemma D (discreteness, proved).* There is `epsilon_0(sigma) > 0` such that"
     },
     {
       "source": "docs/p1b-vertex-coincidence-box-2026-10-02.md",
-      "line": 509,
+      "line": 514,
       "statement_heading": "*Lemma (catch-up locus, proved).* Take an edge `p -> u` into an offset-zero"
     },
     {
       "source": "docs/p1b-vertex-coincidence-box-2026-10-02.md",
-      "line": 574,
+      "line": 579,
       "statement_heading": "*Lemma P (arithmetic catch-up obstruction, proved).* Write `ab(u)` for the"
     },
     {
       "source": "docs/p1b-vertex-coincidence-box-2026-10-02.md",
-      "line": 595,
+      "line": 600,
       "statement_heading": "*Proposition P′ (levels are arithmetic, proved).* Call a vertex of"
     },
     {
       "source": "docs/p1b-vertex-coincidence-box-2026-10-02.md",
-      "line": 617,
+      "line": 622,
       "statement_heading": "*Proposition C (the class in words, proved).* Call a nonempty letter set `O`"
     },
     {
       "source": "docs/p1b-vertex-coincidence-box-2026-10-02.md",
-      "line": 666,
+      "line": 671,
       "statement_heading": "*Proposition P″ (M-adic centres, proved).*"
     },
     {
       "source": "docs/p1b-vertex-coincidence-box-2026-10-02.md",
-      "line": 884,
+      "line": 889,
       "statement_heading": "*Lemma E (proved).* Let `|det M| = 2`, so `Z^3 / M Z^3 = Z/2`, and call a"
     },
     {
       "source": "docs/p1b-vertex-coincidence-box-2026-10-02.md",
-      "line": 963,
+      "line": 968,
       "statement_heading": "*Lemma VT (proved).* Let `sigma` be PIP with SC_all: each of the six aligned"
     },
     {
       "source": "docs/p1b-vertex-coincidence-box-2026-10-02.md",
-      "line": 1067,
+      "line": 1072,
       "statement_heading": "*Lemma B (obstruction, proved).* Let `|det M| = 2` and `sigma` catch-up-free"
     },
     {
@@ -71800,6 +71800,26 @@
       "source": "docs/pds-certificate-from-the-box-automaton-2026-10-07.md",
       "line": 112,
       "statement_heading": "## 4. Theorem Ω (formal productivity is one automaton property)"
+    },
+    {
+      "source": "docs/ppvc-effective-depth-bound-2026-12-16.md",
+      "line": 71,
+      "statement_heading": "**Lemma 1 (invariant cylinder).** Every vertex `(i, j, t)` of `𝔅` satisfies"
+    },
+    {
+      "source": "docs/ppvc-effective-depth-bound-2026-12-16.md",
+      "line": 81,
+      "statement_heading": "**Lemma 2 (two counts).** Write `K` for the cylinder of Lemma 1 in Minkowski"
+    },
+    {
+      "source": "docs/ppvc-effective-depth-bound-2026-12-16.md",
+      "line": 130,
+      "statement_heading": "**Lemma 3 (shortest path).** If every vertex of `𝔅` has an offset-zero"
+    },
+    {
+      "source": "docs/ppvc-effective-depth-bound-2026-12-16.md",
+      "line": 139,
+      "statement_heading": "**Theorem E (effective vertex-coincidence depth).** Assume (a)–(d) of §1. For"
     },
     {
       "source": "docs/prefix-translation-normal-form-2026-09-18.md",
