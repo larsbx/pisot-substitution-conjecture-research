@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "base": "c4ff3ed54f983d24971729b79529dfc5d776cdfa",
+  "target": "P0.2 / Theorem E step (b): is the placed-hull spectrum of #744 the pure discrete spectrum that Theorem S imports from Barge?",
+  "disposition": "extend",
+  "decision": "Record a definition-by-definition comparison and replace the 'not checked here' remark in the Theorem E note. No Lean, claim or ledger-status change.",
+  "reuse": "stationary_native_pair, nhds_patch_basis, the 2026-10-04 coincidence-rank import gate, and Theorem B's legality of the fixed tilings.",
+  "missing_lemma": "None found for the comparison. A Lean statement of Barge's coincidence-rank theorem does not exist here and is not claimed.",
+  "negative_controls": "Unit-roof suspension, transposed incidence and the exact-agreement hull are recorded as notions that would not match.",
+  "acceptance": "Markdown, ledger, proof-bank, claim-governance and route checks pass; independent mathematical review remains pending.",
+  "status_boundary": "Written comparison only. Theorem E stays a conditional mathematical corollary, not a native receipt; P0.2 is not closed.",
+  "parallel_review": "No open pull requests at this base, so no overlap with parallel work.",
+  "search_terms": [
+    "Theorem S",
+    "NativeHullPurePoint",
+    "P0.2",
+    "coincidence rank"
+  ],
+  "scope": [
+    "docs/theorem-s-pds-notion-match-2026-12-25.md",
+    "docs/ppvc-effective-depth-bound-2026-12-16.md",
+    "docs/README.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P0.2 |",
+        "finding": "Requires the actual carrier, topology, action and measure, with no proxy carrier."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "docs/p1b-vertex-coincidence-box-2026-10-02.md",
+        "needle": "*Theorem S.*",
+        "finding": "The first arrow consumes pure discrete spectrum of the tiling R-action through cr = 1."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-16/p02/PaperLibNativeConclusion.lean",
+        "needle": "theorem stationary_native_pair",
+        "finding": "Gives the hull predicate for every positive Perron row."
+      }
+    ],
+    "governance": [
+      {
+        "path": "docs/coincidence-rank-imports-literature-gate-2026-10-04.md",
+        "needle": "## 5. Decision: proceed",
+        "finding": "Audits hypotheses of the Barge imports; it does not compare the spectral notion with #744."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "proof/PscVerif/PscVerif/PeriodicPartnerLocalTopology.lean",
+        "needle": "theorem nhds_patch_basis",
+        "finding": "Identifies the native topology with small translation plus large-window agreement."
+      }
+    ]
+  }
+}

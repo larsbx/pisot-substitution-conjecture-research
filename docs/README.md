@@ -1,5 +1,7 @@
 # Documentation index
 
+**2026-12-25 — Spectral notion behind Theorem S.** [Definition trace](theorem-s-pds-notion-match-2026-12-25.md): the placed-hull spectrum proved in #744 is the one Theorem S's first arrow uses, for every ternary PIP substitution. Written comparison, unreviewed; no claim promotion.
+
 **2026-12-16 — Rigidity and contribution audit.** [Liu–Liu's all-degree cycle mechanism and irreducibility uses](liu-liu-rigidity-audit-2026-12-16.md) and the [novelty/prior-art assessment](liu-liu-novelty-contribution-audit-2026-12-16.md) distinguish the upstream theorem, shared Best–Peres ingredients, native correspondence and exact reducible controls. The audit adds source analysis and attribution, with no new spectral, effective-bound or historical-priority claim.
 
 **Successor research programmes:** [Repository name and open-question register](psc-successor-repository-register-2026-12-12.md) — six programmes, existing repository ownership, proposed names, mathematical scope and extraction gates (no new claim promotion).
