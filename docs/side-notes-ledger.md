@@ -817,6 +817,8 @@ by deleting it.
     commit. They now build inside `tools/lean_headroom.sh`, which uses the same
     limits; `ci.yml` and its pinned digest are unchanged.
 
+- **2026-12-25 — A `pypdf` bump touches three pins, and Dependabot edits one.** The version is in `pyproject.toml`, in the `source-provenance` job of `ci.yml`, and in `PYPDF_CURRENT` of `tools/check_class_d_integration_ci.py`. Changing only the first leaves CI installing the old parser and is refused by the class-D integration audit. Moved to 7.2.0 for GHSA-vxwm-8m4v-3m2w (memory use from crafted CMap entries). `check_manuscript_source.py` made no call into `pypdf._cmap` on the tracked manuscript PDF, under either version. No mathematical source or claim changes.
+
 ## 7. Review outcomes
 
 - 2026-10-04 · Independent status audit (`audit-2026-10-04.md`) re-derived
