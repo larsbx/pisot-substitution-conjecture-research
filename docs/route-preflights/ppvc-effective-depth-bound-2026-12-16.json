@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "base": "adc831fbcf183da797aa3a679c84f7b00524497c",
+  "target": "P1.2/P1.4: explicit a-priori bound on the Proposition V box graph and the PPVC depth K_V from the imported stationary theorem",
+  "disposition": "extend",
+  "decision": "Extend Proposition V and Theorem S with an invariant-cylinder size count and a shortest-path depth bound, credited to Akiyama-Lee where it is theirs. Proof note, literature stop/go note, exact Mojo enclosure of N(sigma) with tests; no Lean or governance change.",
+  "reuse": "Proposition V radii and closure, Theorem S first arrow (PDS => PPVC), imported Liu-Liu theorem, first_left_aligned_depths semantics, pinned K_V and recurrent counts as model check.",
+  "missing_lemma": "Invariant cylinder |sigma_k(t)| <= A_k for the whole closure, a lattice-volume count of it, and the shortest-path bound delta(v) <= |B \\ Z_0| under PPVC.",
+  "negative_controls": "Probe must reproduce pinned recurrent counts and K_V (Tribonacci 14/3, golden pump 716/15, cube 1166/17, plastic K_V 14); a closure above N(sigma) or K_V above N(sigma)-1 is recorded as a defect, not a verdict. The Mojo bound must be taken over a box that holds the kernel's own starts: the test shows the Proposition V radii do not. Altered counts are refused and a capped graph is not compared.",
+  "acceptance": "Note proofs reviewed; tests/test_box_size_bound.mojo passes in the hosted Mojo suite; markdown source check passes; route preflight passes at this base; no ledger-status or claim-governance diff, and the proof-bank inventory is regenerated only.",
+  "status_boundary": "Mathematical corollary conditional natively on P0.2 identification; floating probe is provenance only; no claim promotion, issue closure or UH claim.",
+  "parallel_review": "Open #725 and #741 (#46) bound the renewal/BPA carrier by a word-length envelope W(L)^2 with the same shortest-path principle; that carrier differs from the overlap box graph, so no overlap. #742 (#44, P0.2 measured correspondence) is the native gate this note names; no file overlap with any open PR. Current-target reconciliation on 2026-12-23: main now 811639e29ac25414b155e99b79b002315a55ab94. Compared all 135 main-side changed paths since base 524c41fa: only docs/README.md overlaps and it merged without conflict. All 8 route source anchors rechecked. #725 and #741 are merged, with hosted checks pending; their carrier remains distinct from the overlap box graph. #744 merged the P0.2 correspondence work; the conditional status of this note is left as written and was not re-reviewed here. Regenerated the proof-bank inventory for this note's four statement openings and nine shifted line references; an inventoried statement is not thereby reviewed or proved. No mathematical text changed. Fresh hosted checks required. Second reconciliation on 2026-12-23: main now b2d3b497eb533a565cb7bfbed745ac8544153dd9 after #735 merged, with its hosted checks pending including the first compilation of G1TotalRenewal.lean; it is not used here. Compared all 6 main-side changed paths since base 811639e2: no overlap. All 8 route source anchors rechecked and the proof bank regenerated. Receipt refresh only; no mathematical text changed. Fresh hosted checks required. Note update on 2026-12-23: the P0.2 references now cite merged #744 (hosted native-spectral replay passed on 5d983f1) in place of #742, which was closed as superseded. The native status stays conditional: independent review of #744 is pending, and the match between its native hull statement and the tiling-space notion used by Theorem S was not checked. No lemma, theorem, bound or proof changed. Third reconciliation on 2026-12-24: main now adc831fbcf183da797aa3a679c84f7b00524497c after #745 (acceptance record, docs only) and #749 (Lean runner memory headroom, CI only). Compared all 11 main-side changed paths since base b2d3b497: the obligation register and side-notes ledger overlap and merged without conflict. No other PR is open. Added the literature stop/go note, late and marked as such, and the exact Mojo bound; a local census over the 4554 standing specimens found no violation. All source anchors rechecked. Fresh hosted checks required.",
+  "search_terms": [
+    "K_V",
+    "Conjecture UH",
+    "first_left_aligned_depths",
+    "Proposition V",
+    "uniform hitting",
+    "PDSImpliesSeedwiseTermination"
+  ],
+  "scope": [
+    "docs/ppvc-effective-depth-bound-2026-12-16.md",
+    "docs/route-preflights/ppvc-effective-depth-bound-2026-12-16.json",
+    "docs/psc-post-stationary-obligations-2026-12-12.md",
+    "docs/p1b-vertex-coincidence-box-2026-10-02.md",
+    "docs/README.md",
+    "archive/2026-12-16/ppvc-effective-depth-probe/",
+    "proof/proof-bank.json",
+    "docs/proof-bank.md",
+    "docs/ppvc-effective-depth-stop-go-2026-12-24.md",
+    "docs/side-notes-ledger.md",
+    "kernel/psc/box_size_bound.mojo",
+    "kernel/tests/test_box_size_bound.mojo",
+    "kernel/box_size_bound_census.mojo"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Explicit discovery depth and bounds are live P1 goals; the register asks to work backward from the imported theorem."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "docs/p1b-vertex-coincidence-box-2026-10-02.md",
+        "needle": "*Conjecture UH (uniform hitting scale).*",
+        "finding": "UH and E7 are empirical; no a-priori bound on box size or K_V exists in the note. Proposition V Remarks give finiteness only."
+      },
+      {
+        "path": "docs/g1-pds-necessity-status-2026-10-23.md",
+        "needle": "PDSImpliesSeedwiseTermination",
+        "finding": "PDS consequences are repository-proved implications; the box-graph input is Theorem S's first arrow, not seedwise BPA termination."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-10-04/session-probes/README.md",
+        "needle": "They are **provenance, not",
+        "finding": "Precedent for archiving floating Python probes as labelled provenance with SHA256SUMS."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Prioritize genuinely nonstationary generalizations and effective constructions",
+        "finding": "Effective construction from the imported theorem is the sanctioned direction; no axiom, no claim promotion."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Receipt pinned at the consulted main SHA with exact scoped paths."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/overlap_seed_patch.mojo",
+        "needle": "def first_left_aligned_depths",
+        "finding": "Depth semantics used by Theorem E; the exact bound is compared with the K_V these depths give."
+      },
+      {
+        "path": "kernel/psc/vertex_coincidence.mojo",
+        "needle": "A capped closure is reported as capped",
+        "finding": "Cap refusal stays and this file is unchanged, because accepted evidence binds its digest; the bound lives in kernel/psc/box_size_bound.mojo."
+      }
+    ]
+  }
+}

@@ -30,6 +30,8 @@ The mathematical implications from the existing written proofs may yield consequ
 | P1.5 | [#706](https://github.com/larsbx/pisot-substitution-conjecture-research/pull/706), [#46](https://github.com/larsbx/pisot-substitution-conjecture-research/issues/46) (consolidates #442) | Preserve native positive-parameter family and X-hub literal refinement, full realized/nonunit transfer, original occurrence paths and parameter-uniform minus-chamber evidence at their actual scopes. |
 | P1.6 | [#2](https://github.com/larsbx/pisot-substitution-conjecture-research/issues/2) | Versioned standing-PIP corpus exports and strict replay: benchmark deterministic witness extraction and exact certificate sizes, without presenting bounded data as universal. |
 
+**Effective vertex-coincidence depth (December 16).** [Theorem E](ppvc-effective-depth-bound-2026-12-16.md) combines the imported theorem, Theorem S and Proposition V. Every vertex of the box graph `𝔅(sigma)` reaches offset zero within `|𝔅(sigma)| − 1` levels. `|𝔅(sigma)|` has an explicit bound of order `(1 − mu)^(−2)` that uses no spectral input. Native status is conditional on P0.2. This makes the PPVC depth `K_V` effective but not sharp; Conjecture UH is the remaining gap. No ledger, claim or issue change; `kernel/psc/box_size_bound.mojo` computes `N(sigma)` exactly and refuses a larger closure.
+
 ## P2 — independent structure and genuinely new mathematical scope
 
 | ID | Tracker / source | Live goal |
