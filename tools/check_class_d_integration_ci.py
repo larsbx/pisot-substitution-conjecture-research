@@ -150,8 +150,14 @@ def added_sympy_test_dependency_only(accepted: bytes, current: bytes) -> bool:
             and 'sympy==1.14.0' not in old_dev and exact(before) == exact(after))
 
 
+# The PDF parser of the archived acceptance, and the one pinned today: the
+# development dependency and the provenance job must name the same version.
+PYPDF_ACCEPTED = 'pypdf==6.19.0'
+PYPDF_CURRENT = 'pypdf==7.2.0'
+
+
 def updated_pypdf_test_dependency_only(accepted: bytes, current: bytes) -> bool:
-    """Admit PR #305's exact PDF test dependency update, with the prior SymPy addition.
+    """Admit the exact `PYPDF_CURRENT` test dependency update, with the prior SymPy addition.
 
     The archived acceptance still authenticates its original Git bytes and
     logs. This narrowly classifies today's development-only dependency edit;
@@ -166,9 +172,9 @@ def updated_pypdf_test_dependency_only(accepted: bytes, current: bytes) -> bool:
         new_dev = after['project']['optional-dependencies'].pop('dev')
     except (KeyError, TypeError):
         return False
-    if not isinstance(old_dev, list) or old_dev.count('pypdf==6.19.0') != 1:
+    if not isinstance(old_dev, list) or old_dev.count(PYPDF_ACCEPTED) != 1:
         return False
-    updated = ['pypdf==6.21.4' if dep == 'pypdf==6.19.0' else dep for dep in old_dev]
+    updated = [PYPDF_CURRENT if dep == PYPDF_ACCEPTED else dep for dep in old_dev]
     permitted = [updated]
     if 'sympy==1.14.0' not in old_dev:
         permitted.append(updated + ['sympy==1.14.0'])
@@ -184,8 +190,8 @@ def updated_pypdf_ci_dependency_only(accepted: bytes, current: bytes) -> bool:
     with it. This does not accept a changed command, test, trigger or other pin,
     and the updated parser needs a fresh current-revision provenance run.
     """
-    old = b'        run: python -m pip install "pypdf==6.19.0"\n'
-    new = b'        run: python -m pip install "pypdf==6.21.4"\n'
+    old, new = (f'        run: python -m pip install "{pin}"\n'.encode()
+                for pin in (PYPDF_ACCEPTED, PYPDF_CURRENT))
     if accepted.count(old) != 1 or current.count(new) != 1:
         return False
     restored = current.replace(new, old, 1)
