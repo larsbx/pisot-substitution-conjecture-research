@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "base": "c4ff3ed54f983d24971729b79529dfc5d776cdfa",
+  "target": "#46 P1.2. Supply a complete ranked packet cover from native ternary PIP and instantiate the existing length bound.",
+  "disposition": "extend",
+  "decision": "Use the existing all-source labelled path and finite strict closure. Neither the external stationary spectral implication nor an empirical parameter cutoff is needed.",
+  "reuse": "Reuse #733 all_source_diagonal, finite_closed_packet_cover_of_pisot, the #726 RankedCover and actual_length_bound, and the #735 isolated source rebuild.",
+  "missing_lemma": "Assemble all six ordered seed covers and choose the minimum literal diagonal path length. Show every nonterminal member has a strict child at a lower rank.",
+  "negative_controls": "Reject a mixed-label zero as a terminal diagonal. A closed nonterminal loop cannot admit strict descent. Preserve exact source pin and recursive receipt checks and prior fuel refusals.",
+  "acceptance": "Compile the actual pinned PacketLengthBound and new composition under Lean 4.36 in the same G1 job. Check named standard-only receipts and upstream replay controls.",
+  "status_boundary": "An existence theorem for the actual ranked cover, not a verified serializer, machine resource guarantee, independent C4 exclusion, or claim promotion.",
+  "parallel_review": "Reviewed the full 10,390-entry Git tree inventory and GitHub repository code searches at the unchanged target, including the bank, catalogue, status map, ledger, canonical BH modules, #726 controls, kernel and tests. This was indexed search, not local git grep. Open #690 concerns geometry. #735 supplies ordered enumeration, #728 consumes supplied packets, #743 bounds offset-zero paths, #740 and #741 refine different producer interfaces. #461 remains independent. No overlapping open PR found.",
+  "search_terms": [
+    "RankedCover",
+    "all_source_diagonal",
+    "finite_closed_packet_cover_of_pisot",
+    "rank_diagonal"
+  ],
+  "scope": [
+    "archive/2026-12-15/g1-total-renewal/",
+    "docs/g1-ranked-cover-2026-12-28.md",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Constructive bounds and complete ordered seed coverage remain separate from PDS."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/BHPisotFiniteBPA.lean",
+        "needle": "theorem finite_closed_packet_cover_of_pisot",
+        "finding": "A finite strict cover is provided for each word pair."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceTransport.lean",
+        "needle": "def Packet.Diagonal",
+        "finding": "The target requires label equality and zero integral residual."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/PaperLibG1Native.lean",
+        "needle": "theorem all_source_diagonal",
+        "finding": "Literal strict paths accept arbitrary interior sources."
+      },
+      {
+        "path": "archive/2026-12-13/renewal-packet-length-bound/PacketLengthBound.lean",
+        "needle": "structure RankedCover",
+        "finding": "Need seed coverage, all-child closure and selected descent."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Never add a project-specific axiom",
+        "finding": "Keep the external toolchain and evidence boundary explicit."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/target_packets.mojo",
+        "needle": "def verify_packet",
+        "finding": "Existing finite packet kernel has a distinct contract."
+      },
+      {
+        "path": "archive/2026-12-13/renewal-packet-length-bound/packet_control.py",
+        "needle": "omitted-edge",
+        "finding": "Current #726 fixtures already reject a missing child."
+      }
+    ]
+  }
+}
