@@ -63,6 +63,32 @@ theorem rank_of_paths (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ) (C : Finset Pac
     have hc := closed p hp q he
     exact ⟨q, hc, he, Nat.lt_succ_of_le ((least q hc).2 n hq)⟩
 
+-- Keep unification of biUnion membership independent of the geometric
+-- construction of each piece. In particular F is an opaque parameter here.
+private theorem union_covers (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ)
+    (F : WordPair → Finset Packet)
+    (spec : ∀ T, CoversWords ℓ T (↑(F T) : Set Packet) ∧
+      (∀ p ∈ F T, ∀ q, InteriorStep s ℓ p q → q ∈ F T) ∧
+      (∀ p ∈ F T, p.Interior ℓ)) :
+    ∃ C : Finset Packet,
+      (∀ T ∈ (seeds : Finset WordPair), CoversWords ℓ T (↑C : Set Packet)) ∧
+      (∀ p ∈ C, ∀ q, InteriorStep s ℓ p q → q ∈ C) ∧
+      (∀ p ∈ C, p.Interior ℓ) := by
+  classical
+  let C := (seeds : Finset WordPair).biUnion F
+  have mem : ∀ p : Packet, p ∈ C ↔ ∃ T ∈ (seeds : Finset WordPair), p ∈ F T :=
+    fun _ => Finset.mem_biUnion
+  refine ⟨C, ?_, ?_, ?_⟩
+  · intro T hT a b hab
+    exact (mem (MarkedPair.mk T a b).packet).mpr ⟨T, hT, (spec T).1 a b hab⟩
+  · intro p hpc q he
+    obtain ⟨T,hT,ht⟩ := (mem p).mp hpc
+    exact (mem q).mpr ⟨T,hT,(spec T).2.1 p ht q he⟩
+  · intro p hpc
+    obtain ⟨T,_,ht⟩ := (mem p).mp hpc
+    exact (spec T).2.2 p ht
+
+set_option maxHeartbeats 800000 in
 /-- Take the finite union of the strict covers for the actual ordered seeds.
 No separate finite graph, exit premise or determinant condition is input. -/
 theorem native_ranked_cover (s : Fin 3 → Word) (β : ℝ) (h : NativePIP s β) :
@@ -87,18 +113,7 @@ theorem native_ranked_cover (s : Fin 3 → Word) (β : ℝ) (h : NativePIP s β)
       (scaling_of_perron s β ℓ hl) hirr hpisot
   let F := fun T => Classical.choose (pieces T)
   have spec := fun T => Classical.choose_spec (pieces T)
-  let C := (seeds : Finset WordPair).biUnion F
-  have cover : ∀ T ∈ (seeds : Finset WordPair), CoversWords ℓ T (↑C : Set Packet) := by
-    intro T hT a b hab
-    exact Finset.mem_biUnion.mpr ⟨T, hT, (spec T).1 a b hab⟩
-  have closed : ∀ p ∈ C, ∀ q, InteriorStep s ℓ p q → q ∈ C := by
-    intro p hpc q he
-    obtain ⟨T,hT,ht⟩ := Finset.mem_biUnion.mp hpc
-    exact Finset.mem_biUnion.mpr ⟨T,hT,(spec T).2.1 p ht q he⟩
-  have strict : ∀ p ∈ C, p.Interior ℓ := by
-    intro p hpc
-    obtain ⟨T,_,ht⟩ := Finset.mem_biUnion.mp hpc
-    exact (spec T).2.2 p ht
+  obtain ⟨C,cover,closed,strict⟩ := union_covers s ℓ F spec
   obtain ⟨rank,cert,least⟩ := rank_of_paths s ℓ C cover closed
     (fun p hpc => all_source_diagonal s β ℓ hp hP hl p (strict p hpc))
   exact ⟨ℓ,C,rank,hl,strict,cert,least⟩
