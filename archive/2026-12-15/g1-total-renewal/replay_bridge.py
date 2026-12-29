@@ -22,6 +22,19 @@ BRIDGE_NAMES = {
         "enumeratePIP_capped_complete")
 }
 
+PACKET_NAMES = {
+    "Psc.RenewalPacketBound." + name for name in (
+        "zero_tileCut", "prepend_tileCut", "rank_tileCut", "common_tileCut",
+        "rank_diagonal", "beta_le_imageBound", "primitive_ratio", "actual_length_bound",
+        "certified_enumeration", "certified_selected_hit", "primitiveCheck_iff")
+}
+RANK_NAMES = {
+    "Psc.G1RankedCover." + name for name in (
+        "hit_of_path", "rank_of_paths", "native_ranked_cover", "native_track_budget",
+        "mixed_zero_refused", "trapped_refused")
+}
+
+
 def main():
     p = argparse.ArgumentParser()
     for name in ("psc", "paperlib", "ordered", "enumeration", "g1-receipts", "receipts"):
@@ -68,6 +81,13 @@ def main():
             need(data.count(old) == 2, "unexpected strong-induction source")
             data = data.replace(old, new)
             need(data.replace(new, old) == original, "non-label compatibility drift")
+        if name == "PacketLengthBound":
+            # Same Lean 4.34 -> 4.36 recursor-label change, without generalizing e.
+            old = b"    induction n using Nat.strong_induction_on with\n    | h n ih =>"
+            new = b"    induction n using Nat.strong_induction_on with\n    | ind n ih =>"
+            need(data.count(old) == 2, "unexpected packet induction source")
+            data = data.replace(old, new)
+            need(data.replace(new, old) == original, "packet compatibility drift")
         g["check_candidate_code"](data.decode())
         source, out = a.paperlib / (name + ".lean"), build / (name + ".olean")
         need(not source.exists() and not out.exists(), "stale bridge source/artifact: " + name)
@@ -101,6 +121,13 @@ def main():
         subprocess.run(["python3", str(root / path), *map(str, logs)], check=True)
     bridge = compile_module("G1TotalRenewal", a.psc, ARCH + "/G1TotalRenewal.lean")
     audited = audit(bridge.read_text(), BRIDGE_NAMES)
+    packet = compile_module("PacketLengthBound", a.psc,
+                            "archive/2026-12-13/renewal-packet-length-bound/PacketLengthBound.lean",
+                            "28ac41cee8876233dd468089c318b33bab8dca70")
+    packet_audit = audit(packet.read_text(), PACKET_NAMES)
+    ranked = compile_module("G1RankedCover", a.psc, ARCH + "/G1RankedCover.lean")
+    rank_audit = audit(ranked.read_text(), RANK_NAMES)
+    print("G1_RANKED_COVER_STANDARD_ONLY_RECEIPTS", len(packet_audit), len(rank_audit))
     # Reuse the independent finite fixtures; they test the same executable
     # core by the proof-irrelevance theorem, not PIP screening of each fixture.
     oracle = "oracles/python/renewal_certificate.py"
@@ -121,6 +148,7 @@ def main():
         "psc_head": a.expected_head, "paperlib": g["PAPERLIB"],
         "ordered_head": ORDERED_HEAD, "enumeration_head": ENUM_HEAD,
         "g1_receipts": len(receipts), "bridge_receipts": audited, "modules": built,
+        "packet_receipts": packet_audit, "rank_receipts": rank_audit,
     }, indent=2, sort_keys=True) + "\n")
     print("G1_TOTAL_RENEWAL_STANDARD_ONLY_RECEIPTS", len(audited))
 
