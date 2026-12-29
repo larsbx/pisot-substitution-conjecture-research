@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "base": "aaffe83059de50a71db0e2ca74afd6ff7b4019f8",
+  "target": "#46 P1.2. Supply native real geometry, actual track bounds, productive enumeration and normalized FIFO caps from #753.",
+  "disposition": "extend",
+  "decision": "Extend the existing #752 and #753 route. Akiyama–Lee Lemma 3.9 and Barge–Štimac–Williams Corollary 3.3 do not identify the literal coordinates or discharge the native implementation obligations.",
+  "reuse": "Use #753 exact literal checks, #726 actual_length_bound and #725 enumeration, plus the normalized producer and FIFO theorems.",
+  "missing_lemma": "Construct the actual RankedCover over Fin 3 from the family records with no external root or supplied cover, and connect the numerical caps to canonical traversal.",
+  "negative_controls": "Reject mixed labels at zero, tangency, indeterminate polynomial signs, missing targets and false ranks. Check both new projected edges at the 4-to-5 boundary.",
+  "acceptance": "Lean 4.36 kernel check of the actual PSC modules, family certificate and new native endpoints, with named recursive axiom audit.",
+  "status_boundary": "Family bounds specialize the actual ordered seed carrier. Keep machine execution and independent all-substitution claims separate.",
+  "parallel_review": "Inspected 10431 tree entries, #46 and its consolidated #138, #139 and #442, prior #753 preflight sources, #752, producer and serialized replay archives. No open PR. Checked repository-wide indexed searches. This continues the existing reviewed route.",
+  "search_terms": [
+    "67-state",
+    "RankedCover",
+    "actual_length_bound",
+    "labelled zero"
+  ],
+  "scope": [
+    "archive/2026-12-29/g1-native-family/",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Constructive bounds and complete ordered seed coverage remain separate from PDS."
+      },
+      {
+        "path": "docs/g1-ranked-cover-2026-12-28.md",
+        "needle": "67-state table",
+        "finding": "Recompute the uniform proposal independently with literal child witnesses."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/BHPisotFiniteBPA.lean",
+        "needle": "theorem finite_closed_packet_cover_of_pisot",
+        "finding": "A finite strict cover is provided for each word pair."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceTransport.lean",
+        "needle": "def Packet.Diagonal",
+        "finding": "The target requires label equality and zero integral residual."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/PaperLibG1Native.lean",
+        "needle": "theorem all_source_diagonal",
+        "finding": "Literal strict paths accept arbitrary interior sources."
+      },
+      {
+        "path": "archive/2026-12-13/renewal-packet-length-bound/PacketLengthBound.lean",
+        "needle": "structure RankedCover",
+        "finding": "Need seed coverage, all-child closure and selected descent."
+      },
+      {
+        "path": "archive/2026-12-15/g1-total-renewal/G1RankedCover.lean",
+        "needle": "theorem native_track_budget",
+        "finding": "General #752 rank existence gives no explicit family maximum."
+      },
+      {
+        "path": "archive/2026-12-29/g1-family/Exact.lean",
+        "needle": "theorem geo_descend",
+        "finding": "The exact strict successor is still in the standalone graph."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Never add a project-specific axiom",
+        "finding": "Keep the external toolchain and evidence boundary explicit."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/target_packets.mojo",
+        "needle": "def verify_packet",
+        "finding": "Existing finite packet kernel has a distinct contract."
+      },
+      {
+        "path": "archive/2026-12-13/renewal-packet-length-bound/packet_control.py",
+        "needle": "omitted-edge",
+        "finding": "Current #726 fixtures already reject a missing child."
+      }
+    ]
+  }
+}

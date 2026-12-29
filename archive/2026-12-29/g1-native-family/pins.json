@@ -1,0 +1,273 @@
+{
+  "base": "aaffe83059de50a71db0e2ca74afd6ff7b4019f8",
+  "sources": {
+    "PscVerif.Binomial": [
+      "proof/PscVerif/PscVerif/Binomial.lean",
+      "28d582a281cb804291c572c006074e1c9a0dd205"
+    ],
+    "PscVerif.Incidence": [
+      "proof/PscVerif/PscVerif/Incidence.lean",
+      "6c88148a0d0cbae42e4471a41218ef14f4506817"
+    ],
+    "PscVerif.PerronCore": [
+      "proof/PscVerif/PscVerif/PerronCore.lean",
+      "f94a93db0ef0afa87f72a9aacd71223a1149e33b"
+    ],
+    "PscVerif.ConcentrationAlgebra": [
+      "proof/PscVerif/PscVerif/ConcentrationAlgebra.lean",
+      "529c04fa0d619c44bdc0184f3bf1f4058627d6d9"
+    ],
+    "PscVerif.ParikhIntertwiner": [
+      "proof/PscVerif/PscVerif/ParikhIntertwiner.lean",
+      "b57b4b41c351887df60ebca04ed8d4a741190f3c"
+    ],
+    "PscVerif.SignedCocycle": [
+      "proof/PscVerif/PscVerif/SignedCocycle.lean",
+      "a9711db8f60c4dcf1deef95c4af00cb3b472edca"
+    ],
+    "PscVerif.FixedPointLimit": [
+      "proof/PscVerif/PscVerif/FixedPointLimit.lean",
+      "20a4437098a8f599ac4f25638901be212780b8f2"
+    ],
+    "PscVerif.Reduction": [
+      "proof/PscVerif/PscVerif/Reduction.lean",
+      "289875b384d6a70c8929b1f6fd28efb999380a67"
+    ],
+    "PscVerif.Descendants": [
+      "proof/PscVerif/PscVerif/Descendants.lean",
+      "6db75ee82addf1ac190e5b9e25ec351c696926b5"
+    ],
+    "PscVerif.Cyclicity": [
+      "proof/PscVerif/PscVerif/Cyclicity.lean",
+      "5f3552dfbf7fa2d46c2b5693e30e0c89686187f6"
+    ],
+    "PscVerif.OccurrenceNewborn": [
+      "proof/PscVerif/PscVerif/OccurrenceNewborn.lean",
+      "9624c5e96106c03a61ec2d4e49e6546ea9689db8"
+    ],
+    "PscVerif.OccurrenceAddress": [
+      "proof/PscVerif/PscVerif/OccurrenceAddress.lean",
+      "a374d158168ebddf4c966178aead9bbace52a458"
+    ],
+    "PscVerif.OccurrenceTransport": [
+      "proof/PscVerif/PscVerif/OccurrenceTransport.lean",
+      "e2b1606b9da19690a085971ef77d64733ebe6dcc"
+    ],
+    "PscVerif.OccurrenceSuccessor": [
+      "proof/PscVerif/PscVerif/OccurrenceSuccessor.lean",
+      "5445c2f90c27459dd8b748c58fa7d08e84040817"
+    ],
+    "PscVerif.OccurrenceAncestry": [
+      "proof/PscVerif/PscVerif/OccurrenceAncestry.lean",
+      "c34932901eaffa84cc95c6e802070b0f850eac12"
+    ],
+    "PscVerif.Termination": [
+      "proof/PscVerif/PscVerif/Termination.lean",
+      "1589508fbfef3899100cd4015475b83dcb06a849"
+    ],
+    "PscVerif.TerminationFactors": [
+      "proof/PscVerif/PscVerif/TerminationFactors.lean",
+      "29a7eeadfab7e3cceab7a01bef220a916ed2aee7"
+    ],
+    "PscVerif.BHFiniteReachability": [
+      "proof/PscVerif/PscVerif/BHFiniteReachability.lean",
+      "573d199c7ff3f961ae8b545ac8a77d4f507889b2"
+    ],
+    "PscVerif.BHFiniteCarrier": [
+      "proof/PscVerif/PscVerif/BHFiniteCarrier.lean",
+      "8b5ff1734b613c07b20062c360462e042eb03246"
+    ],
+    "PscVerif.OccurrenceFinite": [
+      "proof/PscVerif/PscVerif/OccurrenceFinite.lean",
+      "c19c28418b8745d0146dab8cc3bab9382a2146a2"
+    ],
+    "PscVerif.OccurrenceMass": [
+      "proof/PscVerif/PscVerif/OccurrenceMass.lean",
+      "e372c6739080ded122acc7cc442bc9b0502ee53b"
+    ],
+    "PscVerif.OccurrenceInverse": [
+      "proof/PscVerif/PscVerif/OccurrenceInverse.lean",
+      "d72e59f423dccd277c1abaf9f03ed8a5bb61a2cd"
+    ],
+    "PscVerif.BHBoundedFactors": [
+      "proof/PscVerif/PscVerif/BHBoundedFactors.lean",
+      "34d0992498abd89afefeebd790ffe80273dd9229"
+    ],
+    "RenewalReflection": [
+      "archive/2026-12-13/renewal-lean-reflection/RenewalReflection.lean",
+      "436fc957039f14d2d0edcbfac38b71af179fe726"
+    ],
+    "NativeEnumeration": [
+      "archive/2026-12-13/renewal-effective-enumeration/NativeEnumeration.lean",
+      "5396522528f1d833197a7546838c1db2976c7bb5"
+    ],
+    "PacketLengthBound": [
+      "archive/2026-12-13/renewal-packet-length-bound/PacketLengthBound.lean",
+      "28ac41cee8876233dd468089c318b33bab8dca70"
+    ],
+    "Family": [
+      "archive/2026-12-29/g1-family/Family.lean",
+      "8d6611fcdc999e8e8516a790f9d4f0151e608592"
+    ],
+    "Proof": [
+      "archive/2026-12-29/g1-family/Proof.lean",
+      "212aff1d3c5ed8c07d7945767609046e8649df68"
+    ],
+    "Literal": [
+      "archive/2026-12-29/g1-family/Literal.lean",
+      "24b4459dc2592bfcd51bc68d4aca06076cd1c6f0"
+    ],
+    "Bridge": [
+      "archive/2026-12-29/g1-family/Bridge.lean",
+      "ae8276da52b35ba0d8ceda666ae27a627e45f8a6"
+    ],
+    "Words": [
+      "archive/2026-12-29/g1-family/Words.lean",
+      "aead996f1c89628802ce9ac96aa0df558661297f"
+    ],
+    "K1": [
+      "archive/2026-12-29/g1-family/K1.lean",
+      "68910d8d139ba7542bad979ce523d60394096524"
+    ],
+    "K2": [
+      "archive/2026-12-29/g1-family/K2.lean",
+      "9fd81f8d9dbdf30ed227c80d27b0ffb3323d325e"
+    ],
+    "K3": [
+      "archive/2026-12-29/g1-family/K3.lean",
+      "6341e53e80e00e1039b90ed321a6007411054816"
+    ],
+    "K4": [
+      "archive/2026-12-29/g1-family/K4.lean",
+      "6be6454dea5fe9d236b54a80e55e334c4e37c878"
+    ],
+    "Signs": [
+      "archive/2026-12-29/g1-family/Signs.lean",
+      "3469ed726b530534be6af006c20f897ef89d165f"
+    ],
+    "Controls": [
+      "archive/2026-12-29/g1-family/Controls.lean",
+      "504b109222598cabf24a8679e9cc6e7bc1f661f1"
+    ],
+    "Result": [
+      "archive/2026-12-29/g1-family/Result.lean",
+      "65255f0ba698760dc63cff9515cee174aad5c719"
+    ],
+    "Geometry": [
+      "archive/2026-12-29/g1-family/Geometry.lean",
+      "ca4bd0200d53348d8ff9ee030a698f217d477fd8"
+    ],
+    "Exact": [
+      "archive/2026-12-29/g1-family/Exact.lean",
+      "552231e86e117f396166b97805be743c4ab31af2"
+    ],
+    "Witness": [
+      "archive/2026-12-29/g1-family/Witness.lean",
+      "1e61748f3b9e844ece57de102c380dc21930f13e"
+    ],
+    "ProducerRefinement": [
+      "archive/2026-12-15/renewal-producer-refinement/ProducerRefinement.lean",
+      "3dc29ce8dea1a3212ed8b1402bfabaa1111b1cd0"
+    ],
+    "FIFOCompleteness": [
+      "archive/2026-12-15/renewal-fifo-completeness/FIFOCompleteness.lean",
+      "c02b92c0dd5fc2a8e4545cf56e136207e4ead01c"
+    ],
+    "FastRenewal": [
+      "archive/2026-12-15/renewal-long-replay/FastRenewal.lean",
+      "94e2f4b793ec339bfa47430f604837c2adec69dc"
+    ],
+    "IndexedRenewal": [
+      "archive/2026-12-15/renewal-indexed-replay/IndexedRenewal.lean",
+      "cf903f9fb7de003fe48426c304ff55ca67df477f"
+    ],
+    "MarkedCutReflection": [
+      "archive/2026-12-13/renewal-cut-reflection/MarkedCutReflection.lean",
+      "76cb81829d4a76426faac66f5abfb6c3c71d843d"
+    ],
+    "IndexedCuts": [
+      "archive/2026-12-15/renewal-indexed-cuts/IndexedCuts.lean",
+      "a7c3c8bad8902947c44f62a65a2f205b0b150639"
+    ],
+    "ReplayIndexed": [
+      "archive/2026-12-15/renewal-indexed-replay/ReplayIndexed.lean",
+      "eab0d59eb5262f135c433a887d13895e1287d3bd"
+    ],
+    "ReplayMarks": [
+      "archive/2026-12-15/renewal-indexed-cuts/ReplayMarks.lean",
+      "74bcfe9d0c7ffac9cdd337ccd108f3e0751268a5"
+    ],
+    "SerializedFields": [
+      "archive/2026-12-15/renewal-serialized-replay/SerializedFields.lean",
+      "c5bfeb2a7927eefdad2ccff9d62403fc28be6dcc"
+    ],
+    "ReplayRaw": [
+      "archive/2026-12-15/renewal-serialized-replay/ReplayRaw.lean",
+      "57f3feb5e5b3084a95239ac93b2e79880913b2f8"
+    ],
+    "ReplayLong": [
+      "archive/2026-12-15/renewal-long-replay/ReplayLong.lean",
+      "f7521457f2b48ecf23385440eb578993fd1e6ab0"
+    ],
+    "controls.py": [
+      "archive/2026-12-15/renewal-long-replay/controls.py",
+      "456e823a0a7991768a528dcfeb52b6e8d4f1f79b"
+    ],
+    "renewal_certificate.py": [
+      "oracles/python/renewal_certificate.py",
+      "cc977f7aa3da6c9f32e28dc10b1a9841dc4f15b8"
+    ],
+    "long-witness.json": [
+      "evidence/renewal-certificate-2026-12-12/long-witness.json",
+      "529208f377dbd2bf58d4bc31ff2ff427ecc4fda8"
+    ],
+    "renewal_certificate.mojo": [
+      "kernel/psc/renewal_certificate.mojo",
+      "3cec51723a6a30782f51785b0b507b9c006218d3"
+    ],
+    "balanced_pair_algorithm.mojo": [
+      "kernel/substitution_dynamics/balanced_pair_algorithm.mojo",
+      "9223a7b8018416c9e8fb2a0989b9930e50112b2a"
+    ],
+    "PacketPremiseReflection": [
+      "archive/2026-12-13/renewal-packet-premise-reflection/PacketPremiseReflection.lean",
+      "d5f3a739dfc55aca84e24bffef57f35da2fca6f2"
+    ],
+    "FieldInterval": [
+      "archive/2026-12-13/renewal-packet-premise-reflection/FieldInterval.lean",
+      "d3060e8be8f3b6045f3b6ec819eb0354b85b374c"
+    ],
+    "ClassifierBinding": [
+      "archive/2026-12-13/renewal-packet-premise-reflection/ClassifierBinding.lean",
+      "6b115b213b9d5526b84b26da06a450482261031e"
+    ],
+    "ScalingBinding": [
+      "archive/2026-12-13/renewal-packet-premise-reflection/ScalingBinding.lean",
+      "4e78d684318d23f782d8fe816b0ddbc5901aeacd"
+    ],
+    "Composition": [
+      "archive/2026-12-13/renewal-packet-premise-reflection/Composition.lean",
+      "2aaac2895606d48e6c79ea947329f0b2e13deeea"
+    ],
+    "RootCertificate": [
+      "archive/2026-12-13/renewal-packet-premise-reflection/RootCertificate.lean",
+      "f9a7b38319b5f369abb5631ad3ddc963934252bf"
+    ],
+    "ReplayPacket": [
+      "archive/2026-12-13/renewal-packet-premise-reflection/ReplayPacket.lean",
+      "3235b58c8d4f788501344654fb14e0df6667ef78"
+    ],
+    "nonunit.json": [
+      "archive/2026-12-13/renewal-packet-premise-reflection/fixtures/nonunit.json",
+      "dfde009d4abdf264434a49c21b4ba3836bc7c276"
+    ],
+    "trib.json": [
+      "archive/2026-12-13/renewal-packet-premise-reflection/fixtures/trib.json",
+      "127f35022ef683e56dd000d44cf4471800ee7f31"
+    ],
+    "exact_controls.py": [
+      "archive/2026-12-13/renewal-packet-premise-reflection/exact_controls.py",
+      "bcce68e9ad5dcb5f91aa417f15a9105e9601c2a0"
+    ]
+  }
+}
