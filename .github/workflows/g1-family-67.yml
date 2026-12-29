@@ -1,0 +1,37 @@
+name: G1 family packet reflection
+on:
+  pull_request:
+    paths:
+      - 'archive/2026-12-29/g1-family/**'
+      - '.github/workflows/g1-family-67.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Replay literal closure and audit all named proofs
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          # Use the same Linux elan bootstrap digest as tools/setup_lean.sh.
+          curl --retry 5 --retry-all-errors -fsSL \
+            https://github.com/leanprover/elan/releases/download/v4.2.4/elan-x86_64-unknown-linux-gnu.tar.gz \
+            -o "$RUNNER_TEMP/elan.tar.gz"
+          echo "42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.34.1
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          cd archive/2026-12-29/g1-family
+          lean --version | grep -F '5045d0056413266e57c625dcd7c365b10e377c52'
+          bash replay.sh
