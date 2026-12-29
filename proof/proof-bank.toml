@@ -64,7 +64,7 @@ claim = "BPATerminationInterface"
 source = "docs/bpa-literature-bridge.md"
 [[evidence]]
 claim = "PSC"
-source = "manuscripts/PSC_balanced_pair_state_2026-09-13.tex, abstract and unresolved statements; open"
+source = "docs/psc-external-closure-2026-12-12.md, external Liu–Liu/PaperLib stationary theorem at c563da3cfb34c6d5f92a43ef54308b0029b3ff4e; reported standard-only maintainer verification; native coverage remains none"
 
 [[lean_support]]
 claim = "PrefixBPATerminationPisotOrSalem"

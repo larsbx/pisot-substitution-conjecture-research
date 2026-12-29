@@ -1,0 +1,6 @@
+'Psc.BestPeresBHBounds.seed_packets_finite_of_pisot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.rational_left_eigen_of_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.all_actual_bounded_of_pisot_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.no_strictSystem_of_swap_estimates_scaling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

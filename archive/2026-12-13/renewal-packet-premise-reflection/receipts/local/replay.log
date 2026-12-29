@@ -1,0 +1,13 @@
+'AcceptedProjection.length_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AcceptedProjection.enumeration_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AcceptedProjection.selected_hit_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACCEPT fixtures/nonunit.json 131072
+ACCEPT fixtures/trib.json 256
+REFUSE /tmp/psc46-refusal/boundary.json: invalid complete cover
+REFUSE /tmp/psc46-refusal/budget.json: invalid budget
+REFUSE /tmp/psc46-refusal/closed-rank.json: invalid complete cover
+REFUSE /tmp/psc46-refusal/empty.json: invalid complete cover
+REFUSE /tmp/psc46-refusal/field.json: nonpositive length
+REFUSE /tmp/psc46-refusal/missing-packet.json: invalid complete cover
+REFUSE /tmp/psc46-refusal/polynomial.json: invalid bracket
+REFUSE /tmp/psc46-refusal/primitive.json: invalid primitive exponent

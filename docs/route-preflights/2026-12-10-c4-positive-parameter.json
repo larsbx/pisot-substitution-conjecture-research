@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "base": "7d1e867fcd70700fef17ae6bf9724292074406be",
+  "disposition": "extend",
+  "target": "Extend literal determinant-two family canonical pure discrete spectrum and unique invariant probability to k ≥ 1.",
+  "decision": "Reuse the proved square certificate at k=1, explicitly bind its factors to the literal substitution via injective letter encoding and parity; retain the existing finite tile-chain/solenoid route, not the narrower origin-cycle proof. The exact-head archive gate failed on the unchanged December 7 phase source; select the already reviewed December 8 repaired phase source via a new live replay wrapper, retaining the original script and historical digests.",
+  "reuse": "BetaFamilyBalancedPairs.K1.certificate1; img_val; split_spec; Descendants.descR_of_isBlock, red_iterate_subst; TerminationFactors; C4ParameterFamilyCarrier; C4FamilyTileAutomatonHull; C4FamilyCanonicalSpectrum.",
+  "missing_lemma": "Transport square certificate to actual even factors, odd child union and productivity; actual bigrams at k=1; propagate positive guard through the finite synchronization and measured endpoints. Expose n+4 carrier with boundary replay and inherited symbolic successor case.",
+  "negative_controls": "Unproductive identity, delayed k=2 immediate exit, k=0 refused, probability without invariance and invariance without probability, no claim about narrower origin cycles at k=1.",
+  "acceptance": "Exact pinned Lean clean build and both endpoint types plus recursive axiom report; do not declare closure on uncompiled evidence.",
+  "status_boundary": "Family only; no general PSC claim; historical receipts remain unchanged; no k=1 classification of shifted radix cycles. Primary literature: BSW arXiv 1107.3598 Cor 3.3; Sirvent–Solomyak Cor 5.2; KLOSW arXiv 2405.05279 Lemma 8 provides context only; no external theorem axiom.",
+  "parallel_review": "Refreshed against exact main e5c0b59 after merged PR #707. That change adds an independent raw degree-three archive and four proof-ladder lines; it does not alter the parameter-family Lean sources, canonical endpoints, indexed square certificate, or family workflows. The only textual overlap was the additive side-notes ledger, resolved by retaining both entries. Whole tracked tree was rescanned for the literal balanced family, existing k=1 certificates and endpoint guards; the existing square-certificate route remains reusable rather than a new computation. Reconciled against 7d1e867 after #708–#710 and H4 checkpoint merge: clean three-way tree merge; the only shared modified file is the additive side-notes ledger, both histories retained. No family proof or workflow changed by current-main updates. Fresh exact-head hosted verification required.",
+  "search_terms": [
+    "C4ParameterFamilyCarrier",
+    "full_factor_termination",
+    "certificate1",
+    "img_val",
+    "k = 1",
+    "existsUnique_invariant_probability",
+    "pureDiscrete_shift_of_invariant_probability"
+  ],
+  "scope": [
+    ".github/workflows/c4-eigenphase-stack-candidate.yml",
+    ".github/workflows/c4-parameter-family.yml",
+    "docs/c4-family-positive-parameter-2026-12-10.md",
+    "docs/proof-bank.md",
+    "docs/side-notes-ledger.md",
+    "proof/PscVerif/C4CharacterOrbitsAudit.lean",
+    "proof/PscVerif/C4FamilyCanonicalMeasureAudit.lean",
+    "proof/PscVerif/C4FamilyHaarAudit.lean",
+    "proof/PscVerif/C4FamilyMeasuredSpectrumAudit.lean",
+    "proof/PscVerif/C4FamilySymbolicSpectrumAudit.lean",
+    "proof/PscVerif/C4FiniteHullWitnessAudit.lean",
+    "proof/PscVerif/C4FiniteProximalAudit.lean",
+    "proof/PscVerif/C4FiniteSynchronizationAudit.lean",
+    "proof/PscVerif/C4FiniteTileAutomatonAudit.lean",
+    "proof/PscVerif/C4ParameterFamilyAudit.lean",
+    "proof/PscVerif/C4SolenoidCharactersAudit.lean",
+    "proof/PscVerif/C4ZeroFibreWitnessAudit.lean",
+    "proof/PscVerif/PscVerif.lean",
+    "proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean",
+    "proof/PscVerif/PscVerif/C4FamilyFiniteFibreSynchronization.lean",
+    "proof/PscVerif/PscVerif/C4FamilyFiniteProximal.lean",
+    "proof/PscVerif/PscVerif/C4FamilyFiniteZeroFibre.lean",
+    "proof/PscVerif/PscVerif/C4FamilyHaarSingletonFibres.lean",
+    "proof/PscVerif/PscVerif/C4FamilyInvariantMeasureUniqueness.lean",
+    "proof/PscVerif/PscVerif/C4FamilyMeasuredRealization.lean",
+    "proof/PscVerif/PscVerif/C4FamilyMeasuredSpectrum.lean",
+    "proof/PscVerif/PscVerif/C4FamilyOpenSynchronization.lean",
+    "proof/PscVerif/PscVerif/C4FamilySymbolicMeasureUniqueness.lean",
+    "proof/PscVerif/PscVerif/C4FamilySymbolicSpectrum.lean",
+    "proof/PscVerif/PscVerif/C4FamilyTileAutomatonHull.lean",
+    "proof/PscVerif/PscVerif/C4FamilyTileAutomatonWords.lean",
+    "proof/PscVerif/PscVerif/C4FullFactorCriterion.lean",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyBridge.lean",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyCarrier.lean",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyFibreDistal.lean",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyKOne.lean",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyOrdinaryProximal.lean",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyOriginCycle.lean",
+    "proof/PscVerif/PscVerif/C4ParameterFamilySolenoid.lean",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyTiling.lean",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyWords.lean",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyZeroFibreAnchor.lean",
+    "proof/PscVerif/PscVerif/C4ParameterFamilyZeroFibreWitnesses.lean",
+    "proof/proof-bank.json",
+    "proof/proof-bank.toml",
+    "tools/check_c4_eigenphase_stack.sh",
+    "tools/check_c4_parameter_family.sh"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/c4-family-lean-dynamical-roadmap-2026-11-21.md",
+        "needle": "FullFactorCriterion",
+        "finding": "Existing route interfaces. This existing source is reused rather than introducing another proof or executable route."
+      },
+      {
+        "path": "docs/c4-family-canonical-measure-2026-11-23.md",
+        "needle": "k",
+        "finding": "Canonical arbitrary invariant measure route."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/BetaFamilyBalancedPairsK1.lean",
+        "needle": "theorem certificate1",
+        "finding": "Existing kernel-checked square certificate."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean",
+        "needle": "theorem existsUnique_invariant_probability",
+        "finding": "Target endpoints. This existing source is reused rather than introducing another proof or executable route."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/TerminationFactors.lean",
+        "needle": "theorem terminates_iff_finite_factors_and_coincidences",
+        "finding": "Bridge actual factors to terminal reachability."
+      }
+    ],
+    "archives": [
+      {
+        "path": "evidence/c4-canonical-measure-2026-11-23/README.md",
+        "needle": "68e5ba028e863efedd4774ce4e07bd8678dc9143",
+        "finding": "Historical acceptance, narrower range."
+      },
+      {
+        "path": "docs/indexed-kernel-certificates-2026-11-30.md",
+        "needle": "515 pairs",
+        "finding": "Existing expensive square certificate replay, avoid duplicated data."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Targeted literature stop/go check",
+        "finding": "Reuse and review gate. This existing source is reused rather than introducing another proof or executable route."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Before implementation record a version-1 JSON receipt",
+        "finding": "Exact main consultation. This existing source is reused rather than introducing another proof or executable route."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/klosw_balanced_pairs.mojo",
+        "needle": "def square_table",
+        "finding": "Canonical data computation. This existing source is reused rather than introducing another proof or executable route."
+      },
+      {
+        "path": "tools/data/klosw-certificate-k1.txt",
+        "needle": "p 01 10",
+        "finding": "Existing packet includes target seed."
+      }
+    ]
+  }
+}

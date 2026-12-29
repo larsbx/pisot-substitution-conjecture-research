@@ -134,7 +134,7 @@ RULES: tuple[Rule, ...] = (
             r"(?:closed|proved|proven|settled|resolved)\b)"
             r"|(?<![\w/-])post-PSC(?![\w-])"
         ),
-        message="PSC is open (one open premise, OP_seed / #84); do not state or premise it as proved or closed.",
+        message="Do not assert unqualified PSC closure; cite the scoped external Liu–Liu/PaperLib theorem and preserve the separate native proof/constructive gates.",
     ),
     Rule(
         name="loose-subblock-language",

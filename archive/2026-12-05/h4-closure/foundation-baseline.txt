@@ -1,0 +1,56 @@
+H4 written-checkpoint baseline evidence (2026-12-05)
+Scope: unmodified 2026-12-02 foundation archive on the reviewed base.
+Local re-elaboration used already compiled pinned prerequisite objects for that base.
+These are not receipts for the lost exploratory modules or final H4.
+
+base ee096d1dc5621d94254790148fea129173d55afe
+Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+pin mathlib 4edb0dbaa3b3cf729d86d1e2f035474d5ae2ac09
+pin plausible d9598f07b1bc701f1e3aae163d2681c1fd978793
+pin LeanSearchClient ba67e212be1197b84c1f1f6299488a10a3002713
+pin importGraph 1681d78dd6e65e38b143f9740d829c826673807c
+pin proofwidgets a8acbfd87375ff4abe14ce09db5b7664d383bc7f
+pin aesop 18889deb9e83ea7420ef51c160d6f88552e744e3
+pin Qq 507746ab8f4b643ccdacb2ec4cdb5853fa9f8ab3
+pin batteries 4cac2177c37f5530c4da76aa8e4307f3fc9e4dcb
+pin Cli ab3a82db9fea14cf0fd7f5a2de650f4b534640af
+
+Archive source SHA-256:
+41346b202c473685aa3e45dc93449bff0d0bb5f826fac06dd107378260910f63  archive/2026-12-02/h4-foundation/BargeDiamondCollarSeparation.lean
+722a6877616f7a82a1f6ad900af20d85ad098453ac3b3d66f64771e815538fd3  archive/2026-12-02/h4-foundation/BargeDiamondInverseLimit.lean
+6cafb4167e3c4f8c74936e92360b39f52501d67ef80101908314cb673c51814b  archive/2026-12-02/h4-foundation/BargeDiamondPresentation.lean
+
+Named axiom receipts (compiler stdout, axiom lines only):
+'Psc.BDInverseLimit.collar_history_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDInverseLimit.collar_history_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDInverseLimit.InverseLimit' does not depend on any axioms
+'Psc.BDInverseLimit.coordinates' depends on axioms: [propext, Quot.sound]
+'Psc.BDInverseLimit.coordinates_injective' depends on axioms: [propext, Quot.sound]
+'Psc.BDInverseLimit.forward' does not depend on any axioms
+'Psc.BDInverseLimit.backward' does not depend on any axioms
+'Psc.BDInverseLimit.shift' depends on axioms: [Quot.sound]
+'Psc.BDInverseLimit.coordinates_equivariant' depends on axioms: [propext, Quot.sound]
+'Psc.BDCohomology.pairs_place_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDCohomology.bd_place_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDCohomology.interior_mem_legalSeams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDCohomology.flap_mem_legalSeams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDCohomology.hullData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDCohomology.hullData_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDCohomology.hullData_language' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDCohomology.hullData_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BDCohomology.hullData_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+H4_FOUNDATION_CANDIDATE_ENDPOINTS_VERIFIED 18
+
+Unmodified archived finite calibration (exact stdout matched against replay.expected.txt):
+alphabet=2, all nonempty images of length <=2: 36 exact language comparisons PASS
+alphabet=3, all nonempty images of length <=2: 1728 exact language comparisons PASS
+Fibonacci artificially enlarged flap-closed language: rejected by exact source comparison
+normalized edge path: ((0, 1), (1, 0)): (2, 4, '1/8') PASS
+normalized edge path: ((0, 1, 1), (0,)): (2, 4, '1/8') PASS
+normalized edge path: ((1,), (0, 2), (1, 2, 0)): (3, 8, '1/8') PASS
+normalized edge path: ((0, 0),): (1, 1, '1/8') PASS
+identity vs constant bonding map: distinct compatible histories control PASS
+
+Repository provenance: ./tools/verify_all.sh provenance exited 0.
+Proof inventory unchanged: 136 claims, 8424 named Lean proofs, 546 source openings.
+No new source-bound H4 endpoint, no governed status change.

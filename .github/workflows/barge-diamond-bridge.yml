@@ -3,6 +3,8 @@ name: Barge-Diamond word correspondence
 on:
   pull_request:
     paths:
+      - 'proof/proof-bank.json'
+      - 'docs/proof-bank.md'
       - 'proof/PscVerif/**'
       - 'tools/make_proof_bank.py'
       - 'tools/setup_lean.sh'

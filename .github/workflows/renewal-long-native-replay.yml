@@ -1,0 +1,68 @@
+name: Native long renewal witness replay
+on:
+  pull_request:
+    paths:
+      - 'archive/2026-12-15/renewal-long-replay/**'
+      - 'proof/PscVerif/**'
+      - 'evidence/renewal-certificate-2026-12-12/long-witness.json'
+      - 'oracles/python/renewal_certificate.py'
+      - '.github/workflows/renewal-long-native-replay.yml'
+      - 'tools/setup_lean.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  long-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact source and generate independent controls
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          test "$(git rev-parse HEAD:evidence/renewal-certificate-2026-12-12/long-witness.json)" = 529208f377dbd2bf58d4bc31ff2ff427ecc4fda8
+          test "$(git rev-parse HEAD:oracles/python/renewal_certificate.py)" = cc977f7aa3da6c9f32e28dc10b1a9841dc4f15b8
+          test "$(git rev-parse HEAD:proof/PscVerif/PscVerif/Reduction.lean)" = 289875b384d6a70c8929b1f6fd28efb999380a67
+          mkdir -p "$RUNNER_TEMP/long-native"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/long-native/revision.txt"
+          python3 archive/2026-12-15/renewal-long-replay/controls.py "$PWD" "$RUNNER_TEMP/long-native/fixtures" | tee "$RUNNER_TEMP/long-native/independent.log"
+          ./tools/setup_lean.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fresh native build, ordered reduction proof and long replay
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          a="$root/archive/2026-12-15/renewal-long-replay"
+          tmp="$RUNNER_TEMP/long-native"
+          cd proof/PscVerif
+          for name in ${!LEAN_@} ${!LAKE_@}; do unset "$name"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          test ! -d .lake/build/lib/lean/PscVerif
+          lake --no-cache --wfail build PscVerif.Descendants
+          lake --no-cache env bash -c '
+            set -euo pipefail
+            export LEAN_PATH="$1:$LEAN_PATH"
+            lean --root="$2" -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/FastRenewal.olean" "$2/FastRenewal.lean" | tee "$1/proof.log"
+            lean --root="$2" -j1 -DautoImplicit=false -DwarningAsError=true --run "$2/ReplayLong.lean" "$1/fixtures" | tee "$1/replay.log"
+          ' _ "$tmp" "$a"
+          python3 "$a/check_receipts.py" "$tmp/proof.log" "$tmp/replay.log"
+          test "$(grep -c '^ACCEPT LONG 48020 48020 defect=12$' "$tmp/replay.log")" = 1
+          test "$(grep -c '^EXACT SMALL 14641$' "$tmp/replay.log")" = 1
+          test "$(grep -c '^REFUSE ' "$tmp/replay.log")" = 9
+          cd "$root"
+          git rev-parse HEAD HEAD^{tree} > "$tmp/revision-after.txt"
+          cmp "$tmp/revision.txt" "$tmp/revision-after.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-long-renewal-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/long-native/*.log
+          if-no-files-found: warn

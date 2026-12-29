@@ -1,0 +1,12 @@
+{
+  "cross_source_artifact": 16812209234,
+  "cross_source_artifact_sha256": "5124012249859ba8d4f54095ebcb56e6dec66dd825da7298a9b59bd036e51d31",
+  "failed_head": "592fb77fc9bc8f8a378e123085c5f39bc0facb24",
+  "job": 151992574675,
+  "native_job": 151992575284,
+  "native_status": "passed",
+  "reached_predecessors": ["PscVerif.SignedIntertwiner", "PscVerif.Defect4"],
+  "reason": "after the degree-two through degree-four witnesses passed under Lean 4.36, the next canonical predecessor Defect5 exposed the same version-sensitive matrix simplifier pattern",
+  "run": 49384729199,
+  "status": "cross-source job failed at the degree-five matrix intertwiner"
+}

@@ -1,0 +1,13 @@
+{
+  "artifact": 16778172006,
+  "artifact_sha256": "8fe3a3abfe07701764ceda291fb80ba49d9f9b5f386422336e331794e5c77a38",
+  "failed_head": "0d3f8416e4d5746cd196c4413a7b25017a952dfe",
+  "job": 151803476900,
+  "native_geometry_artifact": 16779080223,
+  "native_geometry_artifact_sha256": "e6d7611fa78f8db09186e82628e039106c152139a868d3d1d8a617714b9ef92a",
+  "native_geometry_status": "passed",
+  "progress": "PaperLibG1WordBinding, PaperLibG1SmallCycle and NativeG1Geometry compiled successfully",
+  "reason": "Nat.cast versus Nat.castRingHom function-coercion mismatch in the final irreducible-characteristic-polynomial adapter",
+  "run": 49332009943,
+  "status": "failed before the 17 final cross-source endpoint receipts"
+}

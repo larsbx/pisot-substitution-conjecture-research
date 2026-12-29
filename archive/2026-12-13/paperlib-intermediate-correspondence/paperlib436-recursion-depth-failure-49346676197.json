@@ -1,0 +1,10 @@
+{
+  "artifact": 16786473529,
+  "artifact_sha256": "ee29d385b8404aed1465ac4b2b2414bedd44e8dc12149595fbf2cd511c46c00e",
+  "failed_head": "bfe7858dc87c6138b4887453a999ffcbb7e31ddd",
+  "job": 151856319954,
+  "progress": "PaperLib 4.36 rebuilt 7395 jobs; all native predecessors and all six word-dictionary endpoints compiled successfully",
+  "reason": "the exhaustive finite equality split in prefixMoment_wordChain exceeded Lean 4.36's default simplifier recursion depth before the 23-receipt audit",
+  "run": 49346676197,
+  "status": "failed strict candidate compilation before the 23-receipt audit"
+}

@@ -28,7 +28,7 @@ private theorem compL2_surjective_of_ae_leftInverse
     hf.quasiMeasurePreserving.ae (Lp.coeFn_compMeasurePreserving u hg), h] with x hx hy hgf
   exact hx.trans (hy.trans (congrArg (fun a : α => u a) hgf))
 
-variable (k : ℕ) (hk : 1 ≤ k) (hk₂ : 2 ≤ k)
+variable (k : ℕ) (hk : 1 ≤ k) (hk₂ : 1 ≤ k)
 
 local notation "X" => LocalHull (geometry k hk)
 local notation "μₛ" => haar (geometry k hk)

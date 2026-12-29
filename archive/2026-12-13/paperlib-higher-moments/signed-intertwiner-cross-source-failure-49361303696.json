@@ -1,0 +1,11 @@
+{
+  "cross_source_artifact": 16797235572,
+  "cross_source_artifact_sha256": "e38d0ebd931e475a34b567c943ead8ab5b62fed6f3ae79d201fcc249e158fec2",
+  "failed_head": "4fbd6b344ecb0e60e6b9da5eccd8a693a9b98340",
+  "job": 151908839126,
+  "native_job": 151908839605,
+  "native_status": "passed",
+  "reason": "Lean 4.36 did not unfold opaque matrix products in the SignedIntertwiner calc-step simplifications; the native Lean 4.34 proof passed",
+  "run": 49361303696,
+  "status": "cross-source job failed while rebuilding the canonical SignedIntertwiner predecessor"
+}

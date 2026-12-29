@@ -150,8 +150,14 @@ def added_sympy_test_dependency_only(accepted: bytes, current: bytes) -> bool:
             and 'sympy==1.14.0' not in old_dev and exact(before) == exact(after))
 
 
+# The PDF parser of the archived acceptance, and the one pinned today: the
+# development dependency and the provenance job must name the same version.
+PYPDF_ACCEPTED = 'pypdf==6.19.0'
+PYPDF_CURRENT = 'pypdf==7.2.0'
+
+
 def updated_pypdf_test_dependency_only(accepted: bytes, current: bytes) -> bool:
-    """Admit PR #305's exact PDF test dependency update, with the prior SymPy addition.
+    """Admit the exact `PYPDF_CURRENT` test dependency update, with the prior SymPy addition.
 
     The archived acceptance still authenticates its original Git bytes and
     logs. This narrowly classifies today's development-only dependency edit;
@@ -166,9 +172,9 @@ def updated_pypdf_test_dependency_only(accepted: bytes, current: bytes) -> bool:
         new_dev = after['project']['optional-dependencies'].pop('dev')
     except (KeyError, TypeError):
         return False
-    if not isinstance(old_dev, list) or old_dev.count('pypdf==6.19.0') != 1:
+    if not isinstance(old_dev, list) or old_dev.count(PYPDF_ACCEPTED) != 1:
         return False
-    updated = ['pypdf==6.21.4' if dep == 'pypdf==6.19.0' else dep for dep in old_dev]
+    updated = [PYPDF_CURRENT if dep == PYPDF_ACCEPTED else dep for dep in old_dev]
     permitted = [updated]
     if 'sympy==1.14.0' not in old_dev:
         permitted.append(updated + ['sympy==1.14.0'])
@@ -184,12 +190,61 @@ def updated_pypdf_ci_dependency_only(accepted: bytes, current: bytes) -> bool:
     with it. This does not accept a changed command, test, trigger or other pin,
     and the updated parser needs a fresh current-revision provenance run.
     """
-    old = b'        run: python -m pip install "pypdf==6.19.0"\n'
-    new = b'        run: python -m pip install "pypdf==6.21.4"\n'
+    old, new = (f'        run: python -m pip install "{pin}"\n'.encode()
+                for pin in (PYPDF_ACCEPTED, PYPDF_CURRENT))
     if accepted.count(old) != 1 or current.count(new) != 1:
         return False
     restored = current.replace(new, old, 1)
     return restored == accepted or added_concurrency_block_only(accepted, restored)
+
+
+LEAN_PROOFS_ACCEPTED_JOB = b'''  lean-proofs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Provision pinned Lean, Lake and Mathlib
+        run: |
+          ./tools/setup_lean.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the complete proof bank and replay its axiom audit
+        run: ./tools/check_lean.sh
+'''
+# SHA-256 of the whole headroom job, from its `  lean-proofs:` line to the next job or end of file.
+LEAN_PROOFS_HEADROOM_JOB_SHA256 = 'f792f13ff43f84eca069712674f9f24660ae4425e7173d19ec228bafef4853a1'
+
+
+def added_lean_runner_headroom_only(accepted: bytes, current: bytes) -> bool:
+    """Admit exactly one pinned revision of the `lean-proofs` job, which adds
+    runner headroom around the unchanged build, with the CI edits above.
+
+    The proof-bank build needs more memory than the 16 GB hosted runner has,
+    and runs that ran out lost the runner instead of reporting (PR #747). The
+    pinned job adds swap, exempts the runner from the OOM killer, confines the
+    build to a cgroup with a memory.high and cpu.weight cap so swapping cannot
+    starve the runner, logs memory and prints OOM kills on failure. It
+    provisions with the same
+    `tools/setup_lean.sh` and builds with the same `tools/check_lean.sh`.
+    `lean-proofs` is not a class-D acceptance job. Restoring the accepted job
+    must give back bytes the pypdf and concurrency rules accept, so no other
+    job, step, command or pin can change this way.
+    """
+    head = b'  lean-proofs:\n'
+    if current.count(head) != 1:
+        return False
+    start = current.index(head)
+    end = len(current)
+    offset = start + len(head)
+    # The job ends at the first non-blank line indented less than its steps.
+    for line in current[offset:].splitlines(keepends=True):
+        if line.strip() and not line.startswith(b'    '):
+            end = offset
+            break
+        offset += len(line)
+    if hashlib.sha256(current[start:end]).hexdigest() != LEAN_PROOFS_HEADROOM_JOB_SHA256:
+        return False
+    restored = current[:start] + LEAN_PROOFS_ACCEPTED_JOB + current[end:]
+    return (restored == accepted or added_concurrency_block_only(accepted, restored)
+            or updated_pypdf_ci_dependency_only(accepted, restored))
 
 
 def validate(manifest: dict, checks: dict, jobs: list[dict]) -> dict:
@@ -266,7 +321,8 @@ def validate(manifest: dict, checks: dict, jobs: list[dict]) -> dict:
                 continue
             if path == 'kernel/pixi.toml' and additive_pixi_tasks_only(historical, current):
                 continue
-            if path == '.github/workflows/ci.yml' and updated_pypdf_ci_dependency_only(historical, current):
+            if path == '.github/workflows/ci.yml' and (updated_pypdf_ci_dependency_only(historical, current)
+                                                       or added_lean_runner_headroom_only(historical, current)):
                 continue
             if path.startswith('.github/workflows/') and (added_concurrency_block_only(historical, current)
                                                           or added_trigger_paths_only(historical, current)

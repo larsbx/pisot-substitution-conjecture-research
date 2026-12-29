@@ -1,0 +1,10 @@
+nonunit (147, 6, 2, 131072)
+trib (31, 4, 3, 256)
+REFUSE field-sign
+REFUSE root
+REFUSE edge
+REFUSE seed
+REFUSE rank
+REFUSE budget
+REFUSE boundary
+REFUSE empty

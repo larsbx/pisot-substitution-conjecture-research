@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "base": "531c2f66e81d8fccd20367d8e99cb30d5f98ca43",
+  "target": "Complete source-bound finite ordered terminal-child renewal transcript and actual long witness retention for issue #46.",
+  "disposition": "extend",
+  "decision": "Reuse the already reviewed normalized bounded BPA, labelled first-return and renewal-address contracts; export exact ordered literal rows and discovery rather than introduce a novel invariant or new spectral theorem.",
+  "reuse": "Canonical bounded BPA, seed_states, exact literal inflation and decomposition, strict_first_return_word, certified_renewal_cut_from_state and backwards reverse BFS; independent literal reconstruction separates producer bytes from oracle.",
+  "missing_lemma": "Existing bounded normalized closure and relative addresses do not provide a complete versioned ordered source transcript or retain historical longest actual words. Candidate addresses finite executable packaging; serialized Lean reflection remains a distinct missing proof.",
+  "negative_controls": "Truncated or extra support, duplicate literal occurrence, wrong ordinal or child/cut span, wrong label and source defect, forged source/rank/seed identity, asynchronous cut, invalid JSON fields/types, state/length/work caps; separate finite nonproductive identity substitution and unit/nonunit finite examples.",
+  "acceptance": "Thirty independent exact Python replay tests; exact-head canonical Mojo compile/replay required on named literal supports and long witness, plus route preflight, applicable CI and artifact preservation. No local Mojo success claimed.",
+  "status_boundary": "Executable finite certificate candidate for one substitution and the terminal-child ordered swap graph. No arbitrary PIP termination theorem, no complete native Lean JSON reflection, no uniform cross-substitution bound and no issue or claim-bank promotion.",
+  "parallel_review": "Pinned main after merged #716. Open #715 concerns programme names, not renewal data. The separate #44 direct PaperLib/native G1 mathematical transfer is in progress, not imported into this executable candidate; do not modify its proof files or close #46. Reconciled the existing branch against actual main 17a355f2ecebfda199a3eb16ef2b087bab74bec9, the external #722 merge after #717. The only conflicting path is the append-only side-notes ledger; preserve all accepted main bytes then append the branch-only entry. #722 exact-head 37-receipt Lean 4.36 source replay 49049594494 remains queued, so neither merge establishes native G1 or #44 closure. Open #715, #718, #719, #720, #721 remain independent candidates; preserve historical unsuccessful receipts and all branch-specific acceptance gates. Current-base delta and all source anchors rechecked. Current-main conflict reconciliation: main now 531c2f66e81d8fccd20367d8e99cb30d5f98ca43 after independent #727, #729, #728, #715 and #720 changes. Only overlapping path is the append-only ledger: preserved all current main bytes and appended the branch-specific entry. #728 packet-premise reflection is present on main; it does not establish universal renewal termination. #729 external merge is not verified by its failed cross-source replay; #730 remains an unaccepted compatibility repair. No G1 or spectral endpoint presumed. No canonical Mojo producer/oracle/test dependencies changed. Historical receipts retained; new exact-head checks required.",
+  "search_terms": [
+    "G1b-2",
+    "renewal certificate",
+    "first-return",
+    "renewal_cut_address",
+    "bpaStatesNC",
+    "build_bounded",
+    "ordered"
+  ],
+  "scope": [
+    "kernel/psc/renewal_certificate.mojo",
+    "kernel/renewal_certificate.mojo",
+    "kernel/tests/test_renewal_certificate.mojo",
+    "oracles/python/renewal_certificate.py",
+    "tests/test_renewal_certificate_oracle.py",
+    "docs/renewal-certificate-2026-12-12.md",
+    "docs/side-notes-ledger.md",
+    "evidence/renewal-certificate-2026-12-12/",
+    ".github/workflows/renewal-certificate.yml"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Effective renewal enumeration and retained witnesses are #46 rather than stationary PDS."
+      },
+      {
+        "path": "docs/p1b-labelled-renewal-program.md",
+        "needle": "realizable under substitution renewal",
+        "finding": "Keep ordered labelled returns and exact source realizability, not merely local discrepancy walks."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/Descendants.lean",
+        "needle": "def bpaStatesNC",
+        "finding": "The literal ordered terminal-child support is the native G1 object."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Descendants.lean",
+        "needle": "theorem bpaStatesNC_subset",
+        "finding": "Seed coverage and exact child closure give one containment; discovery witnesses give the converse."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceGraphBinding.lean",
+        "needle": "def TableDiscovery",
+        "finding": "A discovery bound must name a literal existing serialized row; preserve this principle without claiming JSON reflection."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/c4-quantitative-realization/README.md",
+        "needle": "loop deletion",
+        "finding": "Conditional native first-hit depth and actual occurrence paths in #716 are not an executable renewal enumerator."
+      },
+      {
+        "path": "archive/2026-12-12/c4-quantitative-realization/README.md",
+        "needle": "forged multiplicity",
+        "finding": "Preserve negative controls on duplicate occurrences and unsupported arbitrary finite graphs."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Mojo is the default and canonical implementation language",
+        "finding": "Use the canonical Mojo producer and independent Python only for replay and calibration."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Pin current exact main, scope every changed research path, and retain honest verification status."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/substitution_dynamics/balanced_pair_algorithm.mojo",
+        "needle": "def build_bounded(",
+        "finding": "Reuse canonical capped normalized BPA, refusing all exhausted runs."
+      },
+      {
+        "path": "kernel/psc/renewal.mojo",
+        "needle": "def strict_first_return_word",
+        "finding": "Retain ordered packed labels and the entire integer prefix defect path."
+      },
+      {
+        "path": "kernel/psc/renewal_address.mojo",
+        "needle": "def certified_renewal_cut_from_state",
+        "finding": "Bind every interior cut to absolute actual parent occurrences and the signed affine equation."
+      },
+      {
+        "path": "kernel/psc/class_a_x_productivity.mojo",
+        "needle": "def backwards(",
+        "finding": "Reuse reverse BFS for finite least coincidence distances."
+      },
+      {
+        "path": "oracles/python/swap_discrepancy_census.py",
+        "needle": "max state length",
+        "finding": "Historical corpus aggregate did not retain the actual long word; reconstruct it and validate ancestry separately."
+      }
+    ]
+  }
+}

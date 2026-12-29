@@ -39,4 +39,10 @@ def test_review_policy_is_pinned_without_promoting_claims() -> None:
     assert bank["input_digests"]["claim_governance.toml"] == hashlib.sha256(POLICY.read_bytes()).hexdigest()
     statuses = {claim["name"]: claim["status"] for claim in policy["claim"]}
     assert {claim["name"]: claim["status"] for claim in bank["claims"]} == statuses
-    assert statuses["PSC"] == "open"
+    assert statuses["PSC"] == "imported"
+    assert statuses["C4"] == "conditional"
+    assert statuses["UniversalAlignedCoincidence"] == "open"
+    assert statuses["FormalProductivity"] == "open"
+    psc = next(claim for claim in bank["claims"] if claim["name"] == "PSC")
+    assert psc["lean_support"]["coverage"] == "none"
+    assert psc["ledger_node"] is False

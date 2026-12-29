@@ -3,6 +3,8 @@ name: C4 stable prefix window
 on:
   pull_request:
     paths:
+      - 'proof/proof-bank.json'
+      - 'docs/proof-bank.md'
       - '.github/workflows/c4-stable-prefix-window.yml'
       - 'docs/c4-stable-prefix-window*.md'
       - 'proof/PscVerif/**'

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "base": "7ce3daf5e1cfdcf0dc0ba94bf55a39fae217e6cf",
+  "target": "Development PDF parser: move pypdf from 6.21.4 to 7.2.0 for GHSA-vxwm-8m4v-3m2w in every place that pins it",
+  "disposition": "repair",
+  "decision": "Update pyproject.toml, the source-provenance install line and the class-D classifiers together, naming the version once in the audit. Use the smallest patched release.",
+  "reuse": "The exact-update classifiers written for the 6.19.0 to 6.21.4 update (PR #305); only the admitted version and its test inputs move.",
+  "missing_lemma": "None mathematical. Dependabot PR #750 changes pyproject.toml alone, which the integration audit refuses and which leaves CI on the vulnerable parser.",
+  "negative_controls": "The classifiers still refuse a range, another version, the vulnerable 6.21.4, an added package, a changed command, trigger or production dependency.",
+  "acceptance": "The class-D integration and manuscript-source tests pass under pypdf 7.2.0, and the hosted source-provenance job installs 7.2.0 and passes.",
+  "status_boundary": "Development and CI tooling only; no claim, theorem, certificate, manuscript or evidence packet changes.",
+  "parallel_review": "The only other open PR is Dependabot #750, which this supersedes; both edit the same line of pyproject.toml.",
+  "search_terms": [
+    "pypdf",
+    "updated_pypdf_ci_dependency_only",
+    "source-provenance"
+  ],
+  "scope": [
+    "tools/check_class_d_integration_ci.py",
+    "tests/test_class_d_integration_ci.py",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/side-notes-ledger.md",
+        "needle": "dependency reconciliation preserves historical Class-D acceptance",
+        "finding": "The previous pypdf update records that the archived acceptance keeps its original bytes."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "tools/check_manuscript_source.py",
+        "needle": "from pypdf import PdfReader",
+        "finding": "The only importer; it parses structure and streams and never extracts text."
+      }
+    ],
+    "archives": [
+      {
+        "path": "evidence/class-d-integration-accepted-2026-10-21/manifest.json",
+        "needle": ".github/workflows/ci.yml",
+        "finding": "The workflow stays in the accepted scope, so the edit must be classified exactly."
+      }
+    ],
+    "governance": [
+      {
+        "path": "tools/check_class_d_integration_ci.py",
+        "needle": "def updated_pypdf_ci_dependency_only",
+        "finding": "Admits one exact version; the update is a deliberate change here."
+      }
+    ],
+    "implementation": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "needle": "Install the pinned PDF parser used by the manuscript-source guard",
+        "finding": "Installs the parser directly, so pyproject.toml alone does not fix CI."
+      }
+    ]
+  }
+}

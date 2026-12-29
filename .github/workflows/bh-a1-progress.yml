@@ -3,6 +3,7 @@ name: BH finite reachability and A1 tail witnesses
 on:
   pull_request:
     paths:
+      - 'docs/proof-bank.md'
       - '.github/workflows/bh-a1-progress.yml'
       - 'proof/PscVerif/**'
       - 'proof/proof-bank.json'

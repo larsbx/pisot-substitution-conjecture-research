@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "base": "09abe1edc10009c8ad3d3ae09198979bb55ad71e",
+  "target": "lean-proofs CI job: let ci.yml carry runner headroom (swap, OOM protection, memory log) under the class-D integration audit",
+  "disposition": "repair",
+  "decision": "Add one digest-pinned classifier for the whole lean-proofs job to the class-D integration audit; keep every other ci.yml byte, the proof bank, pins and Lean scripts unchanged.",
+  "reuse": "Follows added_concurrency_block_only and updated_pypdf_ci_dependency_only: restore the accepted bytes and compose only with the existing CI classifiers.",
+  "missing_lemma": "None mathematical. Infrastructure only: hosted lean-proofs needs about 20-22 GB on a 16 GB runner, so swap is required for the build to report.",
+  "negative_controls": "Unit test refuses a changed build or provisioning command, a different runner, a changed trigger or pin, an extra step, a duplicated job and an appended job.",
+  "acceptance": "All tests/test_class_d_integration_ci.py tests pass at full history; both #747 lean-proofs runs complete the build and axiom audit with the headroom job.",
+  "status_boundary": "Provenance and CI tooling only; no claim status, theorem, certificate, ledger entry or acceptance packet changes.",
+  "parallel_review": "Open #46 PRs (721-740) do not touch ci.yml or the integration audit; they pick this up only after main is merged into them, which waits for the owner.",
+  "search_terms": [
+    "lean-proofs",
+    "added_concurrency_block_only",
+    "check_lean.sh"
+  ],
+  "scope": [
+    "tools/check_class_d_integration_ci.py",
+    "tests/test_class_d_integration_ci.py",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/side-notes-ledger.md",
+        "needle": "## 6. Tooling pitfalls",
+        "finding": "No earlier entry on hosted-runner memory for lean-proofs; a new tooling-pitfall line is added."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "tools/check_lean.sh",
+        "needle": "run_pinned_lake --no-cache build PscVerif",
+        "finding": "The build and audit command is unchanged; headroom only wraps it with a sampler."
+      },
+      {
+        "path": "tools/setup_lean.sh",
+        "needle": "lake --no-cache exe cache get",
+        "finding": "Provisioning is unchanged and still fetches Mathlib only from the fixed upstream cache."
+      }
+    ],
+    "archives": [
+      {
+        "path": "evidence/class-d-integration-accepted-2026-10-21/manifest.json",
+        "needle": ".github/workflows/ci.yml",
+        "finding": "ci.yml is in the accepted class-D source scope, so any edit needs a classified exception."
+      }
+    ],
+    "governance": [
+      {
+        "path": "tools/check_class_d_integration_ci.py",
+        "needle": "def added_concurrency_block_only",
+        "finding": "Existing pattern for admitting a non-computing workflow edit by restoring accepted bytes."
+      },
+      {
+        "path": "AGENTS.md",
+        "needle": "## Fail closed, and which way closed points",
+        "finding": "The new classifier refuses to proceed on any unpinned byte, matching the refuse-the-run column."
+      }
+    ],
+    "implementation": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "needle": "run: ./tools/check_lean.sh",
+        "finding": "The accepted lean-proofs job had no headroom and ran four Lean processes on 16 GB."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/NamedForwardCarrierData0.lean",
+        "needle": "set_option maxHeartbeats 0",
+        "finding": "The heaviest kernel-decide module, about 10.7 GB resident on the hosted runner."
+      }
+    ]
+  }
+}

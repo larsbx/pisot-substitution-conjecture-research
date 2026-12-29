@@ -1,0 +1,11 @@
+SYMBOLIC k=2+n: unique markers and no final-final legal adjacency
+k=1: 66 legal parent windows with a marker; exact anchored recovery
+k=2: 36 legal parent windows with a marker; exact anchored recovery
+k=3: 35 legal parent windows with a marker; exact anchored recovery
+k=16: 34 legal parent windows with a marker; exact anchored recovery
+REJECT repeated final parent
+REJECT unanchored zero word
+REJECT missing zero prefix
+REJECT unknown marker
+REJECT overlapping marked parents
+CONTROL unrestricted all-zero periodic tiling admits two parent partitions

@@ -3,6 +3,8 @@ name: Archived C4 graph source refinement
 on:
   pull_request:
     paths:
+      - 'proof/proof-bank.json'
+      - 'docs/proof-bank.md'
       - '.github/workflows/c4-archived-graph-refinement.yml'
       - 'kernel/psc/c4_archived_graph_refinement.mojo'
       - 'kernel/c4_archived_graph_refinement.mojo'

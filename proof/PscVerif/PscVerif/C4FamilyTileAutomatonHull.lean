@@ -92,7 +92,7 @@ theorem occurrence_hull_bridge (k : ℕ) (hk : 1 ≤ k) {n : ℕ} {a b : Label}
 
 /-- All forward automaton edges carry actual legal-hull witnesses, with
 their formal output interpreted by the same tile-length functional. -/
-theorem forward_edge_hull_bridge (k : ℕ) (hk : 1 ≤ k) (hk₂ : 2 ≤ k)
+theorem forward_edge_hull_bridge (k : ℕ) (hk : 1 ≤ k) (hk₂ : 1 ≤ k)
     (e : Edge) (he : e.val < 5) (x : ℝ) :
     ∃ H : (geometry k hk).Hull,
       (source e, x) ∈ H.1 ∧
@@ -105,7 +105,7 @@ theorem forward_edge_hull_bridge (k : ℕ) (hk : 1 ≤ k) (hk₂ : 2 ≤ k)
 /-- Every signed edge has the exact pair of marked tiles in an actual
 legal hull. A reversed edge uses the forward pair in reverse order; it
 does not require a reversed substitution word to be legal. -/
-theorem signed_edge_hull_bridge (k : ℕ) (hk : 1 ≤ k) (hk₂ : 2 ≤ k)
+theorem signed_edge_hull_bridge (k : ℕ) (hk : 1 ≤ k) (hk₂ : 1 ≤ k)
     (e : Edge) (x : ℝ) :
     ∃ H : (geometry k hk).Hull,
       (source e, x) ∈ H.1 ∧

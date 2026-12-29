@@ -1,0 +1,10 @@
+import C4FamilyNonconjugacyFinal
+#check Psc.C4FamilyNonconjugacyFinal.every_positive_parameter
+#print axioms Psc.C4FamilyNonconjugacyFinal.three_case
+#print axioms Psc.C4FamilyNonconjugacyFinal.one_case
+#print axioms Psc.C4FamilyNonconjugacyFinal.every_positive_parameter
+
+#check Psc.C4FamilyNonconjugacyFinal.every_positive_parameter_no_shift_conjugacy
+#print axioms Psc.C4FamilyNonconjugacyFinal.three_no_shift_conjugacy
+#print axioms Psc.C4FamilyNonconjugacyFinal.one_no_shift_conjugacy
+#print axioms Psc.C4FamilyNonconjugacyFinal.every_positive_parameter_no_shift_conjugacy

@@ -1,0 +1,2 @@
+PacketPremiseReflection.lean:102:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'Psc.RenewalPacketReflection.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

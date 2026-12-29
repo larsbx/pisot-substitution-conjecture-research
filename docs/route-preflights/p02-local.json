@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "base": "524c41fa4ced0cb2951faa54dccf8d5a879ffd26",
+  "target": "Repair and replay P0.2 against the actual symbolic hull and physical flow.",
+  "disposition": "repair",
+  "decision": "Reuse the existing geometric route. Repair compiler compatibility in isolated source copies and check literal block orientation.",
+  "search_terms": [
+    "SymbolicHull",
+    "legal_word_agrees",
+    "suspension_time_equivariant",
+    "LengthSubst"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "P0.2",
+        "finding": "The actual ordinary hull and measured action are separate from G1."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/PeriodicPartnerHull.lean",
+        "needle": "structure LengthSubst",
+        "finding": "Use the native positive tile lengths and ordered words."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/c4-family-nonconjugacy/C4GenericSymbolicLanguage.lean",
+        "needle": "def LegalWord",
+        "finding": "Infix witnesses orient concatenation towards the iterate, opposite the external equality."
+      }
+    ],
+    "governance": [
+      {
+        "path": "claim_governance.toml",
+        "needle": "name = \"PSC\"",
+        "finding": "Preserve imported status. The native transport still invokes the imported stationary proof."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/pisot_screen.mojo",
+        "needle": "A refusal is not a negative result",
+        "finding": "Keep the independent constructive screening and budget refusals outside the dynamical theorem."
+      }
+    ]
+  },
+  "parallel_review": "Integrate draft #742 c31024e5 and repair its failed 4.36 HullLeft replay. Keep one spectral module. Preserve #733 G1 and the separate #46 renewal work.",
+  "reuse": "Reuse the literal G1 dictionary, generic symbolic itinerary and physical section on ordinary hulls.",
+  "missing_lemma": "Prove equality on signed blocks, identity row conjugacy, and translation equivariance for the exact Perron roof.",
+  "negative_controls": "Refuse wrong orientation, reversed shifts, unit roof and nonstandard axiom dependencies. Preserve nonunit inputs.",
+  "acceptance": "Require Lean 4.36 isolated source replay and audited recursive axioms, exact head checks and independent review.",
+  "status_boundary": "Local 4.36 source replay passed. Require hosted checks on the integrated commit. Independent review remains pending. No automatic issue closure.",
+  "scope": [
+    "archive/2026-12-16/p02/",
+    "docs/side-notes-ledger.md",
+    ".github/workflows/psc-paperlib-native-spectral.yml"
+  ]
+}

@@ -1,0 +1,4 @@
+import H4PrimitiveOnto
+
+#print axioms Psc.H4PrimitiveOnto.inflateH_surjective_of_placed_primitive
+#print axioms Psc.H4PrimitiveOnto.inflateH_bijective_of_recognizable

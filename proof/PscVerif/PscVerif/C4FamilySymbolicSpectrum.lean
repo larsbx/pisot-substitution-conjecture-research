@@ -81,7 +81,7 @@ theorem symbolicFactor_translate (T : X) :
   change ((constantStripEquiv k hk).symm (translate G (meanRoof k hk) T)).1.1 = q.1.1
   rw [← hq, MeasurableEquiv.symm_apply_apply]
 
-variable (hk₂ : 2 ≤ k)
+variable (hk₂ : 1 ≤ k)
 
 local notation "ν" => hullMeasure k hk hk₂
 
@@ -288,7 +288,7 @@ private theorem wordShiftEquiv_apply (x : W) : wordShiftEquiv k hk x = shift x :
   exact congrArg shift ((wordConjugacy k hk).apply_symm_apply x)
 
 /-- The literal family has pure discrete complex L² spectrum for the
-left shift on the two-sided legal symbolic hull, for every k ≥ 2. -/
+left shift on the two-sided legal symbolic hull, for every k ≥ 1. -/
 theorem pureDiscrete_shift :
     (Submodule.span ℂ {v : Lp ℂ 2 (wordMeasure k hk hk₂) |
       v ≠ 0 ∧ ∃ z : ℂ, wordShiftKoopman k hk hk₂ v = z • v}).topologicalClosure = ⊤ := by

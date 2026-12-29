@@ -1,0 +1,4 @@
+'Psc.C4FamilyNonconjugacyH4.literal_three_nonhomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4FamilyNonconjugacyH4.literal_five_at_one_nonhomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

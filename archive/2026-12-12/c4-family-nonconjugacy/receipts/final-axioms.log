@@ -1,0 +1,26 @@
+Psc.C4FamilyNonconjugacyFinal.every_positive_parameter (k : ℕ) (hk : 1 ≤ k) :
+  (k = 1 →
+      ¬Nonempty
+          (Psc.PeriodicPartnerLocalTopology.LocalHull (Psc.C4FamilyNonconjugacyFinal.literalFamily k hk) ≃ₜ
+            Psc.PeriodicPartnerLocalTopology.LocalHull Psc.C4FamilyNonconjugacyFinal.betaFamilyOne)) ∧
+    ∀ (hk' : 2 ≤ k),
+      ¬Nonempty
+          (Psc.PeriodicPartnerLocalTopology.LocalHull (Psc.C4FamilyNonconjugacyFinal.literalFamily k hk) ≃ₜ
+            Psc.PeriodicPartnerLocalTopology.LocalHull (Psc.C4FamilyNonconjugacyFinal.betaFamilyThree k hk'))
+'Psc.C4FamilyNonconjugacyFinal.three_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4FamilyNonconjugacyFinal.one_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4FamilyNonconjugacyFinal.every_positive_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Psc.C4FamilyNonconjugacyFinal.every_positive_parameter_no_shift_conjugacy (k : ℕ) (hk : 1 ≤ k) :
+  (k = 1 →
+      ¬∃ h,
+          ∀ (x : Psc.GenericSymbolicLanguage.SymbolicHull (Psc.C4FamilyNonconjugacyFinal.literalFamily k hk)),
+            h (Psc.GenericSymbolicLanguage.shift x) = Psc.GenericSymbolicLanguage.shift (h x)) ∧
+    ∀ (hk' : 2 ≤ k),
+      ¬∃ h,
+          ∀ (x : Psc.GenericSymbolicLanguage.SymbolicHull (Psc.C4FamilyNonconjugacyFinal.literalFamily k hk)),
+            h (Psc.GenericSymbolicLanguage.shift x) = Psc.GenericSymbolicLanguage.shift (h x)
+'Psc.C4FamilyNonconjugacyFinal.three_no_shift_conjugacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4FamilyNonconjugacyFinal.one_no_shift_conjugacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4FamilyNonconjugacyFinal.every_positive_parameter_no_shift_conjugacy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

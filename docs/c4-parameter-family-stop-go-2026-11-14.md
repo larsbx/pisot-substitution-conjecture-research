@@ -145,6 +145,8 @@ be reused if discovered.
 
 ## Prior coverage and conjugacy screen
 
+**December 12 continuation.** The [cohomological corollary and end-to-end native Lean candidate](c4-family-nonconjugacy-2026-12-12.md) now excludes all tiling-space homeomorphisms and symbolic shift conjugacies to the canonical greedy beta-substitution at every positive parameter. At k=1 the actual greedy comparator has five letters, not the three-letter same-cubic companion. The older one-step screen below is retained as historical evidence, not the remaining status of this specific comparison.
+
 The candidate is not literally one of the inspected catch-up-free A–D or
 F1/F2 normal forms: its image `001` differs from their prescribed run-ending
 words. In the determinant-two parity description, the odd letters are `0,2`,

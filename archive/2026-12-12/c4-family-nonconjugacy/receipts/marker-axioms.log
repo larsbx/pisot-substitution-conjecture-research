@@ -1,0 +1,10 @@
+'Psc.MarkerParentRecognition.parent_eq_of_unique_marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.MarkerParentRecognition.marked_parent_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.MarkerParentRecognition.inflateH_injective_of_markers_and_no_repeat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Psc.C4FamilyComparatorMarkers.three_markers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4FamilyComparatorMarkers.five_markers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4FamilyComparatorMarkers.three_zero_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.C4FamilyComparatorMarkers.five_zero_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+MARKER_AXIOM_AUDIT_EXIT 0

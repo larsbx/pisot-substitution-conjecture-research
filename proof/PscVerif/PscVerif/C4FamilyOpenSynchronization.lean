@@ -31,7 +31,7 @@ variable (k : ℕ) (hk : 1 ≤ k)
 
 /-- Some actual fibre has one labelled tile centered at zero in every
 preimage. Centering is a common translation of the entire fibre. -/
-theorem exists_centered_tile_fibre (hk₂ : 2 ≤ k) :
+theorem exists_centered_tile_fibre (hk₂ : 1 ≤ k) :
     ∃ z : Solenoid (geometry k hk), ∃ a : Fin 3,
       ∀ T : LocalHull (geometry k hk), solenoidRealize k hk T = z →
         (a, -((geometry k hk).ℓ a / 2)) ∈ T.toHull.1 := by
@@ -164,7 +164,7 @@ theorem open_common_window_of_centered_tile_fibre
 
 /-- The actual solenoid has a nonempty open set on which every fibre
 agrees on the same positive-radius window. No measure is assumed or proved. -/
-theorem exists_open_common_window (hk₂ : 2 ≤ k) :
+theorem exists_open_common_window (hk₂ : 1 ≤ k) :
     ∃ r : ℝ, 0 < r ∧ ∃ W : Set (Solenoid (geometry k hk)),
       IsOpen W ∧ W.Nonempty ∧
       ∀ w ∈ W, ∀ T U : LocalHull (geometry k hk),

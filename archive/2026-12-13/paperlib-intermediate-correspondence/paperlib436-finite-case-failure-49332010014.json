@@ -1,0 +1,10 @@
+{
+  "artifact": 16781595909,
+  "artifact_sha256": "a6fa3562180ff6288fdfd2712578fed2930cc1ff2d9368bd9661368b32dc847a",
+  "failed_head": "0d3f8416e4d5746cd196c4413a7b25017a952dfe",
+  "job": 151803477198,
+  "progress": "all native predecessors and all six word-dictionary endpoints compiled successfully",
+  "reason": "one reversed finite equality remained after the prefix-moment case split, and a following norm_num ran after simp had already closed the calibration goal",
+  "run": 49332010014,
+  "status": "failed strict candidate compilation before the 23-receipt audit"
+}

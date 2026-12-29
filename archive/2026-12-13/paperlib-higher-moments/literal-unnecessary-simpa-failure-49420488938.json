@@ -1,0 +1,11 @@
+{
+  "cross_source_artifact": 16828711254,
+  "cross_source_artifact_sha256": "c1a7d4259369ae4245c28b7297cca884c5e9f573f3b022f7bce37d8fa934581b",
+  "failed_head": "aad0918ba676899c2b7e0199e7caaeec9f138cc3",
+  "job": 152119298300,
+  "native_job": 152119297421,
+  "native_status": "passed",
+  "reason": "HigherMomentCorrespondence compiled fully under PaperLib 4.36; strict warning-as-error then rejected one redundant simpa in LiteralRecurrentExclusion after simp had already closed the goal",
+  "run": 49420488938,
+  "status": "cross-source job failed only on unnecessarySimpa lint in common_origin_positive_overlap"
+}

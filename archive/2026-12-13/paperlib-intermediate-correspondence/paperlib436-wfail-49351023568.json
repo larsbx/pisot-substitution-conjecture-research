@@ -1,0 +1,10 @@
+{
+  "artifact": 16789993877,
+  "artifact_sha256": "48d93963c621e9cd9bd427c43fefd7d4e13a68d62265b2962989201290eb9aba",
+  "failed_head": "fd3f6e2f4c702768f3730fde4532c579d009af72",
+  "job": 151872023314,
+  "progress": "PaperLib 4.36 rebuilt 7395 jobs; all native predecessors and the full intermediate theorem body elaborated with only the standard axioms",
+  "reason": "the strict --wfail gate rejected four redundant simp arguments in the explicit finite prefix-moment cases",
+  "run": 49351023568,
+  "status": "candidate elaborated but failed before the 23-receipt audit because warnings are fatal"
+}

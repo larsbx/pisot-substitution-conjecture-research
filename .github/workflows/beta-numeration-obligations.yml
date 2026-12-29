@@ -3,6 +3,7 @@ name: Beta-numeration obligation endpoints
 on:
   pull_request:
     paths:
+      - 'docs/proof-bank.md'
       - '.github/workflows/beta-numeration-obligations.yml'
       - 'proof/PscVerif/**'
       - 'proof/proof-bank.json'

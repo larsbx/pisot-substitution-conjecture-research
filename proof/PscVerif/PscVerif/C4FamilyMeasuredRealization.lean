@@ -34,7 +34,7 @@ local notation "G" => Solenoid (geometry k hk)
 local notation "π" => solenoidRealize k hk
 local notation "μₛ" => haar (geometry k hk)
 
-variable (hk₂ : 2 ≤ k)
+variable (hk₂ : 1 ≤ k)
 
 /-- A conull subset of the actual solenoid on which all fibres are singletons. -/
 noncomputable def singletonSet : Set G :=

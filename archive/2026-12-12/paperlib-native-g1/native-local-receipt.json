@@ -1,0 +1,193 @@
+{
+  "base_source": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+  "packages": {
+    "mathlib": "4edb0dbaa3b3cf729d86d1e2f035474d5ae2ac09",
+    "plausible": "d9598f07b1bc701f1e3aae163d2681c1fd978793",
+    "LeanSearchClient": "ba67e212be1197b84c1f1f6299488a10a3002713",
+    "importGraph": "1681d78dd6e65e38b143f9740d829c826673807c",
+    "proofwidgets": "a8acbfd87375ff4abe14ce09db5b7664d383bc7f",
+    "aesop": "18889deb9e83ea7420ef51c160d6f88552e744e3",
+    "Qq": "507746ab8f4b643ccdacb2ec4cdb5853fa9f8ab3",
+    "batteries": "4cac2177c37f5530c4da76aa8e4307f3fc9e4dcb",
+    "Cli": "ab3a82db9fea14cf0fd7f5a2de650f4b534640af"
+  },
+  "modules": {
+    "PscVerif.BHPisotFiniteBPA": {
+      "path": "PscVerif/BHPisotFiniteBPA.lean",
+      "blob": "cb5a84cdf8bdd2f470bb41bfe77c1dbc40d7dfc9"
+    },
+    "PscVerif.GeometricFPisotCore": {
+      "path": "PscVerif/GeometricFPisotCore.lean",
+      "blob": "bba4a43a0f33c0b6995b2f797c94a0fd97f83118"
+    },
+    "PscVerif.GeometricFLength": {
+      "path": "PscVerif/GeometricFLength.lean",
+      "blob": "56e55bbe451786d8c5a8be760893595413649897"
+    },
+    "PscVerif.GeometricFInclusion": {
+      "path": "PscVerif/GeometricFInclusion.lean",
+      "blob": "df8ecf058d6b784aca507da4b637fd01725e9586"
+    },
+    "PscVerif.BPrimeBinding": {
+      "path": "PscVerif/BPrimeBinding.lean",
+      "blob": "352f84eb20e4d7950577f6ff9267a79633161469"
+    },
+    "PscVerif.Descendants": {
+      "path": "PscVerif/Descendants.lean",
+      "blob": "6db75ee82addf1ac190e5b9e25ec351c696926b5"
+    },
+    "PscVerif.Reduction": {
+      "path": "PscVerif/Reduction.lean",
+      "blob": "289875b384d6a70c8929b1f6fd28efb999380a67"
+    },
+    "PscVerif.SignedCocycle": {
+      "path": "PscVerif/SignedCocycle.lean",
+      "blob": "a9711db8f60c4dcf1deef95c4af00cb3b472edca"
+    },
+    "PscVerif.ParikhIntertwiner": {
+      "path": "PscVerif/ParikhIntertwiner.lean",
+      "blob": "b57b4b41c351887df60ebca04ed8d4a741190f3c"
+    },
+    "PscVerif.Incidence": {
+      "path": "PscVerif/Incidence.lean",
+      "blob": "6c88148a0d0cbae42e4471a41218ef14f4506817"
+    },
+    "PscVerif.Binomial": {
+      "path": "PscVerif/Binomial.lean",
+      "blob": "28d582a281cb804291c572c006074e1c9a0dd205"
+    },
+    "PscVerif.PerronCore": {
+      "path": "PscVerif/PerronCore.lean",
+      "blob": "f94a93db0ef0afa87f72a9aacd71223a1149e33b"
+    },
+    "PscVerif.ConcentrationAlgebra": {
+      "path": "PscVerif/ConcentrationAlgebra.lean",
+      "blob": "529c04fa0d619c44bdc0184f3bf1f4058627d6d9"
+    },
+    "PscVerif.FixedPointLimit": {
+      "path": "PscVerif/FixedPointLimit.lean",
+      "blob": "20a4437098a8f599ac4f25638901be212780b8f2"
+    },
+    "PscVerif.PrimitiveExpansion": {
+      "path": "PscVerif/PrimitiveExpansion.lean",
+      "blob": "826bf9badada1c0fe2715ed2255d786d300be2cf"
+    },
+    "PscVerif.ZeroFibreOverlap": {
+      "path": "PscVerif/ZeroFibreOverlap.lean",
+      "blob": "f602e7e8ae89f9b07a808fa5f9c91c43d6c0d67b"
+    },
+    "PscVerif.GeometricFRank": {
+      "path": "PscVerif/GeometricFRank.lean",
+      "blob": "8526f70ff6f4e04096d867e25e98777ef072920a"
+    },
+    "PscVerif.OccurrenceAddress": {
+      "path": "PscVerif/OccurrenceAddress.lean",
+      "blob": "a374d158168ebddf4c966178aead9bbace52a458"
+    },
+    "PscVerif.OccurrenceNewborn": {
+      "path": "PscVerif/OccurrenceNewborn.lean",
+      "blob": "9624c5e96106c03a61ec2d4e49e6546ea9689db8"
+    },
+    "PscVerif.Cyclicity": {
+      "path": "PscVerif/Cyclicity.lean",
+      "blob": "de96945a8f40ecf2d0b47f9dfbc1775e5e701324"
+    },
+    "PscVerif.BHBoundedFactors": {
+      "path": "PscVerif/BHBoundedFactors.lean",
+      "blob": "34d0992498abd89afefeebd790ffe80273dd9229"
+    },
+    "PscVerif.BHFiniteCarrier": {
+      "path": "PscVerif/BHFiniteCarrier.lean",
+      "blob": "8b5ff1734b613c07b20062c360462e042eb03246"
+    },
+    "PscVerif.OccurrenceAncestry": {
+      "path": "PscVerif/OccurrenceAncestry.lean",
+      "blob": "c34932901eaffa84cc95c6e802070b0f850eac12"
+    },
+    "PscVerif.OccurrenceSuccessor": {
+      "path": "PscVerif/OccurrenceSuccessor.lean",
+      "blob": "5445c2f90c27459dd8b748c58fa7d08e84040817"
+    },
+    "PscVerif.OccurrenceTransport": {
+      "path": "PscVerif/OccurrenceTransport.lean",
+      "blob": "e2b1606b9da19690a085971ef77d64733ebe6dcc"
+    },
+    "PscVerif.BHFiniteReachability": {
+      "path": "PscVerif/BHFiniteReachability.lean",
+      "blob": "573d199c7ff3f961ae8b545ac8a77d4f507889b2"
+    },
+    "PscVerif.TerminationFactors": {
+      "path": "PscVerif/TerminationFactors.lean",
+      "blob": "29a7eeadfab7e3cceab7a01bef220a916ed2aee7"
+    },
+    "PscVerif.Termination": {
+      "path": "PscVerif/Termination.lean",
+      "blob": "1589508fbfef3899100cd4015475b83dcb06a849"
+    },
+    "PscVerif.OccurrenceFinite": {
+      "path": "PscVerif/OccurrenceFinite.lean",
+      "blob": "c19c28418b8745d0146dab8cc3bab9382a2146a2"
+    },
+    "PscVerif.OccurrenceInverse": {
+      "path": "PscVerif/OccurrenceInverse.lean",
+      "blob": "d72e59f423dccd277c1abaf9f03ed8a5bb61a2cd"
+    },
+    "PscVerif.OccurrenceMass": {
+      "path": "PscVerif/OccurrenceMass.lean",
+      "blob": "e372c6739080ded122acc7cc442bc9b0502ee53b"
+    }
+  },
+  "checked_against_main": "ce761cb9b32f8fd6905454a1efb5386447e1e75e",
+  "canonical_modules_rebuilt": 31,
+  "compiler": "Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+  "candidate_sha256": "486a817911a759fbc7913e59140cf90fae280196948e6d4c5750b512b73bf0b1",
+  "audit_log_sha256": "394f11337a32fab3877c07db828eae78b350819cd6149c6cccd0c9a4d92a51ef",
+  "axiom_receipts": {
+    "Psc.NativeG1Geometry.digitStep_of_literalOverlapChild": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Psc.NativeG1Geometry.overlapReach_packet_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Psc.NativeG1Geometry.diagonal_of_edgeCoincident": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Psc.NativeG1Geometry.all_blocks_terminate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Psc.NativeG1Geometry.finite_bpa_terminal_of_all_blocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Psc.NativeG1Geometry.finite_bpa_full_of_all_blocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Psc.NativeG1Geometry.restricted_renewal_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Psc.NativeG1Geometry.normalized_bpa_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Psc.NativeG1Geometry.depth_zero_common_iff_diagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "scope": "Fresh native-only geometry and finite carrier assembly; common-positioned-descendant hypothesis remains explicit. No PaperLib 4.36 proof-object import or full cross-source verification asserted."
+}

@@ -3,12 +3,14 @@ name: Physical mass Lean Quint refinement
 on:
   pull_request:
     paths:
+      - 'docs/proof-bank.md'
       - '.github/workflows/physical-mass-kernel.yml'
       - 'proof/PscVerif/**'
       - 'proof/quint/PhysicalMass.qnt'
       - 'proof/proof-bank.*'
       - 'tools/check_physical_mass_*'
       - 'tools/check_lean.sh'
+      - 'tools/lean_headroom.sh'
       - 'tools/setup_lean.sh'
       - 'tools/make_proof_bank.py'
       - 'docs/physical-mass-*.md'
@@ -16,12 +18,14 @@ on:
   push:
     branches: [main]
     paths:
+      - 'docs/proof-bank.md'
       - '.github/workflows/physical-mass-kernel.yml'
       - 'proof/PscVerif/**'
       - 'proof/quint/PhysicalMass.qnt'
       - 'proof/proof-bank.*'
       - 'tools/check_physical_mass_*'
       - 'tools/check_lean.sh'
+      - 'tools/lean_headroom.sh'
       - 'tools/setup_lean.sh'
       - 'tools/make_proof_bank.py'
       - 'docs/physical-mass-*.md'
@@ -88,7 +92,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ./tools/check_lean.sh | tee "$RUNNER_TEMP/physical-mass-lean.log"
+          ./tools/lean_headroom.sh ./tools/check_lean.sh | tee "$RUNNER_TEMP/physical-mass-lean.log"
           grep -F 'PscVerif.PhysicalMass' "$RUNNER_TEMP/physical-mass-lean.log" >/dev/null
           grep -F 'PSC_AUDIT_COMPLETE' "$RUNNER_TEMP/physical-mass-lean.log" >/dev/null
       - uses: actions/upload-artifact@v4

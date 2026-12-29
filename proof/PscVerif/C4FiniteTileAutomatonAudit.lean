@@ -39,11 +39,11 @@ def DisconnectedType : Prop := replay 1 [0] = none
 
 def WrongSignType : Prop := replay 1 [7] ≠ some (1, basis 1)
 
-def ForwardOccurrenceType : Prop := ∀ (k : ℕ), 2 ≤ k → ∀ i : Fin 5,
+def ForwardOccurrenceType : Prop := ∀ (k : ℕ), 1 ≤ k → ∀ i : Fin 5,
   ∃ n ≤ 2, OccursInIterate k n
     (source ⟨i.val, by omega⟩) (target ⟨i.val, by omega⟩)
 
-def SignedOccurrenceType : Prop := ∀ (k : ℕ), 2 ≤ k → ∀ e : Fin 10,
+def SignedOccurrenceType : Prop := ∀ (k : ℕ), 1 ≤ k → ∀ e : Fin 10,
   ∃ n ≤ 2, OccursInIterate k n (source e) (target e) ∨
     OccursInIterate k n (target e) (source e)
 

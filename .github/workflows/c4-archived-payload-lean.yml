@@ -9,6 +9,7 @@ on:
       - 'docs/proof-bank.md'
       - 'tools/setup_lean.sh'
       - 'tools/check_lean.sh'
+      - 'tools/lean_headroom.sh'
       - 'tools/make_proof_bank.py'
       - 'tools/replay_archived_payload_lean.py'
       - 'tests/test_archived_payload_lean_replay.py'
@@ -96,7 +97,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ./tools/check_lean.sh --archived-packets "$RUNNER_TEMP/c4-archived-payload-export" "$RUNNER_TEMP/c4-archived-payload/lean" | tee "$RUNNER_TEMP/c4-archived-payload/lean-audit.log"
+          ./tools/lean_headroom.sh ./tools/check_lean.sh --archived-packets "$RUNNER_TEMP/c4-archived-payload-export" "$RUNNER_TEMP/c4-archived-payload/lean" | tee "$RUNNER_TEMP/c4-archived-payload/lean-audit.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

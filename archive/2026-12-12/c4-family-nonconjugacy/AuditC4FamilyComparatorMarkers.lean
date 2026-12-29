@@ -1,0 +1,8 @@
+import PscVerif.C4FamilyComparatorMarkers
+#print axioms Psc.MarkerParentRecognition.parent_eq_of_unique_marker
+#print axioms Psc.MarkerParentRecognition.marked_parent_transfer
+#print axioms Psc.MarkerParentRecognition.inflateH_injective_of_markers_and_no_repeat
+#print axioms Psc.C4FamilyComparatorMarkers.three_markers
+#print axioms Psc.C4FamilyComparatorMarkers.five_markers
+#print axioms Psc.C4FamilyComparatorMarkers.three_zero_not_unique
+#print axioms Psc.C4FamilyComparatorMarkers.five_zero_not_unique

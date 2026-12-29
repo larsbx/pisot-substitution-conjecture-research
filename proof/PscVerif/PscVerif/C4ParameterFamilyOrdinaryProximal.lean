@@ -65,7 +65,7 @@ theorem same_fibre_proximal_of_zero_anchor_common_tile
 
 /-- The same radius-one triple already consumed by PR #643 is enough at one
 anchor. No stronger witness radius or direct origin agreement is assumed. -/
-theorem same_fibre_proximal_of_zero_anchor_witnesses (hk₂ : 2 ≤ k)
+theorem same_fibre_proximal_of_zero_anchor_witnesses (hk₂ : 1 ≤ k)
     {V : (geometry k hk).Hull}
     (hV : realize (pisotData k hk) (inflateH_bijective k hk) V = 0)
     (hanchor : ∀ W : (geometry k hk).Hull,
@@ -76,11 +76,11 @@ theorem same_fibre_proximal_of_zero_anchor_witnesses (hk₂ : 2 ≤ k)
     TopologicallyProximal (translate (geometry k hk)) T U := by
   apply same_fibre_proximal_of_zero_anchor_common_tile k hk hV ?_ hTU
   intro W hW
-  exact (windowWitnesses_iff_common_tile k hk hk₂ (by norm_num) hV hW).mp (hanchor W hW)
+  exact (windowWitnesses_iff_common_tile k hk hk (by norm_num) hV hW).mp (hanchor W hW)
 
 /-- A conditional endpoint using precisely the universal zero-fibre witness
 obligation. The existing seam theorem supplies a zero anchor automatically. -/
-theorem same_fibre_proximal_of_zero_fibre_witnesses (hk₂ : 2 ≤ k)
+theorem same_fibre_proximal_of_zero_fibre_witnesses (hk₂ : 1 ≤ k)
     (hw : ∀ A B : (geometry k hk).Hull,
       realize (pisotData k hk) (inflateH_bijective k hk) A = 0 →
       realize (pisotData k hk) (inflateH_bijective k hk) B = 0 →

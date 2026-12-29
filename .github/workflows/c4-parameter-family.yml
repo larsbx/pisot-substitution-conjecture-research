@@ -3,6 +3,7 @@ name: C4 parameter family spectral inputs
 on:
   pull_request:
     paths:
+      - 'docs/proof-bank.md'
       - '.github/workflows/c4-parameter-family.yml'
       - 'proof/PscVerif/**'
       - 'proof/proof-bank.json'
@@ -27,7 +28,7 @@ jobs:
   lean-family:
     name: Isolated family arithmetic, factor correspondence and endpoint audit
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:

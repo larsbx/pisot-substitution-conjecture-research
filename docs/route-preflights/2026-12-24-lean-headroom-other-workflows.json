@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "base": "2a22c87fb901216e3277f9fec3ebc4056918917a",
+  "target": "Hosted Lean CI: give the four other full proof-bank builds the memory headroom that lean-proofs already has",
+  "disposition": "repair",
+  "decision": "Put the swap, OOM shield and cgroup of the lean-proofs job in tools/lean_headroom.sh and run the four other all-at-once full builds through it. ci.yml and packet-square.yml stay unchanged.",
+  "reuse": "The limits and steps of the pinned lean-proofs job in ci.yml (#747 and its cgroup follow-up); tools/check_lean.sh is called unchanged.",
+  "missing_lemma": "None mathematical. physical-mass-kernel lost its runner twice near module 9210 of 9311 with no Lean error, while the protected lean-proofs job passed on the same commit.",
+  "negative_controls": "Tests check that the wrapper preserves exit status and stdout, refuses to run off a hosted runner or without a command, keeps the limits of ci.yml, and that no other workflow runs an unprotected full build.",
+  "acceptance": "tests/test_lean_headroom.py and the class-D integration tests pass; the physical-mass-kernel Lean job completes with its axiom audit on the exact head.",
+  "status_boundary": "CI tooling only; no claim, theorem, certificate, evidence packet, build command or audit changes.",
+  "parallel_review": "The only other open PR is #743, whose Lean job this unblocks; both edit docs/side-notes-ledger.md, in different sections. Dispatched run 51604240441 on 756e8e04 completed the full build and audit under the wrapper: samples 62; peak mem_used 13213 MB; least available 2769 MB; peak swap_used 10149 MB; peak build cgroup 12287 MB.",
+  "search_terms": [
+    "lean-proofs",
+    "memory.high",
+    "check_lean.sh"
+  ],
+  "scope": [
+    "tools/lean_headroom.sh",
+    "tests/test_lean_headroom.py",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/side-notes-ledger.md",
+        "needle": "needs a new digest there.",
+        "finding": "The ci.yml job is digest-pinned, so it is left alone and the wrapper is tested for equal limits."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "tools/check_lean.sh",
+        "needle": "run_pinned_lake --no-cache build PscVerif",
+        "finding": "The full build that exhausts the runner; it is wrapped, not edited."
+      }
+    ],
+    "archives": [
+      {
+        "path": "docs/route-preflights/2026-12-20-lean-proofs-build-cgroup.json",
+        "needle": "memory.high 12G, cpu.weight 20",
+        "finding": "The earlier repair whose limits are reused."
+      }
+    ],
+    "governance": [
+      {
+        "path": "tools/check_class_d_integration_ci.py",
+        "needle": "def added_lean_runner_headroom_only",
+        "finding": "Admits only the pinned lean-proofs job, which is why ci.yml is not refactored onto the wrapper."
+      }
+    ],
+    "implementation": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "needle": "Add swap and keep the runner out of the OOM killer",
+        "finding": "The protection the four other workflows lack."
+      }
+    ]
+  }
+}

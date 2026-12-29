@@ -1,0 +1,19 @@
+ACCEPT nonunit states=136 cuts=844
+ACCEPT trib states=11 cuts=14
+ACCEPT identity states=6 cuts=0
+REFUSE label: native literal prefix/cut/affine reflection refused
+REFUSE prefix: native literal prefix/cut/affine reflection refused
+REFUSE span: native literal prefix/cut/affine reflection refused
+REFUSE source_index: native literal prefix/cut/affine reflection refused
+REFUSE index_delta: native literal prefix/cut/affine reflection refused
+REFUSE source_defect: native literal prefix/cut/affine reflection refused
+REFUSE scaled: native literal prefix/cut/affine reflection refused
+REFUSE correction: native literal prefix/cut/affine reflection refused
+REFUSE offset: native literal prefix/cut/affine reflection refused
+REFUSE label_digit: native literal prefix/cut/affine reflection refused
+REFUSE boundary: native literal prefix/cut/affine reflection refused
+REFUSE wrong_owner: invalid parent index 1960
+REFUSE source_revision: source mismatch
+REFUSE missing_cut: native literal prefix/cut/affine reflection refused
+REFUSE duplicate_cut: native literal prefix/cut/affine reflection refused
+REFUSE reordered_cuts: native literal prefix/cut/affine reflection refused

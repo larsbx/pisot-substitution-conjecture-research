@@ -1,0 +1,17 @@
+Tribonacci seed 01 strict 28 D 4 q 7/8
+Tribonacci seed 02 strict 28 D 4 q 7/8
+Tribonacci seed 12 strict 28 D 4 q 7/8
+Tribonacci TOTAL 84 strict; 138 ordered children; 80 whole-word transported marks; max D 4
+literal-k1 seed 01 strict 648 D 14 q 2047/2048
+literal-k1 seed 02 strict 649 D 14 q 2047/2048
+literal-k1 seed 12 strict 648 D 14 q 2047/2048
+literal-k1 TOTAL 1945 strict; 4412 ordered children; 186 whole-word transported marks; max D 14
+literal-k2 seed 01 strict 142 D 6 q 31/32
+literal-k2 seed 02 strict 143 D 6 q 31/32
+literal-k2 seed 12 strict 142 D 6 q 31/32
+literal-k2 TOTAL 427 strict; 1142 ordered children; 292 whole-word transported marks; max D 6
+literal-k3 seed 01 strict 68 D 5 q 7/8
+literal-k3 seed 02 strict 70 D 5 q 7/8
+literal-k3 seed 12 strict 68 D 5 q 7/8
+literal-k3 TOTAL 206 strict; 683 ordered children; 446 whole-word transported marks; max D 5
+PASS exact native integral packets and cubic block controls (finite fixtures)

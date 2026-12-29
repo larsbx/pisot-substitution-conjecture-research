@@ -1,0 +1,4 @@
+('01', '02', '0') mu [0.7374, 0.7374] |B| 627 recurrent 14 K_V 3 maxdepth 7 unreached 0 N 21879 Nvol 14036
+('1', '2', '01') mu [0.8688, 0.8688] |B| 3565 recurrent 74 K_V 14 maxdepth 28 unreached 0 N 380835 Nvol 66532
+('1', '021', '001') mu [0.9387, 0.9387] |B| 25557 recurrent 716 K_V 15 maxdepth 29 unreached 0 N 5009121 Nvol 402251
+('1', '222', '0222') mu [0.9565, 0.9565] |B| 67337 recurrent 1166 K_V 17 maxdepth 44 unreached 0 N 30527865 Nvol 1098466

@@ -1,0 +1,3 @@
+21616 exact balanced tag/LCS comparisons
+432 literal inflated swap comparisons; 3 asymmetric incidence transpose controls
+PASS: half-integer, label-only, nonpositive roof, corrupt source boundaries

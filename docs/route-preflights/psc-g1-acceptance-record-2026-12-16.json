@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "base": "b2d3b497eb533a565cb7bfbed745ac8544153dd9",
+  "target": "#44/P0.3 status record: register #733's exact-head 37-receipt PaperLib 4.36 acceptance of direct ternary G1 in the obligation register and G1 correspondence note",
+  "disposition": "repair",
+  "decision": "Repair stale 'pending' status text only; append dated acceptance notes, keep all historical failure and queued-run text verbatim.",
+  "reuse": "#733 exact-head acceptance record (run 49431355890 / job 152157034275, artifact 16831443014) and the existing #711/#717 archive contracts; no new source.",
+  "missing_lemma": "None introduced. #744 has since merged a native P0.2 correspondence; its independent review is pending and #44 stays open.",
+  "negative_controls": "No receipt contract, theorem statement, workflow, proof-bank entry or governed claim changes; make_proof_bank --check and Markdown integrity pass unchanged.",
+  "acceptance": "Route preflight, Markdown integrity, proof-bank consistency and the path-triggered PaperLib native G1 replay succeed on the exact head.",
+  "status_boundary": "Documentation of an already-accepted scoped result only; no claim promotion, no #44/#46 closure, human validation (#3) separate.",
+  "parallel_review": "Main at 524c41f is the #733 merge itself; no intervening commits. Open #44/#46/#461 work untouched. Reconciliation on 2026-12-24: main is now b2d3b497eb533a565cb7bfbed745ac8544153dd9. Compared all 140 main-side paths changed since 524c41fa; none overlaps this PR. #744 merged a native P0.2 correspondence after this record was written, so the two acceptance notes now cite it with independent review pending. All 5 source anchors rechecked on the new base.",
+  "search_terms": [
+    "37 named standard-only",
+    "wedge2_transpose_mul_mul",
+    "PDSImpliesRepoG1"
+  ],
+  "scope": [
+    "docs/psc-post-stationary-obligations-2026-12-12.md",
+    "docs/psc-native-g1-correspondence-2026-12-12.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P0.3 |",
+        "finding": "P0.3 acceptance criterion names the 37-receipt Lean 4.36.0 replay, now met per #733."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/Cyclicity.lean",
+        "needle": "theorem wedge2_transpose_mul_mul",
+        "finding": "The repaired exterior-square identity whose Lean 4.36 elaboration gated the cross-source replay."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/README.md",
+        "needle": "37 named standard-only",
+        "finding": "Archive fixes the receipt contract: 6 word, 5 small-cycle, 9 geometry, 17 cross-source endpoints."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "External stationary PSC result",
+        "finding": "Imported theorem, source verification, native bank and human validation stay distinct layers."
+      }
+    ],
+    "implementation": [
+      {
+        "path": ".github/workflows/psc-paperlib-native-g1.yml",
+        "needle": "docs/psc-native-g1-correspondence-2026-12-12.md",
+        "finding": "Editing the G1 note re-triggers the full source-bound replay, which re-validates the recorded acceptance."
+      }
+    ]
+  }
+}

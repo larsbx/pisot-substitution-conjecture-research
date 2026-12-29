@@ -1,0 +1,6 @@
+import PscVerif.C4FamilyLiteralRecognition
+
+#check Psc.C4FamilyLiteralRecognition.inflate_injective_on_tilings
+#check Psc.C4FamilyLiteralRecognition.inflateH_injective
+#print axioms Psc.C4FamilyLiteralRecognition.inflate_injective_on_tilings
+#print axioms Psc.C4FamilyLiteralRecognition.inflateH_injective

@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "base": "24ff9f83aaca0f163a50e3f2dbad264e741d058f",
+  "target": "Reconcile PSC research status with Best–Peres v1, independently replay the external source, audit exact theorem and literature-axiom correspondence, and prioritize the existing constructive seed graph without importing axioms into the canonical proof bank.",
+  "disposition": "redirect",
+  "decision": "Proceed with an external proof-candidate status note and conditional transfer only, not a new universal native theorem or an unconditional governed promotion. Full pinned git grep consultation completed in hosted run 48860772376, job 150250762315, with no existing Best–Peres, edit exponent, tagged word or transposition cycle match. Read relevant matching sources and active work before drafting.",
+  "search_terms": [
+    "Best–Peres",
+    "Best-Peres",
+    "edit exponent",
+    "transposition cycle",
+    "tagged word",
+    "PDSImpliesRepoG1",
+    "PDSImpliesSeedwiseTermination",
+    "strict-zipper",
+    "offset-zero descendant",
+    "periodic tiling",
+    "lattice cycle",
+    "Laurent polynomial",
+    "ordered defect",
+    "finite-place"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/proof-ladder.md",
+        "needle": "## Primary ladder: two universal lemmas",
+        "finding": "Current native route is the conditional A1′ plus BH assembly, not a universal proof."
+      },
+      {
+        "path": "docs/research-roadmap-2026-09-21.md",
+        "needle": "Prioritize the determinant-independent raw leading-defect",
+        "finding": "C4 work has independent literal ordered-carrier targets; the external spectral claim changes their role."
+      },
+      {
+        "path": "docs/g1-pds-necessity-status-2026-10-23.md",
+        "needle": "PDSImpliesSeedwiseTermination",
+        "finding": "Previously accepted implications from actual tiling PDS to G1 and every swap-seed termination already exist."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "docs/overlap-finiteness-and-coincidence-density-2026-09-13.md",
+        "needle": "Conversely, if `delta(s) = 1`",
+        "finding": "Existing Theorem 4.1(3) and actual occurrence lemma consume the quantitative estimate; do not rederive the graph infrastructure."
+      },
+      {
+        "path": "docs/bsw-import-literature-gate-2026-09-21.md",
+        "needle": "**Proceed; the import is stated correctly.**",
+        "finding": "BSW periodic-patch criterion already reviewed; Best–Peres additionally chooses a legal distinct-letter patch."
+      },
+      {
+        "path": "docs/formal-productivity-reduction-2026-10-04.md",
+        "needle": "FP  <=>  PDS.",
+        "finding": "Potential-overlap scope relies on additional existing written imports; don't silently conflate with actual swap reachability."
+      },
+      {
+        "path": "docs/mathematical-object-catalogue.md",
+        "needle": "Seed-patch overlap automaton",
+        "finding": "Canonical object registration distinguishes finite exact graphs from complete global realization."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-08/c4-nonunit-exclusion/README.md",
+        "needle": "not_rankTwo_of_nonunit",
+        "finding": "Actual rank-two nonunit exclusion has explicit recognizable ternary hull hypotheses; independent geometric contribution."
+      },
+      {
+        "path": "docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md",
+        "needle": "The raw scattered-subword identity L0 is determinant independent.",
+        "finding": "Preserve unit leading-defect and ordered-carrier scope, not a competing claim of universal spectral novelty."
+      },
+      {
+        "path": "docs/side-notes-ledger.md",
+        "needle": "Raw literal degree-three layer bound to the canonical determinant sector",
+        "finding": "Merged #707's scoped raw determinant-sector adapter must remain distinct."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Independent human review is a final validation gate, not a research-progress gate.",
+        "finding": "External result can inform progression with honest conditional trust boundary."
+      },
+      {
+        "path": "docs/ledger-index.md",
+        "needle": "| AllSeedOverlapProductivity | Open conjectural gate",
+        "finding": "Governed statuses are unchanged until a canonical transfer is registered and verified."
+      },
+      {
+        "path": "docs/proof-bank.md",
+        "needle": "Standard axioms: `propext`, `Classical.choice`, `Quot.sound`.",
+        "finding": "Existing canonical proof bank bans project-specific axioms; external replay stays separate."
+      },
+      {
+        "path": "docs/quantifier-transfer-audit-2026-11-09.md",
+        "needle": "every state reachable from `s` reaches a target",
+        "finding": "Keep existential, hereditary and inevitable quantifiers separate."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/overlap_seed_patch.mojo",
+        "needle": "self.top == self.bottom and self.shift.is_zero()",
+        "finding": "Exact target needs both label and offset; capped graphs and overflow remain inconclusive."
+      },
+      {
+        "path": "kernel/tests/test_overlap_seed_patch.mojo",
+        "needle": "test_ternary_nonunit_good_exit_is_an_actual_labelled_overlap",
+        "finding": "Nonzero self-loop with a real productive exit tests against inevitable-path conflation."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceTransport.lean",
+        "needle": "AddressedPath.child_path",
+        "finding": "Reuse occurrence ordinal lift with explicit strict geometry and sign convention."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean",
+        "needle": "pureDiscrete_shift_of_invariant_probability",
+        "finding": "Native family spectrum uses the actual two-sided shift and arbitrary invariant probability, not the imported proof."
+      }
+    ]
+  },
+  "reuse": "Use the existing seed-patch occurrence/density equivalence, BSW source audit, PDS-to-G1 and seedwise termination implications, literal occurrence transport, and native family spectrum and H4 endpoints. Read-only external replay at Lean 4.24.0 stays isolated from PSC's newer Lean toolchain.",
+  "missing_lemma": "Native formal adapter matching Best–Peres actual tagged edge counts, row/column conventions, half-open patch and all-seed overlap graph to PSC exact occurrence objects is not yet compiled; no canonical import or theorem-status promotion is asserted. For broader potential overlap use the separate PDS/PPVC/SC_all bridge under its own premises. C4 carrier and S-adic hypotheses remain separate.",
+  "negative_controls": "Preserve both orientations, factor two, tag positions, distinct labels, strict positive overlap, no inevitability claim, missing/capped carrier refusal, nonunit determinant, d=1 vacuity of distinct-letter estimate, reducible Thue–Morse and Fibonacci tagged-count witnesses, no assumption of legality for Theorem 2, and no arbitrary-source or nonstationary transfer.",
+  "acceptance": "Full-tree scan job 150250762315 succeeded; independent external job 150250762888 verified source commit/tree, manuscript digest, Lean and Mathlib pins, built both endpoint propositions and sanity witnesses, and verified exact recursively reported axiom sets. Audit text must distinguish published inputs, formal kernel replay, native correspondence proof debt and human review. Require exact PR-head route preflight, proof-bank, governance and all applicable CI before merge.",
+  "status_boundary": "External mechanically checked closure candidate with a written audit of five literature inputs, not a native standard-axiom-only theorem, not independent human review, not an assertion that all constructive BH/A1′ or C4 source classes are formally closed. No generated governance, proof-bank, theorem or archive mutation.",
+  "parallel_review": "Current main after #707 and #693. Open #706 positive-parameter native family proof retains its own exact-head CI and is not superseded; #690 verification-only candidate must not be merged as-is. Issues #84, #138, #139, #461 are open at their source scopes. This branch writes only literature/status documentation and independent CI, not any files shared by the active family or C4 proof tracks.",
+  "scope": [
+    "README.md",
+    "README.llm.txt",
+    "docs/proof-ladder.md",
+    "docs/research-roadmap-2026-09-21.md",
+    "docs/claim-status-and-source-map-2026-09-13.md",
+    "docs/motivations/psc-literature-crosswalk-2026-11-04.md",
+    "docs/best-peres-2026-12-11-audit.md",
+    "docs/side-notes-ledger.md"
+  ]
+}

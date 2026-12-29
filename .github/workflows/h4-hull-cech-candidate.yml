@@ -3,6 +3,8 @@ name: H4 hull and Cech candidate replay
 on:
   pull_request:
     paths:
+      - 'proof/proof-bank.json'
+      - 'docs/proof-bank.md'
       - 'archive/2026-12-05/h4-topology/**'
       - 'archive/2026-12-05/h4-edge-sums/**'
       - 'archive/2026-12-05/collar-path/**'
@@ -13,6 +15,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'proof/proof-bank.json'
+      - 'docs/proof-bank.md'
       - 'archive/2026-12-05/h4-topology/**'
       - 'archive/2026-12-05/h4-edge-sums/**'
       - 'archive/2026-12-05/collar-path/**'

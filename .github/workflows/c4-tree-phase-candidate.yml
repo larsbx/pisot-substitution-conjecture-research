@@ -3,6 +3,8 @@ name: C4 tree phase candidate replay
 on:
   pull_request:
     paths:
+      - 'proof/proof-bank.json'
+      - 'docs/proof-bank.md'
       - 'archive/2026-12-05/tree-phase/**'
       - 'proof/PscVerif/**'
       - '.github/workflows/c4-tree-phase-candidate.yml'

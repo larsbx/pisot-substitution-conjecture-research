@@ -1,0 +1,17 @@
+{
+  "scope": "Current candidate native-only exact-module replay; complete 4.36 37-receipt gate remains required",
+  "base": "17a355f2ecebfda199a3eb16ef2b087bab74bec9",
+  "superseded_candidate_head": "973e5ecf180a68b2413a523bf6e27edddd91c267",
+  "combined_inventory_parent": "9872c659a96a33538bc2eb32493d7e392ab9a2a8",
+  "conditional_blob": "13df97e4710d0a35d646f1417bfb352502a534cf",
+  "repaired_blob": "880f5a47a139f565816efedc856a8628a6ad8973",
+  "repaired_sha256": "44043a7c92d3c34f9e579df025d24795f207684a5560d2f55855027da5a8e3b9",
+  "native_compiler": "Lean 4.34.0-rc2",
+  "failing_proof": "trace_wedge2_wedge2 and det_wedge2: closed nested conditional indices remain in simp-only goals; unused vector simp rules are fatal under strict archive/native replay",
+  "failure_log": {
+    "path": "archive/2026-12-12/paperlib-native-g1/lean434-conditional-table-failure-727.log.gz",
+    "sha256": "60382b61db9884ff2cfc0677930acb2cb4d6ed43c7f40e69d1e758dc921ba4e5",
+    "uncompressed_sha256": "ad6cb23143c98866931f964f69ae0156b2e53813c4ade2b4379cfb739e20370e"
+  },
+  "repair": "Restore original public literal table definitions (definitional equality to original proved by rfl); prove six private closed entry equalities by kernel decide; use them explicitly in all four native polynomial identities; retain unchanged theorem statements and downstream definitions. Canonically regenerate inventory; merge #724 replay trigger additions. Reject all three earlier Cyclicity blobs."
+}

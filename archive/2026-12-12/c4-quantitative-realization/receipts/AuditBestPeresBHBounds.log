@@ -1,0 +1,19 @@
+'Psc.BestPeresBHBounds.Steps.reach' does not depend on any axioms
+'Psc.BestPeresBHBounds.steps_of_reach' does not depend on any axioms
+'Psc.BestPeresBHBounds.hit_of_reach' does not depend on any axioms
+'Psc.BestPeresBHBounds.seed_diagonal_bounded_of_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.seed_boundary_bounded_of_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.whole_steps_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.whole_steps_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.whole_seed_bounded_target_of_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.alignedSwap_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.alignedSwap_path_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.swap_prefix_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.swap_prefix_witness_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.no_strictSystem_of_swap_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.seed_boundary_firstHit_of_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.whole_trace_of_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.WholeTrace.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.whole_seed_addressed_target_of_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

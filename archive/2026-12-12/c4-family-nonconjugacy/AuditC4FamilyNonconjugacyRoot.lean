@@ -1,0 +1,5 @@
+import PscVerif.C4FamilyNonconjugacyRoot
+#print axioms Psc.C4FamilyNonconjugacyRoot.exists_expanding_root
+#print axioms Psc.C4FamilyNonconjugacyRoot.commonRoot_gt_two
+#print axioms Psc.C4FamilyNonconjugacyRoot.commonRoot_eq
+#print axioms Psc.C4FamilyNonconjugacyRoot.expanding_root_unique

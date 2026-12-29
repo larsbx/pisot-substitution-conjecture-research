@@ -1,0 +1,10 @@
+k=1 literal: independent AP dimH1=4 det=2
+k=1 greedy: independent AP dimH1=5 det=2
+k=2 literal: independent AP dimH1=4 det=2
+k=2 greedy: independent AP dimH1=3 det=2
+k=3 literal: independent AP dimH1=4 det=2
+k=3 greedy: independent AP dimH1=3 det=2
+k=4 literal: independent AP dimH1=4 det=2
+k=4 greedy: independent AP dimH1=3 det=2
+k=16 literal: independent AP dimH1=4 det=2
+k=16 greedy: independent AP dimH1=3 det=2

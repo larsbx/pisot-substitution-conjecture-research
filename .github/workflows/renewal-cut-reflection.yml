@@ -1,0 +1,118 @@
+name: Native renewal cut and joined reflection
+on:
+  pull_request:
+    paths:
+      - 'archive/2026-12-13/renewal-cut-reflection/**'
+      - 'archive/2026-12-13/renewal-lean-reflection/**'
+      - 'proof/PscVerif/**'
+      - '.github/workflows/renewal-cut-reflection.yml'
+      - 'tools/setup_lean.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-cut-joined:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: larsbx/pisot-substitution-conjecture-research
+          ref: dfc13b113f60560320f0aa0245b216c072be72e2
+          path: pinned-fixture-source
+          sparse-checkout: oracles/python/renewal_certificate.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: larsbx/pisot-substitution-conjecture-research
+          ref: 739ac6fdefaed41c42ed435ae86f10ea9f691a39
+          path: pinned-ordered-source
+          sparse-checkout: archive/2026-12-13/renewal-lean-reflection
+          persist-credentials: false
+      - name: Exact revision and all reached native and upstream source pins
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          a=pathlib.Path('archive/2026-12-13/renewal-cut-reflection')
+          pins=json.loads((a/'source-pins.json').read_text())
+          def rev(root, ref):
+              return subprocess.check_output(['git','-C',str(root),'rev-parse',ref],text=True).strip()
+          def verify(root, path, row):
+              p=root/path
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==row['sha256'],p
+              assert rev(root,'HEAD:'+path)==row['git_blob'],p
+          for row in pins['modules'].values():
+              verify(pathlib.Path('.'),row['path'],row)
+          ordered=pathlib.Path('pinned-ordered-source')
+          assert rev(ordered,'HEAD')==pins['ordered_projection']['commit']
+          for path,row in pins['ordered_projection']['files'].items():
+              verify(ordered,path,row)
+          oracle=pathlib.Path('pinned-fixture-source')
+          assert rev(oracle,'HEAD')==pins['oracle']['commit']
+          verify(oracle,pins['oracle']['path'],pins['oracle'])
+          PY
+      - name: Provision pinned Lean and external dependencies
+        run: |
+          set -euo pipefail
+          ./tools/setup_lean.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fresh native build and strict cut and joined source replay
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          a="$root/archive/2026-12-13/renewal-cut-reflection"
+          ordered="$root/pinned-ordered-source/archive/2026-12-13/renewal-lean-reflection"
+          tmp="$RUNNER_TEMP/renewal-cut-native"
+          mkdir -p "$tmp"
+          git rev-parse HEAD HEAD^{tree} > "$tmp/revision.txt"
+          python3 "$a/make_controls.py" "$root/pinned-fixture-source/oracles/python/renewal_certificate.py" "$tmp/fixtures"
+          cd proof/PscVerif
+          for name in ${!LEAN_@} ${!LAKE_@}; do unset "$name"; done
+          export LAKE_CONFIG="" LAKE_CACHE_DIR="" LAKE_ARTIFACT_CACHE=false LAKE_RESTORE_ARTIFACTS=false
+          test ! -d .lake/build/lib/lean/PscVerif
+          # Existing native modules have pre-existing lint warnings. Use the
+          # repository's ordinary native build; new archive sources are strict.
+          lake --no-cache build PscVerif.Termination PscVerif.OccurrenceTransport 2>&1 | tee "$tmp/native.log"
+          lake --no-cache env bash -c '
+            set -euo pipefail
+            export LEAN_PATH="$1:$LEAN_PATH"
+            for n in RenewalReflection DecodeRenewal; do
+              lean --root="$3" -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/$n.olean" "$3/$n.lean" | tee "$1/$n.log"
+            done
+            for n in MarkedCutReflection DecodeCutMetadata JoinedReflection; do
+              lean --root="$2" -j1 -DautoImplicit=false -DwarningAsError=true -o "$1/$n.olean" "$2/$n.lean" | tee "$1/$n.log"
+            done
+            for n in ReplayControls ReplayJoined; do
+              lean --root="$2" -j1 -DautoImplicit=false -DwarningAsError=true --run "$2/$n.lean" "$1/fixtures" | tee "$1/$n.log"
+            done
+            lean --root="$2" -j1 -DautoImplicit=false -DwarningAsError=true --run "$2/RunJoined.lean" "$1/fixtures/nonunit.jsonl" dfc13b113f60560320f0aa0245b216c072be72e2 1/0112/001 | tee "$1/RunJoined.log"
+            grep -Fx "JOINED_ACCEPT states=136 cuts=844 productive=true" "$1/RunJoined.log"
+          ' _ "$tmp" "$a" "$ordered"
+          python3 "$ordered/check_receipts.py" "$tmp/RenewalReflection.log" "$tmp/DecodeRenewal.log"
+          python3 "$a/check_receipts.py" "$tmp/MarkedCutReflection.log" "$tmp/DecodeCutMetadata.log" "$tmp/JoinedReflection.log"
+          test "$(grep -c '^ACCEPT ' "$tmp/ReplayControls.log")" = 3
+          test "$(grep -c '^REFUSE ' "$tmp/ReplayControls.log")" = 16
+          test "$(grep -c '^JOINED_ACCEPT ' "$tmp/ReplayJoined.log")" = 3
+          test "$(grep -c '^JOINED_REFUSE ' "$tmp/ReplayJoined.log")" = 18
+          cd "$root"
+          git rev-parse HEAD HEAD^{tree} > "$tmp/revision-after.txt"
+          cmp "$tmp/revision.txt" "$tmp/revision-after.txt"
+      - name: Retain exact-head receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: renewal-cut-native-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/renewal-cut-native/*.log
+            ${{ runner.temp }}/renewal-cut-native/revision*.txt
+          if-no-files-found: warn

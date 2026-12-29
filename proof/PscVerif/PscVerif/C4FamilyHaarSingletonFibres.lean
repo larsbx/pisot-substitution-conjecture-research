@@ -85,7 +85,7 @@ private theorem fibre_agree_of_mem_image {r : ℝ} (hr : 0 < r) {W : Set G}
 
 /-- A conull Gδ set of full-history solenoid points has exactly one ordinary
 legal tiling above each point. The radius is expanded by actual inflation. -/
-theorem exists_conull_singleton_fibres (hk₂ : 2 ≤ k) :
+theorem exists_conull_singleton_fibres (hk₂ : 1 ≤ k) :
     ∃ A : Set G, IsGδ A ∧ (∀ᵐ z ∂μₛ, z ∈ A) ∧
       ∀ z ∈ A, ∃! T : LocalHull (geometry k hk), π T = z := by
   obtain ⟨r, hr, W, hWopen, hWne, hW⟩ :=
@@ -105,7 +105,7 @@ theorem exists_conull_singleton_fibres (hk₂ : 2 ≤ k) :
     exact agree_iff_window.mp (agree_mono (fibre_agree_of_mem_image k hk hr hW hn U T hU hT) hscale)
 
 /-- Haar-almost every point of the actual solenoid has a singleton fibre. -/
-theorem ae_singleton_fibre (hk₂ : 2 ≤ k) :
+theorem ae_singleton_fibre (hk₂ : 1 ≤ k) :
     ∀ᵐ z ∂μₛ, ∃! T : LocalHull (geometry k hk), π T = z := by
   obtain ⟨A, _, hA, hsingle⟩ := exists_conull_singleton_fibres k hk hk₂
   exact hA.mono hsingle

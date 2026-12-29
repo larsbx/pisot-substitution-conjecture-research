@@ -1,0 +1,9 @@
+{
+  "artifact": 16774617124,
+  "artifact_sha256": "209bf4ab7e98dd39174c092ac392bc730c4cb6b5bb258ad00c50bdea1fe404d4",
+  "failed_head": "3404b95b17bebd94f176767beae1b41162896839",
+  "job": 151752740948,
+  "reason": "Lean 4.36 strict candidate compilation exposed unused simp arguments, an append rewrite order mismatch, unresolved finite cases, a concrete Fin-2 cardinal rewrite, and deprecated if_pos/if_neg names",
+  "run": 49317875740,
+  "status": "failed after all native predecessors and the six word-binding receipts compiled"
+}

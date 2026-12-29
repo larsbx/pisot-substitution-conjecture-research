@@ -1,0 +1,6 @@
+REFUSE short-fuel nonunit depth=9
+EXACT nonunit states=136 round=10 productive=true
+REFUSE short-fuel trib depth=1
+EXACT trib states=11 round=2 productive=true
+EXACT identity states=6 round=0 productive=false
+WORD-ENVELOPE 6 exact controls

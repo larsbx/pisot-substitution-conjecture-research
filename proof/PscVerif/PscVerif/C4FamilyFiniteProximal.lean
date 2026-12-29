@@ -33,7 +33,7 @@ variable (k : ℕ) (hk : 1 ≤ k)
 /-- Ordinary proximality holds throughout every concrete solenoid fibre.
 The finite automaton discharges the universal witness premise of the
 existing compact-transport wrapper. -/
-theorem same_fibre_topologicallyProximal (hk₂ : 2 ≤ k)
+theorem same_fibre_topologicallyProximal (hk₂ : 1 ≤ k)
     {T U : LocalHull (geometry k hk)}
     (hTU : solenoidRealize k hk T = solenoidRealize k hk U) :
     TopologicallyProximal
@@ -43,7 +43,7 @@ theorem same_fibre_topologicallyProximal (hk₂ : 2 ≤ k)
     (fun _ _ hT hU => zero_fibre_windowWitnesses k hk hk₂ hT hU (by norm_num)) hTU
 
 /-- Ordinary proximality is exactly the concrete solenoid fibre relation. -/
-theorem same_fibre_iff_topologicallyProximal (hk₂ : 2 ≤ k)
+theorem same_fibre_iff_topologicallyProximal (hk₂ : 1 ≤ k)
     (T U : LocalHull (geometry k hk)) :
     solenoidRealize k hk T = solenoidRealize k hk U ↔
       TopologicallyProximal
@@ -53,7 +53,7 @@ theorem same_fibre_iff_topologicallyProximal (hk₂ : 2 ≤ k)
 
 /-- The ordinary proximal relation is closed in the product of ordinary
 local hulls, because it is the equality relation of a continuous factor. -/
-theorem isClosed_topologicallyProximal (hk₂ : 2 ≤ k) :
+theorem isClosed_topologicallyProximal (hk₂ : 1 ≤ k) :
     IsClosed {p : LocalHull (geometry k hk) × LocalHull (geometry k hk) |
       TopologicallyProximal
         (Psc.PeriodicPartnerLocalTopology.translate (geometry k hk)) p.1 p.2} := by
@@ -72,7 +72,7 @@ theorem isClosed_topologicallyProximal (hk₂ : 2 ≤ k) :
 /-- Every concrete factor fibre has nonproximal rank exactly one. The
 definition is the supremum of cardinalities of finite pairwise nonproximal
 subsets, not the number of points in the fibre. -/
-theorem concreteFibreRank_eq_one (hk₂ : 2 ≤ k)
+theorem concreteFibreRank_eq_one (hk₂ : 1 ≤ k)
     (z : Psc.PeriodicPartnerRealization.Solenoid (geometry k hk)) :
     Psc.ParameterFamilyRotationFactor.concreteFibreRank k hk z = 1 :=
   Psc.PeriodicPartnerRotationFactor.fibreNonproximalRank_eq_one_of_surjective
@@ -84,7 +84,7 @@ theorem concreteFibreRank_eq_one (hk₂ : 2 ≤ k)
 topological-group rotation factors uniquely, continuously and equivariantly
 through the concrete solenoid. The finite common-tile theorem supplies the
 anchor premise. -/
-theorem rotation_factor_descent (hk₂ : 2 ≤ k)
+theorem rotation_factor_descent (hk₂ : 1 ≤ k)
     {G : Type*} [TopologicalSpace G] [AddGroup G] [IsTopologicalAddGroup G] [T2Space G]
     (ρ : ℝ → G) (f : LocalHull (geometry k hk) → G) (hf : Continuous f)
     (hf_equiv : ∀ t T,
@@ -100,7 +100,7 @@ theorem rotation_factor_descent (hk₂ : 2 ≤ k)
 actual solenoid map. Its own flow is equicontinuous by the inherited
 uniformity theorem, and every equicontinuous Hausdorff uniform target
 factors through it uniquely. No published factor identification is assumed. -/
-theorem equicontinuous_factor_descent (hk₂ : 2 ≤ k)
+theorem equicontinuous_factor_descent (hk₂ : 1 ≤ k)
     {Z : Type*} [UniformSpace Z] [T2Space Z]
     (act : ℝ → Z → Z) (hzero : ∀ z, act 0 z = z)
     (hadd : ∀ s t z, act s (act t z) = act (s + t) z)

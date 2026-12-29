@@ -1,0 +1,11 @@
+'Psc.BestPeresBHBounds.Hit.suffix' depends on axioms: [propext]
+'Psc.BestPeresBHBounds.FirstHit.suffix' depends on axioms: [propext]
+'Psc.BestPeresBHBounds.Hit.toFirstHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.Hit.cover' depends on axioms: [propext]
+'Psc.BestPeresBHBounds.firstHit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.Hit.toSteps' depends on axioms: [propext, Quot.sound]
+'Psc.BestPeresBHBounds.finite_hit_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.loop_exit_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.BestPeresBHBounds.exit_not_inevitable_control' depends on axioms: [propext]
+'Psc.BestPeresBHBounds.omitted_exit_control' depends on axioms: [propext]
+'Psc.BestPeresBHBounds.closed_cycle_control' does not depend on any axioms

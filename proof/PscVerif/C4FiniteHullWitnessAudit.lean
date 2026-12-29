@@ -55,13 +55,13 @@ def OccurrenceBridgeType : Prop :=
       (a, x) ∈ H.1 ∧ (b, x + (geometry k hk).ℓ a) ∈ H.1
 
 def ForwardEdgeType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ (e : Fin 10), e.val < 5 → ∀ x : ℝ,
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ (e : Fin 10), e.val < 5 → ∀ x : ℝ,
     ∃ H : (geometry k hk).Hull,
       (source e, x) ∈ H.1 ∧
       (target e, x + LengthSum (geometry k hk) (edgeOutput e)) ∈ H.1
 
 def SignedEdgeType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ (e : Fin 10) (x : ℝ),
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ (e : Fin 10) (x : ℝ),
     ∃ H : (geometry k hk).Hull,
       (source e, x) ∈ H.1 ∧
       (target e, x + LengthSum (geometry k hk) (edgeOutput e)) ∈ H.1
@@ -72,14 +72,14 @@ def DenseTransType : Prop :=
     Dense (eventual S P Q) → Dense (eventual S Q R) → Dense (eventual S P R)
 
 def WalkTransferType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k →
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k →
     ∀ {a b : Fin 3} {w : List (Fin 10)} {v : Fin 3 → ℤ}, Walk a w b v →
     ∀ {T U : (geometry k hk).Hull} (x : ℝ),
       (a, x) ∈ T.1 → (b, x + LengthSum (geometry k hk) v) ∈ U.1 →
       Dense (eventual (geometry k hk) T.1 U.1)
 
 def ReplayTransferType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k →
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k →
     ∀ {a b : Fin 3} {w : List (Fin 10)} {v : Fin 3 → ℤ},
       replay a w = some (b, v) →
     ∀ {T U : (geometry k hk).Hull} (x : ℝ),
@@ -87,7 +87,7 @@ def ReplayTransferType : Prop :=
       Dense (eventual (geometry k hk) T.1 U.1)
 
 def IntegerDisplacementType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k →
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k →
     ∀ {a b : Fin 3} (v : Fin 3 → ℤ) {T U : (geometry k hk).Hull} (x : ℝ),
       (a, x) ∈ T.1 → (b, x + LengthSum (geometry k hk) v) ∈ U.1 →
       Dense (eventual (geometry k hk) T.1 U.1)
@@ -98,55 +98,55 @@ def IntegerOriginType : Prop :=
     ∃ z : Fin 3 → ℤ, (origin T).2 = -LengthSum (geometry k hk) z
 
 def IntegerOriginsTransferType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : (geometry k hk).Hull},
     (∃ z : Fin 3 → ℤ, (origin T).2 = -LengthSum (geometry k hk) z) →
     (∃ z : Fin 3 → ℤ, (origin U).2 = -LengthSum (geometry k hk) z) →
     Dense (eventual (geometry k hk) T.1 U.1)
 
 def EqualTorusDenseType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : (geometry k hk).Hull},
     torusRealize (pisotData k hk) (inflateH_bijective k hk) T =
       torusRealize (pisotData k hk) (inflateH_bijective k hk) U →
     Dense (eventual (geometry k hk) T.1 U.1)
 
 def SameFibreDenseType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) T =
       realize (pisotData k hk) (inflateH_bijective k hk) U →
     Dense (eventual (geometry k hk) T.1 U.1)
 
 def ZeroDenseType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) T = 0 →
     realize (pisotData k hk) (inflateH_bijective k hk) U = 0 →
     Dense (eventual (geometry k hk) T.1 U.1)
 
 def ZeroCommonTileType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) T = 0 →
     realize (pisotData k hk) (inflateH_bijective k hk) U = 0 →
     (T.1 ∩ U.1).Nonempty
 
 def ZeroExactShiftsType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) T = 0 →
     realize (pisotData k hk) (inflateH_bijective k hk) U = 0 →
     ExactShifts (geometry k hk) T U
 
 def ZeroWindowsType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) T = 0 →
     realize (pisotData k hk) (inflateH_bijective k hk) U = 0 →
     ∀ {R : ℝ}, 0 < R → ThreeWindows (geometry k hk) R T U
 
 def ZeroOriginsType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) T = 0 →
     realize (pisotData k hk) (inflateH_bijective k hk) U = 0 →
     ThreeOrigins (geometry k hk) T U
 
 def ZeroRegionalType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) T = 0 →
     realize (pisotData k hk) (inflateH_bijective k hk) U = 0 →
     ∀ R : ℝ, 0 < R → ThreeWindows (geometry k hk) R T U
@@ -170,7 +170,7 @@ def LiteralInteriorControlType : Prop :=
 matcher and preserves explicit guards; only the retained literal controls
 above claim mathematical counterexamples. -/
 def WrongSignedEdgeType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ (e : Fin 10) (x : ℝ),
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ (e : Fin 10) (x : ℝ),
     ∃ H : (geometry k hk).Hull,
       (source e, x) ∈ H.1 ∧
       (target e, x - LengthSum (geometry k hk) (edgeOutput e)) ∈ H.1
@@ -182,34 +182,34 @@ def MissingFamilyGuardType : Prop :=
     (T.1 ∩ U.1).Nonempty
 
 def WeakerFamilyGuardType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 0 ≤ k → ∀ {T U : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) T = 0 →
     realize (pisotData k hk) (inflateH_bijective k hk) U = 0 →
     (T.1 ∩ U.1).Nonempty
 
 def MissingZeroPremiseType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) T = 0 →
     (T.1 ∩ U.1).Nonempty
 
 def MissingIntegerOriginsType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : (geometry k hk).Hull},
     Dense (eventual (geometry k hk) T.1 U.1)
 
 def DirectOriginAgreementType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) T = 0 →
     realize (pisotData k hk) (inflateH_bijective k hk) U = 0 →
     originPatch (geometry k hk) T.1 = originPatch (geometry k hk) U.1
 
 def DirectWindowAgreementType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) T = 0 →
     realize (pisotData k hk) (inflateH_bijective k hk) U = 0 →
     ∀ {R : ℝ}, 0 < R → Agree R T U
 
 def SameFibreCommonTileWithoutPeriodsType : Prop :=
-  ∀ (k : ℕ) (hk : 1 ≤ k), 2 ≤ k → ∀ {T U : (geometry k hk).Hull},
+  ∀ (k : ℕ) (hk : 1 ≤ k), 1 ≤ k → ∀ {T U : (geometry k hk).Hull},
     realize (pisotData k hk) (inflateH_bijective k hk) T =
       realize (pisotData k hk) (inflateH_bijective k hk) U →
     (T.1 ∩ U.1).Nonempty

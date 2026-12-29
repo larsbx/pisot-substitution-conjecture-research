@@ -1,0 +1,10 @@
+PACKET_COMPLETIONS 6561
+STRICT_POSITIVE_INTERIOR 1041
+EXACT_COMMON_CENTERED_PLACEMENTS 1041
+BOUNDARY_ONLY_NOT_STRICT 66
+DISJOINT 5454
+REJECT swapped offset sign
+REJECT unbalanced suffix
+REJECT forged marked ordinal
+CONTROL distinct nonunit histories share zeroth coordinate
+PASS exact independent rational packet completion controls

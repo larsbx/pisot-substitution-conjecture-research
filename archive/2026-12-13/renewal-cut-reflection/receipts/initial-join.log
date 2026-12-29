@@ -1,0 +1,5 @@
+'Psc.RenewalJoinedReflection.AcceptedBoth.exactRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.RenewalJoinedReflection.AcceptedBoth.reachable_metadata' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.RenewalJoinedReflection.AcceptedBoth.reachable_complete_cuts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

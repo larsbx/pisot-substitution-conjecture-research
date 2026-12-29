@@ -1,0 +1,21 @@
+import C4StrictQuantitative
+
+#print axioms Psc.C4StrictQuantitative.placeFactor
+#print axioms Psc.C4StrictQuantitative.FactorPlaced.packet_eq
+#print axioms Psc.C4StrictQuantitative.FactorPlaced.top_address
+#print axioms Psc.C4StrictQuantitative.FactorPlaced.bottom_address
+#print axioms Psc.C4StrictQuantitative.FactorPlaced.overlap_iff
+#print axioms Psc.C4StrictQuantitative.seed_packet_of_factor_ordinal
+#print axioms Psc.C4StrictQuantitative.no_realized_seed_packet_of_estimate
+#print axioms Psc.C4StrictQuantitative.no_marked_strict_factor_of_estimate
+#print axioms Psc.C4StrictQuantitative.no_strict_factor_of_estimate
+#print axioms Psc.C4StrictQuantitative.no_strict_reachable_of_estimate
+#print axioms Psc.C4StrictQuantitative.no_strictSystem_of_all_balanced_estimate
+#print axioms Psc.C4StrictQuantitative.repeated_factor_ordinal_control
+#print axioms Psc.C4StrictQuantitative.missing_ordinal_control
+#print axioms Psc.C4StrictQuantitative.block_marked_overlap
+#print axioms Psc.C4StrictQuantitative.productive_of_block_estimate
+#print axioms Psc.C4StrictQuantitative.no_closed_strict_set_of_all_balanced_estimate
+#print axioms Psc.C4StrictQuantitative.tm3_strict_control
+#print axioms Psc.C4StrictQuantitative.tm3_strict_not_productive_control
+#print axioms Psc.C4StrictQuantitative.tm3_length_control

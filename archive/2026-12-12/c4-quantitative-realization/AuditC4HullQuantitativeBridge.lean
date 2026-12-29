@@ -1,0 +1,33 @@
+import C4HullSwapRankOne
+
+#print axioms Psc.C4BalancedPacketCompletion.parikhZ_countWord
+#print axioms Psc.C4BalancedPacketCompletion.residual_countWords
+#print axioms Psc.C4BalancedPacketCompletion.balancedMark_balanced
+#print axioms Psc.C4BalancedPacketCompletion.balancedMark_packet
+#print axioms Psc.C4BalancedPacketCompletion.balancedMark_overlaps
+#print axioms Psc.C4BalancedPacketCompletion.exists_balanced_mark
+#print axioms Psc.C4BalancedPacketCompletion.mixed_completion_control
+#print axioms Psc.C4PotentialQuantitative.balanced_mark_seed
+#print axioms Psc.C4PotentialQuantitative.potential_productive_of_estimate
+#print axioms Psc.C4HullPacketRealization.literal_length
+#print axioms Psc.C4HullPacketRealization.exact_scaling
+#print axioms Psc.C4HullPacketRealization.exact_left_eigen
+#print axioms Psc.C4HullPacketRealization.mark_mem_place
+#print axioms Psc.C4HullPacketRealization.realizes_digitStep
+#print axioms Psc.C4HullPacketRealization.realizes_path
+#print axioms Psc.C4HullPacketRealization.common_tile_of_diagonal
+#print axioms Psc.C4HullPacketRealization.potential_productive_of_balanced_estimate
+#print axioms Psc.C4HullPacketRealization.depth_of_productive
+#print axioms Psc.C4HullPacketRealization.origin_integral_displacement
+#print axioms Psc.C4HullPacketRealization.origin_packet_realizes
+#print axioms Psc.C4HullPacketRealization.same_torus_balanced_origin
+#print axioms Psc.C4HullQuantitativeProximal.exists_finite_origin_packets
+#print axioms Psc.C4HullQuantitativeProximal.uniform_same_torus_common_tile
+#print axioms Psc.C4HullQuantitativeProximal.same_history_exactProximal_of_productive
+#print axioms Psc.C4HullQuantitativeProximal.same_history_topologicallyProximal_of_balanced_estimate
+#print axioms Psc.C4HullQuantitativeRankOne.rank_one_of_productive
+#print axioms Psc.C4HullQuantitativeRankOne.no_higher_rank_of_productive
+#print axioms Psc.C4HullQuantitativeRankOne.rank_one_of_balanced_estimate
+#print axioms Psc.C4HullSwapRankOne.rank_one_of_swap_bound
+#print axioms Psc.C4HullSwapRankOne.rank_one_of_intrinsic_swap_bound
+#print axioms Psc.C4HullSwapRankOne.no_higher_rank_of_swap_bound

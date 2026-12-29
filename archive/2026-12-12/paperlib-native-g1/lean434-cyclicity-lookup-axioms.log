@@ -1,0 +1,4 @@
+'Psc.Cyclicity.wedge2_transpose_mul_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.Cyclicity.charpoly_fin_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.Cyclicity.trace_wedge2_wedge2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.Cyclicity.det_wedge2' depends on axioms: [propext, Classical.choice, Quot.sound]

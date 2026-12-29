@@ -1,0 +1,11 @@
+{
+  "cross_source_artifact": 16797209836,
+  "cross_source_artifact_sha256": "a2fe186bce5c6d17c33df294be3e26f9cb650cdd5b4cc55dab244296cec47aee",
+  "failed_head": "ff7d5bc7ba44720fc7f214debe0bc8cf7559537b",
+  "job": 151940117711,
+  "native_job": 151940118265,
+  "native_status": "passed",
+  "reason": "Lean 4.36 retained an implicit-transparency type mismatch before explicit rewrite could match the opaque matrix product; native Lean 4.34 passed",
+  "run": 49370049609,
+  "status": "cross-source job failed while rebuilding the canonical SignedIntertwiner predecessor"
+}

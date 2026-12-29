@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "base": "23b5c46a1921a9886f22659c1dcde7d13afa5062",
+  "target": "lean-proofs CI job: confine the proof-bank build to a cgroup so swapping cannot starve the hosted runner",
+  "disposition": "repair",
+  "decision": "Extend the #747 headroom job with a cgroup (memory.high 12G, cpu.weight 20) and re-pin its digest in the class-D integration audit; nothing else changes.",
+  "reuse": "Reuses the #747 swap step, OOM protection, sampler and added_lean_runner_headroom_only; only the pinned digest and its test inputs move.",
+  "missing_lemma": "None mathematical. Two post-#747 runs lost the runner with 35 GB of RAM plus swap, so pressure on the runner, not exhaustion, needs bounding.",
+  "negative_controls": "Unit test still refuses a changed build or provisioning command, runner, trigger, pin, extra step or job, and now a lifted memory cap.",
+  "acceptance": "All class-D integration tests pass with history; the follow-up PR's two lean-proofs runs complete the build and axiom audit.",
+  "status_boundary": "Provenance and CI tooling only; no claim, theorem, certificate, ledger entry or acceptance packet changes.",
+  "parallel_review": "The nine open #46 PRs already merged main at 23b5c46; they get this change only after it merges and main is merged into them again.",
+  "search_terms": [
+    "lean-proofs",
+    "added_lean_runner_headroom_only",
+    "memory.high"
+  ],
+  "scope": [
+    "tools/check_class_d_integration_ci.py",
+    "tests/test_class_d_integration_ci.py",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/side-notes-ledger.md",
+        "needle": "needs a new digest there.",
+        "finding": "The #747 tooling note says a later edit to the job needs a new digest; this is that edit."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "tools/check_lean.sh",
+        "needle": "run_pinned_lake --no-cache build PscVerif",
+        "finding": "The build and audit command stays unchanged; only its cgroup and CPU weight change."
+      }
+    ],
+    "archives": [
+      {
+        "path": "evidence/class-d-integration-accepted-2026-10-21/manifest.json",
+        "needle": ".github/workflows/ci.yml",
+        "finding": "ci.yml remains in the accepted class-D scope; the edit is admitted only by the pinned digest."
+      }
+    ],
+    "governance": [
+      {
+        "path": "tools/check_class_d_integration_ci.py",
+        "needle": "def added_lean_runner_headroom_only",
+        "finding": "The classifier restores the accepted job and composes only with the existing CI classifiers."
+      }
+    ],
+    "implementation": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "needle": "Add swap and keep the runner out of the OOM killer",
+        "finding": "The #747 job added swap and OOM protection but left the runner exposed to thrashing."
+      }
+    ]
+  }
+}

@@ -3,12 +3,16 @@ name: H4 foundation candidate replay
 on:
   pull_request:
     paths:
+      - 'proof/proof-bank.json'
+      - 'docs/proof-bank.md'
       - 'archive/2026-12-02/h4-foundation/**'
       - '.github/workflows/h4-foundation-candidate.yml'
       - 'proof/PscVerif/**'
   push:
     branches: [main]
     paths:
+      - 'proof/proof-bank.json'
+      - 'docs/proof-bank.md'
       - 'archive/2026-12-02/h4-foundation/**'
       - '.github/workflows/h4-foundation-candidate.yml'
       - 'proof/PscVerif/**'

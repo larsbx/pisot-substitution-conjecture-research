@@ -1,16 +1,26 @@
 # Documentation index
 
+**2026-12-16 — Rigidity and contribution audit.** [Liu–Liu's all-degree cycle mechanism and irreducibility uses](liu-liu-rigidity-audit-2026-12-16.md) and the [novelty/prior-art assessment](liu-liu-novelty-contribution-audit-2026-12-16.md) distinguish the upstream theorem, shared Best–Peres ingredients, native correspondence and exact reducible controls. The audit adds source analysis and attribution, with no new spectral, effective-bound or historical-priority claim.
+
+**Successor research programmes:** [Repository name and open-question register](psc-successor-repository-register-2026-12-12.md) — six programmes, existing repository ownership, proposed names, mathematical scope and extraction gates (no new claim promotion).
+
+**Live obligations:** [Post-stationary obligation register](psc-post-stationary-obligations-2026-12-12.md) — prioritized P0 native correspondence/backward transfer, P1 constructive certificates and effective bounds, P2 independent structure and nonstationary generalization.
+
+**2026-12-12 — External stationary PSC theorem.** [Liu–Liu / PaperLib closure and source correspondence](psc-external-closure-2026-12-12.md) records the December 9 standard-axiom-only theorem for arbitrary finite irreducible Pisot substitutions (symbolic shift and positive Perron-length suspension, including nonunits). The classical spectral assertion is accepted as an external theorem for project progression; the separate native constructive obligations and independent human validation retain their exact statuses. The December 11 Best–Peres audit and older priority snapshots are historical where superseded. No assertion of native proof-bank closure, arbitrary-source witnesses, C4, or nonstationary generalization.
+
+**2026-12-16 — Effective vertex-coincidence depth.** [Theorem E](ppvc-effective-depth-bound-2026-12-16.md): under the imported theorem (native status conditional on P0.2), `K_V(sigma) <= N(sigma) − 1` with an explicit box-graph size bound `N(sigma) ≍ (1 − mu)^(−2)`; restates Conjecture UH as the gap. No claim promotion.
+
 This directory separates live proof status, source provenance, mathematical
 exposition, exact finite certificates, and historical snapshots. Start with
 the section matching the question you are asking.
 
-**Current mathematical priority (November 14):** use the
+**Historical constructive priority (November 14):** use the
 [BH escape roadmap](bh-escape-roadmap-2026-11-14.md) for the next theorem:
 uniform entry into the explicit minus-Class-A zero-return predecessor set,
 with complete source coverage and actual occurrence paths. Residual A1′
 proceeds in parallel. The note records the existing path machinery, newer
 unmerged family and conditional results, and exact-revision acceptance;
-universal BH, A1′ and PSC remain open. Dated snapshots below retain their
+at that baseline universal BH, A1′ and the local PSC route remained open. Dated snapshots below retain their
 original scope and should be read with this update and the
 [current-state reconciliation](current-state-reconciliation-2026-11-11.md).
 

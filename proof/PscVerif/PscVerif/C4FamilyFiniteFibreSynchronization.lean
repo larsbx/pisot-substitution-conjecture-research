@@ -4,7 +4,7 @@ import PscVerif.PeriodicPartnerFiniteCoincidence
 /-!
 # Finite simultaneous synchronization of each actual family fibre
 
-For every `k >= 2`, the actual full solenoid fibre is finite and every pair
+For every `k >= 1`, the actual full solenoid fibre is finite and every pair
 in it is densely eventually coincident by finite automaton replay. The finite
 coincidence lemma therefore provides one inflation depth and one labelled
 tile shared by the whole fibre. For any prescribed positive radius, one depth
@@ -34,7 +34,7 @@ variable (k : ℕ) (hk : 1 ≤ k)
 
 /-- One common finite depth and one labelled tile serve every member of
 the specified full solenoid fibre simultaneously. -/
-theorem fibre_common_tile_after_inflation (hk₂ : 2 ≤ k)
+theorem fibre_common_tile_after_inflation (hk₂ : 1 ≤ k)
     (z : Solenoid (geometry k hk)) :
     ∃ n : ℕ, ∃ q : Fin 3 × ℝ, ∀ T : LocalHull (geometry k hk),
       solenoidRealize k hk T = z → q ∈ (inflateH^[n] T.toHull).1 := by
@@ -53,7 +53,7 @@ theorem fibre_common_tile_after_inflation (hk₂ : 2 ≤ k)
 /-- For a prescribed radius, a single finite inflation depth and common
 translation synchronize the whole fibre. The witnesses precede both tiling
 quantifiers; no pair-dependent depth or translation is substituted here. -/
-theorem fibre_common_window_after_inflation (hk₂ : 2 ≤ k)
+theorem fibre_common_window_after_inflation (hk₂ : 1 ≤ k)
     (z : Solenoid (geometry k hk)) {R : ℝ} (hR : 0 < R) :
     ∃ n : ℕ, ∃ t : ℝ, ∀ T U : LocalHull (geometry k hk),
       solenoidRealize k hk T = z → solenoidRealize k hk U = z →
@@ -74,7 +74,7 @@ theorem fibre_common_window_after_inflation (hk₂ : 2 ≤ k)
 /-- Inflation and translation carry an entire fibre onto the entire fibre
 over the transformed base point. Thus the shared window belongs to that
 actual target fibre, not only to an unspecified subset of its preimages. -/
-theorem fibre_common_window_at_shifted_base (hk₂ : 2 ≤ k)
+theorem fibre_common_window_at_shifted_base (hk₂ : 1 ≤ k)
     (z : Solenoid (geometry k hk)) {R : ℝ} (hR : 0 < R) :
     ∃ n : ℕ, ∃ t : ℝ, ∀ T U : LocalHull (geometry k hk),
       solenoidRealize k hk T = flow (pisotData k hk) t ((shiftS (geometry k hk))^[n] z) →
@@ -107,7 +107,7 @@ theorem fibre_common_window_at_shifted_base (hk₂ : 2 ≤ k)
 /-- Every prescribed positive radius is shared by all tilings in some
 actual nonempty solenoid fibre. This does not assert one fibre for all radii
 or an open neighborhood of such fibres. -/
-theorem exists_fibre_common_window (hk₂ : 2 ≤ k) {R : ℝ} (hR : 0 < R) :
+theorem exists_fibre_common_window (hk₂ : 1 ≤ k) {R : ℝ} (hR : 0 < R) :
     ∃ z : Solenoid (geometry k hk),
       (∃ T : LocalHull (geometry k hk), solenoidRealize k hk T = z) ∧
       ∀ T U : LocalHull (geometry k hk),

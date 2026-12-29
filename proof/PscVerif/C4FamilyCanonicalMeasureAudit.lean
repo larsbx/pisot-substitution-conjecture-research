@@ -20,7 +20,7 @@ def BaseMarginalType (k : ℕ) (hk : 1 ≤ k) : Prop :=
   ∀ (μ : Measure (Transversal k hk)) [IsProbabilityMeasure μ],
     (suspensionMeasure k hk μ).map (symbolicFactor k hk) = μ
 
-def SuspensionEqualityType (k : ℕ) (hk : 1 ≤ k) (hk₂ : 2 ≤ k) : Prop :=
+def SuspensionEqualityType (k : ℕ) (hk : 1 ≤ k) (hk₂ : 1 ≤ k) : Prop :=
   ∀ (μ : Measure (Transversal k hk)) [IsProbabilityMeasure μ],
     MeasurePreserving (next (k := k) (hk := hk)) μ μ →
       suspensionMeasure k hk μ = hullMeasure k hk hk₂
@@ -32,26 +32,26 @@ def FlowMarginalInvariantType (k : ℕ) (hk : 1 ≤ k) : Prop :=
         ((suspensionMeasure k hk μ).map (solenoidRealize k hk))
         ((suspensionMeasure k hk μ).map (solenoidRealize k hk))
 
-def ReturnUniquenessType (k : ℕ) (hk : 1 ≤ k) (hk₂ : 2 ≤ k) : Prop :=
+def ReturnUniquenessType (k : ℕ) (hk : 1 ≤ k) (hk₂ : 1 ≤ k) : Prop :=
   ∀ (μ : Measure (Transversal k hk)) [IsProbabilityMeasure μ],
     MeasurePreserving (next (k := k) (hk := hk)) μ μ →
       μ = symbolicMeasure k hk hk₂
 
-def UniquenessType (k : ℕ) (hk : 1 ≤ k) (hk₂ : 2 ≤ k) : Prop :=
+def UniquenessType (k : ℕ) (hk : 1 ≤ k) (hk₂ : 1 ≤ k) : Prop :=
   ∀ (μ : Measure (SymbolicHull k hk)) [IsProbabilityMeasure μ],
     MeasurePreserving (shift (k := k) (hk := hk)) μ μ →
       μ = wordMeasure k hk hk₂
 
-def EqualityTransportType (k : ℕ) (hk : 1 ≤ k) (hk₂ : 2 ≤ k) : Prop :=
+def EqualityTransportType (k : ℕ) (hk : 1 ≤ k) : Prop :=
   ∀ (μ : Measure (SymbolicHull k hk))
     (hμ : MeasurePreserving (shift (k := k) (hk := hk)) μ μ),
-    μ = wordMeasure k hk hk₂ →
+    μ = wordMeasure k hk hk →
       (Submodule.span ℂ {v : Lp ℂ 2 μ |
         v ≠ 0 ∧ ∃ z : ℂ,
           Lp.compMeasurePreserving (shift (k := k) (hk := hk)) hμ v = z • v}
       ).topologicalClosure = ⊤
 
-def InvariantSpectrumType (k : ℕ) (hk : 1 ≤ k) (_hk₂ : 2 ≤ k) : Prop :=
+def InvariantSpectrumType (k : ℕ) (hk : 1 ≤ k) : Prop :=
   ∀ (μ : Measure (SymbolicHull k hk)) [IsProbabilityMeasure μ]
     (hμ : MeasurePreserving (shift (k := k) (hk := hk)) μ μ),
     (Submodule.span ℂ {v : Lp ℂ 2 μ |
@@ -59,24 +59,23 @@ def InvariantSpectrumType (k : ℕ) (hk : 1 ≤ k) (_hk₂ : 2 ≤ k) : Prop :=
         Lp.compMeasurePreserving (shift (k := k) (hk := hk)) hμ v = z • v}
     ).topologicalClosure = ⊤
 
-def UniqueExistenceType (k : ℕ) (hk : 1 ≤ k) (_hk₂ : 2 ≤ k) : Prop :=
+def UniqueExistenceType (k : ℕ) (hk : 1 ≤ k) : Prop :=
   ∃! μ : Measure (SymbolicHull k hk),
     IsProbabilityMeasure μ ∧ MeasurePreserving (shift (k := k) (hk := hk)) μ μ
 
-def InvarianceWithoutProbabilityType (k : ℕ) (hk : 1 ≤ k) (hk₂ : 2 ≤ k) : Prop :=
+def InvarianceWithoutProbabilityType (k : ℕ) (hk : 1 ≤ k) (hk₂ : 1 ≤ k) : Prop :=
   ∀ (μ : Measure (SymbolicHull k hk)),
     MeasurePreserving (shift (k := k) (hk := hk)) μ μ →
       μ = wordMeasure k hk hk₂
 
-def ProbabilityWithoutInvarianceType (k : ℕ) (hk : 1 ≤ k) (hk₂ : 2 ≤ k) : Prop :=
+def ProbabilityWithoutInvarianceType (k : ℕ) (hk : 1 ≤ k) (hk₂ : 1 ≤ k) : Prop :=
   ∀ (μ : Measure (SymbolicHull k hk)) [IsProbabilityMeasure μ],
     μ = wordMeasure k hk hk₂
 
-/-- A deliberately stronger parameter contract. Its refusal checks that the
-accepted theorem retains `k ≥ 2`; it does not assert failure at `k = 1`. -/
-def UniqueExistenceWithoutKTwoType (k : ℕ) (hk : 1 ≤ k) : Prop :=
+/-- Refuse unique existence with no normalization hypothesis. -/
+def UniqueExistenceWithoutProbabilityType (k : ℕ) (hk : 1 ≤ k) : Prop :=
   ∃! μ : Measure (SymbolicHull k hk),
-    IsProbabilityMeasure μ ∧ MeasurePreserving (shift (k := k) (hk := hk)) μ μ
+    MeasurePreserving (shift (k := k) (hk := hk)) μ μ
 
 /-- An actual invariant measure that fails the normalization hypothesis. -/
 theorem zero_invariant_not_probability (k : ℕ) (hk : 1 ≤ k) :
@@ -90,7 +89,7 @@ theorem zero_invariant_not_probability (k : ℕ) (hk : 1 ≤ k) :
   exact zero_ne_one hmass
 
 /-- Invariance alone demonstrably does not identify the induced probability. -/
-theorem invariance_alone_does_not_identify (k : ℕ) (hk : 1 ≤ k) (hk₂ : 2 ≤ k) :
+theorem invariance_alone_does_not_identify (k : ℕ) (hk : 1 ≤ k) (hk₂ : 1 ≤ k) :
     ∃ μ : Measure (SymbolicHull k hk),
       MeasurePreserving (shift (k := k) (hk := hk)) μ μ ∧
         μ ≠ wordMeasure k hk hk₂ := by
@@ -150,7 +149,7 @@ elab "#audit_canonical_measure" : command => liftTermElabM do
     (`Psc.C4FamilySymbolicMeasureUniqueness.invariant_probability_eq_wordMeasure,
       ``ProbabilityWithoutInvarianceType),
     (`Psc.C4FamilyCanonicalSpectrum.existsUnique_invariant_probability,
-      ``UniqueExistenceWithoutKTwoType)]
+      ``UniqueExistenceWithoutProbabilityType)]
   let matchesType (name expected : Name) : Term.TermElabM Bool := do
     let some decl := env.find? name | return false
     let some target := env.find? expected | return false
@@ -196,8 +195,16 @@ elab "#audit_canonical_measure" : command => liftTermElabM do
   Lean.Core.liftIOCore <| IO.println s!"PSC_FAMILY_CANONICAL_CONTROLS\t{2 * endpoints.size + refusals.size + 3}"
   Lean.Core.liftIOCore <| IO.println s!"PSC_FAMILY_CANONICAL_AUDIT_COMPLETE\t{declarations}\t{theorems}"
 
+-- Literal boundary specialization: both theorems must elaborate at k=1.
+example : UniqueExistenceType 1 (by decide) :=
+  Psc.C4FamilyCanonicalSpectrum.existsUnique_invariant_probability 1 (by decide)
+
+example : InvariantSpectrumType 1 (by decide) :=
+  Psc.C4FamilyCanonicalSpectrum.pureDiscrete_shift_of_invariant_probability 1 (by decide)
+
 #audit_canonical_measure
 #print axioms Psc.C4FamilySymbolicMeasureUniqueness.invariant_probability_eq_wordMeasure
 #print axioms Psc.C4FamilyCanonicalSpectrum.pureDiscrete_shift_of_invariant_probability
+#print axioms Psc.C4FamilyCanonicalSpectrum.existsUnique_invariant_probability
 
 end Psc.C4FamilyCanonicalMeasureAudit

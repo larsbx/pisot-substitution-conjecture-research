@@ -35,7 +35,12 @@ def test_spectral_claims_do_not_misrepresent_their_lean_coverage():
         assert claims[name]["lean_support"]["coverage"] == "none"
         assert claims[name]["source"].startswith("archive/")
     assert claims["Target1"]["lean_support"]["coverage"] == "partial"
-    assert claims["PSC"]["status"] == "open"
+    assert claims["PSC"]["status"] == "imported"
+    assert claims["PSC"]["lean_support"]["coverage"] == "none"
+    assert not claims["PSC"]["ledger_node"]
+    assert "c563da3cfb34c6d5f92a43ef54308b0029b3ff4e" in claims["PSC"]["source"]
+    assert claims["C4"]["status"] == "conditional"
+    assert claims["FormalProductivity"]["status"] == "open"
 
 
 def test_statement_locations_survive_fenced_code_masking(tmp_path):

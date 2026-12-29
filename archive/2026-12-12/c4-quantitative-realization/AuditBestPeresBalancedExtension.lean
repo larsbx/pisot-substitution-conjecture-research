@@ -1,0 +1,18 @@
+import BestPeresBalancedExtension
+#print axioms Psc.BestPeresBalancedExtension.strict_prefix_start
+#print axioms Psc.BestPeresBalancedExtension.tileTag_injective
+#print axioms Psc.BestPeresBalancedExtension.mem_tagSet
+#print axioms Psc.BestPeresBalancedExtension.unmatched_card_sdiff
+#print axioms Psc.BestPeresBalancedExtension.unmatched_triangle
+#print axioms Psc.BestPeresBalancedExtension.unmatched_self
+#print axioms Psc.BestPeresBalancedExtension.tagsFrom_get
+#print axioms Psc.BestPeresBalancedExtension.tagSet_eq_tagsFrom
+#print axioms Psc.BestPeresBalancedExtension.tagsFrom_append
+#print axioms Psc.BestPeresBalancedExtension.shiftTag_injective
+#print axioms Psc.BestPeresBalancedExtension.tagsFrom_shift
+#print axioms Psc.BestPeresBalancedExtension.tagSet_append
+#print axioms Psc.BestPeresBalancedExtension.unmatched_context
+#print axioms Psc.BestPeresBalancedExtension.iterate_length_eq
+#print axioms Psc.BestPeresBalancedExtension.swap_with_context
+#print axioms Psc.BestPeresBalancedExtension.perm_bound
+#print axioms Psc.BestPeresBalancedExtension.all_balanced_estimate

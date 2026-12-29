@@ -1,5 +1,11 @@
 # Agent implementation policy
 
+**Live obligations:** [Post-stationary obligation register](docs/psc-post-stationary-obligations-2026-12-12.md) — prioritized P0 native correspondence/backward transfer, P1 constructive certificates and effective bounds, P2 independent structure and nonstationary generalization.
+
+## External stationary PSC result (2026-12-12)
+
+Use the [pinned Liu–Liu / PaperLib theorem audit](docs/psc-external-closure-2026-12-12.md) as the source for the classical stationary spectral assertion, not a local unconditional claim. The source-level verification, imported theorem status, native theorem bank, and independent human validation are distinct. Work backward through exact correspondences to native witness-producing endpoints; retain all constructive claim gates, source/occurrence hypotheses and negative controls. Never add a project-specific axiom or silently import results across Lean toolchains. Prioritize genuinely nonstationary generalizations and effective constructions rather than duplicating the classical spectral proof.
+
 ## Canonical language
 
 **Mojo is the default and canonical implementation language for executable research code in this repository.**

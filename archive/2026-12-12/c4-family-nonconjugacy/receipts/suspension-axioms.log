@@ -1,0 +1,28 @@
+'Psc.GenericSymbolicSection.next_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericSymbolicSection.nextHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericSymbolicSection.physical_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericSymbolicSection.exists_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericSymbolicSection.isCompact_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericSymbolicSection.continuous_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericSymbolicSection.continuous_roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericSymbolicSection.exists_right_or_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericSymbolicLanguage.itinerary_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericSymbolicLanguage.itinerary_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericSymbolicLanguage.exists_itinerary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericSymbolicLanguage.itineraryHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericSymbolicLanguage.itineraryHomeomorph_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericSymbolicLanguage.shiftHomeomorph_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.UnitSuspension.normalized_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.UnitSuspension.glued_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.UnitSuspension.suspensionHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericHullSuspension.scaled_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericHullSuspension.scaled_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericHullSuspension.scaled_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericHullSuspension.tileSuspensionHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericSymbolicSuspension.symbolicSuspensionHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Psc.GenericSymbolicSuspension.localHullHomeomorphOfShiftConjugacy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Psc.GenericSymbolicSuspension.no_shiftConjugacy_of_no_hullHomeomorphism' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

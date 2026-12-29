@@ -280,14 +280,31 @@ theorem q5_mul_ssign (hbal : ∀ T ∈ S.C, Equiv4 T.1 T.2) :
     Q5 P * P.Ssign = (M ⊗ₖ (M ⊗ₖ (M ⊗ₖ (M ⊗ₖ M)))) * Q5 P := by
   dsimp only
   ext ⟨a,b,c,d,e⟩ j
-  simp only [mul_apply, Q5, of_apply, kroneckerMap_apply, Matrix.map_apply,
-    Fintype.sum_prod_type]
-  refine (Finset.sum_congr rfl fun i _ => mul_comm _ _).trans ?_
-  rw [← k5_rep P hbal j a b c d e]
-  refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ =>
-    Finset.sum_congr rfl fun z _ => Finset.sum_congr rfl fun r _ =>
-    Finset.sum_congr rfl fun t _ => ?_
-  ring
+  calc
+    (Q5 P * P.Ssign) (a, b, c, d, e) j =
+        ∑ i : P.Rep, K5 i.1.1 i.1.2 a b c d e * P.Ssign i j := by
+      simpa only [Q5, of_apply] using
+        (Matrix.mul_apply (M := Q5 P) (N := P.Ssign) (i := (a, b, c, d, e)) (k := j))
+    _ = ∑ i : P.Rep, P.Ssign i j * K5 i.1.1 i.1.2 a b c d e :=
+      Finset.sum_congr rfl fun i _ => mul_comm _ _
+    _ = ∑ x, ∑ y, ∑ z, ∑ r, ∑ t,
+        (inc S.s a x : ℤ) * inc S.s b y * inc S.s c z * inc S.s d r * inc S.s e t *
+          K5 j.1.1 j.1.2 x y z r t := (k5_rep P hbal j a b c d e).symm
+    _ = (((inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ
+          ((inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ
+            ((inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ
+              ((inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ
+                (inc S.s).map (Nat.cast : ℕ → ℤ))))) * Q5 P) (a, b, c, d, e) j := by
+      symm
+      simpa only [Q5, of_apply, kroneckerMap_apply, Matrix.map_apply,
+        Fintype.sum_prod_type, mul_assoc] using
+        (Matrix.mul_apply
+          (M := (inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ
+            ((inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ
+              ((inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ
+                ((inc S.s).map (Nat.cast : ℕ → ℤ) ⊗ₖ
+                  (inc S.s).map (Nat.cast : ℕ → ℤ)))))
+          (N := Q5 P) (i := (a, b, c, d, e)) (k := j))
 
 end Signed
 

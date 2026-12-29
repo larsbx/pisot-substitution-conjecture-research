@@ -318,7 +318,7 @@ window_lines = 0
 
 [[claim]]
 name = "PSC"
-status = "open"
+status = "imported"
 aliases = ["Pisot substitution conjecture"]
 [[claim.surfaces]]
 path = "docs/claim-status-and-source-map-2026-09-13.md"

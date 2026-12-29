@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "base": "bc24950352d06d1f5f6eb40ea9ecbc6d470d1e2a",
+  "target": "#46 P1.2: normalized producer reachability refinement and exact expansion-cap contract",
+  "disposition": "extend",
+  "decision": "Reuse native red_swap and actual terminal reachability; retain vendored builder, repair canonical producer cap domain and preflight.",
+  "reuse": "red_swap, child_swap, bpaStatesNC, #721 terminalRow; existing normalized bounded builder and strict oracle.",
+  "missing_lemma": "Normalized reachability equals image of native carrier; ordered lift exact; exact doubled nonterminal expansion cost and cap predicate.",
+  "negative_controls": "Exact and one-short individual caps, oversized direct API caps, existing producer cap refusal and full independent replay.",
+  "acceptance": "18 standard-only recursive receipts plus exact runtime cap controls and full canonical independent replay; exact head and upstream acceptance.",
+  "status_boundary": "Candidate mathematical refinement; no universal Mojo execution or global resource limit, no #46 closure.",
+  "parallel_review": "Exact main after #733/#734. #721/#723/#725/#726 dedicated proof gates passed; broader checks incomplete. #735 cross-toolchain alternative labels repaired separately after failed hosted run. #736–#739 pending. Existing normalized vendored builder and native swap lemmas inspected, existing full certificate workflow reused. No exhaustive full-text tree scan or new literature claim; existing route refinement. Current-target reconciliation on 2026-12-23: main now bc24950352d06d1f5f6eb40ea9ecbc6d470d1e2a, including merged #721, #723, #725, #726 and #736-#739; #723, #725, #726, #738 and #739 were merged with hosted checks pending and are not cited as accepted evidence. Compared all 121 main-side changed paths since base 524c41fa: only the append-only side-notes ledger overlaps; both sides' entries preserved. No proof/PscVerif or kernel source changed. All 9 route source anchors rechecked. The pinned #721 RenewalReflection blob equals this main. Reconciliation and receipt refresh only: this candidate's proof, kernel, tests and workflow are unchanged, and no fresh local Lean or Mojo run is claimed. Open #741 pins this candidate's ProducerRefinement source, which keeps its blob. Fresh hosted checks required.",
+  "search_terms": [
+    "red_swap",
+    "bpaStatesNC",
+    "build_bounded",
+    "normalise",
+    "renewal_certificate",
+    "expansion_cap"
+  ],
+  "scope": [
+    "archive/2026-12-15/renewal-producer-refinement/",
+    "kernel/psc/renewal_certificate.mojo",
+    "kernel/tests/test_renewal_certificate.mojo",
+    "tests/test_renewal_certificate_oracle.py",
+    ".github/workflows/renewal-certificate.yml",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Constructive exact carrier/producer obligation."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/Descendants.lean",
+        "needle": "def bpaStatesNC",
+        "finding": "Actual ordered terminal graph."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Reduction.lean",
+        "needle": "theorem red_swap",
+        "finding": "Preserve literal row order under swapping."
+      }
+    ],
+    "archives": [
+      {
+        "path": "docs/renewal-certificate-2026-12-12.md",
+        "needle": "16,424,208",
+        "finding": "Reference difficult carrier expansion accounting."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Mojo is the default and canonical implementation language",
+        "finding": "Actual canonical producer change; do not edit vendored sources."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "Exact target consultation."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/substitution_dynamics/balanced_pair_algorithm.mojo",
+        "needle": "def build_bounded(",
+        "finding": "Borrowed capped normalized builder; not replaced."
+      },
+      {
+        "path": "kernel/substitution_dynamics/balanced_pairs.mojo",
+        "needle": "def normalise(",
+        "finding": "Identifies (u, v) with (v, u) by lexicographic order, so normalized states drop orientation; the ordered lift must track it separately."
+      },
+      {
+        "path": "kernel/psc/renewal_certificate.mojo",
+        "needle": "def produce(",
+        "finding": "Existing canonical ordered producer, cap repair."
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+diff --git a/proof/PscVerif/PscVerif/PeriodicPartnerHullLeft.lean b/proof/PscVerif/PscVerif/PeriodicPartnerHullLeft.lean
+index 1a1db55..9a4d200 100644
+--- a/proof/PscVerif/PscVerif/PeriodicPartnerHullLeft.lean
++++ b/proof/PscVerif/PscVerif/PeriodicPartnerHullLeft.lean
+@@ -104 +104 @@
+-  AgreeOn.mono h (fun _ hz => lt_of_lt_of_le hz.2 (by linarith))
++  AgreeOn.mono h (fun _ hz => lt_of_lt_of_le hz.2 (by change R ≤ -r; linarith))
+diff --git a/proof/PscVerif/PscVerif/PeriodicPartnerHullPatches.lean b/proof/PscVerif/PscVerif/PeriodicPartnerHullPatches.lean
+index 84abce3..6eecab6 100644
+--- a/proof/PscVerif/PscVerif/PeriodicPartnerHullPatches.lean
++++ b/proof/PscVerif/PscVerif/PeriodicPartnerHullPatches.lean
+@@ -4 +4 @@
+-import Mathlib.Topology.Algebra.Order.Archimedean
++import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+@@ -222,2 +222,2 @@
+-  obtain ⟨a, ha⟩ := G.dense_or_cyclic.resolve_left hnd
+-  rw [← AddSubgroup.zmultiples_eq_closure] at ha
++  obtain ⟨a, ha⟩ := G.isAddCyclic_iff_exists_zmultiples_eq.mp (G.dense_or_isCyclic.resolve_left hnd)
++  symm at ha
+diff --git a/proof/PscVerif/PscVerif/PeriodicPartnerLiteralDefect.lean b/proof/PscVerif/PscVerif/PeriodicPartnerLiteralDefect.lean
+index dda64e4..8f4c0c4 100644
+--- a/proof/PscVerif/PscVerif/PeriodicPartnerLiteralDefect.lean
++++ b/proof/PscVerif/PscVerif/PeriodicPartnerLiteralDefect.lean
+@@ -37 +37 @@
+-        simp at h
++        simp [FreeMonoid.length_mul, FreeMonoid.length_of, FreeMonoid.length_one] at h
+@@ -144 +144 @@
+-  | one => simp [VanishesBelow]
++  | one => simp [VanishesBelow, FreeMonoid.length_one]
+@@ -316 +316 @@
+-  apply FreeMonoid.ofList.injective
++  apply (show Function.Injective (@FreeMonoid.ofList α) from fun _ _ h => congrArg FreeMonoid.toList h)
+@@ -331 +331 @@
+-  apply FreeMonoid.ofList.injective
++  apply (show Function.Injective (@FreeMonoid.ofList α) from fun _ _ h => congrArg FreeMonoid.toList h)

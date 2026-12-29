@@ -1,0 +1,1112 @@
+{
+  "base": "09f55e0b9b943e19afb06bca347f526de7676235",
+  "tree": "bcbf656caf7dc6e4f8518009183dc0058bdd9179",
+  "lean": "Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+  "manifest_sha256": "7089f781dcbac1c268efbdb6af6822c1c46bf6a03230dd47168bcdbb75718fc2",
+  "packages": [
+    {
+      "name": "mathlib",
+      "revision": "4edb0dbaa3b3cf729d86d1e2f035474d5ae2ac09",
+      "cache": "/workspace/scratch/0c7660783cb4/canonical_checkout/proof/PscVerif/.lake/packages/mathlib/.lake/build/lib/lean"
+    },
+    {
+      "name": "plausible",
+      "revision": "d9598f07b1bc701f1e3aae163d2681c1fd978793",
+      "cache": "/workspace/scratch/0c7660783cb4/canonical_checkout/proof/PscVerif/.lake/packages/plausible/.lake/build/lib/lean"
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "ba67e212be1197b84c1f1f6299488a10a3002713",
+      "cache": "/workspace/scratch/0c7660783cb4/canonical_checkout/proof/PscVerif/.lake/packages/LeanSearchClient/.lake/build/lib/lean"
+    },
+    {
+      "name": "importGraph",
+      "revision": "1681d78dd6e65e38b143f9740d829c826673807c",
+      "cache": "/workspace/scratch/0c7660783cb4/canonical_checkout/proof/PscVerif/.lake/packages/importGraph/.lake/build/lib/lean"
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "a8acbfd87375ff4abe14ce09db5b7664d383bc7f",
+      "cache": "/workspace/scratch/0c7660783cb4/canonical_checkout/proof/PscVerif/.lake/packages/proofwidgets/.lake/build/lib/lean"
+    },
+    {
+      "name": "aesop",
+      "revision": "18889deb9e83ea7420ef51c160d6f88552e744e3",
+      "cache": "/workspace/scratch/0c7660783cb4/canonical_checkout/proof/PscVerif/.lake/packages/aesop/.lake/build/lib/lean"
+    },
+    {
+      "name": "Qq",
+      "revision": "507746ab8f4b643ccdacb2ec4cdb5853fa9f8ab3",
+      "cache": "/workspace/scratch/0c7660783cb4/canonical_checkout/proof/PscVerif/.lake/packages/Qq/.lake/build/lib/lean"
+    },
+    {
+      "name": "batteries",
+      "revision": "4cac2177c37f5530c4da76aa8e4307f3fc9e4dcb",
+      "cache": "/workspace/scratch/0c7660783cb4/canonical_checkout/proof/PscVerif/.lake/packages/batteries/.lake/build/lib/lean"
+    },
+    {
+      "name": "Cli",
+      "revision": "ab3a82db9fea14cf0fd7f5a2de650f4b534640af",
+      "cache": null
+    }
+  ],
+  "external_artifact_boundary": "manifest-pinned external package .olean cache; all reached PSC and H4 project sources compiled afresh",
+  "modules": [
+    {
+      "module": "BargeDiamondCollarSeparation",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-02/h4-foundation/BargeDiamondCollarSeparation.lean",
+      "path": "BargeDiamondCollarSeparation.lean",
+      "sha256": "41346b202c473685aa3e45dc93449bff0d0bb5f826fac06dd107378260910f63",
+      "git_blob_sha": "c9c23d539c983e26bfe84d8438c59ded5dd42f1f",
+      "deps": [
+        "PscVerif.PeriodicPartnerHull"
+      ]
+    },
+    {
+      "module": "BargeDiamondInverseLimit",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-02/h4-foundation/BargeDiamondInverseLimit.lean",
+      "path": "BargeDiamondInverseLimit.lean",
+      "sha256": "722a6877616f7a82a1f6ad900af20d85ad098453ac3b3d66f64771e815538fd3",
+      "git_blob_sha": "1e556dc9e0834650833cea59cffb0791e4502d25",
+      "deps": [
+        "PscVerif.PeriodicPartnerLocalAction"
+      ]
+    },
+    {
+      "module": "C4FamilyGeometryNonconjugacyH4",
+      "origin": "candidate:C4FamilyGeometryNonconjugacyH4.lean",
+      "path": "C4FamilyGeometryNonconjugacyH4.lean",
+      "sha256": "f736835e03312541d881829809550e919d2d08f6e71d2fdd769efd5e1820e28a",
+      "deps": [
+        "C4FamilyNonconjugacyH4",
+        "H4PrimitiveOnto",
+        "PscVerif.C4FamilyComparatorGeometry",
+        "PscVerif.C4ParameterFamilyGreedy"
+      ]
+    },
+    {
+      "module": "C4FamilyNonconjugacyFinal",
+      "origin": "candidate:C4FamilyNonconjugacyFinal.lean",
+      "path": "C4FamilyNonconjugacyFinal.lean",
+      "sha256": "5c11ef061d3e151502c1fe604f32691f72c22537244e7ff6945ff02ca96ed42a",
+      "deps": [
+        "C4FamilyGeometryNonconjugacyH4",
+        "C4GenericSymbolicSuspension",
+        "PscVerif.C4FamilyComparatorRecognition",
+        "PscVerif.C4FamilyLiteralRecognition",
+        "PscVerif.C4FamilyNonconjugacyRoot"
+      ]
+    },
+    {
+      "module": "C4FamilyNonconjugacyH4",
+      "origin": "candidate:C4FamilyNonconjugacyH4.lean",
+      "path": "C4FamilyNonconjugacyH4.lean",
+      "sha256": "60cf8622d81102362dce108435e305f1400784aacf20ede509e517b4d870a8e1",
+      "deps": [
+        "H4Nonhomeomorphism",
+        "PscVerif.C4FamilyNonconjugacyER"
+      ]
+    },
+    {
+      "module": "C4GenericHullSuspension",
+      "origin": "candidate:C4GenericHullSuspension.lean",
+      "path": "C4GenericHullSuspension.lean",
+      "sha256": "98e8f1eb9bf05cf917e05dfab65dc0aff6d619b3343f1a971a8be505bcf14026",
+      "deps": [
+        "C4GenericSymbolicSection",
+        "UnitSuspension"
+      ]
+    },
+    {
+      "module": "C4GenericSymbolicLanguage",
+      "origin": "candidate:C4GenericSymbolicLanguage.lean",
+      "path": "C4GenericSymbolicLanguage.lean",
+      "sha256": "ce1d2aedf55a124cd8d02a2d7f5b329bc0e57b17ef9d76170b43eb1345801e20",
+      "deps": [
+        "C4GenericSymbolicSection",
+        "PscVerif.PeriodicPartnerHullNonempty",
+        "PscVerif.PeriodicPartnerHullPatches"
+      ]
+    },
+    {
+      "module": "C4GenericSymbolicSection",
+      "origin": "candidate:C4GenericSymbolicSection.lean",
+      "path": "C4GenericSymbolicSection.lean",
+      "sha256": "08dff7fa5d8b80dd2a1e3dc578e91da2109c99c17304cf0b3b414cefc7ba02d6",
+      "deps": [
+        "PscVerif.PeriodicPartnerHullCompact",
+        "PscVerif.PeriodicPartnerLocalAction",
+        "PscVerif.PeriodicPartnerLocalHausdorff",
+        "PscVerif.PeriodicPartnerOriginContinuity"
+      ]
+    },
+    {
+      "module": "C4GenericSymbolicSuspension",
+      "origin": "candidate:C4GenericSymbolicSuspension.lean",
+      "path": "C4GenericSymbolicSuspension.lean",
+      "sha256": "01340d8abcf9b4d1fa9333c169e16316af153813c8a923e466ed1c9c8115333d",
+      "deps": [
+        "C4GenericHullSuspension",
+        "C4GenericSymbolicLanguage"
+      ]
+    },
+    {
+      "module": "CellularPathDraft",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/collar-path/CellularPathDraft.lean",
+      "path": "CellularPathDraft.lean",
+      "sha256": "b611636dd3e93191eccec0726d58b0a94b5e1189f287e54a7f52216eda3b7945",
+      "git_blob_sha": "8d8c6f3d221b1dfd6132b920c2cffb84b2ef6fd4",
+      "deps": [
+        "PscVerif.BargeDiamondRelative",
+        "PscVerif.PeriodicPartnerHull"
+      ]
+    },
+    {
+      "module": "CollarProjectionDraft",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/collar-path/CollarProjectionDraft.lean",
+      "path": "CollarProjectionDraft.lean",
+      "sha256": "2deb1c086d2ff7cc6be478491abdeb6d965e6d84f523f5246354856363556824",
+      "git_blob_sha": "13986243165544240f3bbb15beea1e8872e2d15c",
+      "deps": [
+        "PscVerif.BargeDiamondPresentation",
+        "PscVerif.PeriodicPartnerHullLeft",
+        "PscVerif.PeriodicPartnerHullPatches",
+        "PscVerif.PeriodicPartnerLocalHausdorff"
+      ]
+    },
+    {
+      "module": "H4AlignedBinding",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-edge-sums/H4AlignedBinding.lean",
+      "path": "H4AlignedBinding.lean",
+      "sha256": "801f268e4da7f746a520feccd6e211b857904b18f15e64232d6924dd045c7aec",
+      "git_blob_sha": "8f6bcdc4c2e2830828f9b5eb609f2d44c6e6ffc8",
+      "deps": [
+        "H4LiteralWord"
+      ]
+    },
+    {
+      "module": "H4Binding",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-topology/H4Binding.lean",
+      "path": "H4Binding.lean",
+      "sha256": "160b2341e15f4586bde23e2b6cbd36635e10e0a1da55aded204ebf792face4c7",
+      "git_blob_sha": "37bba59aaf721b17da72b6bfb7a246c0b60c8d69",
+      "deps": [
+        "H4InflatedCells"
+      ]
+    },
+    {
+      "module": "H4CechContinuity",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-topology/H4CechContinuity.lean",
+      "path": "H4CechContinuity.lean",
+      "sha256": "b7738abdf96c82e38f82380ff8226f650fa201969a222b77ca8884aa081426f3",
+      "git_blob_sha": "0911b05a7f10ffd981a605ca24d857156c88c7da",
+      "deps": [
+        "H4CechDegreeOne",
+        "H4GraphRealization"
+      ]
+    },
+    {
+      "module": "H4CechDegreeOne",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-topology/H4CechDegreeOne.lean",
+      "path": "H4CechDegreeOne.lean",
+      "sha256": "4def165c42fe9edccfea380122a9dda8f0a081bb10a0031d81cc15ebda76d79d",
+      "git_blob_sha": "63e28e643d1570bada09fd8726a9672edddaa243",
+      "deps": [
+        "H4StationaryTopology",
+        "PscVerif.BargeDiamondModel"
+      ]
+    },
+    {
+      "module": "H4CechHomeomorphism",
+      "origin": "candidate:H4CechHomeomorphism.lean",
+      "path": "H4CechHomeomorphism.lean",
+      "sha256": "6b2232ab1dff15c5df7f545862d02cb1989624febde1fa53c39fc27db9adb5f9",
+      "deps": [
+        "H4CechDegreeOne"
+      ]
+    },
+    {
+      "module": "H4CechHomotopy",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-topology/H4CechHomotopy.lean",
+      "path": "H4CechHomotopy.lean",
+      "sha256": "aa070a7b17e8b3b3996d3eddcf0ba9eb0194d38f9efd9de98a81b20d2c7b45c3",
+      "git_blob_sha": "5455264ee63971cc3d03be081b4bc93931917b2e",
+      "deps": [
+        "H4CechContinuity"
+      ]
+    },
+    {
+      "module": "H4CellularGeometry",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-topology/H4CellularGeometry.lean",
+      "path": "H4CellularGeometry.lean",
+      "sha256": "667b6e0e9f3ecbb4190326fbc1fdda408f639b55a5d52ad11ba78032020224d3",
+      "git_blob_sha": "fc85503285be971acb71e9afeb263fda247eb84a",
+      "deps": [
+        "H4CechHomotopy"
+      ]
+    },
+    {
+      "module": "H4Closure",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-edge-sums/H4Closure.lean",
+      "path": "H4Closure.lean",
+      "sha256": "b54fc87ec9fdb826d488f2e28b2f845a1d453bbfc2c3b863df3b705020422e8e",
+      "git_blob_sha": "70403870f6bd14896905dcb1a06a2190158479bf",
+      "deps": [
+        "H4TileAlignment"
+      ]
+    },
+    {
+      "module": "H4CollarHull",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-topology/H4CollarHull.lean",
+      "path": "H4CollarHull.lean",
+      "sha256": "c929116cce30848edf1d1ffd9e2d10cbd6cd0ce772a76bdd743f8578887543f0",
+      "git_blob_sha": "b148f965a096731fcdf7dd464ac246f43dfe8a85",
+      "deps": [
+        "BargeDiamondCollarSeparation",
+        "H4StationaryTopology",
+        "PscVerif.BargeDiamondConnected",
+        "PscVerif.PeriodicPartnerHullPatches"
+      ]
+    },
+    {
+      "module": "H4CollarInterop",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-topology/H4CollarInterop.lean",
+      "path": "H4CollarInterop.lean",
+      "sha256": "8281de2015a9af3748af5873392f3544f00a10808c88ebd72034826e6567cce5",
+      "git_blob_sha": "f63c3c0b34a602fe3f74192d2336ce0771738d50",
+      "deps": [
+        "CellularPathDraft",
+        "CollarProjectionDraft",
+        "H4FiniteStage"
+      ]
+    },
+    {
+      "module": "H4FiniteStage",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-topology/H4FiniteStage.lean",
+      "path": "H4FiniteStage.lean",
+      "sha256": "99fbe263398daf25334fa1412d6fe5fff2e442ba9515a189e9f34b5b9aa876b9",
+      "git_blob_sha": "1635e19ed8cb26886cb20d1dc1b6608cef48cc13",
+      "deps": [
+        "H4Binding",
+        "H4StarRefinement"
+      ]
+    },
+    {
+      "module": "H4FlapAlignment",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-edge-sums/H4FlapAlignment.lean",
+      "path": "H4FlapAlignment.lean",
+      "sha256": "0a13641ca8b2c04454205f942cc6537c08f40b261ccd484d260841a82c0f0e74",
+      "git_blob_sha": "1371c6d573283fb4e2aed6102ec55a42a645cafd",
+      "deps": [
+        "H4LocalTrace"
+      ]
+    },
+    {
+      "module": "H4GraphRealization",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-topology/H4GraphRealization.lean",
+      "path": "H4GraphRealization.lean",
+      "sha256": "b7c18e7fb1aad41df57869ecd3b49ef30add19e141f6261cfdf2e2af813b6559",
+      "git_blob_sha": "6d0f6a98035eda14b6ec39f28446369035150e59",
+      "deps": [
+        "H4CollarHull"
+      ]
+    },
+    {
+      "module": "H4InflatedCells",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-topology/H4InflatedCells.lean",
+      "path": "H4InflatedCells.lean",
+      "sha256": "5b5183b7eaf848c9145b91d8187138ad7611120e78e549f0a911d11c0bc172a8",
+      "git_blob_sha": "5fe9a3e1852dbcfc55584301c423e22f84fa833b",
+      "deps": [
+        "H4CellularGeometry"
+      ]
+    },
+    {
+      "module": "H4LiteralWord",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-edge-sums/H4LiteralWord.lean",
+      "path": "H4LiteralWord.lean",
+      "sha256": "de47b91c0a76f6ea42d554aa5c8f27cb10a900258386209a26a2aea68656a3f7",
+      "git_blob_sha": "a918ff66640fb262151aff191c65d2b1a0b8051c",
+      "deps": [
+        "H4PartitionNaturality"
+      ]
+    },
+    {
+      "module": "H4LocalTrace",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-edge-sums/H4LocalTrace.lean",
+      "path": "H4LocalTrace.lean",
+      "sha256": "0eb8cd63aa490c39a6ac3e4c176efee8d8dd986cd2ac6cd2e32fa45707ef07bc",
+      "git_blob_sha": "9a1bb6027906a4380fde18c3904f063d751e8f23",
+      "deps": [
+        "H4AlignedBinding",
+        "H4CollarInterop"
+      ]
+    },
+    {
+      "module": "H4NerveGraph",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-topology/H4NerveGraph.lean",
+      "path": "H4NerveGraph.lean",
+      "sha256": "3ebf0d99340fec73bbf0a6a0e9f1f9befe2c126cec0521d3b8d1a868011872cd",
+      "git_blob_sha": "04d40b9e6f61e5c0cbd25169296c5efc5521496a",
+      "deps": [
+        "H4CechDegreeOne",
+        "H4Subdivision"
+      ]
+    },
+    {
+      "module": "H4Nonhomeomorphism",
+      "origin": "candidate:H4Nonhomeomorphism.lean",
+      "path": "H4Nonhomeomorphism.lean",
+      "sha256": "716097f4fa7c7f46ca66d3cb90c8179f4e7b0e71599254fcde5c6a7730e3eef1",
+      "deps": [
+        "H4CechHomeomorphism",
+        "H4Closure"
+      ]
+    },
+    {
+      "module": "H4OpenStars",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-topology/H4OpenStars.lean",
+      "path": "H4OpenStars.lean",
+      "sha256": "92867fb68cd236f322c6e4d8451696bcbfc37b9f8677e788e76c08c17df64b72",
+      "git_blob_sha": "3cbaf0265b77773caabcb708eaf7bfc576bea5d7",
+      "deps": [
+        "H4NerveGraph",
+        "H4StandardGraph"
+      ]
+    },
+    {
+      "module": "H4PartitionAssembly",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-edge-sums/H4PartitionAssembly.lean",
+      "path": "H4PartitionAssembly.lean",
+      "sha256": "20e50b772b789fc404461b0c2b330d41c7426592c7dc4757330c1185501a5523",
+      "git_blob_sha": "68f8a273ed68132ec80a2e397252dfcad73618c3",
+      "deps": [
+        "H4FlapAlignment"
+      ]
+    },
+    {
+      "module": "H4PartitionNaturality",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-edge-sums/H4PartitionNaturality.lean",
+      "path": "H4PartitionNaturality.lean",
+      "sha256": "edffa09a1f07cc30820d783dc7fa27baa9bce5fff6d4601045b5d36236996661",
+      "git_blob_sha": "95c4f41b293da2f16db9ad6d8c36173d74968e11",
+      "deps": [
+        "H4FiniteStage"
+      ]
+    },
+    {
+      "module": "H4PrimitiveOnto",
+      "origin": "candidate:H4PrimitiveOnto.lean",
+      "path": "H4PrimitiveOnto.lean",
+      "sha256": "5c85f4be979505da1e8f77a0335753d564d42a5ce094eb2a5ed98782fec6258b",
+      "deps": [
+        "PscVerif.PeriodicPartnerDesubContinuity",
+        "PscVerif.PeriodicPartnerHullNonempty",
+        "PscVerif.PeriodicPartnerHullPatches"
+      ]
+    },
+    {
+      "module": "H4StandardGraph",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-topology/H4StandardGraph.lean",
+      "path": "H4StandardGraph.lean",
+      "sha256": "b91aa98f6e8ed02a0ec682f6d92a53d8c3d22008c9e7d006da6d94630b05ffb5",
+      "git_blob_sha": "133e17ef2572ccd6a51bcabd9ffa199dcf3ba748",
+      "deps": [
+        "H4GraphRealization"
+      ]
+    },
+    {
+      "module": "H4StarRefinement",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-topology/H4StarRefinement.lean",
+      "path": "H4StarRefinement.lean",
+      "sha256": "1d93ada2b49781c4a11ea482fa858c63bb0e3da60acb56d11dd739fe82ad736e",
+      "git_blob_sha": "f476545d436a2fcd867b7b8772ae4bfc963c34f5",
+      "deps": [
+        "H4OpenStars"
+      ]
+    },
+    {
+      "module": "H4StationaryTopology",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-topology/H4StationaryTopology.lean",
+      "path": "H4StationaryTopology.lean",
+      "sha256": "5fafa6b08dab3bb684a7f1ecb80c72fe8175857b5b7fea791ceb2e326bdda708",
+      "git_blob_sha": "8bfbda4bafb2fc0f651349279dfa0aeb6ae3078d",
+      "deps": [
+        "BargeDiamondInverseLimit"
+      ]
+    },
+    {
+      "module": "H4Subdivision",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-topology/H4Subdivision.lean",
+      "path": "H4Subdivision.lean",
+      "sha256": "dc79a1eede96f8d1f21a2cd8050563a204d9e20753d673d4736b31eb169b6501",
+      "git_blob_sha": "696eaaa795f59f4ce0a7c627e22f718396ec3c74",
+      "deps": [
+        "PscVerif.BargeDiamondModel"
+      ]
+    },
+    {
+      "module": "H4TileAlignment",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:archive/2026-12-05/h4-edge-sums/H4TileAlignment.lean",
+      "path": "H4TileAlignment.lean",
+      "sha256": "5469daa9344ef6fab02d3f9ba4a3827dccc71c40bbc68a9d1e89439c9f205f1a",
+      "git_blob_sha": "14febaf581f4ee74c6e998240a96854f0ca8a429",
+      "deps": [
+        "H4PartitionAssembly"
+      ]
+    },
+    {
+      "module": "PscVerif.BargeDiamondConnected",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/BargeDiamondConnected.lean",
+      "path": "PscVerif/BargeDiamondConnected.lean",
+      "sha256": "856a02540ddd3024d7d4276893349f9359dff8bb6e80cc86e62b19a6b965bd65",
+      "git_blob_sha": "3664a67ce2690be8fd87c59cbb079518a1fa7c04",
+      "deps": [
+        "PscVerif.BargeDiamondPresentation",
+        "PscVerif.PeriodicPartnerHullPatches"
+      ]
+    },
+    {
+      "module": "PscVerif.BargeDiamondEventual",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/BargeDiamondEventual.lean",
+      "path": "PscVerif/BargeDiamondEventual.lean",
+      "sha256": "5738f235f2c5e94c9aff242e7393a13555e9f7ca1f4c6239f9d99967bf8f558a",
+      "git_blob_sha": "9a4e6be898fb85cec5d2bfabd197a5c3a6beab9a",
+      "deps": [
+        "PscVerif.BargeDiamondRelative"
+      ]
+    },
+    {
+      "module": "PscVerif.BargeDiamondModel",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/BargeDiamondModel.lean",
+      "path": "PscVerif/BargeDiamondModel.lean",
+      "sha256": "ea878f89e311754b9dfaa4f850d60234f9a239f9129566897a23c6a00d2e0305",
+      "git_blob_sha": "b8278a202f12b8572d71e7b9fe475cbaddb6fd77",
+      "deps": [
+        "PscVerif.GraphCohomology"
+      ]
+    },
+    {
+      "module": "PscVerif.BargeDiamondPresentation",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/BargeDiamondPresentation.lean",
+      "path": "PscVerif/BargeDiamondPresentation.lean",
+      "sha256": "78345652e1864e919f66a594e57eb123a2b2af14ee7151b61710014d34fa7445",
+      "git_blob_sha": "e49bc11ea5870206a8b004632556c4938d63dd60",
+      "deps": [
+        "PscVerif.BargeDiamondTheoremR"
+      ]
+    },
+    {
+      "module": "PscVerif.BargeDiamondRelative",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/BargeDiamondRelative.lean",
+      "path": "PscVerif/BargeDiamondRelative.lean",
+      "sha256": "c0bfe404fc109ee5c7e4552d04fa5c1f5af863e58aa611dc798af2fc7dbcb632",
+      "git_blob_sha": "0251790431af654e4a80bc32c33d5f664bf92425",
+      "deps": [
+        "PscVerif.BargeDiamondModel"
+      ]
+    },
+    {
+      "module": "PscVerif.BargeDiamondTheoremR",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/BargeDiamondTheoremR.lean",
+      "path": "PscVerif/BargeDiamondTheoremR.lean",
+      "sha256": "5c09a90243876e02e75acf3238de818579785a00ab63970c708914b437b105ec",
+      "git_blob_sha": "f4d8daa080a697da47a1eca07f09b4b6d79d3a74",
+      "deps": [
+        "PscVerif.BargeDiamondEventual",
+        "PscVerif.PeriodicPartnerHullTheoremR"
+      ]
+    },
+    {
+      "module": "PscVerif.BetaNumeration",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/BetaNumeration.lean",
+      "path": "PscVerif/BetaNumeration.lean",
+      "sha256": "f591bfbd2554de58c50c44a7c18b93e448bb5bd165c9af3c26af60de5c1bd162",
+      "git_blob_sha": "37af91a018dd067404cba7661e7d03bd7df26d2c",
+      "deps": [
+        "PscVerif.WordComplexity"
+      ]
+    },
+    {
+      "module": "PscVerif.Binomial",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/Binomial.lean",
+      "path": "PscVerif/Binomial.lean",
+      "sha256": "9aa1afee2d53a4f89cf47e26940b0a6f661f3469a04b4ce15cfa1100950771a8",
+      "git_blob_sha": "28d582a281cb804291c572c006074e1c9a0dd205",
+      "deps": []
+    },
+    {
+      "module": "PscVerif.C4FamilyComparatorGeometry",
+      "origin": "candidate:PscVerif/C4FamilyComparatorGeometry.lean",
+      "path": "PscVerif/C4FamilyComparatorGeometry.lean",
+      "sha256": "467169a86e6de052b91447265f144eb5d7e62887dd152300c058b044b624bcfa",
+      "deps": [
+        "PscVerif.C4FamilyNonconjugacyER",
+        "PscVerif.C4ParameterFamilyGreedy",
+        "PscVerif.PeriodicPartnerHullPatches"
+      ]
+    },
+    {
+      "module": "PscVerif.C4FamilyComparatorMarkers",
+      "origin": "candidate:PscVerif/C4FamilyComparatorMarkers.lean",
+      "path": "PscVerif/C4FamilyComparatorMarkers.lean",
+      "sha256": "447302e95cd1060fc29c24903f474882da945d254139c6cb1dbaafe56008e8f4",
+      "deps": [
+        "PscVerif.C4FamilyNonconjugacyER",
+        "PscVerif.MarkerParentRecognition"
+      ]
+    },
+    {
+      "module": "PscVerif.C4FamilyComparatorNoRepeat",
+      "origin": "candidate:PscVerif/C4FamilyComparatorNoRepeat.lean",
+      "path": "PscVerif/C4FamilyComparatorNoRepeat.lean",
+      "sha256": "0741685245fcf2d98bbbbbcfff74f3be723dc894aca0b72f5c942a6d404a712a",
+      "deps": [
+        "PscVerif.C4FamilyComparatorGeometry"
+      ]
+    },
+    {
+      "module": "PscVerif.C4FamilyComparatorRecognition",
+      "origin": "candidate:PscVerif/C4FamilyComparatorRecognition.lean",
+      "path": "PscVerif/C4FamilyComparatorRecognition.lean",
+      "sha256": "88c8dc7e1f2ce328c7e61d2dc9b5c7a6b93b8b19a28ba0bb8e6ed885674edddc",
+      "deps": [
+        "PscVerif.C4FamilyComparatorMarkers",
+        "PscVerif.C4FamilyComparatorNoRepeat"
+      ]
+    },
+    {
+      "module": "PscVerif.C4FamilyLiteralRecognition",
+      "origin": "candidate:PscVerif/C4FamilyLiteralRecognition.lean",
+      "path": "PscVerif/C4FamilyLiteralRecognition.lean",
+      "sha256": "9e179e44f98f9990664f7b50645756c79e92f36e78a73263176abcfad5edee62",
+      "deps": [
+        "PscVerif.C4FamilyComparatorGeometry",
+        "PscVerif.PeriodicPartnerEvenTails"
+      ]
+    },
+    {
+      "module": "PscVerif.C4FamilyNonconjugacyBinding",
+      "origin": "candidate:PscVerif/C4FamilyNonconjugacyBinding.lean",
+      "path": "PscVerif/C4FamilyNonconjugacyBinding.lean",
+      "sha256": "efd338d7f6f0bb5533bcee94f63d25f9d131447a813027656607519d6e303bf9",
+      "deps": [
+        "PscVerif.C4FamilyNonconjugacyER",
+        "PscVerif.C4ParameterFamilyGreedy"
+      ]
+    },
+    {
+      "module": "PscVerif.C4FamilyNonconjugacyER",
+      "origin": "candidate:PscVerif/C4FamilyNonconjugacyER.lean",
+      "path": "PscVerif/C4FamilyNonconjugacyER.lean",
+      "sha256": "b952567c72a09e0601e92a8d205798e2858db89576a9101df776abac63b6b977",
+      "deps": [
+        "PscVerif.BargeDiamondConnected",
+        "PscVerif.C4ParameterFamilyWords"
+      ]
+    },
+    {
+      "module": "PscVerif.C4FamilyNonconjugacyRoot",
+      "origin": "candidate:PscVerif/C4FamilyNonconjugacyRoot.lean",
+      "path": "PscVerif/C4FamilyNonconjugacyRoot.lean",
+      "sha256": "e9d2e6e0246c9ff338f198835005782181d8a61fe60d6c36294340b2204c1321",
+      "deps": [
+        "PscVerif.C4ParameterFamilyGreedy",
+        "PscVerif.C4ParameterFamilyPisot"
+      ]
+    },
+    {
+      "module": "PscVerif.C4ParameterFamilyGreedy",
+      "origin": "candidate:PscVerif/C4ParameterFamilyGreedy.lean",
+      "path": "PscVerif/C4ParameterFamilyGreedy.lean",
+      "sha256": "abeac6ab613877271701a042c9b31e7f29efe7ff0d64ad32118636ace35053e4",
+      "deps": [
+        "PscVerif.BetaNumeration",
+        "PscVerif.C4ParameterFamilyPisot"
+      ]
+    },
+    {
+      "module": "PscVerif.C4ParameterFamilyPisot",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/C4ParameterFamilyPisot.lean",
+      "path": "PscVerif/C4ParameterFamilyPisot.lean",
+      "sha256": "17c1a41e6726dfef7f04f3ccc0594f0cbfc5eb90fd61325114179541c763423c",
+      "git_blob_sha": "81a6e79eb798505e2a72884bbd66360a511b3099",
+      "deps": [
+        "PscVerif.C4ParameterFamilyWords",
+        "PscVerif.Incidence"
+      ]
+    },
+    {
+      "module": "PscVerif.C4ParameterFamilyWords",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/C4ParameterFamilyWords.lean",
+      "path": "PscVerif/C4ParameterFamilyWords.lean",
+      "sha256": "e49cc02bc7b82b8f44101ce153d93982f02e31684501ffe7499cfb53d55c86d7",
+      "git_blob_sha": "00949adff4b93a9db5a2ecfaae08e2684c5de83d",
+      "deps": []
+    },
+    {
+      "module": "PscVerif.GraphCohomology",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/GraphCohomology.lean",
+      "path": "PscVerif/GraphCohomology.lean",
+      "sha256": "d6af15bb043d26eabfc509bc6ec0ffdb49e8782388230702a1b2ee4bddbb1f94",
+      "git_blob_sha": "c18649f90315d16cace1a01b940ff97dfb58b710",
+      "deps": [
+        "PscVerif.PeriodicPartner",
+        "PscVerif.PeriodicPartnerFixedPointParity"
+      ]
+    },
+    {
+      "module": "PscVerif.Incidence",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/Incidence.lean",
+      "path": "PscVerif/Incidence.lean",
+      "sha256": "b0c865d4177dac9485a2ddbd35201143ee3d263ad735af05785b077e1f6bd6ff",
+      "git_blob_sha": "6c88148a0d0cbae42e4471a41218ef14f4506817",
+      "deps": [
+        "PscVerif.Binomial"
+      ]
+    },
+    {
+      "module": "PscVerif.MarkerParentRecognition",
+      "origin": "candidate:PscVerif/MarkerParentRecognition.lean",
+      "path": "PscVerif/MarkerParentRecognition.lean",
+      "sha256": "b78a80469ea8bc88cad1dc95b7790ade787ace0543a8e0780e9e57407f441fdd",
+      "deps": [
+        "PscVerif.PeriodicPartnerEvenTails",
+        "PscVerif.PeriodicPartnerHullLeft"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartner",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartner.lean",
+      "path": "PscVerif/PeriodicPartner.lean",
+      "sha256": "8b4cfa2dbed0bf629a0a0f0dfd57ecb63b0d83bc02b48ee3392faa90404f4aaf",
+      "git_blob_sha": "cb113e720f7d3f94c73173d89c88d53e24d07b0d",
+      "deps": []
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerAsymptotic",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerAsymptotic.lean",
+      "path": "PscVerif/PeriodicPartnerAsymptotic.lean",
+      "sha256": "0ad011b1e6eb02418699a4838c22ae630f28954696810c470fdb054e077b4c23",
+      "git_blob_sha": "9760e28aa5ca2d320fba3a4164ff0c03933ce4e8",
+      "deps": [
+        "PscVerif.PeriodicPartnerCollapse",
+        "PscVerif.PeriodicPartnerDynamics"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerCollapse",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerCollapse.lean",
+      "path": "PscVerif/PeriodicPartnerCollapse.lean",
+      "sha256": "a0b3df8c6040977532413191864a2ba002ebf45a6fb79cd3a40fe9a8fb45fd91",
+      "git_blob_sha": "08ac27800adaddabfc53db2c41d6849481ab6548",
+      "deps": [
+        "PscVerif.PeriodicPartner"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerDesubContinuity",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerDesubContinuity.lean",
+      "path": "PscVerif/PeriodicPartnerDesubContinuity.lean",
+      "sha256": "57bd1013e5cc26d2ece86c44ded9b20e57ed2df9068a3cf6d243aed3fc87fcfe",
+      "git_blob_sha": "da71f76eafca90c3e2c7a218ae7d87eb4ecbf813",
+      "deps": [
+        "PscVerif.PeriodicPartnerHullCompact"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerDichotomy",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerDichotomy.lean",
+      "path": "PscVerif/PeriodicPartnerDichotomy.lean",
+      "sha256": "d74034c65d26d8b98916f6fdca046c6772e9a3389fb53fdd03bcf3baeea2339b",
+      "git_blob_sha": "6db829ec861c232ae4c2fd55e5924335596773cc",
+      "deps": [
+        "PscVerif.PeriodicPartnerCollapse",
+        "PscVerif.PeriodicPartnerDynamics"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerDynamics",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerDynamics.lean",
+      "path": "PscVerif/PeriodicPartnerDynamics.lean",
+      "sha256": "812599f6a9dfb4ab5d0da0924fa6c3901128f74644e76d14eb2996de17f55c44",
+      "git_blob_sha": "953782e71d00d371b79688ae4054ea51ec02988b",
+      "deps": [
+        "PscVerif.PeriodicPartner"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerEvenTails",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerEvenTails.lean",
+      "path": "PscVerif/PeriodicPartnerEvenTails.lean",
+      "sha256": "5519f5698c83b43956df8e04263f873e4879a1ec4e48533fe96e36b330f7d626",
+      "git_blob_sha": "dcedfe3652700cfcf6466af135daf42b6489bc1d",
+      "deps": [
+        "PscVerif.PeriodicPartnerHull",
+        "PscVerif.PeriodicPartnerLiteralDefect"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerFixedPointClassification",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerFixedPointClassification.lean",
+      "path": "PscVerif/PeriodicPartnerFixedPointClassification.lean",
+      "sha256": "d86eb18bb1611bb1e923fca8d537b7c27290469b0327b5d1e9181d2956277a5f",
+      "git_blob_sha": "e0586b91c35f947af7162a753a96f491d4b6fdcd",
+      "deps": [
+        "PscVerif.PeriodicPartnerFixedPointHull",
+        "PscVerif.PeriodicPartnerHullLeft"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerFixedPointHull",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerFixedPointHull.lean",
+      "path": "PscVerif/PeriodicPartnerFixedPointHull.lean",
+      "sha256": "ea853775c5ef040594228907ccf63082505cb596e39778e6a942f0a4374583fd",
+      "git_blob_sha": "86a8dc5951ae1f132fb4034bd9a446afd17fe82e",
+      "deps": [
+        "PscVerif.PeriodicPartnerEvenTails",
+        "PscVerif.PeriodicPartnerFixedPointParity",
+        "PscVerif.PeriodicPartnerMarkerParity"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerFixedPointParity",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerFixedPointParity.lean",
+      "path": "PscVerif/PeriodicPartnerFixedPointParity.lean",
+      "sha256": "5b2e91b27abcdbb06b7acac3eac752a1b52b10b2b1045445b6a496263b44630c",
+      "git_blob_sha": "616b6727cbb829349f5d51d5b2c0f39d92809314",
+      "deps": []
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerHull",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerHull.lean",
+      "path": "PscVerif/PeriodicPartnerHull.lean",
+      "sha256": "6124e92faa7ace36663a57ff5dda39f281fd86237cc30006912cf4c2a0a65b6e",
+      "git_blob_sha": "846cff08f572af9f70ae6427c970f42b3c7416d3",
+      "deps": [
+        "PscVerif.PeriodicPartnerAsymptotic",
+        "PscVerif.PeriodicPartnerDichotomy"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerHullCompact",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerHullCompact.lean",
+      "path": "PscVerif/PeriodicPartnerHullCompact.lean",
+      "sha256": "3be4cdd1c79f495bf3a00e3a12ffe858c7a00676aea0f31126f340e047d9bba8",
+      "git_blob_sha": "f23fda436ea26ce666bb6b8ac391062007b535ef",
+      "deps": [
+        "PscVerif.PeriodicPartnerHullComplete",
+        "PscVerif.PeriodicPartnerOriginContinuity",
+        "PscVerif.PeriodicPartnerRealization"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerHullComplete",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerHullComplete.lean",
+      "path": "PscVerif/PeriodicPartnerHullComplete.lean",
+      "sha256": "800e0ff78b0e0bf9ea8f477b734952ef92d4b96e034ea6fc0be310c6fc8070c0",
+      "git_blob_sha": "4791b2d4df87922fa15c9055ef4d1da02cfee2b5",
+      "deps": [
+        "PscVerif.PeriodicPartnerHullContinuity"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerHullContinuity",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerHullContinuity.lean",
+      "path": "PscVerif/PeriodicPartnerHullContinuity.lean",
+      "sha256": "80e0f040cd0ea768a0d5ddf74710dc659c9a9431fb667740953f41369a652386",
+      "git_blob_sha": "d458a7d8804720c338ad3c7d80bb2e2b463d0eb9",
+      "deps": [
+        "PscVerif.PeriodicPartnerHull"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerHullLeft",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerHullLeft.lean",
+      "path": "PscVerif/PeriodicPartnerHullLeft.lean",
+      "sha256": "8185ff6b278add563aeaa75b0737ed782b93af076ce3d9257ec4f7d773e149fe",
+      "git_blob_sha": "1a1db5535edce83cd9915fd59fc9888912b23d68",
+      "deps": [
+        "PscVerif.PeriodicPartnerHullNonempty",
+        "PscVerif.PeriodicPartnerHullSelection",
+        "PscVerif.PeriodicPartnerRealization",
+        "PscVerif.PeriodicPartnerReflection"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerHullNonempty",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerHullNonempty.lean",
+      "path": "PscVerif/PeriodicPartnerHullNonempty.lean",
+      "sha256": "cfa10599952a6ddb20b2c932e33a971e8b45e221208607bd5bf7bbffe2b585fc",
+      "git_blob_sha": "6e46c1fa00e405c0288849b581f56ec92aa6ffdc",
+      "deps": [
+        "PscVerif.PeriodicPartnerHull"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerHullPatches",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerHullPatches.lean",
+      "path": "PscVerif/PeriodicPartnerHullPatches.lean",
+      "sha256": "07ce32643bfcec7aac4f9e9cc36969a888cd726462aa32077c3fbd2b44a03698",
+      "git_blob_sha": "84abce3499485f71657a23ca433f714c87da4188",
+      "deps": [
+        "PscVerif.PeriodicPartnerEvenTails"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerHullSelection",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerHullSelection.lean",
+      "path": "PscVerif/PeriodicPartnerHullSelection.lean",
+      "sha256": "59d86f345c47142bdd7a74200c04b48f4ae975d1d5afe2dc29331048d7f37988",
+      "git_blob_sha": "44d23f76cd4d4e755bfe45b7ef23f53a53ce36d0",
+      "deps": [
+        "PscVerif.PeriodicPartnerHull",
+        "PscVerif.PeriodicPartnerSelection"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerHullTheoremR",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerHullTheoremR.lean",
+      "path": "PscVerif/PeriodicPartnerHullTheoremR.lean",
+      "sha256": "d20a01a25676d5f1c076442662e994734009270ebf0f8495decf8a884fe347ea",
+      "git_blob_sha": "f9d9e9d39707aff66a05b6b6a07f09888262345f",
+      "deps": [
+        "PscVerif.PeriodicPartnerFixedPointClassification",
+        "PscVerif.PeriodicPartnerTwinEndpoint"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerLiteralDefect",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerLiteralDefect.lean",
+      "path": "PscVerif/PeriodicPartnerLiteralDefect.lean",
+      "sha256": "0c9d009618b409578d573a94e2f15b8052610eaa8c4f9d28aa77c3045644b9bb",
+      "git_blob_sha": "dda64e4289a18914728423b22afdbe3237744866",
+      "deps": []
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerLocalAction",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerLocalAction.lean",
+      "path": "PscVerif/PeriodicPartnerLocalAction.lean",
+      "sha256": "22143bde71c645fa66e1220861f4e13770f9da4454bc9d18f10ccff51ce1783c",
+      "git_blob_sha": "aca2451a4292150c45863921e2bdce8654d4e4e4",
+      "deps": [
+        "PscVerif.PeriodicPartnerHullLeft",
+        "PscVerif.PeriodicPartnerLocalHausdorff",
+        "PscVerif.PeriodicPartnerRealizationOnto"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerLocalHausdorff",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerLocalHausdorff.lean",
+      "path": "PscVerif/PeriodicPartnerLocalHausdorff.lean",
+      "sha256": "d073e519b2f24c5d2e08ca81ede2beefc16598c801c049044b7f1b924e4c800d",
+      "git_blob_sha": "1c09b404a2a3a0da366d4609237b3906b61f6306",
+      "deps": [
+        "PscVerif.PeriodicPartnerLocalTopology"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerLocalRealization",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerLocalRealization.lean",
+      "path": "PscVerif/PeriodicPartnerLocalRealization.lean",
+      "sha256": "472eacd674a293a84e841a7888398fd1fbaeedbdeff3a372c2e6ab665556e2b1",
+      "git_blob_sha": "4f6bd217d6076a818e2100d0eced5788ea0995ae",
+      "deps": [
+        "PscVerif.PeriodicPartnerLocalTopology",
+        "PscVerif.PeriodicPartnerRealization"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerLocalTopology",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerLocalTopology.lean",
+      "path": "PscVerif/PeriodicPartnerLocalTopology.lean",
+      "sha256": "ab9cca25c9b6f57b944a912e1e8a239b4bb46bd7a73727542af056760331b7cf",
+      "git_blob_sha": "8ef5af64114cf38f060f8dd4d0be90a0e5ac94dc",
+      "deps": [
+        "PscVerif.PeriodicPartnerHullContinuity"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerMarkerParity",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerMarkerParity.lean",
+      "path": "PscVerif/PeriodicPartnerMarkerParity.lean",
+      "sha256": "42227be445623aa8ee65df4ea029bfd3c69a65a269af0984a89b5743e2291664",
+      "git_blob_sha": "4a38f81a6b68b8d78efc42dbaae6603e9efbfa13",
+      "deps": []
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerOriginContinuity",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerOriginContinuity.lean",
+      "path": "PscVerif/PeriodicPartnerOriginContinuity.lean",
+      "sha256": "8dc8686400f6a170c42e962359a406b4eaa649bf899a5d8149488e5ee8c37d50",
+      "git_blob_sha": "0ca1aa68f946bff9cb7354d48ec3ba0116e2602f",
+      "deps": [
+        "PscVerif.PeriodicPartnerHullContinuity",
+        "PscVerif.PeriodicPartnerRealization"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerRealization",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerRealization.lean",
+      "path": "PscVerif/PeriodicPartnerRealization.lean",
+      "sha256": "3b983148f0e3bc048984c15cb5350bcb77cb272b3bd77058ba02020008cd764d",
+      "git_blob_sha": "c7d17981ff2bb632bd9586409790cd64c56a6131",
+      "deps": [
+        "PscVerif.PeriodicPartnerHull"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerRealizationContinuity",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerRealizationContinuity.lean",
+      "path": "PscVerif/PeriodicPartnerRealizationContinuity.lean",
+      "sha256": "8d779d4d0ebb448ddb784f35b4e135cc5c7ce78ba97fd3c55537d1cbbb5a2d04",
+      "git_blob_sha": "59327f2410f31bab4cae6f237b7d6c40465280a8",
+      "deps": [
+        "PscVerif.PeriodicPartnerDesubContinuity",
+        "PscVerif.PeriodicPartnerLocalRealization",
+        "PscVerif.PeriodicPartnerOriginContinuity"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerRealizationOnto",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerRealizationOnto.lean",
+      "path": "PscVerif/PeriodicPartnerRealizationOnto.lean",
+      "sha256": "ce6eac4f63139a67ab95687d5da0bba2e51efc8457f5535ca7ed6a3436a35721",
+      "git_blob_sha": "6a46c8ab228a0c40fb7e11750b2f1df7f40b308a",
+      "deps": [
+        "PscVerif.PeriodicPartnerRealizationContinuity"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerReflection",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerReflection.lean",
+      "path": "PscVerif/PeriodicPartnerReflection.lean",
+      "sha256": "140e1a71503a0648d17099247ef4cb9b92d67c1cdc15257ee66526a89527ece5",
+      "git_blob_sha": "53feb89c568985d73cc0312285af3300ad162556",
+      "deps": [
+        "PscVerif.PeriodicPartnerDynamics"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerSelection",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerSelection.lean",
+      "path": "PscVerif/PeriodicPartnerSelection.lean",
+      "sha256": "13c39c9aea34b64f377cbfd3eb074fe436a952e8f0d806eb9ed37f6c2ef70e41",
+      "git_blob_sha": "4be6d15c3515f195fbcb0bdd42ad01bd6a0c1f5a",
+      "deps": [
+        "PscVerif.PeriodicPartnerDynamics"
+      ]
+    },
+    {
+      "module": "PscVerif.PeriodicPartnerTwinEndpoint",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/PeriodicPartnerTwinEndpoint.lean",
+      "path": "PscVerif/PeriodicPartnerTwinEndpoint.lean",
+      "sha256": "c1d1a58ce897393e9e42d4d6ebaee26a91a17463d39470ba6cce53e2a1115b13",
+      "git_blob_sha": "e9d7f0bddcda4e69b27bae438904efe18f9f1f44",
+      "deps": [
+        "PscVerif.PeriodicPartnerSelection"
+      ]
+    },
+    {
+      "module": "PscVerif.WordComplexity",
+      "origin": "git:09f55e0b9b943e19afb06bca347f526de7676235:proof/PscVerif/PscVerif/WordComplexity.lean",
+      "path": "PscVerif/WordComplexity.lean",
+      "sha256": "f9cdd56ece62dc3b004e42cbbc2a38b28c4522de98a6066d7a77db797704f649",
+      "git_blob_sha": "939a314421b153ef1d945f9c7ca5a8a3554f94e9",
+      "deps": []
+    },
+    {
+      "module": "UnitSuspension",
+      "origin": "candidate:UnitSuspension.lean",
+      "path": "UnitSuspension.lean",
+      "sha256": "0a2a30b708ca5803cac217d02838f10a08e3c13d39dd4f80d8cd49c86da46cd6",
+      "deps": []
+    }
+  ],
+  "audits": [
+    {
+      "module": "AuditC4FamilyComparatorGeometry",
+      "origin": "candidate:AuditC4FamilyComparatorGeometry.lean",
+      "path": "AuditC4FamilyComparatorGeometry.lean",
+      "sha256": "af108f0d2e25550b189199d3406ddb57675d827cffac62615aa5214cee61415a"
+    },
+    {
+      "module": "AuditC4FamilyComparatorMarkers",
+      "origin": "candidate:AuditC4FamilyComparatorMarkers.lean",
+      "path": "AuditC4FamilyComparatorMarkers.lean",
+      "sha256": "fbec0a0c86f3c362068d7ca5cb2c2d2d634a9f8b7d30a46f8afda402052305a5"
+    },
+    {
+      "module": "AuditC4FamilyComparatorRecognition",
+      "origin": "candidate:AuditC4FamilyComparatorRecognition.lean",
+      "path": "AuditC4FamilyComparatorRecognition.lean",
+      "sha256": "f59c68ecd462b9b946874b38965a5663589f20b58ed41cc1453afabcf2a8dc05"
+    },
+    {
+      "module": "AuditC4FamilyLiteralRecognition",
+      "origin": "candidate:AuditC4FamilyLiteralRecognition.lean",
+      "path": "AuditC4FamilyLiteralRecognition.lean",
+      "sha256": "afc40bfe8520469203eedc29d3797244a00ff5c323e047dea7363ff0d86eaa72"
+    },
+    {
+      "module": "AuditC4FamilyNonconjugacyBinding",
+      "origin": "candidate:AuditC4FamilyNonconjugacyBinding.lean",
+      "path": "AuditC4FamilyNonconjugacyBinding.lean",
+      "sha256": "f46ce7dc0fb442b5dd47555915171a454a0f2ff314f1ec2e811f52e0da18735d"
+    },
+    {
+      "module": "AuditC4FamilyNonconjugacyER",
+      "origin": "candidate:AuditC4FamilyNonconjugacyER.lean",
+      "path": "AuditC4FamilyNonconjugacyER.lean",
+      "sha256": "5d754ca7b6935cd502d0c6c5fe6ca3b225357ece8363e775eec8a59e3d7e34b1"
+    },
+    {
+      "module": "AuditC4FamilyNonconjugacyFinal",
+      "origin": "candidate:AuditC4FamilyNonconjugacyFinal.lean",
+      "path": "AuditC4FamilyNonconjugacyFinal.lean",
+      "sha256": "76d3d140bc096a0847de57bae9e65effabc4d91d4287cc9c0772d202c848a28a"
+    },
+    {
+      "module": "AuditC4FamilyNonconjugacyRoot",
+      "origin": "candidate:AuditC4FamilyNonconjugacyRoot.lean",
+      "path": "AuditC4FamilyNonconjugacyRoot.lean",
+      "sha256": "060a677ad1251a725f3d2c647f7460e6166f37fabcae31438cc36bfd87674b64"
+    },
+    {
+      "module": "AuditC4ParameterFamilyGreedy",
+      "origin": "candidate:AuditC4ParameterFamilyGreedy.lean",
+      "path": "AuditC4ParameterFamilyGreedy.lean",
+      "sha256": "26664c9ec269f048e6c441e05a6d3f5b122a131c9875d0aa67af2bdcf358c2ff"
+    },
+    {
+      "module": "AuditFamilyNonconjugacyH4",
+      "origin": "candidate:AuditFamilyNonconjugacyH4.lean",
+      "path": "AuditFamilyNonconjugacyH4.lean",
+      "sha256": "9beae1ca696bac8737837eba22a71ea9840338a66bdd476d7c7faa8407ed9bd6"
+    },
+    {
+      "module": "AuditGenericSymbolicSuspension",
+      "origin": "candidate:AuditGenericSymbolicSuspension.lean",
+      "path": "AuditGenericSymbolicSuspension.lean",
+      "sha256": "4e5025cd246e1257739d55ac50a760a9d136e1473e0d87432379dffec5a413f2"
+    },
+    {
+      "module": "AuditGeometryNonconjugacyH4",
+      "origin": "candidate:AuditGeometryNonconjugacyH4.lean",
+      "path": "AuditGeometryNonconjugacyH4.lean",
+      "sha256": "5938c0401880acfbf99cac35abc92a3bcb32ebf970396a38801eb7207ffc8dd6"
+    },
+    {
+      "module": "AuditH4PrimitiveOnto",
+      "origin": "candidate:AuditH4PrimitiveOnto.lean",
+      "path": "AuditH4PrimitiveOnto.lean",
+      "sha256": "baf5e8125d3ed82caea2d42356e7bccf0aabc6add5d8be222f0e90c0af706e9a"
+    },
+    {
+      "module": "AuditNonhomeomorphism",
+      "origin": "candidate:AuditNonhomeomorphism.lean",
+      "path": "AuditNonhomeomorphism.lean",
+      "sha256": "8d9bbedc8af36ef217b09c482324912e437ceb9df1f6837fe5d710ccfb57412e"
+    }
+  ]
+}

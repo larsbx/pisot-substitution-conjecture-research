@@ -1,0 +1,13 @@
+{
+  "failed_artifact": 16793120359,
+  "failed_artifact_sha256": "f2ffacf9f484eee6567a8fa0d967624bf03386707e27f78314a1750b85e488dd",
+  "failed_head": "fd3f6e2f4c702768f3730fde4532c579d009af72",
+  "geometry_artifact": 16792945455,
+  "geometry_artifact_sha256": "8ca9ee8ac00b985acabcdc5b80ed104fa9b87413982828add1b25c7f4e9117dd",
+  "geometry_status": "passed all nine native standard-only receipts",
+  "job": 151872027627,
+  "progress": "all 31 native predecessors, PaperLibG1WordBinding, PaperLibG1SmallCycle and NativeG1Geometry compiled under PaperLib 4.36",
+  "reason": "the final adapter exhausted 200000 heartbeats while simplifying the irreducible-characteristic-polynomial cast handoff",
+  "run": 49351024378,
+  "status": "failed before the 37-receipt audit; subsequent unknown-constant messages were downstream of the timed-out declaration"
+}

@@ -1,0 +1,20 @@
+import PscVerif.C4FamilyNonconjugacyER
+open Psc.C4FamilyNonconjugacyER
+
+#print axioms Psc.C4FamilyNonconjugacyER.literal_eventual_pair
+#print axioms Psc.C4FamilyNonconjugacyER.literal_eventual_pairs
+#print axioms Psc.C4FamilyNonconjugacyER.three_eventual_pairs
+#print axioms Psc.C4FamilyNonconjugacyER.five_eventual_pairs
+#print axioms Psc.C4FamilyNonconjugacyER.literal_betti
+#print axioms Psc.C4FamilyNonconjugacyER.three_betti
+#print axioms Psc.C4FamilyNonconjugacyER.five_betti
+#print axioms Psc.C4FamilyNonconjugacyER.literal_model_rank
+#print axioms Psc.C4FamilyNonconjugacyER.three_model_rank
+#print axioms Psc.C4FamilyNonconjugacyER.five_model_rank
+#print axioms Psc.C4FamilyNonconjugacyER.literal_actual_rank
+#print axioms Psc.C4FamilyNonconjugacyER.three_actual_rank
+#print axioms Psc.C4FamilyNonconjugacyER.five_actual_rank
+#print axioms Psc.C4FamilyNonconjugacyER.literal_missing21_rejected
+#print axioms Psc.C4FamilyNonconjugacyER.exceptional_missing40_rejected
+#print axioms Psc.C4FamilyNonconjugacyER.no_three_model_equivalence
+#print axioms Psc.C4FamilyNonconjugacyER.no_five_model_equivalence
