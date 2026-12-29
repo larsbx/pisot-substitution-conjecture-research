@@ -63,24 +63,32 @@ theorem rank_of_paths (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ) (C : Finset Pac
     have hc := closed p hp q he
     exact ⟨q, hc, he, Nat.lt_succ_of_le ((least q hc).2 n hq)⟩
 
--- Keep unification of biUnion membership independent of the geometric
--- construction of each piece. In particular F is an opaque parameter here.
+-- Separate set membership from finite union membership while both
+-- carriers are variables, before specializing to a computed union.
+private theorem enlarge_cover (ℓ : Fin 3 → ℝ) (T : WordPair)
+    (U V : Finset Packet) (h : CoversWords ℓ T (↑U : Set Packet))
+    (sub : ∀ p ∈ U, p ∈ V) : CoversWords ℓ T (↑V : Set Packet) := by
+  intro a b hab
+  exact Finset.mem_coe.mpr (sub _ (Finset.mem_coe.mp (h a b hab)))
+
+set_option maxHeartbeats 1000000 in
 private theorem union_covers (s : Fin 3 → Word) (ℓ : Fin 3 → ℝ)
-    (F : WordPair → Finset Packet)
+    (S : Finset WordPair) (F : WordPair → Finset Packet)
     (spec : ∀ T, CoversWords ℓ T (↑(F T) : Set Packet) ∧
       (∀ p ∈ F T, ∀ q, InteriorStep s ℓ p q → q ∈ F T) ∧
       (∀ p ∈ F T, p.Interior ℓ)) :
     ∃ C : Finset Packet,
-      (∀ T ∈ (seeds : Finset WordPair), CoversWords ℓ T (↑C : Set Packet)) ∧
+      (∀ T ∈ S, CoversWords ℓ T (↑C : Set Packet)) ∧
       (∀ p ∈ C, ∀ q, InteriorStep s ℓ p q → q ∈ C) ∧
       (∀ p ∈ C, p.Interior ℓ) := by
   classical
-  let C := (seeds : Finset WordPair).biUnion F
-  have mem : ∀ p : Packet, p ∈ C ↔ ∃ T ∈ (seeds : Finset WordPair), p ∈ F T :=
+  let C := S.biUnion F
+  have mem : ∀ p : Packet, p ∈ C ↔ ∃ T ∈ S, p ∈ F T :=
     fun _ => Finset.mem_biUnion
   refine ⟨C, ?_, ?_, ?_⟩
-  · intro T hT a b hab
-    exact (mem (MarkedPair.mk T a b).packet).mpr ⟨T, hT, (spec T).1 a b hab⟩
+  · intro T hT
+    exact enlarge_cover ℓ T (F T) C (spec T).1
+      (fun p ht => (mem p).mpr ⟨T,hT,ht⟩)
   · intro p hpc q he
     obtain ⟨T,hT,ht⟩ := (mem p).mp hpc
     exact (mem q).mpr ⟨T,hT,(spec T).2.1 p ht q he⟩
@@ -113,7 +121,7 @@ theorem native_ranked_cover (s : Fin 3 → Word) (β : ℝ) (h : NativePIP s β)
       (scaling_of_perron s β ℓ hl) hirr hpisot
   let F := fun T => Classical.choose (pieces T)
   have spec := fun T => Classical.choose_spec (pieces T)
-  obtain ⟨C,cover,closed,strict⟩ := union_covers s ℓ F spec
+  obtain ⟨C,cover,closed,strict⟩ := union_covers s ℓ seeds F spec
   obtain ⟨rank,cert,least⟩ := rank_of_paths s ℓ C cover closed
     (fun p hpc => all_source_diagonal s β ℓ hp hP hl p (strict p hpc))
   exact ⟨ℓ,C,rank,hl,strict,cert,least⟩
