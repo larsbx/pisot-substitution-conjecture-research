@@ -1,0 +1,9 @@
+b60a4041120ab0a938d22868cbb271bc224d35bafd79e9783790450774770caf  archive/2026-12-29/c4-degree-three-sign/C4DegreeThreeSign.lean
+ecf8fbc9d6c98d21cef87064a11e11af5586d519720e25970486a9c55c37dc81  archive/2026-12-29/c4-degree-three-sign/AuditC4DegreeThreeSign.lean
+7a97c163a09a6f6c037235a34881f2e102c16e57685410a828cf16b12c0ab99a  archive/2026-12-29/c4-degree-three-sign/check_controls.py
+c5bf6a9ff00b0921c285a44560124679df800b4eab34663700ad347a53ea89ea  archive/2026-12-29/c4-degree-three-sign/replay.sh
+aabdd5635537f3c1e05f2fd24497bbdda7bfbc8e16e6c362a364635fe71775a7  archive/2026-12-10/c4-raw-degree-three/replay.sh
+4e632cff026f6d6419b703fe6115da8e68d3f40c6079202e829f8b9397a7e4cb  archive/2026-12-10/c4-raw-degree-three/C4RawDegreeThree.lean
+8547db7bfa38d91154278a64ea782452d2d285ec05a2dec4fc0bdde7888dfe13  proof/PscVerif/PscVerif/StrictSystem.lean
+52402b9cf47212fae4fc351435bd721babb702aea48e4b5c1f2d1ed40d4e6800  proof/PscVerif/PscVerif/SectorBridge.lean
+bc34017a101d388e497a394710ed7661250aaa1fb049a9454dba17f308515006  proof/PscVerif/PscVerif/Degree4Floor.lean
