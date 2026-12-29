@@ -29,6 +29,15 @@ Run `bash replay.sh /abs/pinned/PscVerif /abs/empty-out`. The script first check
 
 **Predecessor pin repair.** At this base the replay chain refused before any Lean ran. The December 8 [trace-cofactor](../../2026-12-08/c4-trace-cofactor/README.md) `evidence/predecessors.sha256` pinned the pre-#727 bytes of `proof/PscVerif/PscVerif/Cyclicity.lean` (`a31b77d0…`). The December 14 compatibility change (`3a0a40ef`) altered only proofs and private lemmas in that file. One line now pins the current file. No theorem body changes, and every other pin and expected receipt count is unchanged. The [side-notes ledger](../../../docs/side-notes-ledger.md) records the repair, following the December 15 Cyclicity pin repairs.
 
+Local receipt, 2026-12-29. The tree was byte-identical to the committed sources, recorded base `c4ff3ed`, with pinned Lean `v4.34.0-rc2` and Mathlib `4edb0dba` on four cores. The full `replay.sh` into an empty directory took 10 min 38 s and gave:
+
+- the December 10 replay: `VERIFIED_ENDPOINT_RECEIPTS 25`, `VERIFIED_CANONICAL_REBUILT 26`, with the #705 and #702 chains inside it;
+- the module and audit: `LEAN_EXIT 0`;
+- `VERIFIED_ENDPOINT_RECEIPTS 23`;
+- `INDEPENDENT_CONTROLS_OK`.
+
+Hosted CI on the exact head is the acceptance receipt; this local run is not a substitute for it.
+
 `python3 check_controls.py` is independent exact integer arithmetic, with no randomness and an exhausted budget. It checks every strongly connected child multigraph on at most 3 states with entries `0..2` and constant row sum `r`, so the constant length is `r`-harmonic. That is 564 graphs, and none has a nonzero nonnegative integral `f ≤ 3` with `A f = d f` and `|d| < r`. It also confirms three controls:
 
 - **Sharpness:** a positive solution exists at `d = r`.
