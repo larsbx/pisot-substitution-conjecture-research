@@ -6,10 +6,10 @@
   "decision": "Extend the existing #752 and #753 route. Akiyama–Lee Lemma 3.9 and Barge–Štimac–Williams Corollary 3.3 do not identify the literal coordinates or discharge the native implementation obligations.",
   "reuse": "Use #753 exact literal checks, #726 actual_length_bound and #725 enumeration, plus the normalized producer and FIFO theorems.",
   "missing_lemma": "Construct the actual RankedCover over Fin 3 from the family records with no external root or supplied cover, and connect the numerical caps to canonical traversal.",
-  "negative_controls": "Reject mixed labels at zero, tangency, indeterminate polynomial signs, missing targets and false ranks. Check both new projected edges at the 4-to-5 boundary.",
+  "negative_controls": "Reject mixed labels at zero, tangency, indeterminate polynomial signs, missing targets and false ranks. Check both new projected edges at the 4-to-5 boundary. A missing or corrupt nested receipt must fail even when the same name exists at repository root.",
   "acceptance": "Lean 4.36 kernel check of the actual PSC modules, family certificate and new native endpoints, with named recursive axiom audit.",
   "status_boundary": "Family bounds specialize the actual ordered seed carrier. Keep machine execution and independent all-substitution claims separate.",
-  "parallel_review": "Inspected 10431 tree entries, #46 and its consolidated #138, #139 and #442, prior #753 preflight sources, #752, producer and serialized replay archives. No open PR. Checked repository-wide indexed searches. This continues the existing reviewed route.",
+  "parallel_review": "Inspected 10431 tree entries, #46 and its consolidated #138, #139 and #442, prior #753 preflight sources, #752, producer and serialized replay archives. No open PR. Checked repository-wide indexed searches. This continues the existing reviewed route. Follow-up in #754 examined #753 job 162740339021. Its two failures share a single archive path resolution defect.",
   "search_terms": [
     "67-state",
     "RankedCover",
@@ -18,7 +18,8 @@
   ],
   "scope": [
     "archive/2026-12-29/g1-native-family/",
-    "docs/side-notes-ledger.md"
+    "docs/side-notes-ledger.md",
+    "tests/test_recorded_data_integrity.py"
   ],
   "sources": {
     "roadmaps": [
@@ -84,6 +85,11 @@
         "path": "archive/2026-12-13/renewal-packet-length-bound/packet_control.py",
         "needle": "omitted-edge",
         "finding": "Current #726 fixtures already reject a missing child."
+      },
+      {
+        "path": "tests/test_recorded_data_integrity.py",
+        "needle": "packet_relative = sums in",
+        "finding": "Reuse the exact manifest allowlist for the GNU nested receipt in #753. Preserve every archived byte and checksum."
       }
     ]
   }
