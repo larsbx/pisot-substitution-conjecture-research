@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "c4ff3ed54f983d24971729b79529dfc5d776cdfa",
+  "base": "413433daa2e151fc7a6637f7c63aaa7e4dcc4ab2",
   "disposition": "reuse",
   "target": "Integrate PR #690, the CI-only compile verification of the December 2 nonunit hull geometry candidates (HullSeamCycleDraft, NonunitEventualRangeDraft, AuditGeometry689), on the owner's explicit request after its reopening.",
   "decision": "Merge as a compile-only archive receipt. The step compiles the archived draft modules against the pinned Lean and Mathlib and checks their axiom receipts; it adds no theorem, no proof-bank import and no promotion, and the conditional nonunit rank-two exclusion it anticipates is already carried by the #701 residue assembly, #702 and #703 archives.",
@@ -9,27 +9,72 @@
   "negative_controls": "The drafts keep Twin and EventualRange as explicit hypotheses, assert no H4 or concrete twin existence, and the receipt checker refuses any non-standard axiom; a byte comparison guards each copied source.",
   "acceptance": "Clean merge with current main, route preflight, Markdown integrity, proof-bank and ledger generator checks, and the hosted c4-spectral-candidate job compiling the three modules with standard-only axiom receipts.",
   "status_boundary": "Compile-only verification of archived candidates; no governed promotion, no general C4, P2.2 correspondence, R(4), BH or PSC claim. The December 12 obligations note's 'closed without merge' wording is superseded only as to merge status, not scope.",
-  "parallel_review": "At consultation #690 is the only open PR touching archive/2026-12-02/nonunit-galois-refresh; #693 and #707 merged December 11; #706 remains a separate draft.",
-  "search_terms": ["HullSeamCycleDraft", "NonunitEventualRangeDraft", "AuditGeometry689", "no_nonunit_residue_named_contracts", "#690"],
-  "scope": ["archive/2026-12-02/nonunit-galois-refresh/HullSeamCycleDraft.lean", "archive/2026-12-02/nonunit-galois-refresh/NonunitEventualRangeDraft.lean", "archive/2026-12-02/nonunit-galois-refresh/AuditGeometry689.lean", ".github/workflows/c4-spectral-candidate.yml", "docs/side-notes-ledger.md", "docs/route-preflights/2026-12-29-nonunit-geometry-689-compile.json"],
+  "parallel_review": "At consultation #690 is the only open PR touching archive/2026-12-02/nonunit-galois-refresh; #693 and #707 merged December 11; #706 remains a separate draft. Refreshed at base 413433d (after #752): #690 is still the only open PR touching archive/2026-12-02/nonunit-galois-refresh, and the whole-tree scan of main finds no other use of the draft names.",
+  "search_terms": [
+    "HullSeamCycleDraft",
+    "NonunitEventualRangeDraft",
+    "AuditGeometry689",
+    "no_nonunit_residue_named_contracts",
+    "#690"
+  ],
+  "scope": [
+    "archive/2026-12-02/nonunit-galois-refresh/HullSeamCycleDraft.lean",
+    "archive/2026-12-02/nonunit-galois-refresh/NonunitEventualRangeDraft.lean",
+    "archive/2026-12-02/nonunit-galois-refresh/AuditGeometry689.lean",
+    ".github/workflows/c4-spectral-candidate.yml",
+    "docs/side-notes-ledger.md",
+    "docs/route-preflights/2026-12-29-nonunit-geometry-689-compile.json"
+  ],
   "sources": {
     "roadmaps": [
-      {"path":"docs/psc-post-stationary-obligations-2026-12-12.md","needle":"#690 closure is not a wider H4 receipt","finding":"Main already states #690 carries no wider H4 receipt; merging keeps that boundary."},
-      {"path":"docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md","needle":"#690 (verification-only nonunit geometry, do not merge as-is)","finding":"The audit classifies #690 as verification-only and directs avoiding duplicate work."}
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "#690 closure is not a wider H4 receipt",
+        "finding": "Main already states #690 carries no wider H4 receipt; merging keeps that boundary."
+      },
+      {
+        "path": "docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md",
+        "needle": "#690 (verification-only nonunit geometry, do not merge as-is)",
+        "finding": "The audit classifies #690 as verification-only and directs avoiding duplicate work."
+      }
     ],
     "canonical": [
-      {"path":"docs/proof-bank.md","needle":"Proof bank","finding":"Governed inventory is unchanged by this merge; no proof-bank import."}
+      {
+        "path": "docs/proof-bank.md",
+        "needle": "Proof bank",
+        "finding": "Governed inventory is unchanged by this merge; no proof-bank import."
+      }
     ],
     "archives": [
-      {"path":"archive/2026-12-08/c4-nonunit-exclusion/C4RankTwoNonunitExclusion.lean","needle":"not_rankTwo_of_nonunit","finding":"The downstream nonunit rank-two exclusion already exists on main."},
-      {"path":"archive/2026-12-02/padded-obstruction/residue-assembly.md","needle":"no_rank_two_residue","finding":"The #701 residue assembly carries the conditional statement these drafts anticipate."}
+      {
+        "path": "archive/2026-12-08/c4-nonunit-exclusion/C4RankTwoNonunitExclusion.lean",
+        "needle": "not_rankTwo_of_nonunit",
+        "finding": "The downstream nonunit rank-two exclusion already exists on main."
+      },
+      {
+        "path": "archive/2026-12-02/padded-obstruction/residue-assembly.md",
+        "needle": "no_rank_two_residue",
+        "finding": "The #701 residue assembly carries the conditional statement these drafts anticipate."
+      }
     ],
     "governance": [
-      {"path":"AGENTS.md","needle":"Record side findings","finding":"Ledger is append-only; the merge is recorded as a dated line at the end."},
-      {"path":"docs/research-route-preflight.md","needle":"Before implementation record a version-1 JSON receipt","finding":"Receipt required for the PR's research paths at the current base."}
+      {
+        "path": "AGENTS.md",
+        "needle": "Record side findings",
+        "finding": "Ledger is append-only; the merge is recorded as a dated line at the end."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Before implementation record a version-1 JSON receipt",
+        "finding": "Receipt required for the PR's research paths at the current base."
+      }
     ],
     "implementation": [
-      {"path":"archive/2026-12-02/padded-obstruction/check_receipts.py","needle":"Fail closed on missing, duplicate or nonstandard Lean axiom receipts","finding":"Existing standard-axiom receipt checker reused by the compile step."}
+      {
+        "path": "archive/2026-12-02/padded-obstruction/check_receipts.py",
+        "needle": "Fail closed on missing, duplicate or nonstandard Lean axiom receipts",
+        "finding": "Existing standard-axiom receipt checker reused by the compile step."
+      }
     ]
   }
 }
