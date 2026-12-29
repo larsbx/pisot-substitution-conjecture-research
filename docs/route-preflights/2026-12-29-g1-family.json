@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "base": "f9e1841913efb060fe0a8aaa700f08dc964cda5a",
+  "target": "#46 P1.2. Independently replay the existing #752 family proposal.",
+  "disposition": "extend",
+  "decision": "Continue the pinned family check. Akiyama–Lee Lemma 3.9 and Barge–Štimac–Williams Corollary 3.3 do not provide these literal ranks. Use the native ordered packet conventions.",
+  "reuse": "Use #726 actual_length_bound for the mathematical implication. Compare the #728 finite reflection interface and #752 family calculation.",
+  "missing_lemma": "Exact uniform child closure and distances, separately k=1,2,3.",
+  "negative_controls": "Reject mixed labels at zero, tangency, indeterminate polynomial signs, missing targets and false ranks. Check both new projected edges at the 4-to-5 boundary.",
+  "acceptance": "Replay 15 standalone Lean 4.34.1 modules, all 66 named standard-axiom receipts, byte-identical regeneration of all four tables and independent exact comparison of literal fibers.",
+  "status_boundary": "Standalone exact family reflection and numerical budgets. Actual BPA track bounds use the written #726 composition. A direct Mathlib type bridge and general serialized producer are open.",
+  "parallel_review": "Refreshed at main after #752 and #690. Inspected the full 10,397-entry Git tree inventory, indexed repository searches, roadmap, bank, catalogue, ledger, pinned contracts and controls. Issue #46 remains open. No open PR or competing 67-state proof found. This extends the existing #752 proposal.",
+  "search_terms": [
+    "67-state",
+    "RankedCover",
+    "actual_length_bound",
+    "labelled zero"
+  ],
+  "scope": [
+    "archive/2026-12-29/g1-family/",
+    "docs/side-notes-ledger.md",
+    "docs/g1-ranked-cover-2026-12-28.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Constructive bounds and complete ordered seed coverage remain separate from PDS."
+      },
+      {
+        "path": "docs/g1-ranked-cover-2026-12-28.md",
+        "needle": "67-state table",
+        "finding": "Recompute the uniform proposal independently with literal child witnesses."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/BHPisotFiniteBPA.lean",
+        "needle": "theorem finite_closed_packet_cover_of_pisot",
+        "finding": "A finite strict cover is provided for each word pair."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceTransport.lean",
+        "needle": "def Packet.Diagonal",
+        "finding": "The target requires label equality and zero integral residual."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/PaperLibG1Native.lean",
+        "needle": "theorem all_source_diagonal",
+        "finding": "Literal strict paths accept arbitrary interior sources."
+      },
+      {
+        "path": "archive/2026-12-13/renewal-packet-length-bound/PacketLengthBound.lean",
+        "needle": "structure RankedCover",
+        "finding": "Need seed coverage, all-child closure and selected descent."
+      },
+      {
+        "path": "archive/2026-12-15/g1-total-renewal/G1RankedCover.lean",
+        "needle": "theorem native_track_budget",
+        "finding": "General #752 rank existence gives no explicit family maximum."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Never add a project-specific axiom",
+        "finding": "Keep the external toolchain and evidence boundary explicit."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/target_packets.mojo",
+        "needle": "def verify_packet",
+        "finding": "Existing finite packet kernel has a distinct contract."
+      },
+      {
+        "path": "archive/2026-12-13/renewal-packet-length-bound/packet_control.py",
+        "needle": "omitted-edge",
+        "finding": "Current #726 fixtures already reject a missing child."
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "base": "e430863d5b8e4eab8c6a6903ddf2dbc56a3ad391",
+  "target": "#46 P1.2. Independently replay the existing #752 family proposal.",
+  "disposition": "extend",
+  "decision": "Continue the pinned family check. Akiyama–Lee Lemma 3.9 and Barge–Štimac–Williams Corollary 3.3 do not provide these literal ranks. Use the native ordered packet conventions.",
+  "reuse": "Use #726 actual_length_bound for the mathematical implication. Compare the #728 finite reflection interface and #752 family calculation.",
+  "missing_lemma": "Exact uniform child closure and distances, separately k=1,2,3.",
+  "negative_controls": "Reject a mixed-label zero as a terminal diagonal. A closed nonterminal loop cannot admit strict descent. Preserve exact source pin and recursive receipt checks and prior fuel refusals.",
+  "acceptance": "Standalone Lean reflection and exact independent replay. Keep the native Mathlib bridge distinct.",
+  "status_boundary": "An existence theorem for the actual ranked cover, not a verified serializer, machine resource guarantee, independent C4 exclusion, or claim promotion.",
+  "parallel_review": "Continuation of the pinned #752 preflight, with GitHub indexed searches for 67-state and RankedCover, ranked PR search, and pinned source reads. No new whole-tree clone or gate claim.",
+  "search_terms": [
+    "67-state",
+    "RankedCover"
+  ],
+  "scope": [
+    "archive/2026-12-29/g1-family/"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Constructive bounds and complete ordered seed coverage remain separate from PDS."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/BHPisotFiniteBPA.lean",
+        "needle": "theorem finite_closed_packet_cover_of_pisot",
+        "finding": "A finite strict cover is provided for each word pair."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceTransport.lean",
+        "needle": "def Packet.Diagonal",
+        "finding": "The target requires label equality and zero integral residual."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-12/paperlib-native-g1/PaperLibG1Native.lean",
+        "needle": "theorem all_source_diagonal",
+        "finding": "Literal strict paths accept arbitrary interior sources."
+      },
+      {
+        "path": "archive/2026-12-13/renewal-packet-length-bound/PacketLengthBound.lean",
+        "needle": "structure RankedCover",
+        "finding": "Need seed coverage, all-child closure and selected descent."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Never add a project-specific axiom",
+        "finding": "Keep the external toolchain and evidence boundary explicit."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/psc/target_packets.mojo",
+        "needle": "def verify_packet",
+        "finding": "Existing finite packet kernel has a distinct contract."
+      },
+      {
+        "path": "archive/2026-12-13/renewal-packet-length-bound/packet_control.py",
+        "needle": "omitted-edge",
+        "finding": "Current #726 fixtures already reject a missing child."
+      }
+    ]
+  }
+}
