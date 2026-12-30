@@ -14,7 +14,7 @@ def start : Store := ⟨#[],∅⟩
 def push (p : Store) (a : State) : Store :=
   ⟨p.data.push a,p.ids.insert a p.data.size⟩
 def Indexed (p : Store) : Prop :=
-  ∀ a i, p.ids[a]? = some i ↔ p.data.toList[i]? = some a
+  ∀ (a : State) (i : Nat), p.ids[a]? = some i ↔ p.data.toList[i]? = some a
 
 theorem empty_index : Indexed start := by
   simp [Indexed,start]
@@ -42,7 +42,7 @@ theorem push_index {p : Store} (idx : Indexed p) {a : State}
     · subst b
       have miss : p.data.toList[i]? ≠ some a := fun h => fresh (List.mem_of_getElem? h)
       have ne : p.data.size ≠ i := by rw [Array.length_toList] at old; omega
-      simp only [beq_self_eq_true,ite_true,Option.some.injEq,miss,ne] <;> simp_all
+      simp only [beq_iff_eq,ite_true,Option.some.injEq,miss,ne] <;> simp
     · simpa [e,Ne.symm e] using idx b i
   · rw [List.getElem?_append_right (Nat.le_of_not_gt old)]
     have miss : p.ids[b]? ≠ some i := by
@@ -77,8 +77,8 @@ theorem head_some {q : Buffer} {a : State} (e : q.data[q.head]? = some a) :
 
 theorem enqueue_tail (q : Buffer) (cs : List State) (lt : q.head < q.data.toList.length) :
     (q.enqueue cs).tail = q.pop.tail ++ cs := by
-  simp only [Buffer.tail,Buffer.enqueue,Buffer.pop,Array.toList_append,List.toList_toArray]
-  simp [List.drop_append,Nat.sub_eq_zero_of_le lt]
+  have sub : q.head+1-q.data.size = 0 := by rw [Array.length_toList] at lt; omega
+  simp [Buffer.tail,Buffer.enqueue,Buffer.pop,List.drop_append,sub]
 
 def view (p : Store) (q : Buffer) : Work :=
   ⟨p.data.toList.toFinset,p.data.toList.reverse,q.tail⟩
@@ -129,8 +129,8 @@ theorem generate_eq (s : Sigma) (S L n : Nat) (p : Store) (q : Buffer)
       simp only [mem,ite_false]
       split
       · have fresh : (push p a).data.toList.Nodup := by
-          simp only [push,Array.toList_push,List.nodup_append]
-          exact ⟨nd,by simp,by simpa [List.disjoint_singleton] using mem⟩
+          simp [push,List.nodup_append,nd]
+          exact fun u v h eq => mem (eq ▸ h)
         have link : visit s (view p q) a q.pop.tail =
             view (push p a) (q.enqueue (normRow s a)) := by
           simp [visit,view,push,enqueue_tail q _ lt]
@@ -166,8 +166,8 @@ theorem resolve_order {p : Store} (idx : Indexed p) (cs : List State)
   | cons c cs ih =>
     obtain ⟨i,hi⟩ := List.mem_iff_getElem?.mp (closed c List.mem_cons_self)
     obtain ⟨ids,r,back⟩ := ih (fun x h => closed x (List.mem_cons_of_mem _ h))
-    refine ⟨i::ids,?_,by simp [hi,back]⟩
-    unfold resolve at *
+    refine ⟨i::ids,?_,by simp only [List.map_cons,hi,back]⟩
+    unfold resolve at r ⊢
     simp [List.mapM_cons,(idx c i).mpr hi,r]
 
 end Renewal64.Containers
