@@ -3844,3 +3844,5 @@ claim-ledger promotion. Evidence: `docs/occurrence-path-replay-2026-10-16.md`,
 - **2026-12-29 [Ordered graph counters](../archive/2026-12-29/renewal-machine/GraphSafety.lean).** Per-state ranks are below the ordered count and every duplicate child uses at least one expansion unit. The standalone job 52659693626 produced the same payload as both original jobs. Whole-program equivalence remains open.
 
 - **2026-12-29 [Compiled guard](../archive/2026-12-29/renewal-machine/guard/README.md).** The low product can precede the overflow branch. In both retained images the tag distinguishes signed MIN times 1 from MIN times -1. The prefix proof requires the supplied row order.
+
+- **2026-12-30 [Renewal heap](../archive/2026-12-29/renewal-memory/README.md).** Coincidences advance the state index without advancing the charged row. A normalized pair occupies 48 bytes and its two header records precede the copied word data. Keep the logical layout separate from live Mojo allocation and dictionary internals.

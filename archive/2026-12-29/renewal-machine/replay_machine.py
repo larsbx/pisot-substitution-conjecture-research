@@ -71,7 +71,12 @@ def execute(root, inputs, tmp):
     lean('--run','Discovery.lean',str(obs))
     names = [m for m in modules if m.startswith('PscVerif.') or m in
              ['RenewalReflection','NativeEnumeration','PacketLengthBound','ProducerRefinement','FIFOCompleteness']]
-    for name in names + ['ObservedBase','Machine','Preflight64','Binding','QueueSafety','GraphSafety','FastCanonical']:
+    guard = ['Guard','Image','Images','Proof','Caller','Loop']
+    memory = ['Memory','ReadLoop','Packed','Writes','Containers','Completeness','Native','EndToEnd']
+    for mod in guard + memory:
+        folder = here/'guard' if mod in guard else here.parent/'renewal-memory'
+        shutil.copyfile(folder/(mod+'.lean'), out/(mod+'.lean'))
+    for name in names + ['ObservedBase','Machine','Preflight64','Binding','QueueSafety','GraphSafety','FastCanonical'] + guard + memory:
         path = name.replace('.','/')
         log = lean('-o',path+'.olean',path+'.lean')
         audit = re.findall(r'^#print axioms (\S+)',(out/(path+'.lean')).read_text(),re.M)

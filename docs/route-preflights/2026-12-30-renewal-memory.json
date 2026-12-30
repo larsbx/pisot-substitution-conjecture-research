@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "base": "0e3bc396d748e1d837cd6277b5aeb48ce5047d55",
+  "target": "#46. Producer memory, container and expansion loop simulation.",
+  "disposition": "extend",
+  "decision": "Extend the checked preflight and accumulator route in #755. The earlier N2 projection targets a different binary.",
+  "reuse": "Use the exact signed guard bytes, canonical accepted inputs and #754 FIFO semantics.",
+  "missing_lemma": "Supply the actual rows of the compiled projections via typed address reads. Preserve the identifier map, discovery order and duplicate edge slots.",
+  "negative_controls": "Address wrap, invalid pointer, duplicate slots, state cap and failing cap one below the exact total.",
+  "acceptance": "Compile on Lean 4.36.0, audit the new declarations, retain raw canonical replay on all four streams.",
+  "status_boundary": "The typed memory and container simulation does not establish compiler or allocation safety for a running Mojo process.",
+  "parallel_review": "Reviewed the #46 register and #740, #754, #755, the complete pinned source tree, guarded arithmetic, the native FIFO, state key and discovery builder, and both historical standalone images. Keep the verified projection separate from the runtime correspondence still owed.",
+  "search_terms": [
+    "checked_mul",
+    "validate_certificate_caps",
+    "_scale_defect",
+    "def rebuild",
+    "N2MachineRefinement",
+    "normRow",
+    "walk_exact",
+    "over_length_queued",
+    "readPair"
+  ],
+  "scope": [
+    "archive/2026-12-29/renewal-memory/",
+    "archive/2026-12-29/renewal-machine/replay_machine.py",
+    ".github/workflows/renewal-machine.yml",
+    "docs/side-notes-ledger.md"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Constructive bounds and complete ordered seed coverage remain separate from PDS."
+      },
+      {
+        "path": "docs/g1-ranked-cover-2026-12-28.md",
+        "needle": "67-state table",
+        "finding": "Recompute the uniform proposal independently with literal child witnesses."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/BHPisotFiniteBPA.lean",
+        "needle": "theorem finite_closed_packet_cover_of_pisot",
+        "finding": "A finite strict cover is provided for each word pair."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceTransport.lean",
+        "needle": "def Packet.Diagonal",
+        "finding": "The target requires label equality and zero integral residual."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Reduction.lean",
+        "needle": "theorem red_isBlock",
+        "finding": "The literal nonempty blocks partition the first track, so count every duplicate slot against the actual expanded length."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-29/g1-native-family/Canonical.lean",
+        "needle": "def rebuild",
+        "finding": "Reuse the checked FIFO, including duplicate child ordinals."
+      },
+      {
+        "path": "archive/2026-12-15/renewal-serialized-replay/SerializedFields.lean",
+        "needle": "theorem AcceptedFull.resource_bounds",
+        "finding": "Connect actual complete streams to the cap hypotheses."
+      },
+      {
+        "path": "archive/2026-12-15/renewal-indexed-replay/IndexedRenewal.lean",
+        "needle": "def parentOK",
+        "finding": "Strict predecessor depth and finite-hit ranks supply all intermediate ranks in Fin n."
+      },
+      {
+        "path": "archive/2026-12-29/renewal-machine/guard/Loop.lean",
+        "needle": "theorem walk_exact",
+        "finding": "The supplied row list is an explicit input. Derive it by scanning the normalized heap."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Never add a project-specific axiom",
+        "finding": "Keep the external toolchain and evidence boundary explicit."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/finite_exact/checked_int.mojo",
+        "needle": "def checked_mul",
+        "finding": "Unsigned magnitudes permit a negative result of magnitude 2^63."
+      },
+      {
+        "path": "kernel/psc/renewal_certificate.mojo",
+        "needle": "def validate_certificate_caps",
+        "finding": "All three input bounds are positive eight-digit values."
+      },
+      {
+        "path": "kernel/psc/renewal_address.mojo",
+        "needle": "def _scale_defect",
+        "finding": "Depth one uses a three-term signed dot product."
+      },
+      {
+        "path": "kernel/substitution_dynamics/balanced_pair_algorithm.mojo",
+        "needle": "var over_length_queued",
+        "finding": "Dequeue-time duplicate checks precede length and state refusal."
+      }
+    ]
+  }
+}

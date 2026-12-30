@@ -1,15 +1,17 @@
 name: Renewal standalone machine replay
 on:
   push:
-    branches: ['codex/psc46-machine']
+    branches: ['codex/psc46-machine', 'codex/psc46-memory']
     paths:
       - '.github/workflows/renewal-machine.yml'
       - 'archive/2026-12-29/renewal-machine/**'
+      - 'archive/2026-12-29/renewal-memory/**'
       - 'kernel/tests/test_renewal_machine.mojo'
   pull_request:
     paths:
       - '.github/workflows/renewal-machine.yml'
       - 'archive/2026-12-29/renewal-machine/**'
+      - 'archive/2026-12-29/renewal-memory/**'
       - 'kernel/tests/test_renewal_machine.mojo'
       - 'kernel/renewal_certificate.mojo'
       - 'kernel/psc/renewal*.mojo'
