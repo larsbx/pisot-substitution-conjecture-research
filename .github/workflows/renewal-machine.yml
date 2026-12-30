@@ -1,0 +1,46 @@
+name: Renewal standalone machine replay
+on:
+  push:
+    branches: ['codex/psc46-machine']
+    paths:
+      - '.github/workflows/renewal-machine.yml'
+      - 'archive/2026-12-29/renewal-machine/**'
+      - 'kernel/tests/test_renewal_machine.mojo'
+  pull_request:
+    paths:
+      - '.github/workflows/renewal-machine.yml'
+      - 'archive/2026-12-29/renewal-machine/**'
+      - 'kernel/tests/test_renewal_machine.mojo'
+      - 'kernel/renewal_certificate.mojo'
+      - 'kernel/psc/renewal*.mojo'
+      - 'kernel/finite_exact/checked_int.mojo'
+      - 'kernel/pixi.lock'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  standalone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@v0.9.1
+        with:
+          manifest-path: kernel/pixi.toml
+      - name: Compile, check limits, replay and compare all four streams
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          bash archive/2026-12-29/renewal-machine/fresh.sh --pinned "$RUNNER_TEMP/standalone"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: renewal-standalone-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/standalone/
+          if-no-files-found: error
