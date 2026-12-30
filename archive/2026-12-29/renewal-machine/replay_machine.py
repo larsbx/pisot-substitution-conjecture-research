@@ -98,7 +98,8 @@ def execute(root, inputs, tmp):
     for mod in emit:
         subprocess.run(['leanc','-O1','-c',mod+'.c','-o',mod+'.o'],cwd=out,env=env,check=True)
     subprocess.run(['leanc','-o','probe',*[mod+'.o' for mod in emit]],cwd=out,env=env,check=True)
-    subprocess.run([str(out/'probe'),str(obs)],cwd=out,env=env,check=True)
+    subprocess.run(['stdbuf','-oL',str(out/'probe'),str(obs)],cwd=out,env=env,check=True,
+                   timeout=900)
     lean('--run','ArithmeticReplay.lean',str(obs))
     lean('--run','WordsReplay.lean',str(obs))
     lean('--run','Refusals.lean',str(obs),source)

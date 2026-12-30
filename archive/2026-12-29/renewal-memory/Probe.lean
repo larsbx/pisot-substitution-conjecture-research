@@ -9,6 +9,24 @@ def require (b : Bool) (msg : String) : IO Unit :=
 def parseTrack (s : String) : Word :=
   s.toList.map (fun c => ⟨(c.toNat - 48) % 3, Nat.mod_lt _ (by decide)⟩)
 
+/-- Independently place every descriptor by offset, then append its letters. -/
+def packByOffset (name : String) (states : Array String) : IO (Array Nat) := do
+  let first := 10+6*states.size
+  let mut cells := Array.replicate first 0
+  let mut j := 1
+  for line in #[name] ++ states do
+    for w in line.splitOn "/" do
+      let n := w.utf8ByteSize
+      cells := cells.set! j (8*cells.size)
+      cells := cells.set! (j+1) n
+      cells := cells.set! (j+2) n
+      j := j+3
+      for b in w.toUTF8.data do
+        unless b ≥ 48 && b < 51 do throw (IO.userError "letter")
+        cells := cells.push (b.toNat-48)
+  require (first == j) "descriptor count"
+  return cells
+
 def probe (folder name : String) (count slots value stop : Nat) : IO Unit := do
   let path := folder ++ "/" ++ name.replace "/" "_"
   let states ← IO.FS.lines (path ++ ".words")
@@ -23,7 +41,11 @@ def probe (folder name : String) (count slots value stop : Nat) : IO Unit := do
     for w in [u,v] do
       require (!w.isEmpty && w.toList.all (fun c => '0' ≤ c && c ≤ '2')) "letter"
     ps := ps.push (parseTrack u,parseTrack v)
-  let μ := packed s ps.toList
+  -- Materialize once before the closure is applied at each load.
+  let cells := (storage (fields s ps.toList)).toArray
+  require (cells == (← packByOffset name states)) "layout mismatch"
+  IO.println s!"PASS layout {name} qwords={cells.size}"
+  let μ := asHeap cells
   let g := graphHeader count
   let t := tableHeader
   let mut edges := 0
