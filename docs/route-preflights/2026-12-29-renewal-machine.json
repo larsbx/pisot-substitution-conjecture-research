@@ -5,7 +5,7 @@
   "disposition": "extend",
   "decision": "Extend #740's producer and #754's canonical checking route. The word-counter machine slice concerns another binary.",
   "reuse": "Use the ordered archived streams and raw reflection, canonical first discoveries and the existing operation guards.",
-  "missing_lemma": "Relate the v1 caps to exact signed machine operations, including intermediate values in the scaled residual and FIFO budget.",
+  "missing_lemma": "Relate the v1 caps to exact signed machine operations, including intermediate values in the scaled residual and FIFO budget. Derive actual depth, finite-hit, edge and cut bounds from accepted ordered rows and prove exact signed increments and prefix accumulation.",
   "negative_controls": "Refuse signed-limit violations, improper provenance, malformed or incomplete streams and changed source revisions. Pin the source bytes, reject one-short budgets with no output and test boundary arithmetic in Mojo.",
   "acceptance": "Lean 4.36 axiom audit, comparison of two compiled runs and replay of exact arithmetic and discovery metadata. Build the original standalone Mojo CLI, retain its digest, run the real contract tests and compare three default caps and every output record on all four cases, allowing only the revision field to change.",
   "status_boundary": "Fix the 64-bit target. Separate observations of compiled code from equivalence for arbitrary compiler outputs.",
@@ -46,6 +46,11 @@
         "path": "proof/PscVerif/PscVerif/OccurrenceTransport.lean",
         "needle": "def Packet.Diagonal",
         "finding": "The target requires label equality and zero integral residual."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Reduction.lean",
+        "needle": "theorem red_isBlock",
+        "finding": "The literal nonempty blocks partition the first track, so count every duplicate slot against the actual expanded length."
       }
     ],
     "archives": [
@@ -58,6 +63,11 @@
         "path": "archive/2026-12-15/renewal-serialized-replay/SerializedFields.lean",
         "needle": "theorem AcceptedFull.resource_bounds",
         "finding": "Connect actual complete streams to the cap hypotheses."
+      },
+      {
+        "path": "archive/2026-12-15/renewal-indexed-replay/IndexedRenewal.lean",
+        "needle": "def parentOK",
+        "finding": "Strict predecessor depth and finite-hit ranks supply all intermediate ranks in Fin n."
       }
     ],
     "governance": [

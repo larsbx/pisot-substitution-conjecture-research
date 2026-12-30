@@ -1,4 +1,4 @@
-"""Rebuild from the pinned #754 archive and both original Actions artifacts."""
+"""Rebuild from #754 with either the two historical jobs or a fresh standalone run."""
 import os
 from pathlib import Path
 import re
@@ -12,14 +12,26 @@ archive = here.parent / 'g1-native-family'
 sys.path.insert(0, str(archive))
 import replay
 
-source = 'aad7810296e9e535cdb97e72386c8ba4a90f3884'
+from pinned_streams import PINS, verify
 def execute(root, inputs, tmp):
     out = tmp / 'machine'
     obs = tmp / 'observed'
     out.mkdir()
     obs.mkdir()
-    for name in ['ordered.zip','receipts.zip']:
-        shutil.copyfile(inputs / name, obs / name)
+    fresh = '--revision' in sys.argv[2:]
+    if fresh:
+        source = sys.argv[sys.argv.index('--revision')+1]
+        revision = (inputs/'revision.txt').read_text().splitlines()
+        if len(revision) != 2 or revision[0] != source:
+            sys.exit('incorrect standalone revision')
+        for name, digest in PINS.items():
+            f = obs / (name+'.jsonl')
+            shutil.copyfile(inputs / f.name, f)
+            print('SOURCE', source, f.name, verify(f,source,digest), flush=True)
+    else:
+        source = 'aad7810296e9e535cdb97e72386c8ba4a90f3884'
+        for name in ['ordered.zip','receipts.zip']:
+            shutil.copyfile(inputs / name, obs / name)
     for p in list(here.glob('*.lean')) + [here/f for f in ['combine.py','evidence.py','project.py','compare_producer.py','check_compare.py','discovery.py']]:
         shutil.copyfile(p, out/p.name)
     version = subprocess.check_output(['lean','--version'],text=True)
@@ -32,9 +44,15 @@ def execute(root, inputs, tmp):
         env.get('LEAN_PATH','').split(os.pathsep) if x])
     def py(name,*args):
         subprocess.run([sys.executable,name+'.py',*args],cwd=out,check=True)
-    py('evidence',root/'oracles/python/renewal_certificate.py')
+    oracle = root/'oracles/python/renewal_certificate.py'
+    if fresh:
+        for name in PINS:
+            subprocess.run([sys.executable,oracle,obs/(name+'.jsonl'),'--source',source,
+                            '--sigma',name.replace('_','/')],check=True)
+    else:
+        py('evidence',oracle)
+        py('check_compare',obs)
     py('project')
-    py('check_compare',obs)
     py('combine')
     py('discovery',obs)
     if '--inputs-only' in sys.argv[2:]:
@@ -53,7 +71,7 @@ def execute(root, inputs, tmp):
     lean('--run','Discovery.lean',str(obs))
     names = [m for m in modules if m.startswith('PscVerif.') or m in
              ['RenewalReflection','NativeEnumeration','PacketLengthBound','ProducerRefinement','FIFOCompleteness']]
-    for name in names + ['ObservedBase','Machine','Preflight64','Binding','QueueSafety','FastCanonical']:
+    for name in names + ['ObservedBase','Machine','Preflight64','Binding','QueueSafety','GraphSafety','FastCanonical']:
         path = name.replace('.','/')
         log = lean('-o',path+'.olean',path+'.lean')
         audit = re.findall(r'^#print axioms (\S+)',(out/(path+'.lean')).read_text(),re.M)
@@ -66,8 +84,12 @@ def execute(root, inputs, tmp):
     lean('--run','ArithmeticReplay.lean',str(obs))
     lean('--run','WordsReplay.lean',str(obs))
     lean('--run','Refusals.lean',str(obs),source)
-    if '--full' in sys.argv[2:]:
-        lean('--run','Observed.lean',str(obs),source)
+    if fresh or '--full' in sys.argv[2:]:
+        report = lean('--run','Observed.lean',str(obs),source)
+        for literal in PINS:
+            prefix = 'ACCEPT raw+First+indexed+fastEnforce '+literal.replace('_','/')+' '
+            if sum(line.startswith(prefix) for line in report.splitlines()) != 1:
+                sys.exit('missing canonical acceptance for '+literal)
     else:
         regular = (out/'Observed.lean').read_text()
         tail = ',"01/22/100"] do'

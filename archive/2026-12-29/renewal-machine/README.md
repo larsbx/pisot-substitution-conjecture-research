@@ -37,6 +37,21 @@ To retain a new standalone binary on a machine with Pixi, run `bash archive/2026
 
 Kernel reductions exercise signed minimum times −1, 0 and 1, maximum times 2, both addition overflows, both sides of the eight-digit budget and a product that overflows before comparison. The arithmetic executable alters each of the source index difference, source defect, reported scaled defect and correction on the first cut in every nonempty stream. Each change must fail. The identity case must have zero cuts. The ordered run's refusal stream must be empty. In the archived 136-state example, the additional decoder controls set the caps to 69/53/5764, decrement each in isolation, and substitute an alternative locally valid parent at the same depth for state 6. These are changes to decoder inputs. The historical Mojo test job separately exercises producer refusal.
 
+
+### Standalone replay and graph bounds
+
+[Run 52659693626](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/52659693626) built and ran the unmodified producer at `9170ad77739d880e2e03f4155ee5a13c08dd4dce` using Mojo 1.1.0.dev2026090805 (34562fa1). The retained executable's SHA-256 is `6ac69a2f06ac5f0ba59f505998f035f4561cfb6de8113191231d49efdcc5ad20`. It dynamically links the locked Mojo runtime. The job recorded the revision and tree, compiler, lockfile hash, executable, four complete default streams, a tight-budget success and the five failure transcripts. Each refusal had exit status 1 and empty stdout. The two independent comparisons (pinned digests and direct bytes) allow exactly the source-revision change in the header. An independently checked exact-cap run differed only at the three budget fields. These are execution results on that revision.
+
+For a fresh CI artifact, extract the standalone archive into OUT, verify its source and tree against the job's checkout, then use the release 4.36.0 Mathlib environment and run
+
+```sh
+python3 archive/2026-12-29/renewal-machine/replay_machine.py OUT --revision "$EXPECTED_HEAD"
+```
+
+The second job checks the archived executable and stream digests without executing the downloaded binary. It prepares #754's source modules and runs `decodeRaw`, both ordered and normalized discovery checks, and `fastEnforce` directly on the fresh streams. The workflow checks out Mathlib tag v4.36.0 at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` separately and leaves the repository's 4.34.0-rc2 project untouched.
+
+`GraphSafety.lean` bounds discovery depth and every finite coincidence depth by the number of ordered states. A rank k forces all k+1 predecessor levels to occur. Orientation lifting gives at most twice the normalized state cap. Every literal child uses a nonempty subword of the inflated top track. These words concatenate to that track, so even duplicate edge occurrences are charged once each. Proper cuts are a subset of its positions. Terminal rows have zero cost. Summation bounds both totals by the expansion cap, and signed unit increments on these ranges are exact. The proof applies to accepted graphs, with no productivity assumption for a missing hit.
+
 ### Non-claims / remaining gaps
 
-These observations concern four specific runs of the substitution inputs on each of two jobs. The downloaded artifacts contain no producer binary or IR. There is no fresh local Mojo build and no compiler-equivalence claim. Memory exhaustion, allocator capacities, string and dictionary internals, the concrete implementation of decimal parsing, and a whole-program proof that every successful or refused execution refines the source model remain outside this result. The v1 cap domain is bounded. Larger mathematical bounds need their own representation or a refusal. Keep #46 and the distinct #44 open.
+The two historical jobs retained no producer binary or IR. The fresh hosted job retained an executable. Matching the four streams and five refusal tests establishes a finite execution result. General compiler equivalence is open. Memory exhaustion, allocator capacities, string and dictionary internals, the concrete implementation of decimal parsing, and a whole-program proof that every successful or refused execution refines the source model remain outside this result. The v1 cap domain is bounded. Larger mathematical bounds need their own representation or a refusal. Keep #46 and the distinct #44 open.

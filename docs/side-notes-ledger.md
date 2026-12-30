@@ -3840,3 +3840,5 @@ claim-ledger promotion. Evidence: `docs/occurrence-path-replay-2026-10-16.md`,
 - **2026-12-29 [Renewal v1 machine arithmetic](../archive/2026-12-29/renewal-machine/README.md).** Signed 64-bit guard refinement, cut and FIFO bounds, two archived producer jobs and literal replay. Output agreement does not establish compiler equivalence. #46 remains open.
 
 - **2026-12-29 [Renewal standalone replay](../.github/workflows/renewal-machine.yml).** Retain the exact executable and test the overflow guards on the locked toolchain. The original v1 stream digests bind every byte except the separately validated checkout SHA.
+
+- **2026-12-29 [Ordered graph counters](../archive/2026-12-29/renewal-machine/GraphSafety.lean).** Per-state ranks are below the ordered count and every duplicate child uses at least one expansion unit. The standalone job 52659693626 produced the same payload as both original jobs. Whole-program equivalence remains open.
