@@ -46,19 +46,21 @@ theorem push_index {p : Store} (idx : Indexed p) {a : State}
     · simpa [e,Ne.symm e] using idx b i
   · rw [List.getElem?_append_right (Nat.le_of_not_gt old)]
     have miss : p.ids[b]? ≠ some i := by
-      rw [idx b i,List.getElem?_eq_none (Nat.le_of_not_gt old)]
-      simp
+      intro hit
+      have m := (idx b i).mp hit
+      rw [List.getElem?_eq_none (Nat.le_of_not_gt old)] at m
+      contradiction
     rw [Array.length_toList] at old ⊢
     by_cases e : i = p.data.size
     · subst i
       by_cases eq : a = b
       · subst b; simp
-      · simp [eq,Ne.symm eq,miss]
+      · simp [eq,miss]
     · have off : [a][i-p.data.size]? = none := List.getElem?_eq_none (by simp; omega)
       rw [off]
       by_cases eq : a = b
       · subst b; simp [Ne.symm e]
-      · simp [eq,Ne.symm eq,miss]
+      · simp [eq,miss]
 
 structure Buffer where
   data : Array State
@@ -130,7 +132,8 @@ theorem generate_eq (s : Sigma) (S L n : Nat) (p : Store) (q : Buffer)
       split
       · have fresh : (push p a).data.toList.Nodup := by
           simp [push,List.nodup_append,nd]
-          exact fun u v h eq => mem (eq ▸ h)
+          have absent : a ∉ p.data := by simpa using mem
+          exact fun u v h eq => absent (eq ▸ h)
         have link : visit s (view p q) a q.pop.tail =
             view (push p a) (q.enqueue (normRow s a)) := by
           simp [visit,view,push,enqueue_tail q _ lt]
