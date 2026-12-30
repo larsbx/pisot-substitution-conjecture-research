@@ -27,6 +27,7 @@ theorem same_suffix (a : Vector μ u x) (b : Vector μ v y) (n j : Nat)
     have lx : j < x.length := by omega
     have ly : j < y.length := by omega
     rw [sameFrom,letter a lx,letter b ly,List.drop_eq_getElem_cons lx,List.drop_eq_getElem_cons ly]
+    simp only [List.cons.injEq,Option.bind_eq_bind,Option.bind_some]
     by_cases e : x[j] = y[j]
     · simp [e,ih (j+1) (by omega) (by omega)]
     · have ne : x[j].val ≠ y[j].val := fun h => e (Fin.ext h)
@@ -142,7 +143,7 @@ theorem full_budget (tab : Table μ t s) (gr : Graph μ g ps) (i : Build)
       · exact tail
       intro r hr
       rcases List.mem_cons.mp hr with rfl|hr
-      · exact (aux p.1).trans (Nat.mul_le_mul_right M (short p List.mem_cons_self))
+      · exact Nat.le_trans (aux p.1) (Nat.mul_le_mul_right M (short p List.mem_cons_self))
       · exact tail r hr
   rw [execute_exact tab gr]
   exact walk_exact i budget _ bound 0 0 (Nat.zero_le _)

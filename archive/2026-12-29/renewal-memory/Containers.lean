@@ -42,11 +42,11 @@ theorem push_index {p : Store} (idx : Indexed p) {a : State}
     · subst b
       have miss : p.data.toList[i]? ≠ some a := fun h => fresh (List.mem_of_getElem? h)
       have ne : p.data.size ≠ i := by rw [Array.length_toList] at old; omega
-      simp [miss,ne]
+      simp only [beq_self_eq_true,ite_true,Option.some.injEq,miss,ne] <;> simp_all
     · simpa [e,Ne.symm e] using idx b i
   · rw [List.getElem?_append_right (Nat.le_of_not_gt old)]
     have miss : p.ids[b]? ≠ some i := by
-      rw [idx,List.getElem?_eq_none (Nat.le_of_not_gt old)]
+      rw [idx b i,List.getElem?_eq_none (Nat.le_of_not_gt old)]
       simp
     rw [Array.length_toList] at old ⊢
     by_cases e : i = p.data.size

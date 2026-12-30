@@ -72,20 +72,33 @@ def execute(root, inputs, tmp):
     names = [m for m in modules if m.startswith('PscVerif.') or m in
              ['RenewalReflection','NativeEnumeration','PacketLengthBound','ProducerRefinement','FIFOCompleteness']]
     guard = ['Guard','Image','Images','Proof','Caller','Loop']
-    memory = ['Memory','ReadLoop','Packed','Writes','Containers','Completeness','Native','EndToEnd']
+    core = ['Memory','ReadLoop','Packed','Writes','Counter','AppendPair','Stream','Cursor','HeapScan','Probe']
+    memory = core + ['Containers','Completeness','Native','EndToEnd','ReductionLoop','Adjacency']
+    emit = ['Machine','Preflight64'] + guard + core
+    checked = set()
     for mod in guard + memory:
         folder = here/'guard' if mod in guard else here.parent/'renewal-memory'
         shutil.copyfile(folder/(mod+'.lean'), out/(mod+'.lean'))
     for name in names + ['ObservedBase','Machine','Preflight64','Binding','QueueSafety','GraphSafety','FastCanonical'] + guard + memory:
         path = name.replace('.','/')
-        log = lean('-o',path+'.olean',path+'.lean')
+        opts = ['-c',path+'.c'] if name in emit else []
+        log = lean('-o',path+'.olean',*opts,path+'.lean')
         audit = re.findall(r'^#print axioms (\S+)',(out/(path+'.lean')).read_text(),re.M)
+        if name in memory:
+            checked.update(audit)
         for th in audit:
             if f"'{th}' does not depend on any axioms" in log:
                 continue
             match = re.search(re.escape("'"+th+"' depends on axioms: ")+r'\[([^\]]*)\]',log)
             if not match or not set(match[1].split(', ')) <= replay.ALLOWED:
                 sys.exit('missing or unexpected dependencies: '+th)
+    if len(checked) != 81:
+        sys.exit('unexpected memory audit size '+str(len(checked)))
+    print('PASS memory declarations',len(checked),flush=True)
+    for mod in emit:
+        subprocess.run(['leanc','-O1','-c',mod+'.c','-o',mod+'.o'],cwd=out,env=env,check=True)
+    subprocess.run(['leanc','-o','probe',*[mod+'.o' for mod in emit]],cwd=out,env=env,check=True)
+    subprocess.run([str(out/'probe'),str(obs)],cwd=out,env=env,check=True)
     lean('--run','ArithmeticReplay.lean',str(obs))
     lean('--run','WordsReplay.lean',str(obs))
     lean('--run','Refusals.lean',str(obs),source)

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base": "0e3bc396d748e1d837cd6277b5aeb48ce5047d55",
+  "base": "b013f01fc6d3038e189557a1f8f21648f62a4d32",
   "target": "#46. Producer memory, container and expansion loop simulation.",
   "disposition": "extend",
   "decision": "Extend the checked preflight and accumulator route in #755. The earlier N2 projection targets a different binary.",
@@ -9,7 +9,7 @@
   "negative_controls": "Address wrap, invalid pointer, duplicate slots, state cap and failing cap one below the exact total.",
   "acceptance": "Compile on Lean 4.36.0, audit the new declarations, retain raw canonical replay on all four streams.",
   "status_boundary": "The typed memory and container simulation does not establish compiler or allocation safety for a running Mojo process.",
-  "parallel_review": "Reviewed the #46 register and #740, #754, #755, the complete pinned source tree, guarded arithmetic, the native FIFO, state key and discovery builder, and both historical standalone images. Keep the verified projection separate from the runtime correspondence still owed.",
+  "parallel_review": "Reviewed the #46 register and #740, #754, #755, the complete pinned source tree, guarded arithmetic, the native FIFO, state key and discovery builder, and both historical standalone images. Keep the verified projection separate from the runtime correspondence still owed. Verified that main after #755 has the same tree as its tested head. Rechecked the parent build, FIFO, native reduction and issue #46.",
   "search_terms": [
     "checked_mul",
     "validate_certificate_caps",
@@ -25,7 +25,8 @@
     "archive/2026-12-29/renewal-memory/",
     "archive/2026-12-29/renewal-machine/replay_machine.py",
     ".github/workflows/renewal-machine.yml",
-    "docs/side-notes-ledger.md"
+    "docs/side-notes-ledger.md",
+    "archive/2026-12-29/renewal-machine/discovery.py"
   ],
   "sources": {
     "roadmaps": [

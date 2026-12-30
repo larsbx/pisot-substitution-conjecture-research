@@ -19,6 +19,14 @@ builds retain the register and helper assumptions in [the guard audit](../renewa
   80, and appends all letters in order. Splitting the list at any descriptor identifies
   its base pointer and both lengths. [Writes.lean](Writes.lean) proves checked append
   and disjoint prefix copying, including a frame for cells outside the destination.
+* [Counter.lean](Counter.lean) and [AppendPair.lean](AppendPair.lean) relate the
+  two disjoint writes to the signed count differences. A zero unequal count is exactly
+  the permutation test. [Cursor.lean](Cursor.lean) and [HeapScan.lean](HeapScan.lean)
+  step through the two input words and image headers. With nonempty images they
+  realize the same stream as concatenation. [ReductionLoop.lean](ReductionLoop.lean)
+  proves that the loop returns the normalized child prefix before the first oversized
+  block, with the excess flag. [Adjacency.lean](Adjacency.lean) uses canonical closure
+  to show every loaded child row resolves in full, in order and with multiplicity.
 * [Containers.lean](Containers.lean) uses a head-indexed array and a hash map from
   ordered pairs to discovery IDs. Duplicate suppression happens on dequeue. Each
   insertion gets the previous array size. The simulation preserves the queue suffix,
@@ -40,7 +48,10 @@ builds retain the register and helper assumptions in [the guard audit](../renewa
 
 The renewal machine workflow rebuilds the standalone producer and passes its four
 raw streams through the native checker. The same isolated Lean 4.36.0 build imports
-the original guard modules and audits the named declarations here. Follow the
+the original guard modules and audits 81 named declarations here. [Probe.lean](Probe.lean)
+checks both guard projections on the packed graphs, covering 1,580 states and
+30,885 normalized child occurrences. It compares every loaded row against the
+corresponding serialized child IDs and checks exact and one-short caps. Follow the
 [parent replay instructions](../renewal-machine/README.md) to reproduce this check.
 Use the workflow on the particular commit as the verification record.
 
@@ -55,7 +66,7 @@ is constructed from a refused run.
 
 The heap is a constructed witness. It does not capture a running process. The FIFO
 uses the native normalized child list and a structural key. The live Mojo token encoder,
-hash table layout, probing, allocation and relocation, omitted oversized child suffix,
+hash table layout, probing, allocation and relocation, handling of the omitted suffix in the physical queue,
 full source-to-instruction control-flow simulation, and serialized writes remain open.
 The loop result concerns the specified memory model and recorded arithmetic blocks.
 It gives no unconditional closure, rank or integral packet theorem.
