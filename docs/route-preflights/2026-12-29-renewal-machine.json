@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "base": "222e82f7e4951601ce405568886c6f1e07350582",
+  "target": "#46 P1.2. Refine the compiled renewal v1 trace and establish signed machine safety.",
+  "disposition": "extend",
+  "decision": "Extend #740's producer and #754's canonical checking route. The word-counter machine slice concerns another binary.",
+  "reuse": "Use the ordered archived streams and raw reflection, canonical first discoveries and the existing operation guards.",
+  "missing_lemma": "Relate the v1 caps to exact signed machine operations, including intermediate values in the scaled residual and FIFO budget. Derive actual depth, finite-hit, edge and cut bounds from accepted ordered rows and prove exact signed increments and prefix accumulation. Relate the compiled multiplication guard and two expansion checks to the source model under explicit ABI assumptions.",
+  "negative_controls": "Refuse signed-limit violations, improper provenance, malformed or incomplete streams and changed source revisions. Pin the source bytes, reject one-short budgets with no output and test boundary arithmetic in Mojo. Include a changed branch opcode, branch displacement and two altered caller comparisons.",
+  "acceptance": "Lean 4.36 axiom audit, comparison of two compiled runs and replay of exact arithmetic and discovery metadata. Build the original standalone Mojo CLI, retain its digest, run the real contract tests and compare three default caps and every output record on all four cases, allowing only the revision field to change. Rebuild the restricted instruction proofs on both pinned images and compare the ordered row lengths from a fresh producer.",
+  "status_boundary": "Fix the 64-bit target. Separate observations of compiled code from equivalence for arbitrary compiler outputs.",
+  "parallel_review": "Consulted all tracked paths at #754, the #46 register, #740 and #754, checked_int, the N2 slice, both archived production runs and the open PR list. Continue the active #754 route. Refreshed against the identical merge tree 6888038e2c96845e0366ef6c7cf134fcda3df29e after #754 merged. Rechecked main, #754 (67 successful checks), the full tree, #46 and the open PR list (empty). The existing serialized job does not retain a standalone executable. The two standalone artifacts at 9170ad77 and 805d809e now supply exact ELF byte witnesses. See guard/consultation.md.",
+  "search_terms": [
+    "checked_mul",
+    "validate_certificate_caps",
+    "_scale_defect",
+    "def rebuild",
+    "N2MachineRefinement"
+  ],
+  "scope": [
+    "archive/2026-12-29/renewal-machine/",
+    "docs/side-notes-ledger.md",
+    ".github/workflows/renewal-machine.yml",
+    "kernel/tests/test_renewal_machine.mojo"
+  ],
+  "sources": {
+    "roadmaps": [
+      {
+        "path": "docs/psc-post-stationary-obligations-2026-12-12.md",
+        "needle": "| P1.2 |",
+        "finding": "Constructive bounds and complete ordered seed coverage remain separate from PDS."
+      },
+      {
+        "path": "docs/g1-ranked-cover-2026-12-28.md",
+        "needle": "67-state table",
+        "finding": "Recompute the uniform proposal independently with literal child witnesses."
+      }
+    ],
+    "canonical": [
+      {
+        "path": "proof/PscVerif/PscVerif/BHPisotFiniteBPA.lean",
+        "needle": "theorem finite_closed_packet_cover_of_pisot",
+        "finding": "A finite strict cover is provided for each word pair."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/OccurrenceTransport.lean",
+        "needle": "def Packet.Diagonal",
+        "finding": "The target requires label equality and zero integral residual."
+      },
+      {
+        "path": "proof/PscVerif/PscVerif/Reduction.lean",
+        "needle": "theorem red_isBlock",
+        "finding": "The literal nonempty blocks partition the first track, so count every duplicate slot against the actual expanded length."
+      }
+    ],
+    "archives": [
+      {
+        "path": "archive/2026-12-29/g1-native-family/Canonical.lean",
+        "needle": "def rebuild",
+        "finding": "Reuse the checked FIFO, including duplicate child ordinals."
+      },
+      {
+        "path": "archive/2026-12-15/renewal-serialized-replay/SerializedFields.lean",
+        "needle": "theorem AcceptedFull.resource_bounds",
+        "finding": "Connect actual complete streams to the cap hypotheses."
+      },
+      {
+        "path": "archive/2026-12-15/renewal-indexed-replay/IndexedRenewal.lean",
+        "needle": "def parentOK",
+        "finding": "Strict predecessor depth and finite-hit ranks supply all intermediate ranks in Fin n."
+      }
+    ],
+    "governance": [
+      {
+        "path": "AGENTS.md",
+        "needle": "Never add a project-specific axiom",
+        "finding": "Keep the external toolchain and evidence boundary explicit."
+      }
+    ],
+    "implementation": [
+      {
+        "path": "kernel/finite_exact/checked_int.mojo",
+        "needle": "def checked_mul",
+        "finding": "Unsigned magnitudes permit a negative result of magnitude 2^63."
+      },
+      {
+        "path": "kernel/psc/renewal_certificate.mojo",
+        "needle": "def validate_certificate_caps",
+        "finding": "All three input bounds are positive eight-digit values."
+      },
+      {
+        "path": "kernel/psc/renewal_address.mojo",
+        "needle": "def _scale_defect",
+        "finding": "Depth one uses a three-term signed dot product."
+      }
+    ]
+  }
+}

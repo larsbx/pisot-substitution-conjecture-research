@@ -3830,3 +3830,17 @@ claim-ledger promotion. Evidence: `docs/occurrence-path-replay-2026-10-16.md`,
 - **2026-12-28 — [Finite union elaboration](g1-ranked-cover-2026-12-28.md#hosted-replay-history).** Run 52434125786 hit the default heartbeat limit inferring membership of the chosen packet union. State the membership equivalence for an abstract family before specializing it to the Pisot covers.
 - **2026-12-28 — [Packet coverage monotonicity](g1-ranked-cover-2026-12-28.md#hosted-replay-history).** The second attempt timed out at the set coercion in seed coverage. Separate that step from the union over an arbitrary seed set. Run 52436986944 is failed evidence.
 - **2026-12-29 — #690 merged as a compile-only receipt.** On the owner's explicit request #690 (closed without merge on December 12) was reopened, brought up to date with main and merged. Its c4-spectral-candidate step only compiles the archived HullSeamCycleDraft, NonunitEventualRangeDraft and AuditGeometry689 candidates with standard-axiom receipts; Twin and EventualRange stay named contracts. This changes the merge status recorded in the December 12 obligations note, not its scope: #690 is still no wider H4 or P2.2 receipt, and no claim is promoted. [Route receipt](route-preflights/2026-12-29-nonunit-geometry-689-compile.json).
+
+- **2026-12-29 — [Uniform 67-packet family replay](../archive/2026-12-29/g1-family/README.md).** For #46 P1.2, the two extra projected edges at k=5 preserve all least labelled ranks. At k=1 integral zero has maximum depth 12 and labelled zero has maximum depth 14. Use the latter for the track bound. The standalone Lean 4.34.1 receipts and the written #726 application have distinct scopes.
+
+- **2026-12-29 — [Native packet bounds and FIFO provenance](../archive/2026-12-29/g1-native-family/README.md).** For #46, local shortest-path checks admit a later copy of the same child or a different shortest parent. Rebuild first-discovery stamps from the ordered roots and literal slots. The native family proof uses labelled rank 14 at k=1. Its sufficient natural-number budgets can exceed the v1 field limit.
+
+- **2026-12-29 — [G1 nested receipt](../archive/2026-12-29/g1-family/SHA256SUMS).** The #753 replay resolves its GNU checksum paths from the archive directory. The repository integrity test now uses that same directory for this manifest. A same-named file at repository root cannot replace missing or corrupt archived evidence.
+
+- **2026-12-29 [Renewal v1 machine arithmetic](../archive/2026-12-29/renewal-machine/README.md).** Signed 64-bit guard refinement, cut and FIFO bounds, two archived producer jobs and literal replay. Output agreement does not establish compiler equivalence. #46 remains open.
+
+- **2026-12-29 [Renewal standalone replay](../.github/workflows/renewal-machine.yml).** Retain the exact executable and test the overflow guards on the locked toolchain. The original v1 stream digests bind every byte except the separately validated checkout SHA.
+
+- **2026-12-29 [Ordered graph counters](../archive/2026-12-29/renewal-machine/GraphSafety.lean).** Per-state ranks are below the ordered count and every duplicate child uses at least one expansion unit. The standalone job 52659693626 produced the same payload as both original jobs. Whole-program equivalence remains open.
+
+- **2026-12-29 [Compiled guard](../archive/2026-12-29/renewal-machine/guard/README.md).** The low product can precede the overflow branch. In both retained images the tag distinguishes signed MIN times 1 from MIN times -1. The prefix proof requires the supplied row order.

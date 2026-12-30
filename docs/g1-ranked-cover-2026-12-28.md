@@ -34,6 +34,8 @@ The rank is a mathematical minimum. A verified serialized producer and machine-l
 
 ## Family checks and scope
 
+**December 29 follow-up.** The [standalone Lean family replay](../archive/2026-12-29/g1-family/README.md) verifies the 67-packet tail and each smaller case. It includes exact literal closure, least labelled distances, and the numerical budgets. The passage to actual BPA tracks uses #726 on paper. The direct repository type bridge remains open. The calculation below is the original proposal.
+
 For the literal family (1, 0 1^k 2, 001), the following is a written check for future independent replay. It is outside the general Lean proof. Packet offsets here are top minus bottom. Earlier independent integer and root-interval calculations gave these results for the all-child closure of the strict marked positions of the six swaps.
 
 | k | packets | greatest least depth to integral zero | greatest least depth to labelled zero |

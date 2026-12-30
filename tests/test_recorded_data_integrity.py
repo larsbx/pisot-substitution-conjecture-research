@@ -21,6 +21,7 @@ def entries(sums: Path) -> dict[Path, str]:
     # These historical packets use GNU checksum paths relative to their own
     # directories even for nested records. Preserve their original manifests.
     packet_relative = sums in {
+        ROOT / 'archive/2026-12-29/g1-family/SHA256SUMS',
         ROOT / 'evidence/class-b-step2c-2026-10-27/SHA256SUMS',
         ROOT / 'evidence/c4-named-overlap-balance-2026-11-11/SHA256SUMS',
         ROOT / 'evidence/c4-finite-fibre-obligations-2026-11-21/SHA256SUMS',
@@ -103,5 +104,25 @@ def test_nested_packet_still_refuses_invalid_evidence(tmp_path, monkeypatch, mut
         unknown.mkdir()
         (unknown / "SHA256SUMS").write_text((child / "SHA256SUMS").read_text())
         (unknown / "receipt.json").write_bytes(payload.read_bytes())
+    with pytest.raises(AssertionError):
+        verify_packet(sums)
+
+
+def test_g1_manifest_uses_only_its_archived_receipt(tmp_path, monkeypatch):
+    monkeypatch.setitem(globals(), "ROOT", tmp_path)
+    packet = tmp_path / "archive/2026-12-29/g1-family"
+    rel = Path("docs/route-preflights/g1-family.json")
+    archived = packet / rel
+    decoy = tmp_path / rel
+    for path in (archived, decoy):
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b"original")
+    sums = packet / "SHA256SUMS"
+    sums.write_text(f"{hashlib.sha256(archived.read_bytes()).hexdigest()}  {rel}\n")
+    assert verify_packet(sums) == {archived}
+    archived.write_bytes(b"changed")
+    with pytest.raises(AssertionError):
+        verify_packet(sums)
+    archived.unlink()
     with pytest.raises(AssertionError):
         verify_packet(sums)
