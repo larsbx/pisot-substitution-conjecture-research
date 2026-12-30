@@ -43,9 +43,11 @@ theorem container_complete (s : Sigma) (D : Finset State) (S L : Nat)
     exact ⟨p,q,rfl,index _ h,finished,all⟩
 
 theorem fuel_fits {S L E M : Nat} (h : Budget S L E M) (n : Nat) (size : n ≤ S) :
-    (Int64.ofInt (3+n*(L*M+1))).toInt = ((3+n*(L*M+1) : Nat) : Int) := by
+    (Int64.ofInt (3+n*(L*M+1) : Nat)).toInt = ((3+n*(L*M+1) : Nat) : Int) := by
   have cap := h.headroom.1
   have le := Nat.mul_le_mul_right (L*M+1) size
+  have lim : 3+n*(L*M+1) ≤ 9999999900000003 := Nat.le_trans (Nat.add_le_add (Nat.le_refl 3) le) cap
+  generalize 3+n*(L*M+1) = k at lim ⊢
   exact repr64 (by unfold Fits; omega)
 
 end Renewal64.Containers
