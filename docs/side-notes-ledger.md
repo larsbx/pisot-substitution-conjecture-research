@@ -3836,3 +3836,11 @@ claim-ledger promotion. Evidence: `docs/occurrence-path-replay-2026-10-16.md`,
 - **2026-12-29 — [Native packet bounds and FIFO provenance](../archive/2026-12-29/g1-native-family/README.md).** For #46, local shortest-path checks admit a later copy of the same child or a different shortest parent. Rebuild first-discovery stamps from the ordered roots and literal slots. The native family proof uses labelled rank 14 at k=1. Its sufficient natural-number budgets can exceed the v1 field limit.
 
 - **2026-12-29 — [G1 nested receipt](../archive/2026-12-29/g1-family/SHA256SUMS).** The #753 replay resolves its GNU checksum paths from the archive directory. The repository integrity test now uses that same directory for this manifest. A same-named file at repository root cannot replace missing or corrupt archived evidence.
+
+- **2026-12-29 [Renewal v1 machine arithmetic](../archive/2026-12-29/renewal-machine/README.md).** Signed 64-bit guard refinement, cut and FIFO bounds, two archived producer jobs and literal replay. Output agreement does not establish compiler equivalence. #46 remains open.
+
+- **2026-12-29 [Renewal standalone replay](../.github/workflows/renewal-machine.yml).** Retain the exact executable and test the overflow guards on the locked toolchain. The original v1 stream digests bind every byte except the separately validated checkout SHA.
+
+- **2026-12-29 [Ordered graph counters](../archive/2026-12-29/renewal-machine/GraphSafety.lean).** Per-state ranks are below the ordered count and every duplicate child uses at least one expansion unit. The standalone job 52659693626 produced the same payload as both original jobs. Whole-program equivalence remains open.
+
+- **2026-12-29 [Compiled guard](../archive/2026-12-29/renewal-machine/guard/README.md).** The low product can precede the overflow branch. In both retained images the tag distinguishes signed MIN times 1 from MIN times -1. The prefix proof requires the supplied row order.

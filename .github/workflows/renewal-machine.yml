@@ -1,0 +1,107 @@
+name: Renewal standalone machine replay
+on:
+  push:
+    branches: ['codex/psc46-machine']
+    paths:
+      - '.github/workflows/renewal-machine.yml'
+      - 'archive/2026-12-29/renewal-machine/**'
+      - 'kernel/tests/test_renewal_machine.mojo'
+  pull_request:
+    paths:
+      - '.github/workflows/renewal-machine.yml'
+      - 'archive/2026-12-29/renewal-machine/**'
+      - 'kernel/tests/test_renewal_machine.mojo'
+      - 'kernel/renewal_certificate.mojo'
+      - 'kernel/psc/renewal*.mojo'
+      - 'kernel/finite_exact/checked_int.mojo'
+      - 'kernel/pixi.lock'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  standalone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@v0.9.1
+        with:
+          manifest-path: kernel/pixi.toml
+      - name: Compile, check limits, replay and compare all four streams
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          bash archive/2026-12-29/renewal-machine/fresh.sh --pinned "$RUNNER_TEMP/standalone"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: renewal-standalone-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/standalone/
+          if-no-files-found: error
+
+  native-canonical:
+    needs: standalone
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: psc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: mathlib
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: renewal-standalone-${{ github.event.pull_request.head.sha || github.sha }}
+          path: compiled
+      - name: Verify the binary receipt and prepare isolated Mathlib 4.36
+        working-directory: mathlib
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.36.0
+          test "$(git -C ../psc rev-parse HEAD)" = "$EXPECTED_HEAD"
+          git -C ../psc rev-parse HEAD HEAD^{tree} | cmp - ../compiled/revision.txt
+          (cd ../compiled && sha256sum -c binary.sha256 && sha256sum -c streams.sha256)
+          (cd ../psc/kernel && sha256sum -c ../../compiled/lock.sha256)
+          tmp=$(mktemp -d)
+          curl --retry 5 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/download/v4.2.4/elan-x86_64-unknown-linux-gnu.tar.gz -o "$tmp/elan.tar.gz"
+          echo "42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63  $tmp/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$tmp/elan.tar.gz" -C "$tmp"
+          "$tmp/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          lake --no-cache exe cache get
+      - name: Rebuild and check all four direct raw streams
+        working-directory: mathlib
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          ulimit -s 1048576
+          proof="$GITHUB_WORKSPACE/psc/archive/2026-12-29/renewal-machine"
+          lake --no-cache env python3 "$proof/guard/replay.py" --fresh "$GITHUB_WORKSPACE/compiled" 2>&1 | tee "$RUNNER_TEMP/guard.log"
+          lake --no-cache env python3 "$proof/replay_machine.py" "$GITHUB_WORKSPACE/compiled" --revision "$EXPECTED_HEAD" 2>&1 | tee "$RUNNER_TEMP/canonical.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renewal-canonical-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/canonical.log
+            ${{ runner.temp }}/guard.log
+          if-no-files-found: warn
