@@ -52,6 +52,10 @@ The second job checks the archived executable and stream digests without executi
 
 `GraphSafety.lean` bounds discovery depth and every finite coincidence depth by the number of ordered states. A rank k forces all k+1 predecessor levels to occur. Orientation lifting gives at most twice the normalized state cap. Every literal child uses a nonempty subword of the inflated top track. These words concatenate to that track, so even duplicate edge occurrences are charged once each. Proper cuts are a subset of its positions. Terminal rows have zero cost. Summation bounds both totals by the expansion cap, and signed unit increments on these ranges are exact. The proof applies to accepted graphs, with no productivity assumption for a missing hit.
 
+### Compiled guard correspondence
+
+[Guard proofs and replay](guard/README.md) treat the literal multiplication code and the two budget checks of builds 9170ad77 and 805d809e. The projected execution checks every supplied row until acceptance or the first over-budget prefix. The proof assumes the row input and its order.
+
 ### Non-claims / remaining gaps
 
 The two historical jobs retained no producer binary or IR. The fresh hosted job retained an executable. Matching the four streams and five refusal tests establishes a finite execution result. General compiler equivalence is open. Memory exhaustion, allocator capacities, string and dictionary internals, the concrete implementation of decimal parsing, and a whole-program proof that every successful or refused execution refines the source model remain outside this result. The v1 cap domain is bounded. Larger mathematical bounds need their own representation or a refusal. Keep #46 and the distinct #44 open.

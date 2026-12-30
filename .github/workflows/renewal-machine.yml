@@ -95,10 +95,13 @@ jobs:
           set -euo pipefail
           ulimit -s 1048576
           proof="$GITHUB_WORKSPACE/psc/archive/2026-12-29/renewal-machine"
+          lake --no-cache env python3 "$proof/guard/replay.py" --fresh "$GITHUB_WORKSPACE/compiled" 2>&1 | tee "$RUNNER_TEMP/guard.log"
           lake --no-cache env python3 "$proof/replay_machine.py" "$GITHUB_WORKSPACE/compiled" --revision "$EXPECTED_HEAD" 2>&1 | tee "$RUNNER_TEMP/canonical.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: renewal-canonical-${{ github.event.pull_request.head.sha || github.sha }}
-          path: ${{ runner.temp }}/canonical.log
+          path: |
+            ${{ runner.temp }}/canonical.log
+            ${{ runner.temp }}/guard.log
           if-no-files-found: warn
