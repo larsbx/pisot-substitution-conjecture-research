@@ -64,3 +64,8 @@ direct nonunit route are untouched:
 `GaloisTensorDraft` and `LeadingRefreshDraft` in `../nonunit-galois-refresh` also import
 `Mathlib.Tactic.Omega`; they are not compiled by this workflow and are not repaired here. H4, C4 and PSC
 status are unchanged.
+
+Correction (2027-01-02): #688 discharged the first obligation ([`leading-coefficient.md`](leading-coefficient.md)).
+#689 discharged the second ([`refresh-binding.md`](refresh-binding.md)) and the algebraic half of the third
+([`padded-rectangle.md`](padded-rectangle.md)), and repaired both modules named above without changing
+their audited statements.
