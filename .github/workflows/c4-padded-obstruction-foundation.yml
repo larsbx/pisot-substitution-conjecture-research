@@ -6,6 +6,9 @@ on:
       - 'archive/2026-12-02/padded-obstruction/**'
       - 'archive/2026-12-02/nonunit-galois-refresh/**'
       - '.github/workflows/c4-padded-obstruction-foundation.yml'
+      - 'kernel/psc/c4_padded_rectangle.mojo'
+      - 'kernel/c4_padded_rectangle_census.mojo'
+      - 'kernel/tests/test_c4_padded_rectangle.mojo'
   workflow_dispatch:
 
 permissions:
@@ -114,6 +117,28 @@ jobs:
           name: padded-foundation-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/padded-obstruction-receipts
           if-no-files-found: error
+
+  mojo-calibration:
+    name: Canonical Mojo padded-rectangle census
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Install pixi
+        run: |
+          set -o pipefail
+          curl --retry 5 --retry-all-errors --retry-delay 3 -fsSL https://pixi.sh/install.sh | PIXI_VERSION=v0.81.0 PIXI_NO_PATH_UPDATE=1 bash
+          echo "$HOME/.pixi/bin" >> "$GITHUB_PATH"
+      - name: Mojo census equals the oracle receipt
+        working-directory: kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          pixi run mojo run -I . -I tests tests/test_c4_padded_rectangle.mojo
+          pixi run mojo run -I . c4_padded_rectangle_census.mojo | diff -u ../archive/2026-12-02/padded-obstruction/padded-rectangle.expected.txt -
 
   calibration:
     name: Exact bounded padded-obstruction calibration

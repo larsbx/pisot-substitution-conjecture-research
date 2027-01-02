@@ -52,8 +52,15 @@ Local compile with the pinned toolchain and the project's Mathlib, with no `sorr
 only `propext`, `Classical.choice` and `Quot.sound` (`check_receipts.py`:
 `VERIFIED_ENDPOINT_RECEIPTS 21`). The spectral candidate workflow builds and audits the module.
 
-[`check_padded_rectangle.py`](check_padded_rectangle.py) is an independent exact replay in plain Python:
+The canonical census is the Mojo kernel
+[`c4_padded_rectangle_census.mojo`](../../../kernel/c4_padded_rectangle_census.mojo) (library
+[`psc/c4_padded_rectangle.mojo`](../../../kernel/psc/c4_padded_rectangle.mojo), regression test
+[`tests/test_c4_padded_rectangle.mojo`](../../../kernel/tests/test_c4_padded_rectangle.mojo)), added
+2027-01-02. [`check_padded_rectangle.py`](check_padded_rectangle.py) is an independently written exact
+oracle in plain Python. Both print the same receipt, and the padded-obstruction workflow diffs each
+against it:
 
+    (cd ../../../kernel && pixi run c4-padded-rectangle-census) | diff -u padded-rectangle.expected.txt -
     python3 check_padded_rectangle.py | diff -u padded-rectangle.expected.txt -
 
 | Check | Count |

@@ -3,12 +3,12 @@
   "base": "b013f01fc6d3038e189557a1f8f21648f62a4d32",
   "target": "Audit follow-up to #688/#689: a sensitivity control for the padded-rectangle search and dated corrections to stale non-claims.",
   "disposition": "repair",
-  "decision": "Repair the existing #689 replay and notes in place; no new route, theorem or Lean. The search is factored into one function reused by a new off-hypothesis control; existing receipt lines must reproduce unchanged.",
-  "reuse": "check_padded_rectangle.py's words/subst/pads/loop/factors/branched/irreducible_nonunit and its search domain; #689's no_branched_padded_rectangle as the statement the control is calibrated against.",
+  "decision": "Repair the existing #689 replay and notes in place; no new route, theorem or Lean. The census, with a new off-hypothesis control, is ported to the canonical Mojo layer; the Python script stays as an independent oracle and both must print the unchanged receipt lines.",
+  "reuse": "check_padded_rectangle.py's words/subst/pads/loop/factors/branched/irreducible_nonunit and its search domain; #689's no_branched_padded_rectangle as the statement the control is calibrated against. Mojo: finite_exact.checked_int and the mojo_smoke contract-receipt harness.",
   "missing_lemma": "None. The gap was evidential: no control showed the search could find a branched padded rectangle, so the hypothesis-domain zero count had no demonstrated sensitivity.",
   "negative_controls": "Off the hypotheses the search finds branched padded rectangles with four nonempty words for 657 of the first 3000 failing substitutions (example 0->0, 1->1, 2->22 with 0,1/1,0), each asserted to have a nontrivial loop and no literal factorization; the identity substitution is run through the search.",
   "acceptance": "check_padded_rectangle.py matches padded-rectangle.expected.txt with all pre-existing lines byte-identical; the padded-obstruction workflow replays it; ledger, markdown, claim-governance, catalogue, vendoring and proof-bank gates pass.",
-  "status_boundary": "Evidence and documentation only. No Lean endpoint, claim status or H4/C4/PSC status changes; the replay remains Python-only under the Mojo-first policy, recorded as open audit debt.",
+  "status_boundary": "Evidence and documentation only. No Lean endpoint, claim status or H4/C4/PSC status changes. The Mojo census is bounded exact evidence, not a proof of no_branched_padded_rectangle; check_refresh_binding.py remains Python-only.",
   "parallel_review": "Current main b013f01 after #755. Open PRs: only this one (#756). Later work on the same route (#692 RectangleOrigin, residue assembly, c4-nonunit-exclusion archive) builds on #689's Lean files, none of which change here; the c4-nonunit-exclusion digest files pin no file this PR edits. The downstream padded-rectangle.md continuation paragraph is preserved. No new literature search claimed; this repairs evidence for an existing result.",
   "search_terms": [
     "padded rectangle",
@@ -22,28 +22,78 @@
     "archive/2026-12-02/padded-obstruction/padded-rectangle.md",
     "archive/2026-12-02/padded-obstruction/leading-coefficient.md",
     "archive/2026-12-02/padded-obstruction/free-group-binding.md",
-    "docs/side-notes-ledger.md"
+    "docs/side-notes-ledger.md",
+    "kernel/psc/c4_padded_rectangle.mojo",
+    "kernel/c4_padded_rectangle_census.mojo",
+    "kernel/tests/test_c4_padded_rectangle.mojo",
+    "kernel/pixi.toml",
+    ".github/workflows/c4-padded-obstruction-foundation.yml"
   ],
   "sources": {
     "roadmaps": [
-      {"path": "docs/proof-ladder.md", "needle": "padded rectangle route", "finding": "The ladder cites the #689/#692 padded rectangle route as conditional archive work; unchanged by an evidence repair."},
-      {"path": "docs/c4-rank-two-research-path-and-foundations-2026-11-30.md", "needle": "RectangleOrigin", "finding": "Route note records RectangleOrigin and the nonunit obligations; status stays as written."}
+      {
+        "path": "docs/proof-ladder.md",
+        "needle": "padded rectangle route",
+        "finding": "The ladder cites the #689/#692 padded rectangle route as conditional archive work; unchanged by an evidence repair."
+      },
+      {
+        "path": "docs/c4-rank-two-research-path-and-foundations-2026-11-30.md",
+        "needle": "RectangleOrigin",
+        "finding": "Route note records RectangleOrigin and the nonunit obligations; status stays as written."
+      }
     ],
     "canonical": [
-      {"path": "proof/PscVerif/PscVerif/PeriodicPartnerEvenTails.lean", "needle": "theorem", "finding": "Governed placed-word lemmas the route consumes; no canonical proof is touched by this repair."}
+      {
+        "path": "proof/PscVerif/PscVerif/PeriodicPartnerEvenTails.lean",
+        "needle": "theorem",
+        "finding": "Governed placed-word lemmas the route consumes; no canonical proof is touched by this repair."
+      }
     ],
     "archives": [
-      {"path": "archive/2026-12-02/nonunit-galois-refresh/PaddedRectangleDraft.lean", "needle": "theorem no_branched_padded_rectangle", "finding": "The Lean statement the search calibrates; its hypotheses (irreducible incidence, |det| > 1) define the control's complement."},
-      {"path": "archive/2026-12-02/padded-obstruction/rectangle-origin.md", "needle": "no_branched_padded_rectangle", "finding": "Downstream #692 geometry consumes the theorem, not the Python replay; no receipt of it depends on the changed lines."},
-      {"path": "docs/c4-rectangle-origin-stop-go-2026-12-05.md", "needle": "Decision: proceed, narrowly", "finding": "Existing literature stop/go for the geometric half; the algebraic half still lacks its own note, recorded as audit debt."}
+      {
+        "path": "archive/2026-12-02/nonunit-galois-refresh/PaddedRectangleDraft.lean",
+        "needle": "theorem no_branched_padded_rectangle",
+        "finding": "The Lean statement the search calibrates; its hypotheses (irreducible incidence, |det| > 1) define the control's complement."
+      },
+      {
+        "path": "archive/2026-12-02/padded-obstruction/rectangle-origin.md",
+        "needle": "no_branched_padded_rectangle",
+        "finding": "Downstream #692 geometry consumes the theorem, not the Python replay; no receipt of it depends on the changed lines."
+      },
+      {
+        "path": "docs/c4-rectangle-origin-stop-go-2026-12-05.md",
+        "needle": "Decision: proceed, narrowly",
+        "finding": "Existing literature stop/go for the geometric half; the algebraic half still lacks its own note, recorded as audit debt."
+      }
     ],
     "governance": [
-      {"path": "AGENTS.md", "needle": "Mojo is the default and canonical implementation language", "finding": "The replay is Python-only; this repair does not add a Mojo kernel and says so."},
-      {"path": "docs/research-route-preflight.md", "needle": "Source anchors must occur in files at the pinned base", "finding": "This receipt pins main b013f01 and anchors every source there."}
+      {
+        "path": "AGENTS.md",
+        "needle": "Mojo is the default and canonical implementation language",
+        "finding": "The replay is Python-only; this repair does not add a Mojo kernel and says so."
+      },
+      {
+        "path": "docs/research-route-preflight.md",
+        "needle": "Source anchors must occur in files at the pinned base",
+        "finding": "This receipt pins main b013f01 and anchors every source there."
+      }
     ],
     "implementation": [
-      {"path": "archive/2026-12-02/padded-obstruction/check_padded_rectangle.py", "needle": "def branched", "finding": "Branch predicate reused unchanged by the new control; search factored into padded_rectangles."},
-      {"path": ".github/workflows/c4-padded-obstruction-foundation.yml", "needle": "python3 check_padded_rectangle.py", "finding": "Hosted calibration replays the script against the expected receipt; no workflow change needed."}
+      {
+        "path": "archive/2026-12-02/padded-obstruction/check_padded_rectangle.py",
+        "needle": "def branched",
+        "finding": "Branch predicate reused unchanged by the new control; search factored into padded_rectangles."
+      },
+      {
+        "path": ".github/workflows/c4-padded-obstruction-foundation.yml",
+        "needle": "python3 check_padded_rectangle.py",
+        "finding": "Hosted calibration replays the script against the expected receipt; no workflow change needed."
+      },
+      {
+        "path": "kernel/pixi.toml",
+        "needle": "formal-overlap-census",
+        "finding": "Census tasks are registered here; the new census gets its own task beside the other C4 kernels."
+      }
     ]
   }
 }
