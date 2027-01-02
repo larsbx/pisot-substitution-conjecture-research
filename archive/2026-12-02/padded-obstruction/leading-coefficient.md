@@ -86,3 +86,7 @@ The remaining obligations of the direct nonunit route are untouched:
 
 `GaloisTensorDraft` and `LeadingRefreshDraft` still import `Mathlib.Tactic.Omega` and are not compiled
 here. H4, C4 and PSC status are unchanged.
+
+Correction (2027-01-02): #689 repaired both modules without changing their audited statements; the
+spectral candidate workflow compiles and audits them. The refresh binding is archived in
+[`refresh-binding.md`](refresh-binding.md), literal padding in [`padded-rectangle.md`](padded-rectangle.md).
