@@ -18,7 +18,7 @@ kind = "workflow-metadata"
 reason = 'checkout pinned to the PR head with full history; this manifest checked at its recorded revision by tools/source_pins.py instead of sha256sum -c'
 [[manifest.drift]]
 path = "kernel/pixi.toml"
-current = "7b392a6680cb3ac7a021ef8d255b3c16451073f4f3ef2ffe76d623d1cd97c737"
+current = "83e0aa4056869b53d6f14b6fb00cfd72c2d6d13b49a312eb7f494c23b8761f82"
 kind = "additive-pixi-tasks"
 reason = 'additive pixi tasks only; existing tasks and dependencies unchanged'
 [[manifest.drift]]
@@ -70,7 +70,7 @@ kind = "workflow-metadata"
 reason = 'checkout pinned to the PR head with full history; this manifest checked at its recorded revision by tools/source_pins.py instead of sha256sum -c'
 [[manifest.drift]]
 path = "kernel/pixi.toml"
-current = "7b392a6680cb3ac7a021ef8d255b3c16451073f4f3ef2ffe76d623d1cd97c737"
+current = "83e0aa4056869b53d6f14b6fb00cfd72c2d6d13b49a312eb7f494c23b8761f82"
 kind = "additive-pixi-tasks"
 reason = 'additive pixi tasks only; existing tasks and dependencies unchanged'
 [[manifest.drift]]
@@ -181,7 +181,7 @@ kind = "workflow-metadata"
 reason = 'checkout pinned to the PR head with full history; this manifest checked at its recorded revision by tools/source_pins.py instead of sha256sum -c'
 [[manifest.drift]]
 path = "kernel/pixi.toml"
-current = "7b392a6680cb3ac7a021ef8d255b3c16451073f4f3ef2ffe76d623d1cd97c737"
+current = "83e0aa4056869b53d6f14b6fb00cfd72c2d6d13b49a312eb7f494c23b8761f82"
 kind = "additive-pixi-tasks"
 reason = 'additive pixi tasks only; existing tasks and dependencies unchanged'
 [[manifest.drift]]
@@ -342,7 +342,7 @@ kind = "workflow-metadata"
 reason = 'checkout pinned to the PR head with full history; this manifest checked at its recorded revision by tools/source_pins.py instead of sha256sum -c'
 [[manifest.drift]]
 path = "kernel/pixi.toml"
-current = "7b392a6680cb3ac7a021ef8d255b3c16451073f4f3ef2ffe76d623d1cd97c737"
+current = "83e0aa4056869b53d6f14b6fb00cfd72c2d6d13b49a312eb7f494c23b8761f82"
 kind = "additive-pixi-tasks"
 reason = 'additive pixi tasks only; existing tasks and dependencies unchanged'
 [[manifest.drift]]
@@ -364,7 +364,7 @@ kind = "workflow-metadata"
 reason = 'checkout pinned to the PR head with full history; this manifest checked at its recorded revision by tools/source_pins.py instead of sha256sum -c'
 [[manifest.drift]]
 path = "kernel/pixi.toml"
-current = "7b392a6680cb3ac7a021ef8d255b3c16451073f4f3ef2ffe76d623d1cd97c737"
+current = "83e0aa4056869b53d6f14b6fb00cfd72c2d6d13b49a312eb7f494c23b8761f82"
 kind = "additive-pixi-tasks"
 reason = 'additive pixi tasks only; existing tasks and dependencies unchanged'
 [[manifest.drift]]
@@ -417,7 +417,7 @@ kind = "workflow-metadata"
 reason = 'checkout pinned to the PR head with full history; this manifest checked at its recorded revision by tools/source_pins.py instead of sha256sum -c'
 [[manifest.drift]]
 path = "kernel/pixi.toml"
-current = "7b392a6680cb3ac7a021ef8d255b3c16451073f4f3ef2ffe76d623d1cd97c737"
+current = "83e0aa4056869b53d6f14b6fb00cfd72c2d6d13b49a312eb7f494c23b8761f82"
 kind = "additive-pixi-tasks"
 reason = 'additive pixi tasks only; existing tasks and dependencies unchanged'
 [[manifest.drift]]
@@ -496,7 +496,7 @@ kind = "workflow-metadata"
 reason = 'checkout pinned to the PR head with full history; this manifest checked at its recorded revision by tools/source_pins.py instead of sha256sum -c'
 [[manifest.drift]]
 path = "kernel/pixi.toml"
-current = "7b392a6680cb3ac7a021ef8d255b3c16451073f4f3ef2ffe76d623d1cd97c737"
+current = "83e0aa4056869b53d6f14b6fb00cfd72c2d6d13b49a312eb7f494c23b8761f82"
 kind = "additive-pixi-tasks"
 reason = 'additive pixi tasks only; existing tasks and dependencies unchanged'
 [[manifest.drift]]
@@ -591,7 +591,7 @@ kind = "workflow-metadata"
 reason = 'checkout pinned to the PR head with full history; this manifest checked at its recorded revision by tools/source_pins.py instead of sha256sum -c'
 [[manifest.drift]]
 path = "kernel/pixi.toml"
-current = "7b392a6680cb3ac7a021ef8d255b3c16451073f4f3ef2ffe76d623d1cd97c737"
+current = "83e0aa4056869b53d6f14b6fb00cfd72c2d6d13b49a312eb7f494c23b8761f82"
 kind = "additive-pixi-tasks"
 reason = 'additive pixi tasks only; existing tasks and dependencies unchanged'
 [[manifest.drift]]
@@ -658,7 +658,7 @@ kind = "workflow-metadata"
 reason = 'checkout pinned to the PR head with full history; this manifest checked at its recorded revision by tools/source_pins.py instead of sha256sum -c'
 [[manifest.drift]]
 path = "kernel/pixi.toml"
-current = "7b392a6680cb3ac7a021ef8d255b3c16451073f4f3ef2ffe76d623d1cd97c737"
+current = "83e0aa4056869b53d6f14b6fb00cfd72c2d6d13b49a312eb7f494c23b8761f82"
 kind = "additive-pixi-tasks"
 reason = 'additive pixi tasks only; existing tasks and dependencies unchanged'
 [[manifest.drift]]
